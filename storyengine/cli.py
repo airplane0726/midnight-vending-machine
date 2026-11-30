@@ -603,6 +603,33 @@ def cmd_instagram(series: Series, args) -> int:
     return 2
 
 
+def cmd_youtube(series: Series, args) -> int:
+    from . import publish, youtube
+    from .integrations import create_asset_store
+
+    n = args.episode or _latest_episode(series)
+    try:
+        if args.action == "plan":
+            pl = youtube.plan(series, n, args.sha or "")
+            sn = pl["meta"]["snippet"]
+            print(f"第{n}話 → YouTube の送信計画（通信なし。常に「非公開」で送る）")
+            print(f"  動画: {pl['video_file']}（sha256 {pl['video_sha256'][:16]}…）")
+            print(f"  タイトル（{len(sn['title'])} 文字）: {sn['title']}")
+            print(f"  説明: {len(sn['description'])} 文字 / タグ: {len(sn['tags'])} 個 / カテゴリ: 映画とアニメ")
+            print("  GitHub Actions の youtube-publish に渡す入力:")
+            print(f"    episode={n} sha={pl['video_sha256'][:16]} mode=check|upload request_id=<16進32文字>")
+            return 0
+        if args.action == "run":   # GitHub Actions の中で使う（認証情報は環境変数から）
+            store = create_asset_store(series.config.get("asset_storage"))
+            res = youtube.run(series, n, mode=args.mode, expected_sha=args.sha or "", client=youtube.from_env(),
+                              store=store, request_id=args.request_id or "")
+            return 0 if res.get("status") else 1
+    except (youtube.YouTubeError, publish.PublishError, FileNotFoundError) as e:
+        print(f"エラー: {e}", file=sys.stderr)
+        return 1
+    return 2
+
+
 def cmd_site(series: Series, args) -> int:
     from . import publish, site
 
@@ -780,6 +807,12 @@ def main(argv: list[str] | None = None) -> int:
     ig.add_argument("--mode", choices=["check", "container", "publish"], default="check")
     ig.add_argument("--request-id", help="依頼 ID（結果の行と対応付ける）")
     ig.add_argument("--log", help="record: Actions のジョブログを保存したファイル")
+    yt = sub.add_parser("youtube", help="承認済みの投稿版を YouTube へ非公開で送る（plan は通信なし、run は Actions 用）")
+    yt.add_argument("action", choices=["plan", "run"])
+    yt.add_argument("--episode", type=int)
+    yt.add_argument("--sha", help="承認済み投稿版の sha256 の先頭16文字以上")
+    yt.add_argument("--mode", choices=["check", "upload"], default="check")
+    yt.add_argument("--request-id", help="依頼 ID（結果の行と対応付ける）")
     sp = sub.add_parser("site", help="作品サイトのローカル下書き（静的 HTML）を作る。公開はしない")
     sp.add_argument("--out", help="出力先（既定 site_draft/）")
     sp.add_argument("--public-only", action="store_true", help="公開済みの話だけを載せる")
@@ -821,7 +854,7 @@ def main(argv: list[str] | None = None) -> int:
     handlers = {"brief": cmd_brief, "scaffold": cmd_scaffold, "validate": cmd_validate,
                 "commit": cmd_commit, "render": cmd_render, "rebuild": cmd_rebuild, "status": cmd_status, "images": cmd_images, "persist": cmd_persist,
                 "restore": cmd_restore, "import-zip": cmd_import_zip,
-                "drive-token": cmd_drive_token, "animatic": cmd_animatic, "roughcut": cmd_roughcut, "finalize": cmd_finalize, "cover": cmd_cover, "brand": cmd_brand, "publish": cmd_publish, "site": cmd_site, "instagram": cmd_instagram,
+                "drive-token": cmd_drive_token, "animatic": cmd_animatic, "roughcut": cmd_roughcut, "finalize": cmd_finalize, "cover": cmd_cover, "brand": cmd_brand, "publish": cmd_publish, "site": cmd_site, "instagram": cmd_instagram, "youtube": cmd_youtube,
                 "video-trial": cmd_video_trial, "budget": cmd_budget}
     try:
         series = load_series(args.series)

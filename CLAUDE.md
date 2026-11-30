@@ -48,6 +48,7 @@ python3 -m storyengine publish status|request-review|approve|check|record  # 承
 python3 -m storyengine site                   # 作品サイトのローカル下書き（site_draft/。公開しない）
 python3 -m storyengine instagram plan --episode N --sha <先頭16文字>   # Instagram 送信計画（通信なし）。送信は Actions の instagram-publish（docs/instagram_setup.md）
 python3 -m storyengine instagram record --episode N --log <ジョブログ> --request-id <ID>  # 公開結果を承認台帳に記録
+python3 -m storyengine youtube plan --episode N --sha <先頭16文字>     # YouTube 送信計画（通信なし。常に非公開）。送信は Actions の youtube-publish（docs/youtube_setup.md）
 ```
 
 別の連載は `--series series/<id>` を付ける。標準ライブラリのみ（Python 3.10+）。
@@ -67,6 +68,7 @@ python3 -m storyengine instagram record --episode N --log <ジョブログ> --re
 - 承認（`publish approve`）は、利用者がその投稿版を確認したと明示したときだけ行う。承認は投稿版の sha256 に結びつき、作り直すと無効になる。仮のブランド名のままでは承認できない。
 - 投稿の前に `publish check`、投稿したら `publish record`。同じ話を同じ投稿先へ二度記録しない。
 - Instagram への送信は GitHub Actions の instagram-publish だけで行う（check → container → publish の順）。publish は利用者が「投稿してよい」と明示したときだけ起動する。失敗しても自動で作り直さない。Instagram のトークンは GitHub の Actions シークレットにだけ置く。
+- YouTube への送信は GitHub Actions の youtube-publish だけで行い、常に「非公開」で送る（公開は利用者が YouTube の画面で行う）。認証は OAuth Playground で発行したリフレッシュトークンを YOUTUBE_* の Actions シークレットにだけ置く（Drive 用の GOOGLE_* とは別。変更しない）。
 - ロゴなしの原版（final）と投稿版（post）の両方を保存する。
 
 ## 守ること

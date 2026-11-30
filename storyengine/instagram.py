@@ -137,6 +137,23 @@ def caption_for(series: Series, n: int) -> str:
     return text
 
 
+def fetch_verified_post(series: Series, n: int, store) -> Path:
+    """保存先（Google ドライブ）の投稿版を取り寄せ、承認した中身（manifest の sha256）と同じかを確かめる。
+    手元に無ければ（GitHub Actions など）その場所に置く。一致しなければ何も送らずに止める（全投稿先で共通）。"""
+    man = publish.read_json(publish.package_dir(series, n) / "manifest.json")
+    rel = man["video"]["post"]["file"]
+    with tempfile.TemporaryDirectory() as d:
+        tmp = Path(d) / "post.mp4"
+        store.download(_storage_uri(series, n, rel), tmp)
+        if publish.file_sha256(tmp) != man["video"]["post"]["sha256"]:
+            raise publish.PublishError("保存先の動画が承認した投稿版と一致しません（送っていません）")
+        local = series.resolve(rel)
+        if not local.exists():
+            local.parent.mkdir(parents=True, exist_ok=True)
+            local.write_bytes(tmp.read_bytes())
+    return series.resolve(rel)
+
+
 def _storage_uri(series: Series, n: int, rel: str) -> str:
     for slot in load_records(series, n)["slots"].values():
         for v in slot["versions"]:
@@ -164,19 +181,10 @@ def run(series: Series, n: int, *, mode: str, expected_sha: str, client: Instagr
         poll_interval: float = 60, max_wait: float = 600) -> dict[str, Any]:
     if mode not in MODES:
         raise InstagramError(f"mode は {', '.join(MODES)} のどれか")
-    # 保存先（Google ドライブ）の投稿版を取り寄せ、承認した中身と同じかを確かめる。手元に無ければ（Actions）置く
-    man = publish.read_json(publish.package_dir(series, n) / "manifest.json")
-    rel = man["video"]["post"]["file"]
-    with tempfile.TemporaryDirectory() as d:
-        tmp = Path(d) / "post.mp4"
-        store.download(_storage_uri(series, n, rel), tmp)
-        got = publish.file_sha256(tmp)
-        if got != man["video"]["post"]["sha256"]:
-            raise InstagramError("保存先の動画が承認した投稿版と一致しません（送っていません）")
-        local = series.resolve(rel)
-        if not local.exists():
-            local.parent.mkdir(parents=True, exist_ok=True)
-            local.write_bytes(tmp.read_bytes())
+    try:
+        fetch_verified_post(series, n, store)
+    except publish.PublishError as e:
+        raise InstagramError(str(e)) from None
     pl = plan(series, n, expected_sha)
     log(f"確認: 第{n}話 投稿版 {pl['video_sha256'][:12]} / キャプション {len(pl['caption'])} 文字 / 表紙 {pl['cover_file'] or 'なし'}")
     me = client.me()
