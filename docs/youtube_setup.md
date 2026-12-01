@@ -1,0 +1,64 @@
+# YouTube 投稿の準備（2026-11-30 時点）
+
+目標: 「完成動画を利用者が承認 → GitHub Actions から **非公開** でアップロード → 利用者が YouTube の画面で確認して公開」。
+追加費用は 0 円。Google ドライブ用の認証（GOOGLE_* のシークレット）は変更しない。
+
+## しくみ
+
+```
+利用者が承認（publish approve）
+  ↓
+GitHub Actions「youtube-publish」を手動で起動（入力: 話数・sha・段階・依頼ID）
+  1. 承認台帳を確認（承認済み・sha 一致・未投稿でなければ止める）
+  2. Google ドライブから投稿版を取り寄せ、承認した中身と sha256 で照合（Drive 用のシークレットを使う）
+  3. YouTube 用のリフレッシュトークンで短時間のアクセストークンを得る（YouTube 用のシークレットを使う）
+  4. 送り先のチャンネル（@moyrr_s）を確認
+  5. 段階が upload のときだけ、非公開でアップロード（タイトル・説明・タグは publish/epNNN/youtube.md）
+  ↓
+結果の1行（YOUTUBE_RESULT）に動画の URL。利用者が YouTube Studio で確認して公開したら、publish record で記録
+```
+
+段階（mode）: `check`（確認だけ・動画は送らない）／`upload`（非公開でアップロード）。失敗しても自動で作り直さない。
+
+## 認証の方式（スマホで完結）
+
+Google の **OAuth 2.0 Playground** に、作成中のウェブ アプリケーションのクライアントを設定して承認し、
+**リフレッシュトークン** を GitHub の Actions シークレットに保存する。Google ドライブと同じ方式。
+
+- 登録するリダイレクト URI（承認済みのリダイレクト URI）: **`https://developers.google.com/oauthplayground`**
+- 承認済みの JavaScript 生成元: 空欄でよい
+- スコープ（必要最小限）:
+  - `https://www.googleapis.com/auth/youtube.upload`（動画のアップロード）
+  - `https://www.googleapis.com/auth/youtube.readonly`（送り先のチャンネル名の確認）
+- GitHub の Actions シークレット（Drive 用とは別の名前。値は会話に貼らない）:
+  - `YOUTUBE_CLIENT_ID`
+  - `YOUTUBE_CLIENT_SECRET`
+  - `YOUTUBE_REFRESH_TOKEN`
+
+## 利用者の操作（1つずつ）
+
+1. **OAuth クライアントを作る**（Google Cloud コンソール → API とサービス → 認証情報 → OAuth クライアント ID を作成）
+   - 種類: ウェブ アプリケーション、名前: 例「moyrr-youtube」
+   - 承認済みのリダイレクト URI に `https://developers.google.com/oauthplayground` を1つだけ追加して作成
+   - 表示されたクライアント ID とシークレットを、その場で GitHub の Actions シークレット `YOUTUBE_CLIENT_ID`・`YOUTUBE_CLIENT_SECRET` に登録
+     （シークレットは作成直後にしか表示されない場合がある）
+2. **同意画面にスコープを追加する**（Google Auth Platform → データアクセス）
+   - `youtube.upload` と `youtube.readonly` を追加して保存
+   - 対象（オーディエンス）は Drive と同じ設定のままでよい。テスト中の外部向けアプリの場合はリフレッシュトークンが7日で切れるので、
+     その場合は知らせてください（Drive で確認した設定と同じなら問題なし）
+3. **スマホで承認する**（ブラウザで https://developers.google.com/oauthplayground を開く。表示が崩れる場合は「PC版サイト」表示）
+   - 右上の歯車 →「Use your own OAuth credentials」にチェック → 1 のクライアント ID とシークレットを入力（Google のページへの入力。会話には貼らない）
+   - Step 1 の入力欄に、上の2つのスコープを空白区切りで入れて「Authorize APIs」
+   - Google アカウントを選び、**チャンネル @moyrr_s** を選んで許可（ブランドアカウントの場合、チャンネルの選択画面が出る）
+   - Step 2 で「Exchange authorization code for tokens」→ 表示された **Refresh token** を GitHub の `YOUTUBE_REFRESH_TOKEN` に登録
+4. **このブランチを main に取り込む**（ワークフローは main にあるときだけ起動できる）
+5. **check 段階で確認**: youtube-publish を check で起動し、チャンネルが @moyrr_s と表示されることを確かめる（動画は送らない）
+6. **投稿してよいと伝えた後**で upload を起動 → 非公開の動画を YouTube Studio で確認 → 公開 → URL を伝える（記録する）
+
+## 注意（接続時に公式資料で再確認）
+
+- 未審査の API プロジェクトからのアップロードが「非公開」に制限されるかは、資料により記述が食い違う。この流れは常に非公開で送るので影響しない。
+- 1日の投稿回数には割り当てがある（数値は接続時に確認。3日に1本なら十分の見込み）。
+- `status.containsSyntheticMedia`（現実と見間違う改変・合成の申告）は送っていない。作品はアニメ調でこの対象ではない見込みだが、
+  YouTube Studio の表示で必要なら利用者が設定する。説明文には AI 利用の説明を日英で入れている。
+- 連携の解除: Google アカウントの「サードパーティ製のアプリとサービス」からいつでも解除できる。

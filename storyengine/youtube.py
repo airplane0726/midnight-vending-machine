@@ -1,0 +1,176 @@
+"""YouTube（ショート）への送信。承認済みの投稿版だけを、関門を通してから「非公開」で送る。標準ライブラリのみ。
+
+公式資料（検索で確認。接続時に再確認すること）:
+- YouTube Data API v3 の videos.insert（再開可能アップロード）。OAuth のスコープは youtube.upload。
+  チャンネルの確認（channels.list mine=true）には youtube.readonly を使う。
+- 未審査の API プロジェクトからの投稿が「非公開」に制限されるかは、資料により記述が食い違う。
+  ここでは常に privacyStatus=private で送り、利用者が YouTube の画面で確認してから公開する。
+- 1日の投稿回数には割り当て（quota）がある（数値は接続時に確認）。
+
+認証（スマホで行う。docs/youtube_setup.md）:
+- OAuth Playground（リダイレクト URI https://developers.google.com/oauthplayground）に自分のクライアントを設定して承認し、
+  リフレッシュトークンを GitHub の Actions シークレット YOUTUBE_REFRESH_TOKEN に登録する。
+- クライアント ID・シークレットも YOUTUBE_CLIENT_ID・YOUTUBE_CLIENT_SECRET に登録する（Drive 用とは別の名前）。
+
+方針:
+- 承認台帳で「承認済み・sha256 一致・未投稿」を確かめ、保存先の投稿版を中身で照合してから送る。
+- 段階（mode）: check＝トークンとチャンネルの確認だけ（送信なし）／upload＝非公開でアップロード（公開しない）。
+- 失敗しても自動で作り直さない。結果は "YOUTUBE_RESULT <依頼ID> <JSON>" の1行（トークンは出さない）。
+- 公開済みの記録（publish record）は、利用者が画面で公開した後に行う（非公開のアップロードは「公開」ではない）。
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Any, Callable
+
+from . import publish
+from .instagram import fetch_verified_post
+from .series import Series
+
+TOKEN_URL = "https://oauth2.googleapis.com/token"
+API = "https://www.googleapis.com/youtube/v3"
+UPLOAD = "https://www.googleapis.com/upload/youtube/v3/videos"
+SCOPES = ("https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly")
+REDIRECT_URI = "https://developers.google.com/oauthplayground"
+TITLE_MAX, DESCRIPTION_MAX, TAGS_TOTAL_MAX = 100, 5000, 500
+CATEGORY_FILM_ANIMATION = "1"
+MODES = ("check", "upload")
+RESULT_PREFIX = "YOUTUBE_RESULT"
+
+
+class YouTubeError(RuntimeError):
+    pass
+
+
+class YouTubeClient:
+    def __init__(self, client_id: str, client_secret: str, refresh_token: str, *, opener=None) -> None:
+        if not (client_id and client_secret and refresh_token):
+            raise YouTubeError("YouTube の認証情報（クライアント ID・シークレット・リフレッシュトークン）がそろっていません")
+        self._cid, self._csec, self._refresh = client_id, client_secret, refresh_token
+        self._opener = opener or urllib.request.urlopen
+        self._token: str | None = None
+        self.calls: list[tuple[str, str]] = []
+
+    def _send(self, req: urllib.request.Request, timeout: int = 120):
+        self.calls.append((req.get_method(), req.full_url.split("?")[0]))
+        try:
+            return self._opener(req, timeout=timeout)
+        except urllib.error.HTTPError as e:
+            detail = ""
+            try:
+                body = json.loads(e.read().decode())
+                err = body.get("error")
+                detail = f" {err.get('message', '')}" if isinstance(err, dict) else f" {err}: {body.get('error_description', '')}"
+            except Exception:  # noqa: BLE001
+                pass
+            hint = {400: "（リフレッシュトークンが無効・期限切れの可能性）", 401: "（認証の期限切れ）",
+                    403: "（権限・割り当て・API の有効化を確認）"}.get(e.code, "")
+            raise YouTubeError(f"YouTube API エラー HTTP {e.code}{hint}{detail}"[:500]) from None
+        except urllib.error.URLError as e:
+            raise YouTubeError(f"YouTube API に接続できません: {e.reason}") from None
+
+    def token(self) -> str:
+        if self._token:
+            return self._token
+        form = urllib.parse.urlencode({"grant_type": "refresh_token", "refresh_token": self._refresh,
+                                       "client_id": self._cid, "client_secret": self._csec}).encode()
+        with self._send(urllib.request.Request(TOKEN_URL, data=form, method="POST",
+                                               headers={"Content-Type": "application/x-www-form-urlencoded"})) as r:
+            tok = json.loads(r.read().decode())
+        if not tok.get("access_token"):
+            raise YouTubeError("アクセストークンを取得できませんでした")
+        self._token = tok["access_token"]
+        return self._token
+
+    def _auth(self, extra: dict[str, str] | None = None) -> dict[str, str]:
+        return {"Authorization": f"Bearer {self.token()}", **(extra or {})}
+
+    def my_channel(self) -> dict[str, Any]:
+        url = f"{API}/channels?" + urllib.parse.urlencode({"part": "snippet", "mine": "true"})
+        with self._send(urllib.request.Request(url, headers=self._auth())) as r:
+            items = json.loads(r.read().decode()).get("items") or []
+        if not items:
+            raise YouTubeError("この認証に紐づく YouTube チャンネルが見つかりません")
+        sn = items[0].get("snippet") or {}
+        return {"id": items[0].get("id"), "title": sn.get("title"), "handle": sn.get("customUrl")}
+
+    def upload_private(self, path: Path, meta: dict[str, Any]) -> str:
+        """再開可能アップロードで、非公開の動画を1本作る。動画 ID を返す。"""
+        size = Path(path).stat().st_size
+        body = json.dumps(meta).encode()
+        url = UPLOAD + "?" + urllib.parse.urlencode({"uploadType": "resumable", "part": "snippet,status"})
+        req = urllib.request.Request(url, data=body, method="POST", headers=self._auth({
+            "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4",
+            "X-Upload-Content-Length": str(size)}))
+        with self._send(req) as r:
+            session = r.headers.get("Location")
+        if not session or not session.startswith(UPLOAD):
+            raise YouTubeError("アップロード先が返りませんでした")
+        with open(path, "rb") as f:
+            data = f.read()
+        put = urllib.request.Request(session, data=data, method="PUT",
+                                     headers=self._auth({"Content-Type": "video/mp4", "Content-Length": str(size)}))
+        with self._send(put, timeout=900) as r:
+            video = json.loads(r.read().decode() or "{}")
+        if not video.get("id"):
+            raise YouTubeError("動画 ID が返りませんでした（アップロードは作り直していません）")
+        return video["id"]
+
+
+def metadata_for(series: Series, n: int) -> dict[str, Any]:
+    """publish/epNNN/youtube.md（# タイトル / # 説明 / # タグ）から、送る内容を作る。常に非公開。"""
+    text = (publish.package_dir(series, n) / "youtube.md").read_text(encoding="utf-8")
+    parts = {m.group(1).strip(): m.group(2).strip() for m in re.finditer(r"(?m)^# (.+)\n([\s\S]*?)(?=^# |\Z)", text)}
+    title, desc = parts.get("タイトル", ""), parts.get("説明", "")
+    tags = [t.strip() for t in parts.get("タグ", "").split(",") if t.strip()]
+    if not title or len(title) > TITLE_MAX:
+        raise YouTubeError(f"タイトルが空か、{TITLE_MAX} 文字を超えています（{len(title)}）")
+    if len(desc) > DESCRIPTION_MAX or "<" in desc or ">" in desc:
+        raise YouTubeError("説明が長すぎるか、使えない文字（< >）を含みます")
+    if sum(len(t) for t in tags) + len(tags) > TAGS_TOTAL_MAX:
+        raise YouTubeError("タグが長すぎます")
+    return {"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": CATEGORY_FILM_ANIMATION},
+            "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "embeddable": True}}
+
+
+def plan(series: Series, n: int, expected_sha: str) -> dict[str, Any]:
+    man = publish.assert_can_post(series, n, "youtube")
+    post = man["video"]["post"]
+    if len(expected_sha) < 16 or not post["sha256"].startswith(expected_sha):
+        raise YouTubeError("指定された sha256（先頭16文字以上）が承認済みの投稿版と一致しません")
+    return {"episode": n, "video_file": post["file"], "video_sha256": post["sha256"], "meta": metadata_for(series, n)}
+
+
+def run(series: Series, n: int, *, mode: str, expected_sha: str, client: YouTubeClient, store,
+        request_id: str = "", log: Callable[[str], None] = print) -> dict[str, Any]:
+    if mode not in MODES:
+        raise YouTubeError(f"mode は {', '.join(MODES)} のどれか")
+    try:
+        local = fetch_verified_post(series, n, store)
+    except publish.PublishError as e:
+        raise YouTubeError(str(e)) from None
+    pl = plan(series, n, expected_sha)
+    ch = client.my_channel()
+    log(f"確認: 第{n}話 投稿版 {pl['video_sha256'][:12]} / チャンネル {ch.get('title')}（{ch.get('handle')}） / "
+        f"タイトル {len(pl['meta']['snippet']['title'])} 文字 / 公開範囲 private")
+    result: dict[str, Any] = {"episode": n, "mode": mode, "video_sha256": pl["video_sha256"],
+                              "channel": ch.get("handle") or ch.get("title")}
+    if mode == "check":
+        result["status"] = "checked"
+    else:
+        vid = client.upload_private(local, pl["meta"])
+        result.update(status="uploaded_private", video_id=vid, url=f"https://youtube.com/shorts/{vid}")
+        log(f"非公開でアップロードしました: {result['url']}（公開は YouTube の画面で利用者が行う）")
+    log(f"{RESULT_PREFIX} {request_id or '-'} {json.dumps(result, ensure_ascii=False, sort_keys=True)}")
+    return result
+
+
+def from_env(opener=None) -> YouTubeClient:
+    return YouTubeClient(os.environ.get("YOUTUBE_CLIENT_ID", ""), os.environ.get("YOUTUBE_CLIENT_SECRET", ""),
+                         os.environ.get("YOUTUBE_REFRESH_TOKEN", ""), opener=opener)

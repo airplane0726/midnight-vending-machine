@@ -1,0 +1,24 @@
+{
+ "episode": 1,
+ "note": "第1話の投稿パッケージの指示。表紙は edits/ep001_covers.json の中から選ぶ。静止画は文字なしの1コマ（記事・サイト用）。AI 利用の表示は episode.json の ai_disclosure（第1話は「画像生成AIで作った絵をもとに、編集・合成で制作」に統一）。",
+ "cover": "A-float",
+ "stills": [
+  1.4,
+  6.6,
+  9.0,
+  13.1,
+  16.8,
+  19.4
+ ],
+ "hashtags_remove": [
+  "#3Dアニメ",
+  "#miniature"
+ ],
+ "en": {
+  "title": "The Rain Cube",
+  "caption": "Midnight. One button lights up on an old vending machine.\nEp. 1 “The Rain Cube” — rain falls only inside a clear cube. Tilt it, and the rain tilts too. Turn it upside down…?\n🔊 Sound on. A wordless 20-second series.",
+  "short": "Rain falls only inside this cube. What happens upside down?",
+  "youtube_title": "The Rain Cube｜中だけ雨が降る立方体を逆さにしたら…｜午前0時の自販機 第1話 #shorts",
+  "ai_disclosure": "Made from AI-generated images, then edited and composited."
+ }
+}

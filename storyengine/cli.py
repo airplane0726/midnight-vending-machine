@@ -144,8 +144,24 @@ def cmd_validate(series: Series, args) -> int:
     return 0
 
 
+def _publish_gate(series: Series, n: int, what: str) -> bool:
+    """前の話の公開準備が終わっていなければ止める（予算の関門とは別に確認する）。"""
+    from . import publish
+    try:
+        publish.assert_can_generate(series, n)
+    except publish.GateError as e:
+        print(f"エラー: {e}（{what}を中止）", file=sys.stderr)
+        print("  前の話を公開（publish record）または取り下げてから進めてください。", file=sys.stderr)
+        return False
+    return True
+
+
 def cmd_commit(series: Series, args) -> int:
     draft = _load_draft(args.draft)
+    n_new = draft.get("episode_number") if isinstance(draft, dict) else None
+    latest = max((e["episode_number"] for e in load_episodes(series)), default=0)
+    if isinstance(n_new, int) and n_new > latest and not _publish_gate(series, n_new, "新しい話の登録"):
+        return 1
     plan, notes = commit(series, draft, replace=args.replace)
     for n in notes:
         print(f"[復旧] {n}")
@@ -203,6 +219,55 @@ def _latest_episode(series: Series) -> int:
     return eps[-1]["episode_number"]
 
 
+IMAGE_INPUT_MARGIN_USD = 0.05  # 参照画像・指示文の入力分（実績は約$0.04）を安全側に見込む
+
+
+def _image_budget_guard(series: Series, n: int, generator, args):
+    from . import budget
+
+    def guard(plan):
+        est = generator.estimate(plan.spec) or {}
+        usd = (est.get("output_usd") or 0.0) + IMAGE_INPUT_MARGIN_USD
+        budget.check(usd, series=series.id, episode=n, allow_over_episode=args.allow_over_episode_cap)
+    return guard
+
+
+def cmd_budget(series: Series, args) -> int:
+    from . import budget
+
+    try:
+        s = budget.summary(month=args.month, series=series.id, episode=args.episode)
+        rows = budget.spends()
+    except budget.BudgetError as e:
+        print(f"エラー: {e}", file=sys.stderr)
+        return 2
+    print(f"{s['month']} の制作費（1ドル={s['rate']}円で換算）")
+    print(f"  消費: {s['month_spent_jpy']:.0f}円（${s['month_spent_usd']:.4f}）/ 月の上限 {s['monthly_cap_jpy']}円"
+          f" / 残り {s['month_remaining_jpy']:.0f}円")
+    per_ep: dict = {}
+    for r in rows:
+        if r["month"] == s["month"]:
+            k = (r.get("series"), r.get("episode"))
+            per_ep[k] = per_ep.get(k, 0.0) + r["usd"]
+    for (sid, ep), usd in sorted(per_ep.items(), key=lambda x: (str(x[0][0]), x[0][1] or 0)):
+        print(f"  {sid} 第{ep}話: {usd * s['rate']:.0f}円（${usd:.4f}）/ 1本の上限 {s['per_episode_cap_jpy']}円（原則）")
+    print("  前払いの入金（消費とは別）:")
+    for d in s["deposits"]:
+        if "face_value" in d:
+            fv, paid = d["face_value"], d.get("paid") or {}
+            shown = paid.get("shown_on_purchase_screen") or {}
+            receipt = paid.get("receipt")
+            paid_txt = (f"領収書 {receipt}" if receipt else
+                        f"購入画面 {shown.get('jpy')}円（${shown.get('usd')}）・{paid.get('status', '')}")
+            print(f"    {d.get('month', '')} {d['provider']} 額面 {fv.get('credits')}クレジット（${fv.get('usd')}）"
+                  f" / 支払額 {paid_txt} / 自動入金:{'ON' if d.get('auto_topup') else 'OFF'}")
+        else:
+            print(f"    {d.get('month', d.get('date', ''))} {d['provider']} {d['amount']} {d['currency']} 自動入金:{'ON' if d.get('auto_topup') else 'OFF'}")
+    for d in s["planned_deposits"]:
+        print(f"    予定 {d['provider']} {d['amount']} {d['currency']}（{d['status']}）")
+    return 0
+
+
 def cmd_images(series: Series, args) -> int:
     from . import media
     from .integrations import NotConfiguredError, create_asset_store, create_image_generator
@@ -236,11 +301,16 @@ def cmd_images(series: Series, args) -> int:
     elif generator is not None and generator.paid and not args.allow_paid:
         plans, notes = media.plan_images(series, n, cuts=cuts, store=store)
         todo = [p for p in plans if p.action not in ("reuse", "restore", "blocked")]
+        if todo and not _publish_gate(series, n, "画像生成"):
+            return 1
         if todo:
             print(f"  有料の生成が {len(todo)} カット分必要です。見積もりを確認してから --allow-paid を付けて実行してください。")
             print("  （--dry-run で見積もりを表示できます。--cuts 1 で1カットだけに絞れます）")
             return 2
-        result = media.run_images(series, n, generator, store=store, cuts=cuts)
+        if todo and not _publish_gate(series, n, "画像生成"):
+            return 1
+        result = media.run_images(series, n, generator, store=store, cuts=cuts,
+                                  before_paid=_image_budget_guard(series, n, generator, args))
         notes = result.notes
     else:
         result = media.run_images(series, n, generator, store=store, cuts=cuts)
@@ -372,10 +442,325 @@ def cmd_drive_token(series: Series, args) -> int:
             print("dummy のトークンでは後続のコマンドを実行しません")
             return 0
         google_drive.set_session_token(token, header["issued_at"] + int(header["expires_in"]) - 120)
-        return main(["--series", str(series.root), *then])
+        # 「+」で区切って複数のコマンドを順に実行する（失敗したらそこで止める）
+        commands, cur = [], []
+        for a in then:
+            if a == "+":
+                commands.append(cur)
+                cur = []
+            else:
+                cur.append(a)
+        commands.append(cur)
+        code = 0
+        for c in (c for c in commands if c):
+            print(f"--- {' '.join(c)}")
+            code = main(["--series", str(series.root), *c])
+            if code != 0:
+                break
+        return code
     finally:
         google_drive.clear_session_token()
         del token
+
+
+def cmd_animatic(series: Series, args) -> int:
+    from . import animatic
+
+    n = args.episode or _latest_episode(series)
+    try:
+        res = animatic.build(series, n)
+    except animatic.AnimaticError as e:
+        print(f"エラー: {e}", file=sys.stderr)
+        return 1
+    v = res["version"]
+    print(f"第{n}話の構成確認用動画（{'再利用' if res['action'] == 'reuse' else '作成'}）: {v['file']}")
+    print(f"  {v['width']}x{v['height']} / {v['duration']:.2f}秒 / {v['bytes'] / 1024 ** 2:.1f}MB / 費用 $0（追加の生成なし）")
+    for c in v["conditions"]["cuts"]:
+        print(f"  カット{c['cut_number']}: {c['duration_sec']}秒 zoom {c['move']['zoom']} focus {c['move']['focus']}")
+    print(f"  永続保存: {v['storage']['status']}（persist で Google ドライブへ）")
+    return 0
+
+
+def cmd_roughcut(series: Series, args) -> int:
+    from . import roughcut
+
+    n = args.episode or _latest_episode(series)
+    spec_path = args.spec or f"edits/ep{n:03d}_roughcut.json"
+    try:
+        spec = roughcut.load_spec(series, spec_path)
+        res = roughcut.build(series, n, spec)
+    except roughcut.RoughcutError as e:
+        print(f"エラー: {e}", file=sys.stderr)
+        return 1
+    v = res["version"]
+    print(f"第{n}話の仮編集（{'再利用' if res['action'] == 'reuse' else '作成'}）: {v['file']}")
+    print(f"  {v['width']}x{v['height']} / {v['duration']:.2f}秒 / {v['bytes'] / 1024 ** 2:.1f}MB / 費用 $0（追加の生成なし）")
+    for p in spec.get("placeholders", []):
+        print(f"  仮: {p}")
+    print(f"  永続保存: {v['storage']['status']}（persist で Google ドライブへ）")
+    return 0
+
+
+def cmd_brand(series: Series, args) -> int:
+    from . import publish
+
+    try:
+        brand = publish.load_brand(series)
+        ctx = publish.context(series)
+        root = publish.repo_root(series)
+        out = root / "brand" / "out"
+        made = []
+        for t in sorted((root / "brand" / "templates").glob("*.md")):
+            atomic_write_text(out / t.name, publish.render_template(t, ctx))
+            made.append(out / t.name)
+        tdir = series.root / "publish" / "templates"
+        for name in ("intro_ja.md", "intro_en.md"):
+            if (tdir / name).exists():
+                atomic_write_text(out / f"{series.id}_{name}", publish.render_template(tdir / name, ctx))
+                made.append(out / f"{series.id}_{name}")
+        logo = publish.logo_png(brand, out / "logo.png")
+    except publish.PublishError as e:
+        print(f"エラー: {e}", file=sys.stderr)
+        return 1
+    print(f"作者ブランド: {brand['name_ja']} / {brand['name_en']}（{'確定' if brand.get('status') == 'final' else '仮'}）")
+    for m in made + [logo]:
+        print(f"  {os.path.relpath(m)}")
+    return 0
+
+
+def cmd_publish(series: Series, args) -> int:
+    from . import publish
+
+    n = args.episode or _latest_episode(series)
+    try:
+        if args.action == "status":
+            for line in publish.status_lines(series):
+                print(line)
+            return 0
+        if args.action == "package":
+            man = publish.build_package(series, n)
+            print(f"第{n}話の投稿パッケージ: {os.path.relpath(publish.package_dir(series, n))}/manifest.json")
+            print(f"  投稿版（ロゴあり）: {man['video']['post']['file']}（自動確認 {'合格' if man['video']['post']['checks_ok'] else '不合格'}）")
+            print(f"  原版（ロゴなし）: {man['video']['master']['file']}")
+            print(f"  表紙: {len(man['covers'])} 案（選択: {man.get('cover_choice') or '未選択'}） / 静止画: {len(man['stills'])} 枚")
+            print(f"  文章: {', '.join(man['texts'])}")
+            print(f"  作者ブランド: {man['brand']['name_ja']}（{'確定' if man['brand']['status'] == 'final' else '仮。承認できません'}）")
+            print(f"  パッケージ: {man['package_sha256'][:23]}")
+            return 0
+        if args.action == "request-review":
+            e = publish.request_review(series, n)
+            print(f"第{n}話: 確認待ちにしました。投稿版 sha256 先頭: {e['post_sha256'][:12]}")
+            print("  利用者が確認したら: publish approve --episode N --sha <先頭8文字以上>")
+            return 0
+        if args.action == "approve":
+            e = publish.approve(series, n, args.sha or "", note=args.note or "")
+            print(f"第{n}話: 承認しました（投稿版 {e['approved']['post_sha256'][:12]}）")
+            return 0
+        if args.action == "check":
+            man = publish.assert_can_post(series, n, args.platform)
+            print(f"第{n}話 → {args.platform}: 投稿できます（{man['video']['post']['file']}）")
+            return 0
+        if args.action == "record":
+            e = publish.record_post(series, n, args.platform, url=args.url, post_id=args.post_id, done=args.done)
+            print(f"第{n}話 → {args.platform}: 投稿を記録しました（状態: {e['status']}）")
+            return 0
+    except publish.PublishError as e:
+        print(f"エラー: {e}", file=sys.stderr)
+        return 1
+    except FileNotFoundError as e:
+        print(f"エラー: {e}（先に publish package を実行）", file=sys.stderr)
+        return 1
+    return 2
+
+
+def cmd_instagram(series: Series, args) -> int:
+    from . import instagram, publish
+    from .integrations import create_asset_store
+
+    n = args.episode or _latest_episode(series)
+    try:
+        if args.action == "plan":
+            pl = instagram.plan(series, n, args.sha or "")
+            print(f"第{n}話 → Instagram（リール）の送信計画（通信なし）")
+            print(f"  動画: {pl['video_file']}（sha256 {pl['video_sha256'][:16]}… / 保存先 {pl['video_uri']}）")
+            print(f"  表紙: {pl['cover_file'] or 'なし'}")
+            print(f"  キャプション: {len(pl['caption'])} 文字")
+            print("  GitHub Actions の instagram-publish に渡す入力:")
+            print(f"    episode={n} sha={pl['video_sha256'][:16]} mode=check|container|publish request_id=<16進32文字>")
+            return 0
+        if args.action == "run":   # GitHub Actions の中で使う（トークンは環境変数から）
+            store = create_asset_store(series.config.get("asset_storage"))
+            res = instagram.run(series, n, mode=args.mode, expected_sha=args.sha or "", client=instagram.from_env(),
+                                store=store, request_id=args.request_id or "")
+            return 0 if res.get("status") else 1
+        if args.action == "record":
+            e = instagram.record_from_log(series, n, Path(args.log), args.request_id or "")
+            print(f"第{n}話 → instagram: 投稿を記録しました（状態: {e['status']} / {e['posts']['instagram']['url']}）")
+            return 0
+    except (instagram.InstagramError, publish.PublishError, FileNotFoundError) as e:
+        print(f"エラー: {e}", file=sys.stderr)
+        return 1
+    return 2
+
+
+def cmd_youtube(series: Series, args) -> int:
+    from . import publish, youtube
+    from .integrations import create_asset_store
+
+    n = args.episode or _latest_episode(series)
+    try:
+        if args.action == "plan":
+            pl = youtube.plan(series, n, args.sha or "")
+            sn = pl["meta"]["snippet"]
+            print(f"第{n}話 → YouTube の送信計画（通信なし。常に「非公開」で送る）")
+            print(f"  動画: {pl['video_file']}（sha256 {pl['video_sha256'][:16]}…）")
+            print(f"  タイトル（{len(sn['title'])} 文字）: {sn['title']}")
+            print(f"  説明: {len(sn['description'])} 文字 / タグ: {len(sn['tags'])} 個 / カテゴリ: 映画とアニメ")
+            print("  GitHub Actions の youtube-publish に渡す入力:")
+            print(f"    episode={n} sha={pl['video_sha256'][:16]} mode=check|upload request_id=<16進32文字>")
+            return 0
+        if args.action == "run":   # GitHub Actions の中で使う（認証情報は環境変数から）
+            store = create_asset_store(series.config.get("asset_storage"))
+            res = youtube.run(series, n, mode=args.mode, expected_sha=args.sha or "", client=youtube.from_env(),
+                              store=store, request_id=args.request_id or "")
+            return 0 if res.get("status") else 1
+    except (youtube.YouTubeError, publish.PublishError, FileNotFoundError) as e:
+        print(f"エラー: {e}", file=sys.stderr)
+        return 1
+    return 2
+
+
+def cmd_site(series: Series, args) -> int:
+    from . import publish, site
+
+    out = Path(args.out) if args.out else publish.repo_root(series) / "site_draft"
+    try:
+        files = site.build(series, out, public_only=args.public_only)
+    except publish.PublishError as e:
+        print(f"エラー: {e}", file=sys.stderr)
+        return 1
+    print(f"サイトの下書き（{'公開済みの話だけ' if args.public_only else '全話・確認用の印つき'}。公開はしていません）:")
+    for f in files:
+        print(f"  {os.path.relpath(f)}")
+    return 0
+
+
+def cmd_cover(series: Series, args) -> int:
+    from . import cover, roughcut
+
+    n = args.episode or _latest_episode(series)
+    try:
+        spec = roughcut.load_spec(series, args.spec or f"edits/ep{n:03d}_covers.json")
+        res = cover.build(series, n, spec, preview_dir=Path(args.preview) if args.preview else None)
+    except (cover.CoverError, roughcut.RoughcutError) as e:
+        print(f"エラー: {e}", file=sys.stderr)
+        return 1
+    labels = {c["name"]: c.get("label", c["name"]) for c in spec["covers"]}
+    for r in res:
+        v = r["version"]
+        name = v["conditions"]["cover"]["name"]
+        print(f"  {labels[name]}: {v['file']}（{v['width']}x{v['height']}、{'再利用' if r['action'] == 'reuse' else '作成'}）")
+    if args.preview:
+        print(f"  見本（黄: 3:4 の切り取り範囲、水色: 1:1）: {Path(args.preview) / 'covers_preview.png'}")
+    return 0
+
+
+def cmd_finalize(series: Series, args) -> int:
+    from . import finalize
+
+    n = args.episode or _latest_episode(series)
+    try:
+        if args.check:
+            res = finalize.check(Path(args.check), dict(series.format), series.config.get("publish_export"))
+            v = {"file": args.check, "checks": res}
+            print(f"確認: {args.check}")
+        else:
+            out = finalize.export(series, n, source_slot=args.source, note=args.note or "")
+            v = out["version"]
+            print(f"第{n}話の投稿用MP4（{'再利用' if out['action'] == 'reuse' else '書き出し'}）: {v['file']}")
+            print(f"  元: {v['source_file']} / {v['bytes'] / 1024 ** 2:.1f}MB / 費用 $0")
+    except (finalize.FinalizeError, OSError) as e:
+        print(f"エラー: {e}", file=sys.stderr)
+        return 1
+    for it in v["checks"]["items"]:
+        print(f"  {'OK ' if it['ok'] else 'NG '} {it['item']}: {it['value']}")
+    print(f"  総合: {'すべて合格' if v['checks']['ok'] else '不合格の項目あり'}")
+    return 0 if v["checks"]["ok"] else 1
+
+
+def cmd_video_trial(series: Series, args) -> int:
+    from . import video_trial as vt
+    from .integrations import NotConfiguredError, create_asset_store, create_video_generator
+
+    n = args.episode or _latest_episode(series)
+    if args.review:
+        try:
+            data = json.loads(Path(args.review).read_text(encoding="utf-8"))
+            v = vt.review(series, n, args.cut, data.pop("sha256"), data)
+        except (vt.TrialError, OSError, ValueError, KeyError) as e:
+            print(f"エラー: {e}", file=sys.stderr)
+            return 1
+        r = v["review"]
+        print(f"点検結果を記録: {v['file']} / {'採用' if r['adopted'] else '不採用'}（{r['use']}）/ 項目 {len(r['checks'])}")
+        return 0
+    try:
+        gen = create_video_generator(series.config.get("generation", {}).get("video"))
+        store = create_asset_store(series.config.get("asset_storage"))
+        pl = vt.plan(series, n, args.cut, gen)
+    except (vt.TrialError, NotConfiguredError, RuntimeError) as e:
+        print(f"エラー: {e}", file=sys.stderr)
+        return 2
+    t = pl["trial"]
+    print(f"第{n}話 カット{args.cut} 動画の試作（{t.get('purpose', '')}）")
+    print(f"  開始画像: {pl['init_image']}")
+    print(f"  長さ: {pl['spec']['duration_sec']}秒 / 縦横: {pl['spec']['aspect_ratio']}")
+    est = pl["estimate"]
+    if est:
+        print(f"  見積もり: {est['model']} ${est['usd']:.2f}（1回の上限 ${est['max_cost_usd']:.2f}、"
+              f"{'範囲内' if est['within_cap'] else '上限超過のため送らない'}）")
+    else:
+        print("  動画生成サービス: 未接続")
+    for o in t.get("omitted", []):
+        print(f"  省く動き: {o}")
+    if t.get("unresolved"):
+        print(f"  未解決: {t['unresolved']}")
+    if pl["previous_attempts"]:
+        print(f"  同じ条件の依頼: {len(pl['previous_attempts'])} 回（自動では作り直さない）")
+    if args.dry_run:
+        print("  dry-run のため送っていません。")
+        return 0
+    if gen is None:
+        print("エラー: 動画生成サービスが未接続です", file=sys.stderr)
+        return 2
+    if args.resume_task:
+        try:
+            res = vt.run(series, n, args.cut, gen, store=store, resume_task=args.resume_task)
+        except vt.TrialError as e:
+            print(f"エラー: {e}", file=sys.stderr)
+            return 1
+        v = res["version"]
+        print(f"  取り直し完了（新しい依頼なし）: {v['file']}（{v['duration']}秒、永続保存: {(v.get('storage') or {}).get('status')}）")
+        return 0
+    if gen.paid and not args.allow_paid:
+        print("  有料です。見積もりを確認してから --allow-paid を付けて実行してください。")
+        return 2
+    if not _publish_gate(series, n, "動画の試作"):
+        return 1
+    from . import budget
+    try:
+        budget.check(est["usd"], series=series.id, episode=n, allow_over_episode=args.allow_over_episode_cap)
+    except budget.BudgetError as e:
+        print(f"エラー: {e}", file=sys.stderr)
+        return 1
+    try:
+        res = vt.run(series, n, args.cut, gen, store=store, again=args.again)
+    except vt.TrialError as e:
+        print(f"エラー: {e}", file=sys.stderr)
+        return 1
+    v = res["version"]
+    print(f"  {'再利用' if res['action'] == 'reuse' else '完成'}: {v['file']}（{v['duration']}秒、"
+          f"永続保存: {(v.get('storage') or {}).get('status')}）")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -404,19 +789,73 @@ def main(argv: list[str] | None = None) -> int:
     dtp.add_argument("--request-id")
     dtp.add_argument("--log", help="ワークフローのログを保存したファイル（処理後に削除）")
     dtp.add_argument("--then", nargs=argparse.REMAINDER, default=[],
-                     help="最後に置く。トークンを使って続けて実行する storyengine のコマンド（例: --then persist --episode 1）")
+                     help="最後に置く。トークンを使って続けて実行する storyengine のコマンド。複数は + で区切る（例: --then images --dry-run + restore --check）")
+    bp = sub.add_parser("brand", help="作者ブランドのプロフィール・作品紹介・文字ロゴを brand/out に作る（無料）")
+    pb = sub.add_parser("publish", help="投稿パッケージ・確認・承認・投稿記録（公開そのものはしない）")
+    pb.add_argument("action", choices=["status", "package", "request-review", "approve", "check", "record"])
+    pb.add_argument("--episode", type=int)
+    pb.add_argument("--sha", help="approve: 利用者が確認した投稿版の sha256 の先頭8文字以上")
+    pb.add_argument("--platform", help="check / record: youtube・instagram・tiktok・note・x")
+    pb.add_argument("--url", help="record: 投稿した URL")
+    pb.add_argument("--post-id", help="record: 投稿の ID")
+    pb.add_argument("--done", action="store_true", help="record: 予定の投稿先がそろわなくても公開済みにする")
+    pb.add_argument("--note", help="approve: メモ")
+    ig = sub.add_parser("instagram", help="承認済みの投稿版を Instagram リールへ（plan は通信なし、run は Actions 用）")
+    ig.add_argument("action", choices=["plan", "run", "record"])
+    ig.add_argument("--episode", type=int)
+    ig.add_argument("--sha", help="承認済み投稿版の sha256 の先頭16文字以上")
+    ig.add_argument("--mode", choices=["check", "container", "publish"], default="check")
+    ig.add_argument("--request-id", help="依頼 ID（結果の行と対応付ける）")
+    ig.add_argument("--log", help="record: Actions のジョブログを保存したファイル")
+    yt = sub.add_parser("youtube", help="承認済みの投稿版を YouTube へ非公開で送る（plan は通信なし、run は Actions 用）")
+    yt.add_argument("action", choices=["plan", "run"])
+    yt.add_argument("--episode", type=int)
+    yt.add_argument("--sha", help="承認済み投稿版の sha256 の先頭16文字以上")
+    yt.add_argument("--mode", choices=["check", "upload"], default="check")
+    yt.add_argument("--request-id", help="依頼 ID（結果の行と対応付ける）")
+    sp = sub.add_parser("site", help="作品サイトのローカル下書き（静的 HTML）を作る。公開はしない")
+    sp.add_argument("--out", help="出力先（既定 site_draft/）")
+    sp.add_argument("--public-only", action="store_true", help="公開済みの話だけを載せる")
+    cv = sub.add_parser("cover", help="完成動画の1コマ＋文字で投稿用の表紙案を作る（無料）")
+    cv.add_argument("--episode", type=int)
+    cv.add_argument("--spec", help="表紙の指示 JSON（既定 edits/epNNN_covers.json）")
+    cv.add_argument("--preview", help="切り取り範囲を示した見本の保存先フォルダ")
+    fz = sub.add_parser("finalize", help="投稿用MP4を書き出し、仕様・音量・音割れ・同期の長さを確認する（無料）")
+    fz.add_argument("--episode", type=int)
+    fz.add_argument("--source", default="roughcut", help="元にする生成記録の枠（既定 roughcut）")
+    fz.add_argument("--note", help="記録に残すメモ")
+    fz.add_argument("--check", help="書き出さず、このMP4の確認だけを行う")
+    rcp = sub.add_parser("roughcut", help="既存素材だけで合成・音・編集を入れた仮編集の動画を作る（無料）")
+    rcp.add_argument("--episode", type=int)
+    rcp.add_argument("--spec", help="編集指示 JSON（連載ディレクトリからの相対パス。既定 edits/epNNN_roughcut.json）")
+    an = sub.add_parser("animatic", help="採用済みの開始画像だけで構成確認用の動画を作る（無料）")
+    an.add_argument("--episode", type=int)
+    vtp = sub.add_parser("video-trial", help="カット単位の動画の試作（技術確認）。有料は --allow-paid が必要、自動で作り直さない")
+    vtp.add_argument("--episode", type=int)
+    vtp.add_argument("--cut", type=int, required=True)
+    vtp.add_argument("--dry-run", action="store_true")
+    vtp.add_argument("--allow-paid", action="store_true")
+    vtp.add_argument("--again", action="store_true", help="同じ条件で依頼済みでも、利用者の明示の指示でもう一度だけ送る")
+    vtp.add_argument("--allow-over-episode-cap", action="store_true")
+    vtp.add_argument("--review", help="点検結果の JSON（sha256・adopted・use・checks）を、完成した試作の記録に付ける。生成はしない")
+    vtp.add_argument("--resume-task", help="記録済みのタスクの結果を取り直す（新しい生成依頼は送らない）")
+    bp = sub.add_parser("budget", help="今月の制作費（消費）と上限、前払いの入金を表示")
+    bp.add_argument("--month", help="YYYY-MM（既定: 今月）")
+    bp.add_argument("--episode", type=int)
     im = sub.add_parser("images", help="カットの開始画像を生成（--dry-run で確認のみ）")
     im.add_argument("--episode", type=int, help="話数（既定: 最新話）")
     im.add_argument("--cuts", help="対象カット（例: 1,3）。既定: 全カット")
     im.add_argument("--dry-run", action="store_true", help="生成せず、対象・参照画像・保存先・再利用可否・見積もりを表示")
     im.add_argument("--allow-paid", action="store_true", help="費用のかかる生成サービスで実際に生成する（見積もり確認後に指定）")
+    im.add_argument("--allow-over-episode-cap", action="store_true", help="1本の上限（原則）を超えることを利用者が明示的に認めた場合だけ")
     sub.add_parser("status")
     args = p.parse_args(argv)
 
     handlers = {"brief": cmd_brief, "scaffold": cmd_scaffold, "validate": cmd_validate,
                 "commit": cmd_commit, "render": cmd_render, "rebuild": cmd_rebuild, "status": cmd_status, "images": cmd_images, "persist": cmd_persist,
                 "restore": cmd_restore, "import-zip": cmd_import_zip,
-                "drive-token": cmd_drive_token}
+                "drive-token": cmd_drive_token, "animatic": cmd_animatic, "roughcut": cmd_roughcut, "finalize": cmd_finalize, "cover": cmd_cover, "brand": cmd_brand, "publish": cmd_publish, "site": cmd_site, "instagram": cmd_instagram, "youtube": cmd_youtube,
+                "video-trial": cmd_video_trial, "budget": cmd_budget}
     try:
         series = load_series(args.series)
         return handlers[args.cmd](series, args)

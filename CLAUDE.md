@@ -36,9 +36,40 @@ python3 -m storyengine persist                # 生成済み画像を永続保�
 python3 -m storyengine restore [--check]      # 保存先から画像を取り戻す／全件を照合（生成はしない）
 python3 -m storyengine import-zip <zip>       # 記録と一致する画像だけを ZIP から戻す（新しい環境で画像がないとき）
 python3 -m storyengine drive-token begin|finish|cleanup  # Actions から暗号化した Drive 用トークンを受け取る（下記）
+python3 -m storyengine budget [--episode N]   # 今月の制作費（消費）・上限・前払いの入金
+python3 -m storyengine animatic --episode N   # 採用画像だけで構成確認用の動画（無料）
+python3 -m storyengine roughcut --episode N   # 既存素材だけで合成・音・編集を入れた仮編集（無料。edits/epNNN_roughcut.json）
+python3 -m storyengine finalize --episode N   # 投稿用MP4を書き出し、仕様・音量・音割れ・映像と音声の長さ・キーフレームを確認（無料）
+python3 -m storyengine cover --episode N      # 完成動画の1コマ＋文字で表紙案（edits/epNNN_covers.json。無料）
+python3 -m storyengine video-trial --episode N --cut C --dry-run  # カット単位の動画試作（技術確認）
+python3 -m storyengine brand                  # 作者プロフィール・作品紹介・文字ロゴを brand/out に作る（brand/brand.json から）
+python3 -m storyengine publish package --episode N  # 投稿版（作者ロゴあり）・表紙・静止画・各投稿先の文章・manifest
+python3 -m storyengine publish status|request-review|approve|check|record  # 承認台帳（公開そのものはしない）
+python3 -m storyengine site                   # 作品サイトのローカル下書き（site_draft/。公開しない）
+python3 -m storyengine instagram plan --episode N --sha <先頭16文字>   # Instagram 送信計画（通信なし）。送信は Actions の instagram-publish（docs/instagram_setup.md）
+python3 -m storyengine instagram record --episode N --log <ジョブログ> --request-id <ID>  # 公開結果を承認台帳に記録
+python3 -m storyengine youtube plan --episode N --sha <先頭16文字>     # YouTube 送信計画（通信なし。常に非公開）。送信は Actions の youtube-publish（docs/youtube_setup.md）
 ```
 
 別の連載は `--series series/<id>` を付ける。標準ライブラリのみ（Python 3.10+）。
+
+## 予算（budget/policy.json）
+
+- 3日に1本。月の上限 3,000円（画像・動画・台本・音楽・編集・保存・投稿、失敗・作り直しを含む。既存の月額契約は別）。
+- 1本は原則 300円以内。月の上限が常に優先。超える依頼は送らない（コードで確認している）。
+- 前払いの入金（budget/ledger.json）と実際の消費（生成記録の cost_usd）を分けて記録する。入金額は事前に利用者が確認する。自動入金は OFF。
+- 有料の処理の前に `budget` で残りを確認し、見積もりを利用者に示してから `--allow-paid` を付ける。自動の作り直しはしない。
+- 制作は自動化してよいが、投稿は利用者が確認してから行う。
+
+## 公開の関門（docs/publishing.md）
+
+- 作者ブランドは `brand/brand.json` だけで管理する（名前の一括置換はここだけ）。確定済み: moyrr_s（作品専用アカウント。2026-11-27 に s_moyur から変更）。公式リンクは Instagram・TikTok・X・YouTube・note の moyrr_s（2026-11-27、本人申告で登録。外部アクセスによる確認は未実施と links_verification に記録。環境から開けないことだけを理由に「準備中」へ戻さない）。個人アカウント s_moyur（X・SoundCloud）は作品の公式リンクに使わない。未取得の URL・アカウントは null のまま。文章・サイトでは「準備中」と書き、実在するように見せない。
+- 前の話が公開済み（published）か取り下げ（withdrawn）になるまで、次の話の登録・有料生成をしない（コードで確認している）。
+- 承認（`publish approve`）は、利用者がその投稿版を確認したと明示したときだけ行う。承認は投稿版の sha256 に結びつき、作り直すと無効になる。仮のブランド名のままでは承認できない。
+- 投稿の前に `publish check`、投稿したら `publish record`。同じ話を同じ投稿先へ二度記録しない。
+- Instagram への送信は GitHub Actions の instagram-publish だけで行う（check → container → publish の順）。publish は利用者が「投稿してよい」と明示したときだけ起動する。失敗しても自動で作り直さない。Instagram のトークンは GitHub の Actions シークレットにだけ置く。
+- YouTube への送信は GitHub Actions の youtube-publish だけで行い、常に「非公開」で送る（公開は利用者が YouTube の画面で行う）。認証は OAuth Playground で発行したリフレッシュトークンを YOUTUBE_* の Actions シークレットにだけ置く（Drive 用の GOOGLE_* とは別。変更しない）。
+- ロゴなしの原版（final）と投稿版（post）の両方を保存する。
 
 ## 守ること
 

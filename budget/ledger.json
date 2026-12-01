@@ -1,0 +1,35 @@
+{
+  "_note": "前払いの入金と、生成記録に載らない費用の記録。生成の消費額は series/*/media/*/records.json の cost_usd から集計する。",
+  "deposits": [
+    {
+      "month": "2026-11",
+      "provider": "openai",
+      "amount": 5.0,
+      "currency": "USD",
+      "auto_topup": false,
+      "note": "画像生成用の前払い。正確な日付は未記録（2026-11-19〜20 ごろ）"
+    },
+    {
+      "month": "2026-11",
+      "provider": "runway",
+      "status": "購入済み",
+      "auto_topup": false,
+      "face_value": {
+        "credits": 1000,
+        "usd": 10.0,
+        "note": "額面（1クレジット $0.01）。消費額の計算はこの額面で行う"
+      },
+      "paid": {
+        "shown_on_purchase_screen": {
+          "jpy": 1458,
+          "usd": 8.8
+        },
+        "receipt": null,
+        "status": "領収書で実際の支払額を確認待ち"
+      },
+      "note": "Autobilling: Disabled。API で残高 1000 クレジットを確認済み。クレジットの有効期限は公式資料で未確認"
+    }
+  ],
+  "planned_deposits": [],
+  "other_spends": []
+}
