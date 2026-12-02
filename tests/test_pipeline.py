@@ -28,6 +28,10 @@ class Base(unittest.TestCase):
         self.set_gate(None)  # 既定（従来どおり全投稿先）から始め、各テストで条件を明示する
         self.series = load_series(self.root)
         rebuild_state(self.series)
+        # 実データの第2話の承認台帳（確認待ち・承認済み）も写さない（登録前の状態に合わせる）
+        led = publish.load_ledger(self.series)
+        led["episodes"].pop("2", None)
+        publish.save_ledger(self.series, led)
         # 実データの有料承認（第2話 $0.70）は写さない。下書きの承認だけ残して、承認前の状態から試す
         ap = pipeline.load_approvals(self.series)
         for e in ap["episodes"].values():
