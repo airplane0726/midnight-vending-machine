@@ -9,12 +9,13 @@
 - 次話の台本の自動作成（`pipeline next`・prompts/scheduled_draft.md）と手動投稿用シート（`publish manual`）を実装（PR #14）
 
 **未完了・止まっている理由**
-- 定期実行: 未有効（利用者の「有効に」の指示待ち。production/schedule.json は enabled=false）
 - TikTok・X・note: 第1話・第2話とも未記録（利用者の手動投稿と URL 待ち）
-- 第3話: 未着手（定期実行の有効化、または利用者の依頼待ち）
+- 第3話: 未着手（次の定期実行で台本 PR を作成予定）
 
 **次に行うこと**
-- 有効化の指示があれば: schedule.json を enabled=true → 予約タスク（毎日1回、新しいセッション、prompts/scheduled_draft.md）を作成
+- 定期実行（2026-12-02 有効化）: Claude Code の予約タスク「午前0時の自販機 台本の定期作成」、毎月 1,4,7,…,31 日 12:47 JST、
+  新しいセッション・環境 midnight-vending-machine・コネクタなし。手順 prompts/scheduled_draft.md（台本 PR を作って停止）。
+  判定 `pipeline due`（3日、余裕12時間）・`pipeline next`（重複防止）。止めるときは予約タスクを無効化し schedule.json の enabled=false
 - URL を受け取ったら: `publish record --episode N --platform tiktok|x|note --url <URL>`
 
 **費用と残予算（budget/）**
@@ -22,11 +23,10 @@
 - 定期実行（Claude Code の予約タスク）・台本作成: 外部 API の課金なし（プランの利用枠）
 
 **承認待ち**
-- 定期実行の有効化
 - （第3話の台本 PR ができたら）台本の承認 → 画像の有料生成の見積もり承認 → 公開承認
 
 **関連 PR・投稿 URL**
-- PR: #11（第2話の制作）、#12・#13（第2話の投稿記録）、#14（台本の自動作成）
+- PR: #11（第2話の制作）、#12・#13（第2話の投稿記録）、#14（台本の自動作成）、#15（引き継ぎの定型）、#16（定期実行の有効化）
 - 第1話: YouTube https://youtube.com/shorts/hzKXg3_BOXo / Instagram https://www.instagram.com/reel/DgcUWxWzUQ9/
 - 第2話: YouTube https://youtube.com/shorts/NSBSIQM1miA / Instagram https://www.instagram.com/reel/Dgc2GD3BGkL/
 - 再生リスト: https://www.youtube.com/playlist?list=PLRTPFMg6wfhc

@@ -140,14 +140,16 @@ class TestSchedule(Base):
 
     def test_interval_across_month_boundary_and_no_double_start(self):
         self.write(last_started_at="2026-01-30T10:00:00+00:00")
-        before = dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc).replace(year=2026, month=2, day=2, hour=9)
+        before = dt.datetime(2026, 2, 1, 21, tzinfo=dt.timezone.utc)  # 3日後の12時間前（余裕）より前
         self.assertFalse(pipeline.schedule_due(self.series, before)["due"])
-        at = before.replace(hour=10)
+        self.assertTrue(pipeline.schedule_due(self.series, dt.datetime(2026, 2, 2, 9, 55, tzinfo=dt.timezone.utc))["due"])  # 数分早い起動でも開始
+        at = dt.datetime(2026, 2, 2, 10, tzinfo=dt.timezone.utc)
         self.assertTrue(pipeline.schedule_due(self.series, at)["due"])
         pipeline.mark_started(self.series, at)
         with self.assertRaises(pipeline.PipelineError):  # 同じ回の二重開始を防ぐ
             pipeline.mark_started(self.series, at)
         self.assertEqual(pipeline.schedule_due(self.series, at)["next_due_at"], "2026-02-05T10:00:00+00:00")
+        self.assertFalse(pipeline.schedule_due(self.series, at + dt.timedelta(days=1))["due"])
 
 
 class TestRecordWithoutLocalFile(Base):
@@ -193,18 +195,20 @@ class TestDoneFlagRefused(Base):
 
 class TestNextDraft(Base):
     def test_no_duplicate_next_episode(self):
-        r = pipeline.next_draft(self.series, remote_branches=lambda: [])
+        r = pipeline.next_draft(self.series, open_pr_titles=lambda: [], remote_branches=lambda: [])
         self.assertEqual((r["action"], r["episode"]), ("skip", 2))  # 前の話が関門を満たさない（全投稿先が既定）
         self.set_gate(["youtube", "instagram"])
-        r = pipeline.next_draft(self.series, remote_branches=lambda: [])
+        r = pipeline.next_draft(self.series, open_pr_titles=lambda: [], remote_branches=lambda: [])
         self.assertEqual(r["action"], "skip")  # plans/ep002.json が既にある
         pipeline.plan_path(self.series, 2).unlink()
-        self.assertEqual(pipeline.next_draft(self.series, remote_branches=lambda: ["auto/ep002-draft"])["action"], "skip")
+        self.assertEqual(pipeline.next_draft(self.series, open_pr_titles=lambda: [], remote_branches=lambda: ["auto/ep002-draft"])["action"], "skip")
 
         def broken():
             raise OSError("network")
-        self.assertEqual(pipeline.next_draft(self.series, remote_branches=broken)["action"], "skip")  # 不明なら作らない
-        r = pipeline.next_draft(self.series, remote_branches=lambda: ["auto/ep009-draft"])
+        self.assertEqual(pipeline.next_draft(self.series, open_pr_titles=lambda: [], remote_branches=broken)["action"], "skip")  # 不明なら作らない
+        self.assertEqual(pipeline.next_draft(self.series, remote_branches=lambda: [],
+                                             open_pr_titles=lambda: ["第2話 台本（承認待ち）"])["action"], "skip")
+        r = pipeline.next_draft(self.series, open_pr_titles=lambda: [], remote_branches=lambda: ["auto/ep009-draft"])
         self.assertEqual((r["action"], r["episode"], r["branch"]), ("write_draft", 2, "auto/ep002-draft"))
 
 
