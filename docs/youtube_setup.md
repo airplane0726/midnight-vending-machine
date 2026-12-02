@@ -84,3 +84,7 @@ Google の **OAuth 2.0 Playground** に、作成中のウェブ アプリケー�
 2. OAuth Playground（歯車で自分のクライアント ID と最新のシークレット）で、次の3つのスコープを空白区切りで入れて承認し、@moyrr_s を選ぶ:
    `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl`
 3. 新しい Refresh token で GitHub の `YOUTUBE_REFRESH_TOKEN` を上書き（クライアント ID・シークレットはそのまま）。
+
+- 2026-12-02: youtube.force-ssl を含む3つの権限で再認証。check 成功（@moyrr_s）。
+- 2026-12-02: 第1話（動画 ID hzKXg3_BOXo）を publish モードで公開（再アップロードなし。公開範囲 private → public、
+  変更後の取り直しで public・処理済みを確認）。https://youtube.com/shorts/hzKXg3_BOXo 。承認台帳の posts.youtube に記録。
