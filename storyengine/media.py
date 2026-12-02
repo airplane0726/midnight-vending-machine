@@ -536,8 +536,11 @@ def _generate_one(series: Series, n: int, gen: ImageGenerator, store: AssetStore
         check_aspect(info, spec.get("resolution"))
     except Exception as e:  # noqa: BLE001 - 失敗は記録して完成品として扱わない
         tmp.unlink(missing_ok=True)
-        _append_version(rec, p.slot, dict(base, **_usage_fields(gen), status="failed",
-                                          error=f"{type(e).__name__}: {e}"[:500]))
+        fields = _usage_fields(gen)
+        fields["failure_kind"] = failure_kind(str(e), fields)
+        if fields["failure_kind"] == "insufficient_balance":
+            fields.setdefault("cost_usd", 0.0)   # 残高不足で受け付けられなかった依頼は課金されない
+        _append_version(rec, p.slot, dict(base, **fields, status="failed", error=f"{type(e).__name__}: {e}"[:500]))
         return False, str(e)
     base.update(_usage_fields(gen))
     final = out_dir / f"{p.slot}-{p.key.split(':', 1)[1][:16]}{EXT[info['format']]}"
@@ -547,6 +550,17 @@ def _generate_one(series: Series, n: int, gen: ImageGenerator, store: AssetStore
     version["storage"] = _persist(series, store, final, n)
     _append_version(rec, p.slot, version)
     return True, ""
+
+
+INSUFFICIENT_MARKERS = ("insufficient_quota", "billing_hard_limit", "HTTP 402", "insufficient credits", "not enough credits")
+
+
+def failure_kind(message: str, fields: dict[str, Any]) -> str:
+    """失敗の種類: 残高不足（課金なし）／費用が分かっている失敗／課金結果不明。"""
+    low = message.lower()
+    if any(m.lower() in low for m in INSUFFICIENT_MARKERS):
+        return "insufficient_balance"
+    return "cost_known" if fields.get("cost_usd") is not None else "billing_unknown"
 
 
 def _usage_fields(gen: ImageGenerator) -> dict[str, Any]:

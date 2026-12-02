@@ -124,7 +124,11 @@ def before_paid_image(series: Series, n: int, slot: str) -> None:
     slots = load_records(series, n)["slots"]
     for s, ent in slots.items():
         for v in ent.get("versions", []):
-            if s.endswith("_start") and v.get("status") != "complete" and v.get("cost_usd") is None:
+            if not s.endswith("_start") or v.get("status") == "complete":
+                continue
+            if v.get("failure_kind") == "insufficient_balance":
+                raise AutoError(f"{s}: 残高不足（課金なし）。入金するまで停止")
+            if v.get("cost_usd") is None:
                 raise AutoError(f"{s} の失敗した試行の課金結果が分からない（自動で再試行せず停止）")
     limit = int(load_standing(series).get("max_attempts_per_cut", 2))
     att0 = ((load_log(series)["episodes"].get(str(n)) or {}).get("attempts") or {})
