@@ -435,6 +435,22 @@ def assert_not_uploaded(series: Series, n: int, platform: str) -> None:
         raise GateError(f"第{n}話は {platform} にアップロード済みです（{up.get('url')}）。新しいアップロードはしません")
 
 
+def assert_can_publish_upload(series: Series, n: int, platform: str) -> dict[str, Any]:
+    """アップロード済み（非公開）の動画を公開にしてよいか。承認済み・記録の sha256 が承認と一致・未公開のときだけ通す。
+    動画ファイルは使わないので、素材のない環境（Actions）でも確かめられる。"""
+    e = load_ledger(series)["episodes"].get(str(n)) or {}
+    if e.get("status") not in ("approved", "published"):
+        raise GateError(f"第{n}話は承認されていません")
+    up = (e.get("uploads") or {}).get(platform)
+    if not up:
+        raise GateError(f"第{n}話は {platform} にアップロードされていません（記録がありません）")
+    if up.get("post_sha256") != (e.get("approved") or {}).get("post_sha256"):
+        raise GateError("アップロード済みの動画が承認した投稿版と一致しません")
+    if platform in (e.get("posts") or {}):
+        raise GateError(f"第{n}話は {platform} で公開済みとして記録されています")
+    return up
+
+
 def assert_can_generate(series: Series, n: int) -> None:
     """第n話の生成・登録の前に呼ぶ。それより前の話が公開（または取り下げ）まで済んでいなければ止める。"""
     led = load_ledger(series)

@@ -37,10 +37,14 @@ TOKEN_URL = "https://oauth2.googleapis.com/token"
 API = "https://www.googleapis.com/youtube/v3"
 UPLOAD = "https://www.googleapis.com/upload/youtube/v3/videos"
 SCOPES = ("https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly")
+# 公開範囲の変更（videos.update）に必要。公式資料では youtube.force-ssl・youtube・youtubepartner のどれか
+SCOPE_PUBLISH = "https://www.googleapis.com/auth/youtube.force-ssl"
+# videos.update で status を送るとき、送らなかった値は消える。既存の値を写して送る項目（publishAt は送らない）
+STATUS_KEEP = ("embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia")
 REDIRECT_URI = "https://developers.google.com/oauthplayground"
 TITLE_MAX, DESCRIPTION_MAX, TAGS_TOTAL_MAX = 100, 5000, 500
 CATEGORY_FILM_ANIMATION = "1"
-MODES = ("check", "upload")
+MODES = ("check", "upload", "publish")
 RESULT_PREFIX = "YOUTUBE_RESULT"
 
 
@@ -100,6 +104,30 @@ class YouTubeClient:
         sn = items[0].get("snippet") or {}
         return {"id": items[0].get("id"), "title": sn.get("title"), "handle": sn.get("customUrl")}
 
+    def video(self, video_id: str) -> dict[str, Any] | None:
+        url = f"{API}/videos?" + urllib.parse.urlencode({"part": "status,snippet", "id": video_id})
+        with self._send(urllib.request.Request(url, headers=self._auth())) as r:
+            items = json.loads(r.read().decode()).get("items") or []
+        return items[0] if items else None
+
+    def make_public(self, video: dict[str, Any]) -> dict[str, Any]:
+        """既存の動画の公開範囲だけを public にする（再アップロードしない）。他の status の値は写して保つ。"""
+        cur = video.get("status") or {}
+        status = {k: cur[k] for k in STATUS_KEEP if k in cur}
+        status["privacyStatus"] = "public"
+        body = json.dumps({"id": video["id"], "status": status}).encode()
+        url = f"{API}/videos?" + urllib.parse.urlencode({"part": "status"})
+        req = urllib.request.Request(url, data=body, method="PUT",
+                                     headers=self._auth({"Content-Type": "application/json; charset=UTF-8"}))
+        try:
+            with self._send(req) as r:
+                return json.loads(r.read().decode() or "{}")
+        except YouTubeError as e:
+            if "HTTP 403" in str(e):
+                raise YouTubeError(f"{e} — 公開範囲の変更には追加の権限 youtube.force-ssl が必要です"
+                                   "（docs/youtube_setup.md の手順でリフレッシュトークンを発行し直す）") from None
+            raise
+
     def upload_private(self, path: Path, meta: dict[str, Any]) -> str:
         """再開可能アップロードで、非公開の動画を1本作る。動画 ID を返す。"""
         size = Path(path).stat().st_size
@@ -147,10 +175,46 @@ def plan(series: Series, n: int, expected_sha: str) -> dict[str, Any]:
     return {"episode": n, "video_file": post["file"], "video_sha256": post["sha256"], "meta": metadata_for(series, n)}
 
 
+def publish_uploaded(series: Series, n: int, *, expected_sha: str, client: YouTubeClient,
+                     request_id: str = "", log: Callable[[str], None] = print) -> dict[str, Any]:
+    """非公開でアップロード済み（承認台帳に記録済み）の動画を、再アップロードせずに公開にする。
+    動画 ID は承認台帳から読む（入力では受け取らない）。公開後に実際の状態を取り直して確かめる。"""
+    try:
+        up = publish.assert_can_publish_upload(series, n, "youtube")
+    except publish.PublishError as e:
+        raise YouTubeError(str(e)) from None
+    if len(expected_sha) < 16 or not up["post_sha256"].startswith(expected_sha):
+        raise YouTubeError("指定された sha256（先頭16文字以上）が、アップロード済みの承認版と一致しません")
+    ch = client.my_channel()
+    v = client.video(up["video_id"])
+    if not v:
+        raise YouTubeError(f"動画 {up['video_id']} が見つかりません（削除された可能性。新しいアップロードはしません）")
+    if (v.get("snippet") or {}).get("channelId") != ch.get("id"):
+        raise YouTubeError("動画が接続先チャンネルのものではありません（公開しません）")
+    before = (v.get("status") or {}).get("privacyStatus")
+    log(f"確認: 第{n}話 動画 {up['video_id']} / チャンネル {ch.get('title')}（{ch.get('handle')}） / 現在の公開範囲 {before}")
+    if before != "public":
+        if (v.get("status") or {}).get("publishAt"):
+            raise YouTubeError("予約公開が設定されています。予約を外してから公開してください（変更していません）")
+        client.make_public(v)
+    after = (client.video(up["video_id"]) or {}).get("status") or {}
+    if after.get("privacyStatus") != "public":
+        raise YouTubeError(f"公開範囲が public になっていません（現在: {after.get('privacyStatus')}）。作り直しはしていません")
+    result = {"episode": n, "mode": "publish", "status": "published", "video_id": up["video_id"],
+              "url": f"https://youtube.com/shorts/{up['video_id']}", "video_sha256": up["post_sha256"],
+              "channel": ch.get("handle") or ch.get("title"), "privacy_before": before, "privacy_after": "public",
+              "upload_status": after.get("uploadStatus")}
+    log(f"公開しました（再アップロードなし）: {result['url']}")
+    log(f"{RESULT_PREFIX} {request_id or '-'} {json.dumps(result, ensure_ascii=False, sort_keys=True)}")
+    return result
+
+
 def run(series: Series, n: int, *, mode: str, expected_sha: str, client: YouTubeClient, store,
         request_id: str = "", log: Callable[[str], None] = print) -> dict[str, Any]:
     if mode not in MODES:
         raise YouTubeError(f"mode は {', '.join(MODES)} のどれか")
+    if mode == "publish":
+        return publish_uploaded(series, n, expected_sha=expected_sha, client=client, request_id=request_id, log=log)
     if mode == "upload":
         publish.assert_not_uploaded(series, n, "youtube")   # 記録済みなら二度と送らない
     try:
@@ -187,6 +251,11 @@ def parse_result(log_text: str, request_id: str) -> dict[str, Any]:
 def record_from_log(series: Series, n: int, log_path: Path, request_id: str) -> dict[str, Any]:
     """Actions の結果行から、非公開アップロードを承認台帳に記録する（公開済みにはしない）。"""
     res = parse_result(Path(log_path).read_text(encoding="utf-8", errors="replace"), request_id)
+    if res.get("episode") == n and res.get("status") == "published":
+        up = publish.assert_can_publish_upload(series, n, "youtube")
+        if res.get("video_id") != up["video_id"] or res.get("video_sha256") != up["post_sha256"]:
+            raise YouTubeError("公開した動画が、承認台帳のアップロード記録と一致しません")
+        return publish.record_post(series, n, "youtube", url=res["url"], post_id=res["video_id"])
     if res.get("episode") != n or res.get("status") != "uploaded_private":
         raise YouTubeError(f"記録できるアップロード結果ではありません: {res.get('status')}")
     return publish.record_upload(series, n, "youtube", video_id=res["video_id"], url=res["url"], privacy="private",

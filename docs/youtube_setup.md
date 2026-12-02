@@ -69,3 +69,18 @@ Google の **OAuth 2.0 Playground** に、作成中のウェブ アプリケー�
 - 2026-12-02: 第1話を非公開で1回アップロード（動画 ID hzKXg3_BOXo、https://youtube.com/shorts/hzKXg3_BOXo）。
   承認台帳の uploads.youtube に記録。公開・予約公開はしていない。記録後の同じ話の再アップロードはコードで拒否する
   （この拒否は、承認台帳とコードが main に取り込まれてから Actions でも有効になる）。
+
+## 公開範囲の変更（publish）— 2026-12-02 追加
+
+- 承認台帳に記録済みのアップロード（動画 ID は台帳から読む）だけを、**再アップロードせずに** public に変える。
+  公開前に「承認済み・記録の sha256 が承認と一致・自分のチャンネルの動画・予約公開なし」を確かめ、公開後に実際の状態を取り直して確認する。
+  他の status の値（埋め込み・ライセンス・子ども向けの設定など）はそのまま保つ。
+- 結果を `youtube record` で記録すると、承認台帳の posts.youtube に URL が入る（公開済みの記録。二度目は拒否）。
+- **追加の権限が必要**: 公式資料では videos.update に `youtube.force-ssl`・`youtube`・`youtubepartner` のどれかが必要。
+  いちばん狭い `https://www.googleapis.com/auth/youtube.force-ssl` を使う（動画の編集・削除もできる権限なので、コードでは公開範囲の変更だけを行う）。
+
+### 追加の認証操作（1回だけ）
+1. Google Auth Platform → データアクセス で `youtube.force-ssl` を追加して保存。
+2. OAuth Playground（歯車で自分のクライアント ID と最新のシークレット）で、次の3つのスコープを空白区切りで入れて承認し、@moyrr_s を選ぶ:
+   `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl`
+3. 新しい Refresh token で GitHub の `YOUTUBE_REFRESH_TOKEN` を上書き（クライアント ID・シークレットはそのまま）。
