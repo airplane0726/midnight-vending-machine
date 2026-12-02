@@ -56,17 +56,31 @@ class TestStanding(AutoBase):
 
 
 class TestAttempts(AutoBase):
+    def add_failed(self, slot, cost):
+        rec = load_records(self.series, 2)
+        rec["slots"].setdefault(slot, {"kind": "image", "versions": []})["versions"].append(
+            {"status": "failed", "error": "x", **({"cost_usd": cost} if cost is not None else {})})
+        save_records(self.series, 2, rec)
+
     def test_attempt_limit_and_unknown_cost_stop(self):
         self.standing()
         auto.before_paid_image(self.series, 2, "cut01_start")
+        self.add_failed("cut01_start", 0.0)          # 課金なしと分かっている技術的な失敗
         auto.before_paid_image(self.series, 2, "cut01_start")
-        with self.assertRaises(auto.AutoError):
+        self.add_failed("cut01_start", 0.0)
+        with self.assertRaises(auto.AutoError):      # 上限2回
             auto.before_paid_image(self.series, 2, "cut01_start")
+        auto.before_paid_image(self.series, 2, "cut04_start")
+        with self.assertRaises(auto.AutoError):      # 送ったのに記録が無い＝課金結果不明
+            auto.before_paid_image(self.series, 2, "cut05_start")
+
+    def test_failed_without_cost_stops(self):
+        self.standing()
         rec = load_records(self.series, 2)
-        rec["slots"]["cut02_start"] = {"kind": "image", "versions": [{"status": "failed", "usage": {"x": 1}}]}
+        rec["slots"]["cut02_start"] = {"kind": "image", "versions": [{"status": "failed", "error": "timeout"}]}
         save_records(self.series, 2, rec)
-        with self.assertRaises(auto.AutoError):
-            auto.before_paid_image(self.series, 2, "cut03_start")
+        with self.assertRaises(auto.AutoError):   # 課金の有無が分からない失敗は、再試行せず停止
+            auto.before_paid_image(self.series, 2, "cut02_start")
 
     def test_inactive_does_nothing(self):
         auto.before_paid_image(self.series, 2, "cut01_start")

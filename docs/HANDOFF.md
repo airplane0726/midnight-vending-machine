@@ -7,13 +7,17 @@
 **完了したこと**
 - 第1話・第2話: YouTube・Instagram で公開・記録済み
 - 次話の台本の自動作成（`pipeline next`・prompts/scheduled_draft.md）と手動投稿用シート（`publish manual`）を実装（PR #14）
-- 事前承認による自動制作・自動公開を実装（PR #18・#19。**無効のまま**）: production/standing_approval.json（enabled=false）、
+- **事前承認を有効化（2026-12-02、第3話から）**: production/standing_approval.json（enabled=true）。予約タスクの指示を
+  prompts/scheduled_auto.md に切り替え（次回 2026-12-04 12:47 JST から。台本→画像→品質確認→編集→YouTube・Instagram 公開→記録）。
+  ロックの同時取得の実地確認: 空きの状態から2つが同時に取得 → 片方だけ成功、もう片方はマージ競合で停止（PR #24 は自動で閉じる処理を追加）。
+  課金結果が不明な画像生成（費用の記録が無い失敗・送信後の記録なし）は再試行せず停止
+- 事前承認による自動制作・自動公開を実装（PR #18・#19）: production/standing_approval.json、
   `auto` コマンド群、prompts/scheduled_auto.md。実地確認（課金・投稿なし）: ロックの取得→2本目拒否→解除、
   YouTube・Instagram の find で第2話の既存投稿を照合できた
 
 **未完了・止まっている理由**
 - TikTok・X・note: 第1話・第2話とも未記録（利用者の手動投稿と URL 待ち）
-- 第3話: 未着手（次の定期実行で台本 PR を作成予定）
+- 第3話: 未着手（2026-12-04 12:47 JST の予約で自動制作を開始予定）
 
 **次に行うこと**
 - 定期実行（2026-12-02 有効化）: Claude Code の予約タスク「午前0時の自販機 台本の定期作成」、毎月 1,4,7,…,31 日 12:47 JST、
@@ -26,8 +30,10 @@
 - 定期実行（Claude Code の予約タスク）・台本作成: 外部 API の課金なし（プランの利用枠）
 
 **承認待ち**
-- 事前承認（自動制作・自動公開）の有効化: 有効にするなら standing_approval.json を enabled=true・approved_by_user_at を記録し、
-  予約タスクの指示を prompts/scheduled_auto.md に切り替える（第3話から）
+- なし（事前承認の範囲内は自動で公開まで進む。停止したときは理由の報告を確認する）
+- **止める方法**: 予約タスク「午前0時の自販機 台本の定期作成」を無効にする（claude.ai の予約タスク、または Claude に依頼）。
+  事前承認だけ止めるなら standing_approval.json の enabled を false（従来の承認制に戻る）。停止後に残ったロックは
+  `python3 -m storyengine auto lock-status` で確認し、状況を確かめてから `auto lock-release --holder <持ち主>`
 - （第3話の台本 PR ができたら）台本の承認 → 画像の有料生成の見積もり承認 → 公開承認
 
 **関連 PR・投稿 URL**

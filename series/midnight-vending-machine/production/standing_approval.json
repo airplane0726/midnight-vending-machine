@@ -1,15 +1,23 @@
 {
  "version": 1,
  "note": "今後の話に使う事前承認（話ごとの承認記録 approvals.json・ledger.json とは別）。enabled=true かつ approved_by_user_at があるときだけ有効。無効の間は従来の承認制。",
- "enabled": false,
- "approved_by_user_at": null,
+ "enabled": true,
+ "approved_by_user_at": "2026-12-02T16:00:00+00:00",
  "series_id": "midnight-vending-machine",
- "platforms": ["youtube", "instagram"],
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
  "from_episode": 3,
  "min_interval_days": 3,
- "image_max_usd_per_episode": 0.70,
+ "image_max_usd_per_episode": 0.7,
  "episode_cap_jpy": 300,
  "monthly_cap_jpy": 3000,
  "max_attempts_per_cut": 2,
- "stop_on": ["予算超過", "品質確認の不合格", "費用・結果・ロックの状態が不明"]
+ "stop_on": [
+  "予算超過",
+  "品質確認の不合格",
+  "費用・結果・ロックの状態が不明"
+ ],
+ "approval_note": "2026-12-02 利用者が第3話からの事前承認を指示（予算・品質・停止条件は docs/automation.md のとおり。課金結果が不明な画像生成は再試行せず停止）"
 }
