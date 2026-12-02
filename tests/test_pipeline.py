@@ -109,6 +109,16 @@ class TestPipelineRun(Base):
         self.assertEqual(called, [2])
 
 
+class TestPaidApprovalGuard(Base):
+    def test_guard_refuses_over_approved_amount(self):
+        from storyengine.cli import _paid_approval_guard
+        _paid_approval_guard(self.series, 2, 0.1)  # 承認記録が無い話は従来どおり（予算の関門だけ）
+        pipeline.approve_paid(self.series, 2, max_usd=0.20)
+        _paid_approval_guard(self.series, 2, 0.19)
+        with self.assertRaises(budget.BudgetError):
+            _paid_approval_guard(self.series, 2, 0.21)
+
+
 class TestSchedule(Base):
     def write(self, **kw):
         p = pipeline.schedule_path(self.series)
