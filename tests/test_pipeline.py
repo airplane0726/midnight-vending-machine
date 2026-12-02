@@ -22,6 +22,7 @@ class Base(unittest.TestCase):
         self.root = self.tmp / "s"
         # 素材（media の動画・画像）は写さない。台帳・manifest・下書き・承認記録は写す
         shutil.copytree(SERIES_SRC, self.root, ignore=shutil.ignore_patterns("drafts", "videos", "images", "covers", ".lock"))
+        self.set_gate(None)  # 既定（従来どおり全投稿先）から始め、各テストで条件を明示する
         self.series = load_series(self.root)
 
     def tearDown(self):
@@ -30,7 +31,10 @@ class Base(unittest.TestCase):
     def set_gate(self, platforms):
         p = self.root / "publish" / "config.json"
         c = json.loads(p.read_text(encoding="utf-8"))
-        c["next_episode_gate"] = {"required_platforms": platforms}
+        if platforms is None:
+            c.pop("next_episode_gate", None)
+        else:
+            c["next_episode_gate"] = {"required_platforms": platforms}
         p.write_text(json.dumps(c, ensure_ascii=False), encoding="utf-8")
 
     def stage(self, r, name):
