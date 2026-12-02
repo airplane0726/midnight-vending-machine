@@ -94,8 +94,11 @@ class MediaTestCase(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.root = self.tmp / "series"
+        # 第1話が最新話の状態で試す（実データの第2話以降は写さず、履歴を作り直す）
         shutil.copytree(SERIES_SRC, self.root,
-                        ignore=shutil.ignore_patterns("drafts", "media", ".lock"))
+                        ignore=shutil.ignore_patterns("drafts", "media", ".lock", "ep002", "ep003"))
+        from storyengine.commit import rebuild_state
+        rebuild_state(load_series(self.root))
         self.set_config(lambda c: c.setdefault("generation", {}).update(
             image={"provider": "test", "model": "model-a", "params": {}}))
 
