@@ -14,18 +14,18 @@ on:
     inputs:
       episode:
         description: "話数（例: 1）"
-        required: true
+        required: false
         type: string
       sha:
         description: "承認済み投稿版の sha256 の先頭16文字以上"
-        required: true
+        required: false
         type: string
       mode:
-        description: "check（確認だけ）／container（取り込みまで・公開しない）／publish（公開）"
+        description: "inspect（接続だけ）／check（投稿版確認）／container（取り込み）／publish（公開）"
         required: true
         type: choice
-        options: [check, container, publish]
-        default: check
+        options: [inspect, check, container, publish]
+        default: inspect
       request_id:
         description: "依頼 ID（16進32文字）"
         required: true
@@ -63,13 +63,30 @@ jobs:
           EPISODE: ${{ inputs.episode }}
           SHA: ${{ inputs.sha }}
           REQUEST_ID: ${{ inputs.request_id }}
+          MODE: ${{ inputs.mode }}
         run: |
           set -eu
-          printf '%s' "$EPISODE" | grep -Eq '^[0-9]{1,4}$' || { echo "invalid episode"; exit 1; }
-          printf '%s' "$SHA" | grep -Eq '^[0-9a-f]{16,64}$' || { echo "invalid sha"; exit 1; }
+          case "$MODE" in inspect|check|container|publish) ;; *) echo "invalid mode"; exit 1;; esac
+          if [ "$MODE" != inspect ]; then
+            printf '%s' "$EPISODE" | grep -Eq '^[0-9]{1,4}$' || { echo "invalid episode"; exit 1; }
+            printf '%s' "$SHA" | grep -Eq '^[0-9a-f]{16,64}$' || { echo "invalid sha"; exit 1; }
+          fi
           printf '%s' "$REQUEST_ID" | grep -Eq '^[0-9a-f]{32}$' || { echo "invalid request_id"; exit 1; }
 
+      - name: Inspect Instagram connection (GET only)
+        if: inputs.mode == 'inspect'
+        working-directory: repo
+        env:
+          REQUEST_ID: ${{ inputs.request_id }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          INSTAGRAM_LOGIN_MODE: unified
+        run: |
+          set -eu
+          python3 -m storyengine instagram inspect --request-id "$REQUEST_ID"
+
       - name: Post to Instagram
+        if: inputs.mode != 'inspect'
         working-directory: repo
         env:
           EPISODE: ${{ inputs.episode }}
@@ -78,6 +95,7 @@ jobs:
           REQUEST_ID: ${{ inputs.request_id }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          INSTAGRAM_LOGIN_MODE: unified
           GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
           GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
           GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}

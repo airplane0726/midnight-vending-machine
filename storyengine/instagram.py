@@ -1,14 +1,15 @@
 """Instagram（リール）への投稿。承認済みの投稿版だけを、関門を通してから送る。標準ライブラリのみ。
 
-公式資料（2026-11-27 時点の検索で確認。接続時に再確認すること）:
-- Instagram ログインの API（graph.instagram.com）。権限 instagram_business_basic・instagram_business_content_publish。
-  自分のプロアカウントだけなら Standard Access（アプリ審査なし）。
+公式資料（2026-12-02 確認）:
+- 統合ログイン: graph.facebook.com。/me はシステムユーザーなので、Instagram の ID を明示する。
+  https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started
+- 旧 Instagram ログインは login_mode=instagram で引き続き利用できる。
 - 流れ: POST /{ig-user-id}/media（media_type=REELS、video_url＝公開 URL）→ コンテナの status_code を
   1分ごと・最大5分ほど確認（FINISHED／IN_PROGRESS／ERROR／EXPIRED）→ POST /{ig-user-id}/media_publish（creation_id）。
   コンテナは24時間で期限切れ。24時間あたりの投稿数に上限がある（content_publishing_limit で確認）。
 - 動画を直接送る再開可能アップロード（rupload.facebook.com）は、Facebook ログイン（Facebook ページの連携）だけ。
   そのため既定では、Google ドライブの投稿版に一時的な公開リンクを付けて video_url に渡し、取り込み後に外す。
-- 長期トークンは60日有効。発行から24時間以上たてば refresh_access_token で延長できる。
+- トークンの期限はログイン設定による。旧 Instagram ログイン用の延長 API は統合ログインでは使わない。
 
 方針:
 - 承認台帳（publish/ledger.json）で、承認済み・ファイルの sha256 一致・未投稿を確かめてから送る（publish.assert_can_post）。
@@ -32,8 +33,8 @@ from . import publish
 from .media import load_records
 from .series import Series
 
-GRAPH = "https://graph.instagram.com"
-API_VERSION = "v25.0"          # 接続時に公式資料の最新版を確認する
+GRAPH = "https://graph.facebook.com"
+API_VERSION = "v27.0"          # 2026-12-02 公式資料で確認
 CAPTION_MAX = 2200
 HASHTAGS_MAX = 30
 MODES = ("check", "container", "publish")
@@ -46,12 +47,17 @@ class InstagramError(RuntimeError):
 
 class InstagramClient:
     def __init__(self, token: str, user_id: str = "me", *, opener=None, version: str = API_VERSION,
-                 base: str = GRAPH) -> None:
+                 base: str | None = None, login_mode: str = "unified") -> None:
         if not token:
             raise InstagramError("Instagram のアクセストークンがありません")
+        if login_mode not in ("unified", "instagram"):
+            raise InstagramError("INSTAGRAM_LOGIN_MODE は unified または instagram を指定してください")
+        if login_mode == "unified" and not user_id.isdigit():
+            raise InstagramError("統合ログインには数値の INSTAGRAM_USER_ID が必要です（/me は Instagram 本人ではありません）")
         self._token, self.user_id = token, user_id
+        self.login_mode = login_mode
         self._opener = opener or urllib.request.urlopen
-        self.base = f"{base}/{version}"
+        self.base = f"{base or (GRAPH if login_mode == 'unified' else 'https://graph.instagram.com')}/{version}"
         self.calls: list[tuple[str, str]] = []   # 送った依頼（方法・パス）の記録（トークンは含めない）
 
     def _req(self, method: str, path: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -77,11 +83,17 @@ class InstagramClient:
             except Exception:  # noqa: BLE001
                 pass
             hint = {190: "（トークンが無効・期限切れ）"}.get(e.code, "")
-            raise InstagramError(f"Instagram API エラー HTTP {e.code}{hint}{detail}"[:500]) from None
+            message = f"Instagram API エラー HTTP {e.code}{hint}{detail}".replace(self._token, "[REDACTED]")
+            raise InstagramError(message[:500]) from None
         except urllib.error.URLError as e:
             raise InstagramError(f"Instagram API に接続できません: {e.reason}") from None
 
     def me(self) -> dict[str, Any]:
+        if self.login_mode == "unified":
+            account = self._req("GET", self.user_id, {"fields": "id,username"})
+            if str(account.get("id")) != self.user_id or not account.get("username"):
+                raise InstagramError("指定した Instagram アカウントの ID・ユーザー名を確認できませんでした")
+            return account
         return self._req("GET", "me", {"fields": "user_id,username,account_type"})
 
     def publishing_limit(self) -> dict[str, Any]:
@@ -108,6 +120,19 @@ class InstagramClient:
 
     def permalink(self, media_id: str) -> str | None:
         return self._req("GET", media_id, {"fields": "permalink"}).get("permalink")
+
+
+def inspect(client: InstagramClient, *, request_id: str = "", log: Callable[[str], None] = print) -> dict[str, Any]:
+    """接続だけを GET で確認する。動画・保存先・承認台帳には触れない。"""
+    account = client.me()
+    limit = client.publishing_limit()
+    if "quota_usage" not in limit:
+        raise InstagramError("投稿上限の読み取り結果を確認できませんでした")
+    result = {"mode": "inspect", "status": "inspected", "login_mode": client.login_mode,
+              "user_id": account.get("id") or account.get("user_id"), "username": account.get("username"),
+              "quota_usage": limit.get("quota_usage"), "quota_total": (limit.get("config") or {}).get("quota_total")}
+    _emit(request_id, result, log)
+    return result
 
 
 def wait_finished(client: InstagramClient, container_id: str, *, interval: float = 60, max_wait: float = 600,
@@ -254,4 +279,4 @@ def record_from_log(series: Series, n: int, log_path: Path, request_id: str) -> 
 
 def from_env(opener=None) -> InstagramClient:
     return InstagramClient(os.environ.get("INSTAGRAM_ACCESS_TOKEN", ""), os.environ.get("INSTAGRAM_USER_ID") or "me",
-                           opener=opener)
+                           opener=opener, login_mode=os.environ.get("INSTAGRAM_LOGIN_MODE") or "unified")
