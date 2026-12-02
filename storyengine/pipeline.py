@@ -310,3 +310,40 @@ def mark_started(series: Series, now: _dt.datetime | None = None) -> dict[str, A
     cfg["last_started_at"] = (now or _dt.datetime.now(_dt.timezone.utc)).replace(microsecond=0).isoformat()
     atomic_write_json(p, cfg)
     return schedule_due(series, now)
+
+
+# ---------------- 次の話の台本を作るか（定期実行の入口） ----------------
+DRAFT_BRANCH = "auto/ep{n:03d}-draft"   # 定期実行が下書きを置くブランチ（話ごとに1本）
+
+
+def _remote_branches() -> list[str]:
+    """origin の auto/ ブランチ名（git だけ。外部 API・課金なし）。"""
+    import subprocess
+    out = subprocess.run(["git", "ls-remote", "--heads", "origin", "auto/*"], capture_output=True, text=True,
+                         timeout=60, check=True).stdout
+    return [ln.split("refs/heads/", 1)[1] for ln in out.splitlines() if "refs/heads/" in ln]
+
+
+def next_draft(series: Series, *, remote_branches=None) -> dict[str, Any]:
+    """次の話の台本を「いま新しく書いてよいか」を判定する（読み取りだけ）。重複して次話を作らないため、
+    制作中・承認待ちの話や、既に下書きのある話・下書きブランチがあれば skip。"""
+    eps = {e["episode_number"]: e for e in load_episodes(series)}
+    n = max(eps, default=0) + 1
+
+    def skip(reason: str) -> dict[str, Any]:
+        return {"action": "skip", "episode": n, "reason": reason}
+    ok, reasons = previous_done(series, n)          # 前の話が YouTube・Instagram に公開済みか（next_episode_gate）
+    if not ok:
+        return skip("前の話が公開条件を満たしていない（制作中・承認待ち）: " + " / ".join(reasons))
+    if plan_path(series, n).exists():
+        a = (load_approvals(series)["episodes"].get(str(n)) or {}).get("draft")
+        return skip(f"第{n}話の下書きが既にある（{'承認済み → pipeline run' if a else '利用者の承認待ち'}）")
+    try:
+        branches = (remote_branches or _remote_branches)()
+    except Exception as e:  # noqa: BLE001
+        return skip(f"下書きブランチの有無を確認できない（重複を避けて作らない）: {e}")
+    br = DRAFT_BRANCH.format(n=n)
+    if br in branches:
+        return skip(f"第{n}話の下書きブランチ {br} が既にある（利用者の確認待ち）")
+    return {"action": "write_draft", "episode": n, "branch": br, "plan": series.rel(plan_path(series, n)),
+            "reason": "前の話は公開済み。下書きなし"}

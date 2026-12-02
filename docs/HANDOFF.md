@@ -24,6 +24,9 @@ python3 -m storyengine budget          # 今月の制作費
 - 投稿記録の改善: 手元に投稿版が無くても、送信時に保存先の中身で照合した sha256（Actions の結果行）が承認と一致すれば記録できる
 - 3日ごとの開始判定（`pipeline due / mark-started`）。**無効**（production/schedule.json の enabled=false）
 
+### 次話の台本の自動作成（実装済み・無効）
+- `pipeline next`・`prompts/scheduled_draft.md`・`publish manual`（docs/automation.md）。有効化は利用者の了承後
+
 ### 未実装
 - TikTok・X・note の API 投稿（当面は手動投稿。文章は publish/ep001/ に用意済み。投稿後に URL を記録）
 - 定期実行そのもの（docs/automation.md。方式と費用を利用者が確認してから）

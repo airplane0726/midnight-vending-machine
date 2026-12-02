@@ -508,3 +508,43 @@ def status_lines(series: Series) -> list[str]:
         posts = ", ".join(sorted((le.get("posts") or {}).keys())) or "なし"
         out.append(f"第{m}話「{e['title']}」: {le.get('status', 'preparing')} / 投稿済み: {posts}")
     return out
+
+
+MANUAL_PLATFORMS = ("tiktok", "x", "note")
+
+
+def _drive_link(series: Series, n: int, rel: str) -> str | None:
+    """生成記録の保存先（gdrive://ID）から、利用者が開ける Google ドライブのリンクを作る（通信なし）。"""
+    from .media import load_records
+    for slot in load_records(series, n)["slots"].values():
+        for v in slot.get("versions", []):
+            uri = (v.get("storage") or {}).get("uri") or ""
+            if v.get("file") == rel and (v.get("storage") or {}).get("status") == "persisted" and uri.startswith("gdrive://"):
+                return f"https://drive.google.com/file/d/{uri[len('gdrive://'):]}/view"
+    return None
+
+
+def manual_sheet(series: Series, n: int) -> Path:
+    """手動投稿（TikTok・X・note）用のシート: 投稿版と表紙の保存リンク、コピペ用の文章、記録コマンド。通信なし。"""
+    d = package_dir(series, n)
+    man = read_json(d / "manifest.json")
+    post = man["video"]["post"]
+    cover = next((c for c in man.get("covers", []) if c["name"] == man.get("cover_choice")), None)
+    led = (load_ledger(series)["episodes"].get(str(n)) or {})
+    posted = led.get("posts") or {}
+    lines = [f"# 第{n}話 手動投稿用（TikTok・X・note）", "",
+             f"- 投稿版: `{post['file']}`（sha256 先頭 {post['sha256'][:12]}）",
+             f"- ダウンロード（Google ドライブ。利用者のアカウントで開く）: {_drive_link(series, n, post['file']) or '未保存（persist 後に作り直す）'}"]
+    if cover:
+        lines.append(f"- 表紙 {cover['name']}: {_drive_link(series, n, cover['file']) or cover['file']}")
+    lines += [f"- 承認台帳: {led.get('status', 'preparing')}（承認済みの投稿版だけを投稿する）", ""]
+    for pf in MANUAL_PLATFORMS:
+        f = d / f"{pf}.md"
+        if not f.exists():
+            continue
+        state = f"投稿済み {posted[pf].get('url')}" if pf in posted else "未投稿"
+        lines += [f"## {pf}（{state}）", "", "```", f.read_text(encoding="utf-8").strip(), "```", "",
+                  f"投稿後: `python3 -m storyengine publish record --episode {n} --platform {pf} --url <URL>`", ""]
+    out = d / "manual.md"
+    out.write_text("\n".join(lines), encoding="utf-8")
+    return out

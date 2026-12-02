@@ -555,6 +555,9 @@ def cmd_publish(series: Series, args) -> int:
             for line in publish.status_lines(series):
                 print(line)
             return 0
+        if args.action == "manual":
+            print(f"手動投稿用シート: {os.path.relpath(publish.manual_sheet(series, n))}")
+            return 0
         if args.action == "package":
             man = publish.build_package(series, n)
             print(f"第{n}話の投稿パッケージ: {os.path.relpath(publish.package_dir(series, n))}/manifest.json")
@@ -703,6 +706,9 @@ def cmd_pipeline(series: Series, args) -> int:
             return 0
         if args.action == "mark-started":
             print(json.dumps(pipeline.mark_started(series), ensure_ascii=False))
+            return 0
+        if args.action == "next":
+            print(json.dumps(pipeline.next_draft(series), ensure_ascii=False))
             return 0
     except pipeline.PipelineError as e:
         print(f"エラー: {e}", file=sys.stderr)
@@ -872,7 +878,7 @@ def main(argv: list[str] | None = None) -> int:
                      help="最後に置く。トークンを使って続けて実行する storyengine のコマンド。複数は + で区切る（例: --then images --dry-run + restore --check）")
     bp = sub.add_parser("brand", help="作者ブランドのプロフィール・作品紹介・文字ロゴを brand/out に作る（無料）")
     pb = sub.add_parser("publish", help="投稿パッケージ・確認・承認・投稿記録（公開そのものはしない）")
-    pb.add_argument("action", choices=["status", "package", "request-review", "approve", "check", "record"])
+    pb.add_argument("action", choices=["status", "package", "request-review", "approve", "check", "record", "manual"])
     pb.add_argument("--episode", type=int)
     pb.add_argument("--sha", help="approve: 利用者が確認した投稿版の sha256 の先頭8文字以上 / record: 手元に投稿版が無いときだけ、投稿した版の sha256（64文字。承認と完全一致のときだけ記録）")
     pb.add_argument("--platform", help="check / record: youtube・instagram・tiktok・note・x")
@@ -895,7 +901,7 @@ def main(argv: list[str] | None = None) -> int:
     yt.add_argument("--mode", choices=["check", "upload", "publish", "inspect", "playlist"], default="check")
     yt.add_argument("--request-id", help="依頼 ID（結果の行と対応付ける）")
     pp = sub.add_parser("pipeline", help="次の話の準備状況（status は読み取りだけ）・承認の記録・承認済みの範囲だけの実行")
-    pp.add_argument("action", choices=["status", "run", "approve-draft", "approve-paid", "due", "mark-started"])
+    pp.add_argument("action", choices=["status", "run", "approve-draft", "approve-paid", "due", "mark-started", "next"])
     pp.add_argument("--episode", type=int)
     pp.add_argument("--max-usd", type=float, help="approve-paid: 利用者が承認した上限額（ドル）")
     pp.add_argument("--note", help="承認のメモ")
