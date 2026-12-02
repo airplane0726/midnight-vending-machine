@@ -49,6 +49,9 @@ python3 -m storyengine site                   # 作品サイトのローカル�
 python3 -m storyengine instagram plan --episode N --sha <先頭16文字>   # Instagram 送信計画（通信なし）。送信は Actions の instagram-publish（docs/instagram_setup.md）
 python3 -m storyengine instagram record --episode N --log <ジョブログ> --request-id <ID>  # 公開結果を承認台帳に記録
 python3 -m storyengine youtube plan --episode N --sha <先頭16文字>     # YouTube 送信計画（通信なし。常に非公開）。送信は Actions の youtube-publish（docs/youtube_setup.md）
+python3 -m storyengine pipeline status       # 次の話の工程ごとの状態と止まっている理由（読み取りだけ。外部API・有料処理なし）
+python3 -m storyengine pipeline run          # 承認のそろった範囲だけ進める（登録と、承認額以内の画像生成）。最初の承認待ちで止まる
+python3 -m storyengine pipeline approve-draft|approve-paid --episode N [--max-usd X]  # 利用者が明示したときだけ記録
 python3 -m storyengine youtube record --episode N --log <ジョブログ> --request-id <ID>   # 非公開アップロードを承認台帳に記録（公開済みにはしない。記録後は再アップロードを拒否）
 ```
 
@@ -71,6 +74,10 @@ python3 -m storyengine youtube record --episode N --log <ジョブログ> --requ
 - Instagram への送信は GitHub Actions の instagram-publish だけで行う（check → container → publish の順）。publish は利用者が「投稿してよい」と明示したときだけ起動する。失敗しても自動で作り直さない。Instagram のトークンは GitHub の Actions シークレットにだけ置く。
 - YouTube への送信は GitHub Actions の youtube-publish だけで行い、常に「非公開」で送る。公開は、利用者が非公開の動画を確認して公開を承認したときだけ publish モード（記録済みの動画の公開範囲だけを変える。再アップロードしない）で行う。認証は OAuth Playground で発行したリフレッシュトークンを YOUTUBE_* の Actions シークレットにだけ置く（Drive 用の GOOGLE_* とは別。変更しない）。
 - ロゴなしの原版（final）と投稿版（post）の両方を保存する。
+
+## 引き継ぎ
+
+最初に `docs/HANDOFF.md` を読む（現在の状態・利用者の判断待ち・次の操作）。次の話へ進む条件は `publish/config.json` の `next_episode_gate`（利用者が決める）。承認台帳の status を手で書き換えない。`publish record --done` は使えない。
 
 ## 守ること
 

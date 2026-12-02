@@ -271,10 +271,12 @@ def record_from_log(series: Series, n: int, log_path: Path, request_id: str) -> 
     res = parse_result(Path(log_path).read_text(encoding="utf-8", errors="replace"), request_id)
     if res.get("episode") != n or res.get("status") != "published":
         raise InstagramError(f"記録できる公開結果ではありません: {res.get('status')}")
-    man = publish.assert_can_post(series, n, "instagram")
-    if res.get("video_sha256") != man["video"]["post"]["sha256"]:
+    sha = res.get("video_sha256")
+    man = publish.assert_can_post(series, n, "instagram", verified_sha=sha)
+    if sha != man["video"]["post"]["sha256"]:
         raise InstagramError("公開した動画と承認済みの投稿版が一致しません")
-    return publish.record_post(series, n, "instagram", url=res.get("permalink"), post_id=res.get("media_id"))
+    return publish.record_post(series, n, "instagram", url=res.get("permalink"), post_id=res.get("media_id"),
+                               verified_sha=sha, verification=f"actions_result:{request_id}")
 
 
 def from_env(opener=None) -> InstagramClient:

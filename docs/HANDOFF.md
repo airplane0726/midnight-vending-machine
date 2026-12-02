@@ -1,0 +1,61 @@
+# 引き継ぎ（2026-12-02）
+
+この文書とリポジトリだけで作業を続けられるようにまとめる。最初に次を実行して状態を確かめる（どれも読み取りだけ）。
+
+```bash
+python3 -m storyengine status          # 連載と履歴
+python3 -m storyengine pipeline status # 次の話の工程ごとの状態と、止まっている理由
+python3 -m storyengine publish status  # 投稿先ごとの記録
+python3 -m storyengine budget          # 今月の制作費
+```
+
+## 状態
+
+### 動作済み（実際に動かして確認）
+- 第1話「雨のしかく」: 完成・承認済み。投稿版 `media/ep001/videos/ep001-post-24fa0afd687c3ea5.mp4`
+  （sha256 `e267b707af45d97fc794af7f5fb19e5b110eeb312cf7a5526d0237060b4ae5fc`、Google ドライブ `gdrive://1hxqAct3s7gwnHasg0X-moh0q63ic3HS7`）
+- YouTube: 公開済み https://youtube.com/shorts/hzKXg3_BOXo 、再生リスト https://www.youtube.com/playlist?list=PLRTPFMg6wfhc
+- Instagram: 公開済み https://www.instagram.com/reel/DgcUWxWzUQ9/ （media_id 18106232528374711、統合ログイン、v27.0）
+- 承認台帳（publish/ledger.json）に YouTube・Instagram の公開を記録済み。第1話の状態は approved のまま（下記の判断待ち）
+- Google ドライブの保存・照合（drive-token）、YouTube（check/upload/publish/inspect/playlist）、Instagram（inspect/check/container/publish）
+
+### 実装済み・実機では未検証
+- `pipeline`（次の話の準備）: 状態確認・承認の記録・承認のそろった範囲だけの実行（登録と、承認額以内の画像生成）。模擬テスト済み
+- 投稿記録の改善: 手元に投稿版が無くても、送信時に保存先の中身で照合した sha256（Actions の結果行）が承認と一致すれば記録できる
+- 3日ごとの開始判定（`pipeline due / mark-started`）。**無効**（production/schedule.json の enabled=false）
+
+### 未実装
+- TikTok・X・note の API 投稿（当面は手動投稿。文章は publish/ep001/ に用意済み。投稿後に URL を記録）
+- 定期実行そのもの（docs/automation.md。方式と費用を利用者が確認してから）
+
+## 利用者の判断が必要なこと
+1. **次の話へ進む条件**: いまは「承認台帳が published（manifest の全投稿先: youtube・instagram・tiktok・note・x）」のため、
+   第1話は TikTok・X・note の記録がそろうまで第2話に進めない。決め方は次のどれか（publish/config.json の
+   `next_episode_gate.required_platforms` に書く。台帳の status は書き換えない、`--done` は使えない）:
+   - A: `["youtube", "instagram"]`（動いている2つで進む。TikTok・X・note は後から記録）
+   - B: `["youtube", "instagram", "tiktok"]`（TikTok の手動投稿の記録を待つ）
+   - C: 現状のまま（5つすべて）
+2. **第2話の画像の有料生成**: 見積もり 約 $0.46（5枚。作り直しの余裕込みで最大 約 $0.69 ≒ 111円）。承認するなら上限額を伝える
+   → `python3 -m storyengine pipeline approve-paid --episode 2 --max-usd <額>`
+3. 3日ごとの自動開始を使うか（docs/automation.md）
+
+## 第2話「にじのはしっこ」
+- 下書き: Draft PR #7（docs/ep002_draft.json ほか）。同じ内容を `series/midnight-vending-machine/plans/ep002.json` に置き、
+  物語の内容を利用者が承認済みとして `production/approvals.json` に sha256 で記録（制作・有料生成・公開の承認ではない）
+- この回だけの例外: 第1話直後の同じ夜の続き（シリーズ設定は変えない）。最後に別のボタンが光るが新しい品物はまだ出ない
+- 身体表現: ポコの腕の先に指はない／モチに手足を生やさない（取り出し口の中から額をポコの腕の先に寄せる）／立方体は正しい向きで小さな虹のそば
+- 制作の流れ（関門が開いたら）: `pipeline run`（登録）→ 画像の承認 → `images --episode 2 --allow-paid` → 編集指示 `edits/ep002_roughcut.json`
+  （Claude Code が画像に合わせて書く）→ `roughcut` → `finalize` → `publish package` → 保存・照合 → 利用者の公開承認 → 投稿
+
+## TikTok
+- アカウント https://www.tiktok.com/@moyrr_s 。第1話は利用者がスマホから手動投稿中（公開完了は未確認）
+- 投稿 URL を受け取ったら記録する（再投稿しない）:
+  `python3 -m storyengine publish record --episode 1 --platform tiktok --url <URL>`
+  （手元に投稿版が無い場合は `--sha e267b707af45d97fc794af7f5fb19e5b110eeb312cf7a5526d0237060b4ae5fc` を付ける。承認と完全一致のときだけ記録）
+- プロフィール（表示名・自己紹介）と以前の動画の非表示は、利用者の申告後に Web で表示名 m・自己紹介なしが残っていた。断定せず、利用者が画面で確認する
+
+## 注意
+- 第1話を YouTube・Instagram へ再送しない（台帳とコードの両方で二重投稿を防いでいる）
+- 承認済みの投稿版・表紙を作り直さない（作り直すと承認が無効になる）
+- 表紙・静止画のテストは字体 `/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf` が無い環境ではスキップと表示される（コードの不具合ではない）
+- 秘密情報は GitHub の Actions シークレットだけ（Drive: GOOGLE_*、YouTube: YOUTUBE_*、Instagram: INSTAGRAM_*）。取り出して移さない

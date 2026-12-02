@@ -10,6 +10,7 @@ from pathlib import Path
 from storyengine import publish, roughcut, site
 from storyengine.finalize import export
 from storyengine.series import load_series
+from tests.fonts import requires_cover_font
 from tests.test_media import SERIES_SRC
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,6 +25,7 @@ class TestFill(unittest.TestCase):
 
 
 @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg が必要")
+@requires_cover_font
 class TestPublishFlow(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
