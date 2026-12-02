@@ -28,6 +28,11 @@ class Base(unittest.TestCase):
         self.set_gate(None)  # 既定（従来どおり全投稿先）から始め、各テストで条件を明示する
         self.series = load_series(self.root)
         rebuild_state(self.series)
+        # 実データの有料承認（第2話 $0.70）は写さない。下書きの承認だけ残して、承認前の状態から試す
+        ap = pipeline.load_approvals(self.series)
+        for e in ap["episodes"].values():
+            e.pop("paid", None)
+        pipeline.approvals_path(self.series).write_text(json.dumps(ap, ensure_ascii=False), encoding="utf-8")
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
