@@ -57,3 +57,13 @@ Actions の `instagram-publish` を次の入力で **手動** 起動する。
 - [Get started（アカウント ID と /me の違い）](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started)
 - [Authentication and access tokens](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/authentication)
 - [Content Publishing](https://developers.facebook.com/documentation/instagram-platform/content-publishing)
+
+
+## 実行記録（2026-12-02）
+
+15:18 JST、修正ブランチ 6d6dacb で inspect を1回実行し成功。@moyrr_s、login_mode=unified、status=inspected、quota_total=100、quota_usage=0 を確認した。Post to Instagram はスキップ。動画送信・公開・公開リンク作成・台帳変更は行っていない。
+
+実行: https://github.com/airplane0726/midnight-vending-machine/actions/runs/46823581341
+依頼 ID: ad029fed3471450e9ee3b86cb327d902
+
+検証: Instagram 関連13件成功。全体146件中142件成功、4件は実行環境の指定フォント ipag.ttf 不在で停止（表紙・投稿パッケージ関連）。
