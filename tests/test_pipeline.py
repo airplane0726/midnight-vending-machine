@@ -191,5 +191,31 @@ class TestDoneFlagRefused(Base):
         self.assertNotIn("tiktok", publish.load_ledger(self.series)["episodes"]["1"]["posts"])
 
 
+class TestNextDraft(Base):
+    def test_no_duplicate_next_episode(self):
+        r = pipeline.next_draft(self.series, remote_branches=lambda: [])
+        self.assertEqual((r["action"], r["episode"]), ("skip", 2))  # 前の話が関門を満たさない（全投稿先が既定）
+        self.set_gate(["youtube", "instagram"])
+        r = pipeline.next_draft(self.series, remote_branches=lambda: [])
+        self.assertEqual(r["action"], "skip")  # plans/ep002.json が既にある
+        pipeline.plan_path(self.series, 2).unlink()
+        self.assertEqual(pipeline.next_draft(self.series, remote_branches=lambda: ["auto/ep002-draft"])["action"], "skip")
+
+        def broken():
+            raise OSError("network")
+        self.assertEqual(pipeline.next_draft(self.series, remote_branches=broken)["action"], "skip")  # 不明なら作らない
+        r = pipeline.next_draft(self.series, remote_branches=lambda: ["auto/ep009-draft"])
+        self.assertEqual((r["action"], r["episode"], r["branch"]), ("write_draft", 2, "auto/ep002-draft"))
+
+
+class TestManualSheet(Base):
+    def test_sheet_has_drive_link_and_texts(self):
+        out = publish.manual_sheet(self.series, 1)
+        t = out.read_text(encoding="utf-8")
+        self.assertIn("https://drive.google.com/file/d/", t)
+        self.assertIn("## tiktok（未投稿）", t)
+        self.assertIn("publish record --episode 1 --platform tiktok", t)
+
+
 if __name__ == "__main__":
     unittest.main()

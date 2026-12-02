@@ -18,9 +18,13 @@
 GitHub Actions を動かすだけでは Claude の契約枠は使えない。台本や編集指示を書くのは Claude Code のセッションなので、
 自動化するなら Claude Code の予約タスクが最も費用を抑えられる見込み。
 
-## 予約タスクに渡す指示（有効にするときに使う。今は作成しない）
-```
-午前0時の自販機の定期チェック。python3 -m storyengine pipeline due を実行し、due が false なら何もせず終える。
-true なら pipeline mark-started → pipeline status を実行し、承認のそろった範囲だけ pipeline run で進める。
-有料処理・公開は、承認記録が無ければ行わない。止まった工程と利用者がする操作を短く報告する。
-```
+## 次話の台本を自動で作る（実装済み・無効）
+- `pipeline next` … 次話の台本を今書いてよいかを判定（読み取りだけ）。前の話が YouTube・Instagram に公開済みでない、
+  plans/epNNN.json が既にある、下書きブランチ `auto/epNNN-draft` が origin にある、確認できない、のどれかなら skip（重複防止）。
+- 予約タスクの指示は `prompts/scheduled_draft.md`。台本を PR にして承認待ちで止まる。有料処理・投稿はしない。
+- `publish manual --episode N` … TikTok・X・note の手動投稿用シート（Google ドライブの保存リンク＋コピペ文＋記録コマンド）。
+
+## 有効にする手順（利用者の了承後）
+1. production/schedule.json の `enabled` を true にして main へ（`last_started_at` は前回の開始。null なら初回すぐ）
+2. Claude Code の予約タスクを作る（毎日1回、新しいセッション、指示は「prompts/scheduled_draft.md に従う」）。
+   `due` が false の日はすぐ終わる。台本を書く日だけ利用枠を多めに使う
