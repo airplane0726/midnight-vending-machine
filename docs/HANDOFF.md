@@ -9,7 +9,7 @@
 - 次話の台本の自動作成（`pipeline next`・prompts/scheduled_draft.md）と手動投稿用シート（`publish manual`）を実装（PR #14）
 - **事前承認を有効化（2026-12-02、第3話から）**: production/standing_approval.json（enabled=true）。予約タスクの指示を
   prompts/scheduled_auto.md に切り替え、名前を「午前0時の自販機 自動制作」に変更（ID trig_01McxSRHYJ9Hq68zJZr7KnJD、次回 2026-12-04 12:47 JST から。台本→画像→品質確認→編集→YouTube・Instagram 公開→記録）。
-  ロックの同時取得の実地確認: 空きの状態から2つが同時に取得 → 片方だけ成功、もう片方はマージ競合で停止（負けた側の PR は自動で閉じる処理を追加。確認用ブランチ claude/midnight-vending-machine-automation-jq5kkr-race が残っている）。
+  ロックの同時取得の実地確認: 空きの状態から2つが同時に取得 → 片方だけ成功、もう片方はマージ競合で停止（負けた側の PR は自動で閉じる処理を追加。確認用ブランチ claude/midnight-vending-machine-automation-jq5kkr-race は確認用のロック変更1件だけで保存の必要なし。この環境からは削除できないため、GitHub の画面で削除してよい）。
   課金結果が不明な画像生成（費用の記録が無い失敗・送信後の記録なし）は再試行せず停止
 - 事前承認による自動制作・自動公開を実装（PR #18・#19）: production/standing_approval.json、
   `auto` コマンド群、prompts/scheduled_auto.md。実地確認（課金・投稿なし）: ロックの取得→2本目拒否→解除、
