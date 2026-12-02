@@ -29,7 +29,7 @@ python3 -m storyengine budget          # 今月の制作費
 - 定期実行そのもの（docs/automation.md。方式と費用を利用者が確認してから）
 
 ## 利用者の判断が必要なこと
-1. **次の話へ進む条件**: いまは「承認台帳が published（manifest の全投稿先: youtube・instagram・tiktok・note・x）」のため、
+1. **次の話へ進む条件**: 2026-12-02 に A（`["youtube", "instagram"]`）に決定（publish/config.json）。TikTok・X・note は未投稿のまま台帳で管理し、投稿したら記録する。以下は当時の選択肢:
    第1話は TikTok・X・note の記録がそろうまで第2話に進めない。決め方は次のどれか（publish/config.json の
    `next_episode_gate.required_platforms` に書く。台帳の status は書き換えない、`--done` は使えない）:
    - A: `["youtube", "instagram"]`（動いている2つで進む。TikTok・X・note は後から記録）
