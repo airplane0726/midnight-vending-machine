@@ -30,3 +30,12 @@ GitHub Actions を動かすだけでは Claude の契約枠は使えない。台
 1. production/schedule.json の `enabled` を true にして main へ（`last_started_at` は前回の開始。null なら初回すぐ）
 2. Claude Code の予約タスクを作る（毎日1回、新しいセッション、指示は「prompts/scheduled_draft.md に従う」）。
    `due` が false の日はすぐ終わる。台本を書く日だけ利用枠を多めに使う
+
+## 事前承認による自動制作・自動公開（実装済み・無効）
+- 事前承認: `series/<id>/production/standing_approval.json`（話ごとの承認 approvals.json・ledger.json とは別。既存の記録は変えない）。
+  enabled=true と approved_by_user_at がそろい、第 from_episode 話以降で、上限が budget/policy.json 以内のときだけ有効。
+- 手順: `prompts/scheduled_auto.md`（台本 → 登録 → 画像 → 品質確認 → 編集 → 完成動画の品質確認 → 承認 → 公開 → 記録）。
+- 関門（コード）: `auto approve-draft`（関門・検証）、画像は承認額（事前承認 $0.70）・1話300円・月3,000円・カットごとの試行2回・費用不明で停止、
+  `auto qa`（ファイルの sha256 に結びつけた合否。変わったら無効）、`auto approve-publish`（両方の品質確認と保存・照合が必要）、
+  `auto lock-*`（GitHub のタグ ref を原子的に作る。取られていれば奪わず停止）、`auto merge`（指定ファイルだけの PR）、
+  `auto publish`（YouTube auto＝非公開→公開→再生リスト、Instagram publish。結果不明なら find で照合し再送しない）。

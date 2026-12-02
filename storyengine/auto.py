@@ -1,0 +1,409 @@
+"""事前承認（standing approval）による自動制作・自動公開の関門。
+
+- 事前承認は production/standing_approval.json に、話ごとの承認（production/approvals.json・publish/ledger.json）とは別に置く。
+  既存の承認記録は書き換えない。enabled=false の間は何も変わらない（従来の承認制）。
+- 自動で通した判断（下書き・品質確認・試行回数・停止理由）は production/auto_log.json に残す。
+- 停止の原則: 予算超過・品質確認の不合格・状態が分からない（費用不明、結果不明、ロック不明）ときは止めて報告する。
+  自動の作り直しはしない（技術的な失敗だけ、カットごとの試行回数の上限まで）。
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import fnmatch
+import json
+import subprocess
+import time
+from pathlib import Path
+from typing import Any, Callable
+
+from . import budget, publish
+from .series import Series
+from .storage import atomic_write_json, exclusive_lock, read_json
+
+
+class AutoError(RuntimeError):
+    """止めて報告する理由。"""
+
+
+def _now() -> str:
+    return _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0).isoformat()
+
+
+# ---------------- 事前承認 ----------------
+def standing_path(series: Series) -> Path:
+    return series.root / "production" / "standing_approval.json"
+
+
+def load_standing(series: Series) -> dict[str, Any]:
+    p = standing_path(series)
+    return read_json(p) if p.exists() else {"enabled": False}
+
+
+def standing_active(series: Series, n: int) -> tuple[bool, str]:
+    """第n話に事前承認を使えるか。使えない理由も返す（使えないときは従来の承認制）。"""
+    s = load_standing(series)
+    if not s.get("enabled"):
+        return False, "事前承認は無効"
+    if not s.get("approved_by_user_at"):
+        return False, "事前承認に利用者の承認日時がない"
+    if s.get("series_id") != series.id:
+        return False, "事前承認の対象作品が違う"
+    if n < int(s.get("from_episode", 10 ** 9)):
+        return False, f"第{n}話は事前承認の対象外（第{s.get('from_episode')}話から）"
+    pol = budget.load()[0]
+    if float(s.get("monthly_cap_jpy", 0)) > float(pol.get("monthly_cap_jpy", 0)) or \
+            float(s.get("episode_cap_jpy", 0)) > float(pol.get("per_episode_cap_jpy", 0)):
+        return False, "事前承認の上限が budget/policy.json の上限を超えている"
+    return True, ""
+
+
+def standing_paid(series: Series, n: int) -> dict[str, Any] | None:
+    ok, _ = standing_active(series, n)
+    if not ok:
+        return None
+    s = load_standing(series)
+    return {"max_usd": float(s["image_max_usd_per_episode"]), "source": "standing_approval"}
+
+
+# ---------------- 自動の記録 ----------------
+def log_path(series: Series) -> Path:
+    return series.root / "production" / "auto_log.json"
+
+
+def load_log(series: Series) -> dict[str, Any]:
+    p = log_path(series)
+    return read_json(p) if p.exists() else {"version": 1, "episodes": {}}
+
+
+def _update(series: Series, n: int, fn: Callable[[dict[str, Any]], Any]) -> Any:
+    with exclusive_lock(series.root / "production" / ".lock"):
+        a = load_log(series)
+        e = a["episodes"].setdefault(str(n), {})
+        out = fn(e)
+        atomic_write_json(log_path(series), a)
+    return out
+
+
+def auto_draft(series: Series, n: int) -> dict[str, Any] | None:
+    """事前承認で通した下書き（sha256 つき）。事前承認が無効なら None（従来の approve-draft だけが有効）。"""
+    if not standing_active(series, n)[0]:
+        return None
+    return (load_log(series)["episodes"].get(str(n)) or {}).get("draft")
+
+
+def approve_draft(series: Series, n: int) -> dict[str, Any]:
+    """事前承認の範囲で下書きを通す。検証（世界観・人物・形式の規則）に合格し、前の話が公開済みのときだけ。"""
+    from .commit import plan_commit
+    from .pipeline import plan_path, previous_done
+    ok, why = standing_active(series, n)
+    if not ok:
+        raise AutoError(why)
+    done, reasons = previous_done(series, n)
+    if not done:
+        raise AutoError("前の話が公開条件を満たしていない: " + " / ".join(reasons))
+    p = plan_path(series, n)
+    if not p.exists():
+        raise AutoError(f"{series.rel(p)} がない")
+    pc = plan_commit(series, json.loads(p.read_text(encoding="utf-8")))
+    if not pc.ok:
+        raise AutoError("下書きの検証に不合格: " + " / ".join(pc.errors[:5]))
+    sha = publish.file_sha256(p)
+
+    def f(e):
+        e["draft"] = {"file": series.rel(p), "sha256": sha, "at": _now(), "by": "standing_approval"}
+        return e["draft"]
+    return _update(series, n, f)
+
+
+# ---------------- 画像の試行回数・費用不明 ----------------
+def before_paid_image(series: Series, n: int, slot: str) -> None:
+    """有料の画像1枚を送る直前に呼ぶ（事前承認のときだけ）。試行回数の上限と、費用不明の失敗を確かめてから数える。"""
+    if not standing_active(series, n)[0]:
+        return
+    from .media import load_records
+    for s, ent in load_records(series, n)["slots"].items():
+        for v in ent.get("versions", []):
+            if s.endswith("_start") and v.get("status") != "complete" and v.get("cost_usd") is None and v.get("usage"):
+                raise AutoError(f"{s} の失敗した試行の費用が分からない（停止）")
+    limit = int(load_standing(series).get("max_attempts_per_cut", 2))
+
+    def f(e):
+        att = e.setdefault("attempts", {})
+        if att.get(slot, 0) >= limit:
+            raise AutoError(f"{slot} の試行回数が上限 {limit} 回に達した（停止。自動の作り直しはしない）")
+        att[slot] = att.get(slot, 0) + 1
+    _update(series, n, f)
+
+
+# ---------------- 品質確認 ----------------
+def _image_targets(series: Series, n: int) -> dict[str, str]:
+    from .media import load_records
+    from .state import load_episodes
+    ep = next((e for e in load_episodes(series) if e["episode_number"] == n), None)
+    if ep is None:
+        raise AutoError(f"第{n}話は登録されていない")
+    rec = load_records(series, n)["slots"]
+    out = {}
+    for c in ep["cuts"]:
+        slot = f"cut{c['cut_number']:02d}_start"
+        vs = [v for v in rec.get(slot, {}).get("versions", []) if v.get("status") == "complete"]
+        if not vs:
+            raise AutoError(f"{slot} の採用画像がない")
+        v = vs[-1]
+        f = series.resolve(v["file"])
+        if not f.exists() or publish.file_sha256(f) != v["sha256"]:
+            raise AutoError(f"{v['file']} が手元に無いか、記録と一致しない")
+        out[v["file"]] = v["sha256"]
+    return out
+
+
+def _video_targets(series: Series, n: int) -> dict[str, str]:
+    mp = publish.package_dir(series, n) / "manifest.json"
+    if not mp.exists():
+        raise AutoError("投稿パッケージがない")
+    man = read_json(mp)
+    post = man["video"]["post"]
+    if not post.get("checks_ok"):
+        raise AutoError("投稿版の自動確認（finalize の仕様・音量・長さなど）に不合格")
+    if publish.file_sha256(series.resolve(post["file"])) != post["sha256"]:
+        raise AutoError("投稿版のファイルが manifest と一致しない")
+    return {post["file"]: post["sha256"], "manifest": man["package_sha256"]}
+
+
+def qa_record(series: Series, n: int, stage: str, *, passed: bool, checks: list[dict[str, Any]], notes: str = "") -> dict[str, Any]:
+    """品質確認の結果を、確認した時点のファイルの sha256 に結びつけて残す。項目が1つでも不合格なら不合格。"""
+    if stage not in ("images", "video"):
+        raise AutoError("stage は images か video")
+    if not checks:
+        raise AutoError("確認項目がない")
+    targets = _image_targets(series, n) if stage == "images" else _video_targets(series, n)
+    ok = passed and all(c.get("ok") is True for c in checks)
+
+    def f(e):
+        e.setdefault("qa", {})[stage] = {"passed": ok, "targets": targets, "checks": checks, "notes": notes, "at": _now()}
+        return e["qa"][stage]
+    return _update(series, n, f)
+
+
+def qa_ok(series: Series, n: int, stage: str) -> bool:
+    q = ((load_log(series)["episodes"].get(str(n)) or {}).get("qa") or {}).get(stage)
+    if not q or not q.get("passed"):
+        return False
+    try:
+        cur = _image_targets(series, n) if stage == "images" else _video_targets(series, n)
+    except AutoError:
+        return False
+    return cur == q["targets"]
+
+
+def approve_publish(series: Series, n: int) -> dict[str, Any]:
+    """事前承認の範囲で投稿版を承認する。画像・完成動画の品質確認に合格し、全素材が保存・照合済みのときだけ。"""
+    from .media import load_records
+    ok, why = standing_active(series, n)
+    if not ok:
+        raise AutoError(why)
+    for st in ("images", "video"):
+        if not qa_ok(series, n, st):
+            raise AutoError(f"品質確認（{st}）が合格していない、または確認後にファイルが変わった")
+    vs = [v for s in load_records(series, n)["slots"].values() for v in s.get("versions", []) if v.get("status") == "complete"]
+    if any((v.get("storage") or {}).get("status") != "persisted" for v in vs):
+        raise AutoError("保存先（Google ドライブ）への保存・照合が済んでいない素材がある")
+    man = read_json(publish.package_dir(series, n) / "manifest.json")
+    sh = publish.file_sha256(standing_path(series))[:12]
+    return publish.approve(series, n, man["video"]["post"]["sha256"], note=f"standing_approval {sh}（品質確認 合格）")
+
+
+# ---------------- 同時実行の防止（GitHub の ref を原子的に作る） ----------------
+def _gh(args: list[str], input_text: str | None = None) -> str:
+    r = subprocess.run(["gh", "api", *args], capture_output=True, text=True, timeout=120, input=input_text)
+    if r.returncode != 0:
+        raise subprocess.CalledProcessError(r.returncode, ["gh", "api", *args], r.stdout, r.stderr)
+    return r.stdout
+
+
+def lock_ref(series: Series) -> str:
+    return f"tags/auto-lock-{series.id}"
+
+
+def lock_acquire(series: Series, holder: str, *, gh=_gh) -> dict[str, Any]:
+    """作品ごとのロック。GitHub の ref の作成は「既にあれば失敗」なので、2つのセッションが同時に取ることはない。
+    既に取られていれば、古くても奪わずに止める（状態不明として報告）。"""
+    main = json.loads(gh(["repos/{owner}/{repo}/git/ref/heads/main"]))["object"]["sha"]
+    msg = json.dumps({"holder": holder, "at": _now()}, ensure_ascii=False)
+    tag = json.loads(gh(["-X", "POST", "repos/{owner}/{repo}/git/tags", "--input", "-"],
+                        json.dumps({"tag": f"auto-lock-{series.id}", "message": msg, "object": main, "type": "commit"})))
+    try:
+        gh(["-X", "POST", "repos/{owner}/{repo}/git/refs", "-f", f"ref=refs/{lock_ref(series)}", "-f", f"sha={tag['sha']}"])
+    except subprocess.CalledProcessError as e:
+        cur = lock_status(series, gh=gh)
+        raise AutoError(f"別の実行がロックを持っている（{cur}）。奪わずに停止") from e
+    return {"holder": holder, "ref": lock_ref(series)}
+
+
+def lock_status(series: Series, *, gh=_gh) -> dict[str, Any] | None:
+    try:
+        ref = json.loads(gh([f"repos/{{owner}}/{{repo}}/git/ref/{lock_ref(series)}"]))
+    except subprocess.CalledProcessError as e:
+        if "404" in (e.stderr or "") + (e.stdout or ""):
+            return None
+        raise AutoError(f"ロックの状態を確認できない: {e.stderr or e}") from e
+    obj = ref["object"]
+    if obj["type"] != "tag":
+        return {"holder": "?", "at": "?"}
+    t = json.loads(gh([f"repos/{{owner}}/{{repo}}/git/tags/{obj['sha']}"]))
+    try:
+        return json.loads(t.get("message", "").strip())
+    except ValueError:
+        return {"holder": "?", "at": "?"}
+
+
+def lock_release(series: Series, holder: str, *, gh=_gh) -> bool:
+    cur = lock_status(series, gh=gh)
+    if cur is None:
+        return False
+    if cur.get("holder") != holder:
+        raise AutoError(f"ロックの持ち主が違う（{cur.get('holder')}）。外さない")
+    gh(["-X", "DELETE", f"repos/{{owner}}/{{repo}}/git/refs/{lock_ref(series)}"])
+    return True
+
+
+# ---------------- 次に何をするか ----------------
+def next_action(series: Series, *, remote_branches=None, open_pr_titles=None) -> dict[str, Any]:
+    """定期実行の入口（読み取りだけ）。制作中の話があれば再開、なければ間隔を満たすときだけ新しい話。"""
+    from . import pipeline
+    from .state import load_episodes
+    eps = {e["episode_number"] for e in load_episodes(series)}
+    latest = max(eps, default=0)
+    led = publish.load_ledger(series)["episodes"]
+    req = set((pipeline.gate_policy(series).get("required_platforms")) or [])
+    for n in (latest, latest + 1):
+        if n < 1:
+            continue
+        active, why = standing_active(series, n)
+        posted = set(((led.get(str(n)) or {}).get("posts") or {}).keys())
+        in_progress = (n in eps or pipeline.plan_path(series, n).exists()) and not (req and req <= posted)
+        if in_progress:
+            if not active:
+                return {"action": "manual", "episode": n, "reason": f"第{n}話は制作中。{why}（従来の承認制で進める）"}
+            return {"action": "resume", "episode": n, "stage": pipeline.status(series, n)["stopped_at"]}
+    d = pipeline.schedule_due(series)
+    if not d["due"]:
+        return {"action": "idle", "reason": f"次の開始は {d['next_due_at']} 以降" if d["enabled"] else "定期実行は無効"}
+    nd = pipeline.next_draft(series, remote_branches=remote_branches, open_pr_titles=open_pr_titles)
+    if nd["action"] != "write_draft":
+        return {"action": "idle", "reason": nd["reason"]}
+    active, why = standing_active(series, nd["episode"])
+    return {"action": "new" if active else "draft_only", "episode": nd["episode"], "branch": nd["branch"],
+            "reason": "" if active else why}
+
+
+# ---------------- 記録 PR の自動マージ（指定ファイルだけ） ----------------
+def merge_allowlist(series: Series, n: int) -> list[str]:
+    """自動マージしてよいファイル（その話の制作記録・出力と、台帳・履歴・引き継ぎ）。コード・設定・承認ルール・ワークフローは含めない。"""
+    s = f"series/{series.id}"
+    p = f"ep{n:03d}"
+    return [f"{s}/plans/{p}.json", f"{s}/episodes/{p}/*", f"{s}/state.json",
+            f"{s}/edits/{p}_roughcut.json", f"{s}/edits/{p}_covers.json", f"{s}/edits/{p}_publish.json",
+            f"{s}/media/{p}/records.json", f"{s}/publish/{p}/*", f"{s}/publish/ledger.json",
+            f"{s}/production/auto_log.json", f"{s}/production/schedule.json", "docs/HANDOFF.md"]
+
+
+def check_pr_files(series: Series, n: int, files: list[dict[str, Any]]) -> list[str]:
+    allow = merge_allowlist(series, n)
+    bad = []
+    for f in files:
+        name = f["filename"]
+        if f.get("status") in ("removed", "renamed") or not any(fnmatch.fnmatchcase(name, a) for a in allow):
+            bad.append(name)
+    return bad
+
+
+def merge_record_pr(series: Series, n: int, pr: int, *, gh=_gh, wait=time.sleep) -> dict[str, Any]:
+    info = json.loads(gh([f"repos/{{owner}}/{{repo}}/pulls/{pr}"]))
+    if info["base"]["ref"] != "main" or info["state"] != "open":
+        raise AutoError("main 向けの開いた PR ではない")
+    files = json.loads(gh(["--paginate", f"repos/{{owner}}/{{repo}}/pulls/{pr}/files?per_page=100"]))
+    bad = check_pr_files(series, n, files)
+    if bad or not files:
+        raise AutoError("自動マージできないファイルを含む: " + ", ".join(bad[:10]))
+    for _ in range(12):
+        info = json.loads(gh([f"repos/{{owner}}/{{repo}}/pulls/{pr}"]))
+        if info.get("mergeable") is not None:
+            break
+        wait(5)
+    if info.get("mergeable") is not True:
+        raise AutoError("PR をマージできる状態か分からない（停止）")
+    head = info["head"]["sha"]
+    r = json.loads(gh(["-X", "PUT", f"repos/{{owner}}/{{repo}}/pulls/{pr}/merge", "-f", "merge_method=merge", "-f", f"sha={head}"]))
+    if not r.get("merged"):
+        raise AutoError("マージできなかった")
+    return {"pr": pr, "merged": True, "files": [f["filename"] for f in files]}
+
+
+# ---------------- 自動公開（Actions の起動・結果の取得・照合） ----------------
+def dispatch(workflow: str, n: int, sha16: str, mode: str, *, gh=_gh, wait=time.sleep, polls: int = 120) -> dict[str, Any] | None:
+    """main 上のワークフローを起動し、結果行を返す。結果が取れなければ None（＝結果不明。再送しない）。"""
+    import secrets
+    rid = secrets.token_hex(16)
+    gh(["-X", "POST", f"repos/{{owner}}/{{repo}}/actions/workflows/{workflow}.yml/dispatches", "-f", "ref=main",
+        "-f", f"inputs[episode]={n}", "-f", f"inputs[sha]={sha16}", "-f", f"inputs[mode]={mode}", "-f", f"inputs[request_id]={rid}"])
+    run = None
+    for _ in range(polls):
+        runs = json.loads(gh([f"repos/{{owner}}/{{repo}}/actions/workflows/{workflow}.yml/runs?per_page=20"]))["workflow_runs"]
+        run = next((r for r in runs if rid in (r.get("display_title") or "")), None)
+        if run and run["status"] == "completed":
+            break
+        wait(10)
+    if not run or run["status"] != "completed":
+        return None
+    jobs = json.loads(gh([f"repos/{{owner}}/{{repo}}/actions/runs/{run['id']}/jobs"]))["jobs"]
+    prefix = "YOUTUBE_RESULT" if workflow.startswith("youtube") else "INSTAGRAM_RESULT"
+    for j in jobs:
+        log = gh([f"repos/{{owner}}/{{repo}}/actions/jobs/{j['id']}/logs"])
+        for line in log.splitlines():
+            i = line.find(f"{prefix} {rid} ")
+            if i != -1:
+                res = json.loads(line[i + len(prefix) + len(rid) + 2:])
+                res["_request_id"] = rid
+                res["_log"] = log
+                return res
+    return {"status": "no_result", "conclusion": run.get("conclusion"), "_request_id": rid}
+
+
+def publish_episode(series: Series, n: int, *, gh=_gh, wait=time.sleep, polls: int = 120) -> dict[str, Any]:
+    """事前承認の範囲で YouTube・Instagram に公開して記録する。記録済みの投稿先は送らない。
+    結果が分からないときは再送せず、find（読み取り）で既存の投稿を照合し、見つかれば記録、無ければ停止。"""
+    from . import instagram, youtube
+    ok, why = standing_active(series, n)
+    if not ok:
+        raise AutoError(why)
+    e = publish.load_ledger(series)["episodes"].get(str(n)) or {}
+    if e.get("status") not in ("approved", "published"):
+        raise AutoError(f"第{n}話は承認されていない")
+    sha = e["approved"]["post_sha256"]
+    out: dict[str, Any] = {}
+    targets = [p for p in load_standing(series).get("platforms", []) if p not in (e.get("posts") or {})]
+    for pf in targets:
+        wf = f"{pf}-publish"
+        res = dispatch(wf, n, sha[:16], "auto" if pf == "youtube" else "publish", gh=gh, wait=wait, polls=polls)
+        if res is None or res.get("status") in ("no_result",) or res.get("status") not in ("published", "auto_published"):
+            found = dispatch(wf, n, sha[:16], "find", gh=gh, wait=wait, polls=polls)
+            if not found or not found.get("match"):
+                raise AutoError(f"{pf} の結果が分からず、既存の投稿も見つからない（再送せず停止）: {res and res.get('status')}")
+            m = found["match"]
+            if pf == "youtube" and m.get("privacy") != "public":
+                raise AutoError(f"YouTube に非公開の動画 {m.get('video_id')} が見つかった（公開・再送はせず停止）")
+            publish.record_post(series, n, pf, url=m["url"], post_id=m["id"], verification=f"found:{found['_request_id']}")
+            out[pf] = {"url": m["url"], "verified": "found"}
+            continue
+        tmp = series.root / "production" / f".{pf}-{res['_request_id']}.log"
+        tmp.write_text(res["_log"], encoding="utf-8")
+        try:
+            if pf == "youtube":
+                youtube.record_from_log(series, n, tmp, res["_request_id"])
+            else:
+                instagram.record_from_log(series, n, tmp, res["_request_id"])
+        finally:
+            tmp.unlink(missing_ok=True)
+        out[pf] = {"url": res.get("url") or res.get("permalink"), "verified": "actions_result"}
+    return out
