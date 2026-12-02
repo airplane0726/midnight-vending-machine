@@ -295,7 +295,9 @@ def schedule_due(series: Series, now: _dt.datetime | None = None) -> dict[str, A
     now = now or _dt.datetime.now(_dt.timezone.utc)
     last = cfg.get("last_started_at")
     nxt = (_dt.datetime.fromisoformat(last) + _dt.timedelta(days=float(cfg.get("interval_days", 3)))) if last else None
-    due = bool(cfg.get("enabled")) and (nxt is None or now >= nxt)
+    # 起動時刻は毎回同じでも、前回の開始は作業の数分後に記録されるため、grace_hours だけ早めに「開始可」とみなす
+    grace = _dt.timedelta(hours=float(cfg.get("grace_hours", 12)))
+    due = bool(cfg.get("enabled")) and (nxt is None or now >= nxt - grace)
     return {"enabled": bool(cfg.get("enabled")), "due": due, "last_started_at": last,
             "next_due_at": nxt.isoformat() if nxt else None, "interval_days": cfg.get("interval_days", 3)}
 
@@ -324,7 +326,15 @@ def _remote_branches() -> list[str]:
     return [ln.split("refs/heads/", 1)[1] for ln in out.splitlines() if "refs/heads/" in ln]
 
 
-def next_draft(series: Series, *, remote_branches=None) -> dict[str, Any]:
+def _open_pr_titles() -> list[str]:
+    """開いている PR の題名（gh api の REST。課金なし）。台本 PR の重複を防ぐ。"""
+    import subprocess
+    out = subprocess.run(["gh", "api", "repos/{owner}/{repo}/pulls?state=open&per_page=100", "--jq", ".[].title"],
+                         capture_output=True, text=True, timeout=60, check=True).stdout
+    return out.splitlines()
+
+
+def next_draft(series: Series, *, remote_branches=None, open_pr_titles=None) -> dict[str, Any]:
     """次の話の台本を「いま新しく書いてよいか」を判定する（読み取りだけ）。重複して次話を作らないため、
     制作中・承認待ちの話や、既に下書きのある話・下書きブランチがあれば skip。"""
     eps = {e["episode_number"]: e for e in load_episodes(series)}
@@ -345,5 +355,11 @@ def next_draft(series: Series, *, remote_branches=None) -> dict[str, Any]:
     br = DRAFT_BRANCH.format(n=n)
     if br in branches:
         return skip(f"第{n}話の下書きブランチ {br} が既にある（利用者の確認待ち）")
+    try:
+        titles = (open_pr_titles or _open_pr_titles)()
+    except Exception as e:  # noqa: BLE001
+        return skip(f"開いている PR を確認できない（重複を避けて作らない）: {e}")
+    if any(f"第{n}話 台本" in t for t in titles):
+        return skip(f"第{n}話の台本 PR が既に開いている（利用者の確認待ち）")
     return {"action": "write_draft", "episode": n, "branch": br, "plan": series.rel(plan_path(series, n)),
             "reason": "前の話は公開済み。下書きなし"}

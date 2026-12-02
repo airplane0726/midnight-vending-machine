@@ -1,4 +1,4 @@
-# 3日ごとの制作開始（準備済み・無効）
+# 3日ごとの制作開始（2026-12-02 有効化）
 
 ## しくみ
 - `series/<id>/production/schedule.json` に `enabled`・`interval_days`（3）・`last_started_at` を持つ。
@@ -18,7 +18,9 @@
 GitHub Actions を動かすだけでは Claude の契約枠は使えない。台本や編集指示を書くのは Claude Code のセッションなので、
 自動化するなら Claude Code の予約タスクが最も費用を抑えられる見込み。
 
-## 次話の台本を自動で作る（実装済み・無効）
+## 次話の台本を自動で作る（有効）
+- 予約タスク「午前0時の自販機 台本の定期作成」: 毎月 1,4,7,…,31 日 12:47（Asia/Tokyo）、毎回新しいセッション、環境 midnight-vending-machine、コネクタなし。
+  月末31日の翌日（1日）などは `due` が false ですぐ終わる。止めるときは予約タスクを無効にし、schedule.json の enabled を false に
 - `pipeline next` … 次話の台本を今書いてよいかを判定（読み取りだけ）。前の話が YouTube・Instagram に公開済みでない、
   plans/epNNN.json が既にある、下書きブランチ `auto/epNNN-draft` が origin にある、確認できない、のどれかなら skip（重複防止）。
 - 予約タスクの指示は `prompts/scheduled_draft.md`。台本を PR にして承認待ちで止まる。有料処理・投稿はしない。
