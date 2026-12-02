@@ -7,6 +7,9 @@
 **完了したこと**
 - 第1話・第2話: YouTube・Instagram で公開・記録済み
 - 次話の台本の自動作成（`pipeline next`・prompts/scheduled_draft.md）と手動投稿用シート（`publish manual`）を実装（PR #14）
+- 事前承認による自動制作・自動公開を実装（PR #18・#19。**無効のまま**）: production/standing_approval.json（enabled=false）、
+  `auto` コマンド群、prompts/scheduled_auto.md。実地確認（課金・投稿なし）: ロックの取得→2本目拒否→解除、
+  YouTube・Instagram の find で第2話の既存投稿を照合できた
 
 **未完了・止まっている理由**
 - TikTok・X・note: 第1話・第2話とも未記録（利用者の手動投稿と URL 待ち）
@@ -23,10 +26,12 @@
 - 定期実行（Claude Code の予約タスク）・台本作成: 外部 API の課金なし（プランの利用枠）
 
 **承認待ち**
+- 事前承認（自動制作・自動公開）の有効化: 有効にするなら standing_approval.json を enabled=true・approved_by_user_at を記録し、
+  予約タスクの指示を prompts/scheduled_auto.md に切り替える（第3話から）
 - （第3話の台本 PR ができたら）台本の承認 → 画像の有料生成の見積もり承認 → 公開承認
 
 **関連 PR・投稿 URL**
-- PR: #11（第2話の制作）、#12・#13（第2話の投稿記録）、#14（台本の自動作成）、#15（引き継ぎの定型）、#16（定期実行の有効化）
+- PR: #11（第2話の制作）、#12・#13（第2話の投稿記録）、#14（台本の自動作成）、#15（引き継ぎの定型）、#16（定期実行の有効化）、#17、#18・#19（事前承認の自動化。無効）
 - 第1話: YouTube https://youtube.com/shorts/hzKXg3_BOXo / Instagram https://www.instagram.com/reel/DgcUWxWzUQ9/
 - 第2話: YouTube https://youtube.com/shorts/NSBSIQM1miA / Instagram https://www.instagram.com/reel/Dgc2GD3BGkL/
 - 再生リスト: https://www.youtube.com/playlist?list=PLRTPFMg6wfhc
