@@ -15,9 +15,14 @@
   `auto` コマンド群、prompts/scheduled_auto.md。実地確認（課金・投稿なし）: ロックの取得→2本目拒否→解除、
   YouTube・Instagram の find で第2話の既存投稿を照合できた
 
+- 2作品目「へんな工場（仮）」の試作（ブランチ claude/strange-factory-prototype）: 設定・第1作72秒の構成・13秒の見せ場の試作動画
+  （prototypes/strange-factory/。図形と合成音のみ、費用0円）。自販機の設定・予約タスク・事前承認には触れていない
+
 **未完了・止まっている理由**
 - TikTok・X・note: 第1話・第2話とも未記録（利用者の手動投稿と URL 待ち）
 - 第3話: 未着手（2026-12-04 12:47 JST の予約で自動制作を開始予定）
+
+- へんな工場: 利用者が試作を見て方向性を決めるまで保留（残る課題は prototypes/strange-factory/README.md）
 
 **次に行うこと**
 - 定期実行（2026-12-02 有効化）: Claude Code の予約タスク「午前0時の自販機 自動制作」、毎月 1,4,7,…,31 日 12:47 JST、
