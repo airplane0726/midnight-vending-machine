@@ -285,7 +285,7 @@ def inspect(series: Series, n: int, *, client: YouTubeClient, request_id: str = 
         "id": up["video_id"], "title": sn.get("title"), "title_matches": sn.get("title") == want["snippet"]["title"],
         "description": sn.get("description"), "description_matches": (sn.get("description") or "").strip()
         == want["snippet"]["description"].strip(),
-        "tags": sn.get("tags") or [], "tags_match": (sn.get("tags") or []) == want["snippet"]["tags"],
+        "tags": sn.get("tags") or [], "tags_match": sorted(sn.get("tags") or []) == sorted(want["snippet"]["tags"]),  # 順序は YouTube 側で変わる
         "category_id": sn.get("categoryId"), "category_title": client.category_title(sn.get("categoryId") or ""),
         "privacy": st.get("privacyStatus"), "upload_status": st.get("uploadStatus"),
         "made_for_kids": st.get("madeForKids"), "self_declared_made_for_kids": st.get("selfDeclaredMadeForKids"),
