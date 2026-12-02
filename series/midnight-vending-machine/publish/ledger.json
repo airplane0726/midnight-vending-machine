@@ -82,6 +82,16 @@
           "event": "uploaded",
           "platform": "youtube",
           "privacy": "private"
+        },
+        {
+          "at": "2026-12-02T15:10:27+00:00",
+          "event": "posted",
+          "platform": "youtube"
+        },
+        {
+          "at": "2026-12-02T15:12:00+00:00",
+          "event": "posted",
+          "platform": "instagram"
         }
       ],
       "package_sha256": "sha256:1fb0030b57a33a18a6a2e768726d293bf5a58edc456997a5b683be5fafc78627",
@@ -100,6 +110,22 @@
           "privacy": "private",
           "post_sha256": "977ad1f451273f2949d171ba2143528c02345fe4b4f031daeae05fb4361a77cd",
           "request_id": "9db0bbfaae789562a1b5ac0ecd95a11f"
+        }
+      },
+      "posts": {
+        "youtube": {
+          "at": "2026-12-02T15:10:27+00:00",
+          "url": "https://youtube.com/shorts/NSBSIQM1miA",
+          "post_id": "NSBSIQM1miA",
+          "post_sha256": "977ad1f451273f2949d171ba2143528c02345fe4b4f031daeae05fb4361a77cd",
+          "verification": "actions_result:b5953c121b422c71f639084b8fa52aa7"
+        },
+        "instagram": {
+          "at": "2026-12-02T15:12:00+00:00",
+          "url": "https://www.instagram.com/reel/Dgc2GD3BGkL/",
+          "post_id": "18511728133103050",
+          "post_sha256": "977ad1f451273f2949d171ba2143528c02345fe4b4f031daeae05fb4361a77cd",
+          "verification": "actions_result:de438c362a086270263693f33f9fc48b"
         }
       }
     }
