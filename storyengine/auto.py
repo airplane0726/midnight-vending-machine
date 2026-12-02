@@ -121,11 +121,16 @@ def before_paid_image(series: Series, n: int, slot: str) -> None:
     if not standing_active(series, n)[0]:
         return
     from .media import load_records
-    for s, ent in load_records(series, n)["slots"].items():
+    slots = load_records(series, n)["slots"]
+    for s, ent in slots.items():
         for v in ent.get("versions", []):
-            if s.endswith("_start") and v.get("status") != "complete" and v.get("cost_usd") is None and v.get("usage"):
-                raise AutoError(f"{s} の失敗した試行の費用が分からない（停止）")
+            if s.endswith("_start") and v.get("status") != "complete" and v.get("cost_usd") is None:
+                raise AutoError(f"{s} の失敗した試行の課金結果が分からない（自動で再試行せず停止）")
     limit = int(load_standing(series).get("max_attempts_per_cut", 2))
+    att0 = ((load_log(series)["episodes"].get(str(n)) or {}).get("attempts") or {})
+    for s, k in att0.items():   # 送ったのに記録が無い（途中で止まった）＝課金結果不明
+        if k > len(slots.get(s, {}).get("versions", [])):
+            raise AutoError(f"{s} の送信 {k} 回に対して記録が足りない（課金結果不明。停止）")
 
     def f(e):
         att = e.setdefault("attempts", {})
@@ -257,7 +262,14 @@ def _write_lock_and_merge(series: Series, content: dict[str, Any], title: str, b
     git(["push", "-q", "--force-with-lease", "-u", "origin", branch])
     pr = json.loads(gh(["-X", "POST", "repos/{owner}/{repo}/pulls", "-f", f"title={title}", "-f", f"head={branch}",
                         "-f", "base=main", "-f", "body=自動制作のロック（production/lock.json だけ）"]))["number"]
-    merge_record_pr(series, 0, pr, gh=gh, wait=wait)
+    try:
+        merge_record_pr(series, 0, pr, gh=gh, wait=wait)
+    except (AutoError, subprocess.CalledProcessError) as e:
+        try:   # 競合して取れなかった PR は閉じる（main は変わっていない）
+            gh(["-X", "PATCH", f"repos/{{owner}}/{{repo}}/pulls/{pr}", "-f", "state=closed"])
+        except subprocess.CalledProcessError:
+            pass
+        raise AutoError(f"ロックの PR をマージできなかった（別の実行が先に取った可能性）: {e}") from None
     git(["fetch", "-q", "origin", "main"])
     git(["checkout", "-q", "-B", branch, "origin/main"])
 
