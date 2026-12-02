@@ -1,59 +1,59 @@
-# Instagram 自動投稿の準備（2026-11-27 時点）
+# Instagram 自動投稿の準備（2026-12-02 更新）
 
-目標: 「完成動画を利用者が承認 → 自動投稿 → 投稿 URL を記録」。追加費用は 0 円（月 3,000 円の予算は変えない）。
+完成動画を利用者が承認してから投稿し、公開 URL を記録する。今回接続した方式は **Instagram API with Unified Login（統合ログイン）**。
 
-## しくみ
+## 接続済みの設定
 
-```
-利用者が承認（publish approve、投稿版の sha256 に紐付け）
-  ↓
-GitHub Actions「instagram-publish」を手動で起動（入力: 話数・sha・段階・依頼ID）
-  1. 承認台帳を確認（承認済み・sha 一致・未投稿でなければ止める）
-  2. Google ドライブから投稿版を取り寄せ、承認した中身と sha256 で照合
-  3. 投稿版と表紙に、一時的な公開リンクを付ける
-  4. Instagram にリールのコンテナを作る（media_type=REELS、video_url、caption、cover_url）
-  5. 取り込み完了（FINISHED）まで1分ごとに確認（ERROR・期限切れなら作り直さずに止める）
-  6. 段階が publish のときだけ公開（media_publish）し、投稿 URL を取得
-  7. 公開リンクを必ず外す
-  ↓
-結果の1行（INSTAGRAM_RESULT）をこちらで読み取り、承認台帳に記録（instagram record）。二重記録は拒否
-```
+- Instagram: `@moyrr_s`（ID `17841413071791671`）
+- Meta アプリ: `moyrr_s Auto Publisher`（ID `2942563016107410`）
+- ビジネスポートフォリオ: `Moyrrs`（ID `1154643450783111`）
+- ログイン設定: `1478344041103211`
+- 許可した権限: `instagram_basic`、`instagram_content_publish`、`instagram_manage_messages`
+- メッセージ権限は現在の統合ログイン設定で必須。投稿プログラムでは DM を読まず、送らない。
+- 広告の権限・広告アカウントはログイン設定から除外した。
+- テスター招待の承諾、Moyrrs へのアカウント追加、ログインでの権限許可を完了。
+- `INSTAGRAM_ACCESS_TOKEN` と `INSTAGRAM_USER_ID` を GitHub Actions の暗号化シークレットに保存済み。値はこの文書・コードに記載しない。
 
-段階（mode）:
-- `check` … 確認だけ。Instagram へは読み取りの問い合わせだけで、何も送らない
-- `container` … 取り込みまで。**公開しない**（Meta が動画を取り込めるかの確認用。コンテナは24時間で消える）
-- `publish` … 公開まで（利用者が「投稿してよい」と伝えたときだけ起動）
+## 統合ログインへの対応
 
-## 公式資料で確認した条件（検索で確認。接続時に公式ページで再確認する）
+統合ログインの API ホストは `graph.facebook.com`。`/me` は Instagram 本人ではなく Business Integration System User を指すため、`INSTAGRAM_USER_ID` を必須にして、`/{instagram-id}?fields=id,username` で投稿先を確認する。ID とユーザー名を確認できなければ停止する。
 
-| 項目 | 調査時点の記載 |
-|---|---|
-| アカウント | Instagram のプロアカウント（クリエイターまたはビジネス）が必要 |
-| ログイン方式 | Instagram ログイン（graph.instagram.com）。権限 `instagram_business_basic`・`instagram_business_content_publish` |
-| 審査 | 自分の（または管理する）プロアカウントだけなら Standard Access で、アプリ審査は不要 |
-| 動画の渡し方 | Instagram ログインでは公開 URL（video_url）。動画を直接送る方式は Facebook ログイン（Facebook ページの連携）のときだけ |
-| 取り込み | コンテナの status_code（FINISHED・IN_PROGRESS・ERROR・EXPIRED・PUBLISHED）を1分ごと・最大5分程度確認 |
-| 上限 | コンテナは24時間で期限切れ。24時間あたりの投稿数に上限（content_publishing_limit で確認。記載は 50 と 100 が混在） |
-| トークン | 長期トークンは60日有効。発行から24時間以上たてば refresh_access_token で延長できる |
-| 費用 | 料金の記載なし |
+API バージョンは `v27.0`（2026-12-02 の公式資料に合わせたもの）。旧 Instagram ログインを使う場合だけ `INSTAGRAM_LOGIN_MODE=instagram` とし、`graph.instagram.com` と旧 `/me` を使用する。Actions は明示的に `unified` を指定する。
 
-出典: [Content Publishing](https://developers.facebook.com/documentation/instagram-platform/content-publishing)、[IG User Media](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media)、[IG Container](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-container)、[Business Login for Instagram](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/business-login)、[Refresh Access Token](https://developers.facebook.com/docs/instagram-platform/reference/refresh_access_token/)、[App Review](https://developers.facebook.com/documentation/instagram-platform/app-review)
+トークンの有効期限は発行時の設定による。旧 Instagram ログインの「60日」「refresh_access_token」を統合ログインに適用しない。期限・更新方式は Meta のログイン設定と公式の Authentication 資料で確認する。
 
-## 未確認・注意
+## 接続確認（公開・動画送信なし）
 
-- Google ドライブの公開リンク（drive.usercontent.google.com）から Meta が動画を取り込めるかは未確認。最初に `container` 段階で確かめる。
-  取り込めない場合は、Facebook ページを連携して直接送る方式（Facebook ログイン）に切り替える（コードの追加が必要）。
-- 開発中（Development モード）のアプリから、自分のアカウントへ公開投稿できるかも、`container` の後に確かめる。
-- トークンの延長（60日ごと）は、当面は利用者が新しいトークンを発行して GitHub のシークレットを差し替える。
-  自動化するには GitHub のシークレットを書き換える権限が別に要るため、後で検討する。
-- この環境（クラウドのコンテナ）からは Instagram に接続できないため、送信は GitHub Actions から行う。
+Actions の `instagram-publish` を次の入力で **手動** 起動する。
 
-## 利用者の操作（1つずつ）
+- mode: `inspect`（既定値）
+- request_id: 任意の16進32文字
+- episode / sha: 空欄でよい
 
-1. Instagram アプリで @moyrr_s をプロアカウント（クリエイター）に切り替える。
-2. Meta for Developers に開発者として登録し、アプリを作る（用途: Instagram のコンテンツ管理）。
-3. アプリの「Instagram ログインによる API 設定」で @moyrr_s を追加し、アクセストークンを発行する（権限: instagram_business_basic・instagram_business_content_publish）。
-4. GitHub の Actions シークレットに `INSTAGRAM_ACCESS_TOKEN` と `INSTAGRAM_USER_ID` を登録する（値は会話に貼らない）。
-5. このブランチを main に取り込む（ワークフローは main にあるときだけ起動できる）。
-6. `check` → `container` の順に起動して確認する。
-7. 投稿してよいと伝えた後で `publish` を起動し、結果を記録する。
+`inspect` は Instagram のアカウント情報と `content_publishing_limit` に GET を送るだけ。Google ドライブのシークレットを渡さず、動画の取得・公開リンクの作成・コンテナ作成・投稿・承認台帳の変更をしない。結果はトークンを含まない `INSTAGRAM_RESULT <依頼ID> <JSON>` に出す。
+
+ローカルでは `python3 -m storyengine instagram inspect --request-id <ID>`。実際の認証情報は Actions にだけ置く。
+
+## 投稿の手順
+
+1. 利用者が投稿版を確認し、`publish approve` で sha256 に結び付けて承認する。
+2. `instagram plan` で話数・sha・保存先を確認する。
+3. Actions の mode=`check` で承認済み・未投稿・動画の一致を確かめる。
+4. mode=`container` で取り込みだけを確認する（公開しない）。Google ドライブの投稿版・表紙に一時的な公開リンクを付け、終了時に外す。
+5. 利用者が「投稿してよい」と明示してから mode=`publish` を起動する。
+6. 結果の URL と ID を `instagram record` で台帳へ記録する。二重記録は拒否する。
+
+`check` / `container` / `publish` は話数と承認済み sha256 の先頭16文字以上が必要。スケジュール実行は追加していない。失敗時の自動再送・再生成はしない。
+
+## 未確認の範囲
+
+- 実アカウントでの `inspect` 成功は Actions の実行結果で確認する。
+- Google ドライブの公開リンクから Meta が動画を取得できるか、開発モードでの取り込み・実公開はまだ未確認。
+- 読み取り確認だけでは投稿権限の実際の動作までは証明できない。
+
+## 公式資料
+
+- [Unified Login](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/)
+- [Get started（アカウント ID と /me の違い）](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started)
+- [Authentication and access tokens](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/authentication)
+- [Content Publishing](https://developers.facebook.com/documentation/instagram-platform/content-publishing)
