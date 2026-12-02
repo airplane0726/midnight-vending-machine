@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "series_id": "midnight-vending-machine",
+  "episode_number": 2,
+  "title": "にじのはしっこ",
+  "logline": "ひとりで見ていた小さな虹。その向こうにも、こちらを見ている目があった。",
+  "summary": "第1話と同じ夜、着地したポコの足元には小さな虹が残っている。雨のしかくをそっと置き、虹へ腕先を伸ばすと、取り出し口からのぞく白い生き物と目が合う。驚いて身を引くふたり。ポコが差し出した丸い腕先に、モチがそっと額を寄せる。ふたりが虹を眺める背後で、別のボタンがひとつだけ光る。",
+  "featured_object": {
+    "id": "rain-cube",
+    "name": "雨のしかく",
+    "first_appearance": false,
+    "owner": "不明",
+    "description": "透明なガラスのような立方体。一辺はポコの胴体の幅の半分ほどで、ポコが両腕で胸の前に抱えて持つ大きさ。中では細かな雨が降り続けている。",
+    "properties": [
+      "中だけで細かな雨が降り続けている。水は外に漏れず、底に落ちた雨粒は小さくはねて消える（水はたまらない）。",
+      "雨は常に立方体自身の『底面』へ向かって降る。立方体を傾けると、雨も同じ角度で傾く。",
+      "逆さにすると雨は上へ昇り、立方体を持っている者の体がゆっくり浮き上がる。",
+      "元の向きに戻すと浮く力が消え、持っている者はゆっくり降りて着地する。",
+      "浮いたあとに着地すると、その足元に小さな虹が残る。"
+    ]
+  },
+  "music": {
+    "overall": "控えめなオルゴールと雨音。出会いの間を静けさで見せる。",
+    "bpm": 72,
+    "instrumentation": "オルゴール、柔らかな木琴、薄い低音。声なし。",
+    "structure": "0〜7秒は疎らな2音、7〜11秒は驚きで一瞬止める。11〜16秒で短い応答の旋律、16〜20秒は余韻と単音のフック。"
+  },
+  "cuts": [
+    {
+      "cut_number": 1,
+      "duration_sec": 3,
+      "title": "虹に近づく",
+      "location": "vending-corner",
+      "characters_in_shot": [
+        "poco",
+        "mochi"
+      ],
+      "characters_in_start_image": [
+        "poco",
+        "mochi"
+      ],
+      "camera": "固定の低い正面ミディアム。モチののぞく顔も画面右の背景に小さく入れる。",
+      "camera_en": "Static low front medium shot, Poco screen-left and the retrieval flap visible screen-right.",
+      "start_image": "午前0時過ぎ。自販機の左寄りの前で、ポコはカメラの方を向いて『雨のしかく』をまっすぐ胸の前に抱えて立ち、両足の間の石畳に残った小さな虹を見下ろしている。ポコの画面右側の取り出し口からはモチが顔の上半分を出してポコを見ているが、ポコはまだ気づいていない。 深い青の夜、暖かな陳列窓。ポコは自販機の画面左寄りの正面、モチはその画面右に見える取り出し口の中。赤いバッグはポコ自身の右肩から左腰、ふたは閉じたまま。",
+      "motion": [
+        {
+          "start_sec": 0,
+          "end_sec": 1.8,
+          "action": "両足を元の位置につけたまま体を低くし、両腕で抱えた立方体を虹の画面左側の平らな石畳に正立で置く。"
+        },
+        {
+          "start_sec": 1.8,
+          "end_sec": 3,
+          "action": "両腕を立方体から離す。ポコ自身の右の丸い腕先を虹へゆっくり伸ばし、触れる直前で止める。"
+        }
+      ],
+      "continuity": {
+        "carry_in": "午前0時過ぎ。自販機の左寄りの前で、ポコはカメラの方を向いて『雨のしかく』をまっすぐ胸の前に抱えて立ち、両足の間の石畳に残った小さな虹を見下ろしている。ポコの画面右側の取り出し口からはモチが顔の上半分を出してポコを見ているが、ポコはまだ気づいていない。",
+        "carry_out": "ポコは元の位置で両足を接地したまま膝と体を曲げて低くなり、立方体を虹の画面左側の平らな石畳に正立で置いた。ポコ自身の右の丸い木の腕先を虹の手前へ伸ばし、光に触れる直前で止めている。モチは画面右の取り出し口から顔の上半分だけを出し、ポコを見ている。",
+        "footing": "ポコの両足は全カットを通じて第1話の着地位置に接地。しゃがむ際も歩行・跳躍・浮遊なし。モチの体は取り出し口内に残る。",
+        "props": "虹は第1話の着地地点から動かず、床に投影された足幅ほどの光のアーチ。固体化・伸縮・持ち上げ・追加発光などの新能力は描かない。立方体は常に正立、中の雨は下へ、水漏れなし。"
+      },
+      "sound": {
+        "ambience": "低い自販機の作動音と、正立した立方体の微かな雨音。",
+        "sfx": [
+          {
+            "at_sec": 1.6,
+            "sound": "コト",
+            "description": "立方体を石畳に置く小さな音"
+          }
+        ],
+        "music": "2音だけのオルゴール。"
+      },
+      "image_prompt": "Poco faces the camera in front of the screen-left part of the machine, holding the upright rain cube at its chest. A tiny rainbow light arch remains between its planted feet. Mochi peeks with only its upper face from the flap screen-right; Poco has not noticed.",
+      "video_prompt": "Keeping both feet planted, Poco bends down and gently sets the cube upright on a flat cobble screen-left of the rainbow. Both arms release the stationary cube. Poco extends its own right rounded, fingerless wooden arm tip toward the rainbow, stopping just short. Mochi stays inside and watches. No rainbow movement."
+    },
+    {
+      "cut_number": 2,
+      "duration_sec": 4,
+      "title": "向こうの気配",
+      "location": "vending-corner",
+      "characters_in_shot": [
+        "poco",
+        "mochi"
+      ],
+      "characters_in_start_image": [
+        "poco",
+        "mochi"
+      ],
+      "camera": "虹とふたりの顔が見える低い斜め正面。左右の配置は反転しない。",
+      "camera_en": "Static low front three-quarter view; keep Poco screen-left, Mochi screen-right and the rainbow below.",
+      "start_image": "ポコは元の位置で両足を接地したまま膝と体を曲げて低くなり、立方体を虹の画面左側の平らな石畳に正立で置いた。ポコ自身の右の丸い木の腕先を虹の手前へ伸ばし、光に触れる直前で止めている。モチは画面右の取り出し口から顔の上半分だけを出し、ポコを見ている。 深い青の夜、暖かな陳列窓。ポコは自販機の画面左寄りの正面、モチはその画面右に見える取り出し口の中。赤いバッグはポコ自身の右肩から左腰、ふたは閉じたまま。",
+      "motion": [
+        {
+          "start_sec": 0,
+          "end_sec": 2,
+          "action": "モチが取り出し口から顔をほんの少し前へ出し、床の虹を見る。フラップが小さくきしむ。体は中に残す。"
+        },
+        {
+          "start_sec": 2,
+          "end_sec": 4,
+          "action": "音に気づいたポコが、低い姿勢を保って顔を画面右のモチへ向ける。腕先は虹の手前に止めたまま。ふたりの目が合う。"
+        }
+      ],
+      "continuity": {
+        "carry_in": "ポコは元の位置で両足を接地したまま膝と体を曲げて低くなり、立方体を虹の画面左側の平らな石畳に正立で置いた。ポコ自身の右の丸い木の腕先を虹の手前へ伸ばし、光に触れる直前で止めている。モチは画面右の取り出し口から顔の上半分だけを出し、ポコを見ている。",
+        "carry_out": "ポコは低い姿勢と両足の接地を保ち、右の丸い腕先を虹の手前に止めている。モチは取り出し口の内側に体を残し、顔を先ほどより少しだけ出して画面左のポコを見ている。ポコの視線は虹からモチへ移り、初めて目が合った瞬間。立方体は虹の画面左の床に正立で静止。",
+        "footing": "ポコの両足は全カットを通じて第1話の着地位置に接地。しゃがむ際も歩行・跳躍・浮遊なし。モチの体は取り出し口内に残る。",
+        "props": "虹は第1話の着地地点から動かず、床に投影された足幅ほどの光のアーチ。固体化・伸縮・持ち上げ・追加発光などの新能力は描かない。立方体は常に正立、中の雨は下へ、水漏れなし。"
+      },
+      "sound": {
+        "ambience": "低い自販機の作動音と、正立した立方体の微かな雨音。",
+        "sfx": [
+          {
+            "at_sec": 0.7,
+            "sound": "キィ",
+            "description": "フラップの小さなきしみ"
+          }
+        ],
+        "music": "最後の1秒で旋律を止める。"
+      },
+      "image_prompt": "Poco is crouched on planted feet with its own right arm tip paused in front of the fixed rainbow; the cube stands upright screen-left of the rainbow. Mochi watches from the flap screen-right.",
+      "video_prompt": "Mochi leans its face slightly farther out without leaving the slot, looking down at the rainbow. The flap creaks. Poco slowly turns its gaze from the rainbow to Mochi, keeping its feet and arm still. They make eye contact. No hands or extra limbs on Mochi.",
+      "continuity_references": [
+        {
+          "slot": "cut01_start",
+          "view": "previous adopted shot",
+          "prompt_note": "Use only for design, scale and screen geography; the new start-frame pose must follow the written description. Keep the rainbow and cube on the same cobblestones."
+        }
+      ]
+    },
+    {
+      "cut_number": 3,
+      "duration_sec": 4,
+      "title": "目が合った",
+      "location": "vending-corner",
+      "characters_in_shot": [
+        "poco",
+        "mochi"
+      ],
+      "characters_in_start_image": [
+        "poco",
+        "mochi"
+      ],
+      "camera": "同じ軸の寄りのツーショット。画面左にポコ、画面右に取り出し口のモチ。",
+      "camera_en": "Static close two-shot on the same axis, Poco screen-left and Mochi within the flap screen-right.",
+      "start_image": "ポコは低い姿勢と両足の接地を保ち、右の丸い腕先を虹の手前に止めている。モチは取り出し口の内側に体を残し、顔を先ほどより少しだけ出して画面左のポコを見ている。ポコの視線は虹からモチへ移り、初めて目が合った瞬間。立方体は虹の画面左の床に正立で静止。 深い青の夜、暖かな陳列窓。ポコは自販機の画面左寄りの正面、モチはその画面右に見える取り出し口の中。赤いバッグはポコ自身の右肩から左腰、ふたは閉じたまま。",
+      "motion": [
+        {
+          "start_sec": 0,
+          "end_sec": 0.8,
+          "action": "ふたりの目が一瞬大きくなる。口は出さない。"
+        },
+        {
+          "start_sec": 0.8,
+          "end_sec": 2,
+          "action": "ポコは足を動かさず上体を少し引き、右の腕先を胸元へ戻す。モチはフラップの内側へ少し引っ込む。"
+        },
+        {
+          "start_sec": 2,
+          "end_sec": 4,
+          "action": "その姿勢で静止。モチの目はまだ見えており、ふたりがおずおずと一度まばたきする。"
+        }
+      ],
+      "continuity": {
+        "carry_in": "ポコは低い姿勢と両足の接地を保ち、右の丸い腕先を虹の手前に止めている。モチは取り出し口の内側に体を残し、顔を先ほどより少しだけ出して画面左のポコを見ている。ポコの視線は虹からモチへ移り、初めて目が合った瞬間。立方体は虹の画面左の床に正立で静止。",
+        "carry_out": "ポコは両足を動かさず低い姿勢で、右の腕先を胸の近くへ引き戻している。モチは取り出し口の内側へ少し引き、黒い点の目と額がフラップのすき間に見える。ふたりは互いを見ている。虹と正立の立方体は元の床の位置。",
+        "footing": "ポコの両足は全カットを通じて第1話の着地位置に接地。しゃがむ際も歩行・跳躍・浮遊なし。モチの体は取り出し口内に残る。",
+        "props": "虹は第1話の着地地点から動かず、床に投影された足幅ほどの光のアーチ。固体化・伸縮・持ち上げ・追加発光などの新能力は描かない。立方体は常に正立、中の雨は下へ、水漏れなし。"
+      },
+      "sound": {
+        "ambience": "低い自販機の作動音と、正立した立方体の微かな雨音。",
+        "sfx": [
+          {
+            "at_sec": 0.8,
+            "sound": "コッ",
+            "description": "ポコが身を引く控えめな木の軋み"
+          },
+          {
+            "at_sec": 2.8,
+            "sound": "ぱち",
+            "description": "ごく小さなまばたきの音"
+          }
+        ],
+        "music": "驚きの短い木琴音の後に間を置く。"
+      },
+      "image_prompt": "Poco and Mochi have just made eye contact. Poco is crouched, its right arm still near the rainbow; Mochi shows only part of its face from inside the slot. The upright cube and rainbow remain in place below.",
+      "video_prompt": "Their eyes widen slightly. Poco pulls only its torso back and withdraws its own right arm to its chest without stepping or hopping. Mochi retreats slightly behind the flap but keeps its eyes visible. Hold, then one timid blink. No mouth, fingers or new limbs.",
+      "continuity_references": [
+        {
+          "slot": "cut02_start",
+          "view": "previous adopted shot",
+          "prompt_note": "Use only for design, scale and screen geography; the new start-frame pose must follow the written description. Keep the rainbow and cube on the same cobblestones."
+        }
+      ]
+    },
+    {
+      "cut_number": 4,
+      "duration_sec": 5,
+      "title": "そっと、こんにちは",
+      "location": "vending-corner",
+      "characters_in_shot": [
+        "poco",
+        "mochi"
+      ],
+      "characters_in_start_image": [
+        "poco",
+        "mochi"
+      ],
+      "camera": "低いミディアム。ポコの腕先と取り出し口の額の接触を遮らず見せる。",
+      "camera_en": "Static low medium shot showing Poco’s rounded arm tip and Mochi’s forehead at the lip of the slot.",
+      "start_image": "ポコは両足を動かさず低い姿勢で、右の腕先を胸の近くへ引き戻している。モチは取り出し口の内側へ少し引き、黒い点の目と額がフラップのすき間に見える。ふたりは互いを見ている。虹と正立の立方体は元の床の位置。 深い青の夜、暖かな陳列窓。ポコは自販機の画面左寄りの正面、モチはその画面右に見える取り出し口の中。赤いバッグはポコ自身の右肩から左腰、ふたは閉じたまま。",
+      "motion": [
+        {
+          "start_sec": 0,
+          "end_sec": 2,
+          "action": "ポコが低い姿勢で少し画面右へ体を傾け、右の丸い腕先を取り出し口の縁へゆっくり差し出し、待つ。両足の位置は変えない。"
+        },
+        {
+          "start_sec": 2,
+          "end_sec": 4,
+          "action": "モチが顔だけを少し前へ出して、ポコの丸い腕先に額をそっと寄せる。体は中に残る。"
+        },
+        {
+          "start_sec": 4,
+          "end_sec": 5,
+          "action": "ふたりは動きを止める。ポコの目がやわらかな弧になる。"
+        }
+      ],
+      "continuity": {
+        "carry_in": "ポコは両足を動かさず低い姿勢で、右の腕先を胸の近くへ引き戻している。モチは取り出し口の内側へ少し引き、黒い点の目と額がフラップのすき間に見える。ふたりは互いを見ている。虹と正立の立方体は元の床の位置。",
+        "carry_out": "ポコは両足をつけたまま、低い姿勢から自分自身の右の丸い腕先を画面右の取り出し口の縁まで差し出している。モチは体を取り出し口の内側に残し、顔の一部だけを出して額を腕先へそっと寄せている。虹と正立の立方体は元の床の位置。ボタンはすべて消灯。",
+        "footing": "ポコの両足は全カットを通じて第1話の着地位置に接地。しゃがむ際も歩行・跳躍・浮遊なし。モチの体は取り出し口内に残る。",
+        "props": "虹は第1話の着地地点から動かず、床に投影された足幅ほどの光のアーチ。固体化・伸縮・持ち上げ・追加発光などの新能力は描かない。立方体は常に正立、中の雨は下へ、水漏れなし。"
+      },
+      "sound": {
+        "ambience": "低い自販機の作動音と、正立した立方体の微かな雨音。",
+        "sfx": [
+          {
+            "at_sec": 3.6,
+            "sound": "とん",
+            "description": "フェルトと木が触れる、ごく柔らかな音"
+          }
+        ],
+        "music": "オルゴールの2音に木琴が1音応える。"
+      },
+      "image_prompt": "Poco remains crouched with its own right arm near its chest, feet planted. Mochi’s eyes and forehead are visible just inside the screen-right flap. The cube stands beside the stationary rainbow below.",
+      "video_prompt": "Poco slowly extends its own right rounded fingerless wooden arm to the lip of the slot and waits. Mochi leans only its face forward and gently rests its forehead against the arm tip. Mochi’s body stays inside the slot; show no arms, hands, fingers or legs on Mochi. Hold the soft contact. Poco’s eyes soften; no mouth.",
+      "continuity_references": [
+        {
+          "slot": "cut03_start",
+          "view": "previous adopted shot",
+          "prompt_note": "Use only for design, scale and screen geography; the new start-frame pose must follow the written description. Keep the rainbow and cube on the same cobblestones."
+        }
+      ]
+    },
+    {
+      "cut_number": 5,
+      "duration_sec": 4,
+      "title": "ふたりと、ひとつの光",
+      "location": "vending-corner",
+      "characters_in_shot": [
+        "poco",
+        "mochi"
+      ],
+      "characters_in_start_image": [
+        "poco",
+        "mochi"
+      ],
+      "camera": "少し引いた低い正面。足元の虹・ふたり・3段×4列のボタン盤を収める。",
+      "camera_en": "Static low wider front view with both characters, the rainbow, and the complete three-by-four button grid visible.",
+      "start_image": "ポコは両足をつけたまま、低い姿勢から自分自身の右の丸い腕先を画面右の取り出し口の縁まで差し出している。モチは体を取り出し口の内側に残し、顔の一部だけを出して額を腕先へそっと寄せている。虹と正立の立方体は元の床の位置。ボタンはすべて消灯。 深い青の夜、暖かな陳列窓。ポコは自販機の画面左寄りの正面、モチはその画面右に見える取り出し口の中。赤いバッグはポコ自身の右肩から左腰、ふたは閉じたまま。",
+      "motion": [
+        {
+          "start_sec": 0,
+          "end_sec": 1.5,
+          "action": "ポコが右の腕先をゆっくり手元へ戻し、モチと一緒に同じ虹を見下ろす。モチは顔の上半分だけを出す。"
+        },
+        {
+          "start_sec": 1.5,
+          "end_sec": 2.5,
+          "action": "自販機の中段・画面左端のボタンひとつだけが琥珀色にゆっくり光る。他の11個は消灯。"
+        },
+        {
+          "start_sec": 2.5,
+          "end_sec": 4,
+          "action": "ふたりは虹を見たまま。ボタンの光を残して終える。押下・新しい品物の排出・時刻の巻き戻しは描かない。"
+        }
+      ],
+      "continuity": {
+        "carry_in": "ポコは両足をつけたまま、低い姿勢から自分自身の右の丸い腕先を画面右の取り出し口の縁まで差し出している。モチは体を取り出し口の内側に残し、顔の一部だけを出して額を腕先へそっと寄せている。虹と正立の立方体は元の床の位置。ボタンはすべて消灯。",
+        "carry_out": "ポコは腕先をそっと引き、両足を接地した低い姿勢で虹を眺める。モチは取り出し口から顔の上半分だけを出して、同じ虹を眺める。立方体は虹の画面左の床に正立。自販機の中段・画面左端のボタンひとつだけが琥珀色に光り、誰も押していない。新しい品物はまだ出ていない。",
+        "footing": "ポコの両足は全カットを通じて第1話の着地位置に接地。しゃがむ際も歩行・跳躍・浮遊なし。モチの体は取り出し口内に残る。",
+        "props": "虹は第1話の着地地点から動かず、床に投影された足幅ほどの光のアーチ。固体化・伸縮・持ち上げ・追加発光などの新能力は描かない。立方体は常に正立、中の雨は下へ、水漏れなし。"
+      },
+      "sound": {
+        "ambience": "低い自販機の作動音と、正立した立方体の微かな雨音。",
+        "sfx": [
+          {
+            "at_sec": 1.7,
+            "sound": "チン",
+            "description": "次の気配を示す単音。時計の時報ではない"
+          }
+        ],
+        "music": "和音の余韻の後、最後に小さな1音。"
+      },
+      "image_prompt": "Poco’s rounded arm tip gently touches Mochi’s forehead at the slot lip. Both are still; Mochi’s body is inside. The rain cube stands upright screen-left of the unchanged rainbow. All twelve buttons are dark.",
+      "video_prompt": "Poco withdraws its arm and looks down at the rainbow with Mochi. They remain in their positions. Only the middle-row screen-left button fades to amber while the other eleven remain dark. Neither character presses it or notices it. Do not dispense anything, move the rainbow, reveal new limbs or change the clock to another midnight.",
+      "continuity_references": [
+        {
+          "slot": "cut04_start",
+          "view": "previous adopted shot",
+          "prompt_note": "Use only for design, scale and screen geography; the new start-frame pose must follow the written description. Keep the rainbow and cube on the same cobblestones."
+        }
+      ]
+    }
+  ],
+  "posts": {
+    "instagram": {
+      "caption": "A little rainbow. Someone on the other side.\nEpisode 2 — The Edge of the Rainbow\n🔊 Sound on.\n\n小さな虹。その向こうに、だれか。\n第2話「にじのはしっこ」\n🔊 音ありでどうぞ",
+      "hashtags": [
+        "#午前0時の自販機",
+        "#ポコ",
+        "#モチ",
+        "#ショートアニメ",
+        "#ミニチュア",
+        "#shortanimation"
+      ]
+    },
+    "youtube": {
+      "title": "Someone Was Watching｜にじのはしっこ｜午前0時の自販機 第2話 #shorts",
+      "description": "A little rainbow. Someone on the other side.\nThe Midnight Vending Machine — Episode 2: The Edge of the Rainbow\nA wordless 20-second short. Sound on.\n\n小さな虹。その向こうに、だれか。\n第2話「にじのはしっこ」\n第1話と同じ夜、ポコが初めて気づいた小さな気配。音ありでお楽しみください。\n\n#午前0時の自販機 #ショートアニメ #ミニチュア\n\nMade from AI-generated images, then edited and composited.\nこの作品は、画像生成AIで作った絵をもとに、編集・合成で制作しています。",
+      "tags": [
+        "午前0時の自販機",
+        "ポコ",
+        "モチ",
+        "ミニチュア",
+        "shortanimation",
+        "shorts"
+      ],
+      "made_for_kids": false
+    }
+  },
+  "continuity": {
+    "end_state": "ポコは腕先をそっと引き、両足を接地した低い姿勢で虹を眺める。モチは取り出し口から顔の上半分だけを出して、同じ虹を眺める。立方体は虹の画面左の床に正立。自販機の中段・画面左端のボタンひとつだけが琥珀色に光り、誰も押していない。新しい品物はまだ出ていない。",
+    "new_facts": [
+      "第1話と同じ夜、ポコは雨のしかくを虹の画面左の石畳に正立で置いた。",
+      "ポコが初めてモチに気づき、互いに目が合った。",
+      "モチは取り出し口の中から顔だけを出し、ポコが差し出した丸い腕先へ額をそっと寄せた。",
+      "第1話の小さな虹は、この出会いの間も同じ場所に残っていた。",
+      "中段の画面左端のボタンがひとつだけ光ったが、まだ押されておらず、新しい品物は出ていない。"
+    ],
+    "character_changes": [
+      {
+        "character": "poco",
+        "change": "モチに気づき、驚いたあと自分から丸い腕先を差し出した。",
+        "status": "モチと初めて対面。雨のしかくはすぐそばの床に正立で置いている。"
+      },
+      {
+        "character": "mochi",
+        "change": "身を引いたあと、取り出し口内からポコの腕先に額を寄せた。",
+        "status": "ポコと初めて触れ合った。体は取り出し口内。"
+      }
+    ],
+    "relationship_changes": [
+      {
+        "between": [
+          "poco",
+          "mochi"
+        ],
+        "status": "初対面。互いに驚いたあと、腕先と額でそっと触れ合った。"
+      }
+    ],
+    "mysteries_opened": [],
+    "mysteries_progressed": [
+      {
+        "id": "mochi-identity",
+        "note": "モチはポコの差し出した腕先に額を寄せた。正体や、自販機にいる理由は不明のまま。"
+      }
+    ],
+    "mysteries_resolved": [],
+    "future_ideas": [
+      {
+        "id": "idea-second-lit-button",
+        "text": "中段の画面左端の光るボタンを押したとき何が出るのか。品物も性質も未確定。"
+      }
+    ],
+    "future_ideas_retired": [
+      "idea-first-contact"
+    ]
+  },
+  "ai_disclosure": "この作品は、画像生成AIで作った絵をもとに、編集・合成で制作しています。",
+  "draft_notes": {
+    "status": "制作下書き。正史・state.jsonには未登録。",
+    "basis": "2026-12-02の会話で了承された、第1話から同じ夜に続く出会いの話。",
+    "format_exception": "通常は毎話の冒頭が午前0時の新しい品物だが、本案は会話で了承された続きもの。雨のしかくの再登場だけとし、新しい品物は出さない。最後の別ボタンの点灯は通常ルールとの差分として残す。series.jsonの恒久的なルールは変更しない。",
+    "anatomy_adjustment": "指先は指のない丸い木の腕先に変更。モチは取り出し口から出歩かず、額を寄せる。虹に触れて動かすなどの新能力は追加しない。",
+    "production_status": "画像・動画・音楽の生成は未実行。投稿・予約も未実行。",
+    "generation_disclosure": "現在の投稿文は第1話の制作方法に合わせた下書き。第2話で動画生成AIも採用した場合は、完成版確認時に両言語の開示文を実際の制作方法へ合わせる。"
+  }
+}
