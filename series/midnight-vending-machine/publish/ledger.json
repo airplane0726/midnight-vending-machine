@@ -63,6 +63,18 @@
           "post_sha256": "e267b707af45d97fc794af7f5fb19e5b110eeb312cf7a5526d0237060b4ae5fc"
         }
       }
+    },
+    "2": {
+      "status": "awaiting_review",
+      "history": [
+        {
+          "at": "2026-12-02T11:51:27+00:00",
+          "event": "review_requested",
+          "package_sha256": "sha256:1fb0030b57a33a18a6a2e768726d293bf5a58edc456997a5b683be5fafc78627"
+        }
+      ],
+      "package_sha256": "sha256:1fb0030b57a33a18a6a2e768726d293bf5a58edc456997a5b683be5fafc78627",
+      "post_sha256": "977ad1f451273f2949d171ba2143528c02345fe4b4f031daeae05fb4361a77cd"
     }
   }
 }

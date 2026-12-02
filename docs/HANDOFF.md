@@ -44,6 +44,10 @@ python3 -m storyengine budget          # 今月の制作費
   物語の内容を利用者が承認済みとして `production/approvals.json` に sha256 で記録（制作・有料生成・公開の承認ではない）
 - この回だけの例外: 第1話直後の同じ夜の続き（シリーズ設定は変えない）。最後に別のボタンが光るが新しい品物はまだ出ない
 - 身体表現: ポコの腕の先に指はない／モチに手足を生やさない（取り出し口の中から額をポコの腕の先に寄せる）／立方体は正しい向きで小さな虹のそば
+- 2026-12-02: 画像5枚を生成（$0.4608、承認上限 $0.70 以内）。カット2〜5に立方体が無く、3と4がほぼ同じだったため、
+  利用者の選択（1）で作り直さず、立方体を無料で合成（roughcut の glassbox）し、カメラの動きで差を付けた（edits/make_ep002_roughcut.py）
+- 完成・確認待ち: 投稿版 `media/ep002/videos/ep002-post-77bd6c3e2dd6bccb.mp4`（sha256 先頭 977ad1f45127、自動確認 合格）、
+  表紙 A-touch、Google ドライブ保存・照合済み。**次は利用者の公開承認**（`publish approve --episode 2 --sha <先頭>`）→ YouTube（非公開で送る）・Instagram
 - 制作の流れ（関門が開いたら）: `pipeline run`（登録）→ 画像の承認 → `images --episode 2 --allow-paid` → 編集指示 `edits/ep002_roughcut.json`
   （Claude Code が画像に合わせて書く）→ `roughcut` → `finalize` → `publish package` → 保存・照合 → 利用者の公開承認 → 投稿
 
