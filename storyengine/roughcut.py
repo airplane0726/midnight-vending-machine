@@ -219,6 +219,31 @@ class Assets:
                 tr, tg, tb = a["tint"]
                 vf += f",colorchannelmixer=rr={tr}:gg={tg}:bb={tb}"
             _ff(["-i", str(self.path(a["src"])), "-vf", vf, "-frames:v", "1", str(out)])
+        elif op == "glassbox":  # 透明な立方体（前の面＋奥の面＋つなぐ4本の辺。ふちは明るく、面はほぼ透明、上面は少し明るい）
+            w, h = a["size"]
+            dx, dy = a.get("depth", [0, 0])
+            bw = float(a.get("border", 4))
+            W, H = w + dx, h + dy
+            fx0, fy0 = 0, dy                 # 前の面（左下寄り）
+            bx0, by0 = dx, 0                 # 奥の面（右上へずらす）
+
+            def rect_edges(x0, y0):
+                return (f"(between(X,{x0},{x0 + w - 1})*between(Y,{y0},{y0 + h - 1})*"
+                        f"lt(min(min(X-{x0},Y-{y0}),min({x0 + w - 1}-X,{y0 + h - 1}-Y)),{bw}))")
+
+            def seg(ax, ay, bx, by):
+                ln = max(((bx - ax) ** 2 + (by - ay) ** 2) ** 0.5, 1)
+                return (f"(lt(abs(({by - ay})*X-({bx - ax})*Y+{bx * ay - by * ax})/{ln:.3f},{bw * 0.6})*"
+                        f"between(X,{min(ax, bx)},{max(ax, bx)})*between(Y,{min(ay, by)},{max(ay, by)}))")
+            edges = "+".join([rect_edges(fx0, fy0), rect_edges(bx0, by0)] + [
+                seg(fx0 + cx, fy0 + cy, bx0 + cx, by0 + cy) for cx, cy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1))])
+            front = f"(between(X,{fx0},{fx0 + w - 1})*between(Y,{fy0},{fy0 + h - 1}))"
+            top = f"(between(Y,0,{dy})*gte(X-{fx0}-(({dy}-Y)*{dx}/{max(dy, 1)}),0)*lte(X-{fx0}-(({dy}-Y)*{dx}/{max(dy, 1)}),{w - 1}))"
+            alpha = (f"if(gt({edges},0),{a.get('edge_alpha', 210)},"
+                     f"if(gt({top},0),{a.get('top_alpha', 60)},if(gt({front},0),{a.get('fill_alpha', 34)},0)))")
+            cr, cg, cb = a.get("color", [232, 240, 250])
+            _ff(["-f", "lavfi", "-i", f"color=black:s={W}x{H}", "-vf",
+                 f"format=rgba,geq=r={cr}:g={cg}:b={cb}:a='{alpha}',gblur=sigma=0.7", "-frames:v", "1", str(out)])
         elif op == "blank":
             w, h = a["size"]
             _ff(["-f", "lavfi", "-i", f"color=black@0.0:s={w}x{h},format=rgba", "-frames:v", "1", str(out)])

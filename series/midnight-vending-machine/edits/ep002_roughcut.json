@@ -1,0 +1,607 @@
+{
+ "episode": 2,
+ "purpose": "第2話の完成版の編集（追加の有料生成なし。利用者の選択1: 生成画像をそのまま使い、合成・編集で補う）",
+ "notes": [
+  "画像に写っていない正立の立方体を、虹の画面左の石畳へ合成（透明な箱と中で降る雨）",
+  "カット3〜5の違いは寄り・移動・揺れで見せる（目が合う・身を引く・額を寄せる）",
+  "ボタンの点灯（中段・画面左端）は光の合成。押下・品物の排出は描かない"
+ ],
+ "output": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "assets": {
+  "cube": {
+   "op": "glassbox",
+   "size": [
+    136,
+    136
+   ],
+   "depth": [
+    28,
+    22
+   ],
+   "border": 4
+  },
+  "cube_s": {
+   "op": "glassbox",
+   "size": [
+    120,
+    120
+   ],
+   "depth": [
+    24,
+    19
+   ],
+   "border": 4
+  },
+  "rain_c": {
+   "op": "rain",
+   "size": [
+    120,
+    120
+   ],
+   "density": 1.4,
+   "seed": 21
+  },
+  "rain_s": {
+   "op": "rain",
+   "size": [
+    104,
+    104
+   ],
+   "density": 1.4,
+   "seed": 22
+  },
+  "rain_box": {
+   "op": "blank",
+   "size": [
+    136,
+    136
+   ]
+  },
+  "rain_box_s": {
+   "op": "blank",
+   "size": [
+    120,
+    120
+   ]
+  },
+  "cube_shadow": {
+   "op": "glow",
+   "radius": 90,
+   "ry": 16,
+   "color": [
+    16,
+    10,
+    6
+   ],
+   "alpha": 0.55
+  },
+  "btn_glow": {
+   "op": "glow",
+   "radius": 64,
+   "color": [
+    255,
+    186,
+    90
+   ]
+  },
+  "touch_glow": {
+   "op": "glow",
+   "radius": 70,
+   "color": [
+    255,
+    228,
+    180
+   ],
+   "alpha": 0.45
+  }
+ },
+ "shots": [
+  {
+   "name": "立方体を置く",
+   "duration": 1.6,
+   "base": "media/ep002/images/cut01_start-27ee01fe08193244.png",
+   "camera": [
+    [
+     0,
+     1.0,
+     0.5,
+     0.6
+    ],
+    [
+     1.6,
+     1.1,
+     0.4,
+     0.75
+    ]
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "name": "虹へ手を伸ばす",
+   "duration": 1.4,
+   "base": "media/ep002/images/cut02_start-255774c66884f85f.png",
+   "camera": [
+    [
+     0,
+     1.2,
+     0.42,
+     0.78
+    ],
+    [
+     1.4,
+     1.25,
+     0.45,
+     0.79
+    ]
+   ],
+   "layers": [
+    {
+     "asset": "cube_shadow",
+     "x": 344,
+     "y": 1772
+    },
+    {
+     "asset": "cube",
+     "x": 366,
+     "y": 1628
+    },
+    {
+     "asset": "rain_box",
+     "x": 366,
+     "y": 1650,
+     "rain": {
+      "asset": "rain_c",
+      "speed": 300,
+      "dir": "down",
+      "opacity": 0.8,
+      "inset": 8
+     }
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.35
+   }
+  },
+  {
+   "name": "向こうの気配",
+   "duration": 4.0,
+   "base": "media/ep002/images/cut03_start-c95ed9aaa4fb9f90.png",
+   "camera": [
+    [
+     0,
+     1.25,
+     0.47,
+     0.79
+    ],
+    [
+     2.2,
+     1.35,
+     0.63,
+     0.7
+    ],
+    [
+     2.6,
+     1.35,
+     0.63,
+     0.7
+    ],
+    [
+     4.0,
+     1.18,
+     0.52,
+     0.72
+    ]
+   ],
+   "layers": [
+    {
+     "asset": "cube_shadow",
+     "x": 344,
+     "y": 1772
+    },
+    {
+     "asset": "cube",
+     "x": 366,
+     "y": 1628
+    },
+    {
+     "asset": "rain_box",
+     "x": 366,
+     "y": 1650,
+     "rain": {
+      "asset": "rain_c",
+      "speed": 300,
+      "dir": "down",
+      "opacity": 0.8,
+      "inset": 8
+     }
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "name": "目が合った",
+   "duration": 4.0,
+   "base": "media/ep002/images/cut04_start-5d6d4654e596339c.png",
+   "camera": [
+    [
+     0,
+     1.32,
+     0.52,
+     0.71
+    ],
+    [
+     0.8,
+     1.34,
+     0.52,
+     0.71
+    ],
+    [
+     1.6,
+     1.2,
+     0.5,
+     0.72
+    ],
+    [
+     4.0,
+     1.22,
+     0.5,
+     0.72
+    ]
+   ],
+   "shake": [
+    {
+     "at": 0.8,
+     "dur": 0.25,
+     "amp": 3
+    }
+   ],
+   "layers": [
+    {
+     "asset": "cube_shadow",
+     "x": 344,
+     "y": 1772
+    },
+    {
+     "asset": "cube",
+     "x": 366,
+     "y": 1628
+    },
+    {
+     "asset": "rain_box",
+     "x": 366,
+     "y": 1650,
+     "rain": {
+      "asset": "rain_c",
+      "speed": 300,
+      "dir": "down",
+      "opacity": 0.8,
+      "inset": 8
+     }
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.35
+   }
+  },
+  {
+   "name": "そっと、こんにちは",
+   "duration": 5.0,
+   "base": "media/ep002/images/cut05_start-b7f13ba533f9b88d.png",
+   "camera": [
+    [
+     0,
+     1.05,
+     0.48,
+     0.66
+    ],
+    [
+     3.6,
+     1.45,
+     0.53,
+     0.67
+    ],
+    [
+     5.0,
+     1.45,
+     0.53,
+     0.67
+    ]
+   ],
+   "layers": [
+    {
+     "asset": "cube_shadow",
+     "x": 342,
+     "y": 1786
+    },
+    {
+     "asset": "cube_s",
+     "x": 372,
+     "y": 1661
+    },
+    {
+     "asset": "rain_box_s",
+     "x": 372,
+     "y": 1680,
+     "rain": {
+      "asset": "rain_s",
+      "speed": 300,
+      "dir": "down",
+      "opacity": 0.8,
+      "inset": 8
+     }
+    },
+    {
+     "asset": "touch_glow",
+     "anchor": "center",
+     "x": 614,
+     "y": 1365,
+     "fade_in": [
+      3.6,
+      0.6
+     ]
+    }
+   ],
+   "transition": {
+    "type": "cut"
+   }
+  },
+  {
+   "name": "ふたりと、ひとつの光",
+   "duration": 4.0,
+   "base": "media/ep002/images/cut05_start-b7f13ba533f9b88d.png",
+   "camera": [
+    [
+     0,
+     1.45,
+     0.53,
+     0.67
+    ],
+    [
+     1.4,
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     4.0,
+     1.0,
+     0.5,
+     0.5
+    ]
+   ],
+   "layers": [
+    {
+     "asset": "cube_shadow",
+     "x": 342,
+     "y": 1786
+    },
+    {
+     "asset": "cube_s",
+     "x": 372,
+     "y": 1661
+    },
+    {
+     "asset": "rain_box_s",
+     "x": 372,
+     "y": 1680,
+     "rain": {
+      "asset": "rain_s",
+      "speed": 300,
+      "dir": "down",
+      "opacity": 0.8,
+      "inset": 8
+     }
+    },
+    {
+     "asset": "touch_glow",
+     "anchor": "center",
+     "x": 614,
+     "y": 1365,
+     "fade_out": [
+      0.3,
+      0.8
+     ]
+    },
+    {
+     "asset": "btn_glow",
+     "anchor": "center",
+     "x": 812,
+     "y": 863,
+     "fade_in": [
+      1.5,
+      1.0
+     ]
+    }
+   ]
+  }
+ ],
+ "sound": {
+  "seed": 11,
+  "ambience": [
+   {
+    "type": "hum",
+    "freq": 50,
+    "gain_db": -34,
+    "start": 0,
+    "end": 20,
+    "fade": 0.6
+   },
+   {
+    "type": "wind",
+    "gain_db": -38,
+    "start": 0,
+    "end": 20,
+    "fade": 1.0
+   },
+   {
+    "type": "rain",
+    "gain_db": -36,
+    "start": 0,
+    "end": 20,
+    "fade": 1.0
+   }
+  ],
+  "events": [
+   {
+    "t": 1.6,
+    "type": "knock",
+    "freq": 330,
+    "dur": 0.1,
+    "gain_db": -18
+   },
+   {
+    "t": 3.7,
+    "type": "squeak",
+    "freq": 800,
+    "to": 1050,
+    "dur": 0.4,
+    "gain_db": -26,
+    "pan": 0.4
+   },
+   {
+    "t": 7.8,
+    "type": "knock",
+    "freq": 240,
+    "dur": 0.12,
+    "gain_db": -20
+   },
+   {
+    "t": 9.8,
+    "type": "pop",
+    "freq": 1100,
+    "gain_db": -26
+   },
+   {
+    "t": 14.6,
+    "type": "knock",
+    "freq": 520,
+    "dur": 0.08,
+    "gain_db": -24,
+    "pan": 0.2
+   },
+   {
+    "t": 17.7,
+    "type": "bell",
+    "note": "E6",
+    "gain_db": -16,
+    "pan": 0.2
+   }
+  ],
+  "music": {
+   "gain_db": -16,
+   "notes": [
+    [
+     0.4,
+     "musicbox",
+     "F5",
+     1.4
+    ],
+    [
+     1.2,
+     "musicbox",
+     "C6",
+     1.6
+    ],
+    [
+     3.2,
+     "musicbox",
+     "F5",
+     1.4
+    ],
+    [
+     4.0,
+     "musicbox",
+     "C6",
+     1.6
+    ],
+    [
+     5.6,
+     "musicbox",
+     "A5",
+     1.4
+    ],
+    [
+     7.8,
+     "celesta",
+     "G6",
+     0.6,
+     {
+      "gain_db": -2
+     }
+    ],
+    [
+     11.4,
+     "musicbox",
+     "C6",
+     1.2
+    ],
+    [
+     12.2,
+     "musicbox",
+     "A5",
+     1.2
+    ],
+    [
+     13.0,
+     "celesta",
+     "F6",
+     0.8
+    ],
+    [
+     14.6,
+     "musicbox",
+     "F5",
+     1.6
+    ],
+    [
+     15.0,
+     "musicbox",
+     "C6",
+     1.6
+    ],
+    [
+     16.2,
+     "glass",
+     "F4",
+     2.6,
+     {
+      "gain_db": -6
+     }
+    ],
+    [
+     16.2,
+     "glass",
+     "C5",
+     2.6,
+     {
+      "gain_db": -8
+     }
+    ],
+    [
+     16.3,
+     "musicbox",
+     "A5",
+     2.0
+    ],
+    [
+     19.2,
+     "musicbox",
+     "F5",
+     0.8
+    ]
+   ]
+  }
+ }
+}

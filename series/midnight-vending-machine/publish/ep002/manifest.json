@@ -1,0 +1,86 @@
+{
+  "episode": 2,
+  "version": 1,
+  "created_at": "2026-12-02T11:49:12+00:00",
+  "brand": {
+    "status": "final",
+    "name_ja": "moyrr_s",
+    "name_en": "moyrr_s"
+  },
+  "video": {
+    "post": {
+      "file": "media/ep002/videos/ep002-post-77bd6c3e2dd6bccb.mp4",
+      "sha256": "977ad1f451273f2949d171ba2143528c02345fe4b4f031daeae05fb4361a77cd",
+      "checks_ok": true
+    },
+    "master": {
+      "file": "media/ep002/videos/ep002-final-21a900c09ecc2172.mp4",
+      "sha256": "ba1579110f66287e5b544725c059b365f90f1cbec4b45f6bf93134f549e37486"
+    }
+  },
+  "covers": [
+    {
+      "name": "A-touch",
+      "file": "media/ep002/covers/cover-A-touch-ca23108fd3116564.png",
+      "sha256": "3bba1efb0f5f6e9a2d28fc10dfb554db80c961f0b9e70339ee5892ca37b14efa"
+    },
+    {
+      "name": "B-eyes",
+      "file": "media/ep002/covers/cover-B-eyes-fd12982c0dee27cb.png",
+      "sha256": "10089351a6ffd68b7e430bf9c958a53c7faf2327fa1c815e4fc575aaa31fcc13"
+    },
+    {
+      "name": "C-button",
+      "file": "media/ep002/covers/cover-C-button-6173ba65c52e6eaa.png",
+      "sha256": "907bff1c4d97f686114a4733689d35106606e26ad53228d273d5751809fca689"
+    }
+  ],
+  "cover_choice": "A-touch",
+  "stills": [
+    {
+      "time": 1.0,
+      "file": "media/ep002/covers/cover-still-01.00s-8dc91845ef188f67.png",
+      "sha256": "b5b19557fd868742de8c9f66fd65b23aa7cce23862c61a79ac484e7ec43a69bb"
+    },
+    {
+      "time": 2.4,
+      "file": "media/ep002/covers/cover-still-02.40s-91c17fa4722fdbc6.png",
+      "sha256": "23c8c9132306244e19cf87f2f9551c9b26b73f5262d7cac16562090638c39bdc"
+    },
+    {
+      "time": 5.5,
+      "file": "media/ep002/covers/cover-still-05.50s-c2f8bdfa3053ff5d.png",
+      "sha256": "c336211079c981709a9cb929a1184347eb2577653730461ace07a73417cb4d87"
+    },
+    {
+      "time": 9.0,
+      "file": "media/ep002/covers/cover-still-09.00s-f51ad1d3c2d09b1f.png",
+      "sha256": "5ba73e637a81e6f73d6260fa713b02476a5a60899f1a58ed859dde5b3d7fb315"
+    },
+    {
+      "time": 15.2,
+      "file": "media/ep002/covers/cover-still-15.20s-54f4d32b5e643796.png",
+      "sha256": "d1e20037e91c87454f1cb823d4a1a786b6aee7eb7159a53e3297bb4f55580301"
+    },
+    {
+      "time": 19.3,
+      "file": "media/ep002/covers/cover-still-19.30s-9db8c61a66a8035d.png",
+      "sha256": "b7e1520330d2ee0830c2c41ca9aff28387485f0f0ba926093cc2c8cce718c601"
+    }
+  ],
+  "texts": {
+    "youtube": "publish/ep002/youtube.md",
+    "instagram": "publish/ep002/instagram.md",
+    "tiktok": "publish/ep002/tiktok.md",
+    "note": "publish/ep002/note.md",
+    "x": "publish/ep002/x.md"
+  },
+  "platforms": [
+    "youtube",
+    "instagram",
+    "tiktok",
+    "note",
+    "x"
+  ],
+  "package_sha256": "sha256:1fb0030b57a33a18a6a2e768726d293bf5a58edc456997a5b683be5fafc78627"
+}

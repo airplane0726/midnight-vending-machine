@@ -127,9 +127,12 @@ def context(series: Series, n: int | None = None, extra: dict[str, Any] | None =
                 p["hashtags"] = [h for h in p["hashtags"] if h not in drop]
                 p["hashtags_line"] = " ".join(p["hashtags"])
             if isinstance(p, dict) and isinstance(p.get("description"), str):
-                # 説明の本文（AI 表示の行「※…」は型の側で入れ直すので除く）
-                p["description_body"] = "\n".join(
-                    ln for ln in p["description"].splitlines() if not ln.startswith("※")).strip()
+                # 説明の本文（AI 表示の行は「※」の有無にかかわらず型の側で入れ直すので除く。空行の重なりも詰める）
+                ai = {t.strip() for t in (ep.get("ai_disclosure"), cfg.get("ai_disclosure"),
+                                          ((extra or {}).get("package", {}).get("en") or {}).get("ai_disclosure")) if t}
+                body = "\n".join(ln for ln in p["description"].splitlines()
+                                 if not ln.startswith("※") and ln.strip() not in ai)
+                p["description_body"] = re.sub(r"\n{3,}", "\n\n", body).strip()
             if isinstance(p, dict) and isinstance(p.get("tags"), list):
                 p["tags_line"] = ", ".join(p["tags"])
         ctx["episode"] = {"number": n, "number_padded": f"{n:03d}", "title": ep["title"], "logline": ep.get("logline"),

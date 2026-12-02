@@ -1,0 +1,21 @@
+{
+ "episode": 2,
+ "note": "第2話の投稿パッケージの指示。表紙は edits/ep002_covers.json から選ぶ。生成画像で欠けた立方体は無料の合成で補い、カット3〜5の違いはカメラの動きで付けた。AI 利用の表示は episode.json の ai_disclosure。",
+ "cover": "A-touch",
+ "stills": [
+  1.0,
+  2.4,
+  5.5,
+  9.0,
+  15.2,
+  19.3
+ ],
+ "hashtags_remove": [],
+ "en": {
+  "title": "The Edge of the Rainbow",
+  "caption": "Midnight, the same night as Ep. 1. A tiny rainbow is left at Poco's feet — and someone is watching from the other side.",
+  "short": "A tiny rainbow. Someone on the other side.",
+  "youtube_title": "Someone Was Watching｜にじのはしっこ｜午前0時の自販機 第2話 #shorts",
+  "ai_disclosure": "Made from AI-generated images, then edited and composited."
+ }
+}

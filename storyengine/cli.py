@@ -227,9 +227,27 @@ def _image_budget_guard(series: Series, n: int, generator, args):
 
     def guard(plan):
         est = generator.estimate(plan.spec) or {}
-        usd = (est.get("output_usd") or 0.0) + IMAGE_INPUT_MARGIN_USD
+        refs = max(len(plan.spec.get("references", [])), 1)
+        # 入力（参照画像・指示文）の見込み: 実績は参照3枚で約 $0.041、4枚で約 $0.053。1枚あたり $0.0125＋指示文 $0.01 で上限側に見込む
+        usd = (est.get("output_usd") or 0.0) + max(IMAGE_INPUT_MARGIN_USD, 0.0125 * refs + 0.01)
         budget.check(usd, series=series.id, episode=n, allow_over_episode=args.allow_over_episode_cap)
+        _paid_approval_guard(series, n, usd)
     return guard
+
+
+def _paid_approval_guard(series: Series, n: int, next_usd: float) -> None:
+    """pipeline approve-paid の承認額がある話は、その話の画像の実際の消費＋次の1枚の見込みが承認額を超えたら送らない。"""
+    from . import pipeline
+    from .media import load_records
+    paid = ((pipeline.load_approvals(series)["episodes"].get(str(n)) or {}).get("paid") or {}).get("images")
+    if not paid:
+        return
+    spent = sum(v.get("cost_usd") or 0.0 for slot, e in load_records(series, n)["slots"].items()
+                if slot.endswith("_start") for v in e.get("versions", []))
+    if spent + next_usd > paid["max_usd"] + 1e-9:
+        from . import budget
+        raise budget.BudgetError(f"第{n}話の画像の承認額 ${paid['max_usd']} を超えるため送りません"
+                                 f"（消費 ${spent:.4f} ＋ 次の見込み ${next_usd:.4f}）")
 
 
 def cmd_budget(series: Series, args) -> int:

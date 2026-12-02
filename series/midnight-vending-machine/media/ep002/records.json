@@ -1,0 +1,1687 @@
+{
+  "schema_version": 1,
+  "_note": "生成記録（自動生成）。パスは連載ディレクトリからの相対パス。",
+  "episode_number": 2,
+  "slots": {
+    "cut01_start": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:27ee01fe0819324467c283d1f9fd1b8f96446fb3c97e387566f19c39f9504248",
+          "cut_number": 1,
+          "conditions": {
+            "kind": "image",
+            "prompt_sha256": "9644ac3d9a859dfd2c33e7c8c102a5d2a800d62ebbd6052ccf8c4d9daeb242aa",
+            "negative_prompt_sha256": "0180d525fd0ea0b62bff9af7ecdfcee911fcd2365c34d035d8eb30e377191741",
+            "model": {
+              "provider": "openai",
+              "model": "gpt-image-2.6-sunburst",
+              "params": {
+                "size": "1152x2048",
+                "quality": "high",
+                "output_format": "png"
+              }
+            },
+            "aspect_ratio": "9:16",
+            "resolution": "1080x1920",
+            "references": [
+              {
+                "subject": "poco",
+                "view": "turnaround: front / side / back",
+                "path": "references/characters/poco/poco_reference.png",
+                "sha256": "0cfb9f9a03b6b3039800fd83cffc7469d20ef0dc5c352e77306e9d3579969e06"
+              },
+              {
+                "subject": "mochi",
+                "view": "turnaround: front / three-quarter / side",
+                "path": "references/characters/mochi/mochi_reference.png",
+                "sha256": "f8cdd2c97c4fce63e1777d8e3cdeb9c022b254bd371f4049e29a0db4845fe5dd"
+              },
+              {
+                "subject": "vending-corner",
+                "view": "front, night",
+                "path": "references/locations/vending-corner/vending_corner_reference.png",
+                "sha256": "28caa9124e45c69733f005efbaf79edc3e11c5c02ea732ba305bb5dd245ecd52"
+              }
+            ]
+          },
+          "seed": null,
+          "created_at": "2026-12-02T11:30:11+00:00",
+          "request": {
+            "endpoint": "/images/edits",
+            "model": "gpt-image-2.6-sunburst",
+            "size": "1152x2048",
+            "quality": "high",
+            "reference_images": 3
+          },
+          "usage": {
+            "input_tokens": 5290,
+            "input_tokens_details": {
+              "image_tokens": 4514,
+              "text_tokens": 776
+            },
+            "output_tokens": 1413,
+            "output_tokens_details": {
+              "image_tokens": 1413,
+              "text_tokens": 0
+            },
+            "total_tokens": 6703
+          },
+          "cost_usd": 0.082382,
+          "status": "complete",
+          "file": "media/ep002/images/cut01_start-27ee01fe08193244.png",
+          "format": "png",
+          "width": 1152,
+          "height": 2048,
+          "bytes": 3846285,
+          "sha256": "ea354654434e0be188843cbb6c6e6036d761f1f0c730649c2667be32c6a8b8fc",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1xhRq4K8Dx22GBSxXvq125H1KHs1Iwpcl",
+            "at": "2026-12-02T11:30:56+00:00"
+          }
+        }
+      ]
+    },
+    "cut02_start": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:255774c66884f85f226a1108369cf4eba11651cd06a12ed83d14ff3c3bfcc2be",
+          "cut_number": 2,
+          "conditions": {
+            "kind": "image",
+            "prompt_sha256": "f065a6dc21e1b51f769776061495a8e8f2befbd64c24fc3d06d0ff34ad05050d",
+            "negative_prompt_sha256": "0180d525fd0ea0b62bff9af7ecdfcee911fcd2365c34d035d8eb30e377191741",
+            "model": {
+              "provider": "openai",
+              "model": "gpt-image-2.6-sunburst",
+              "params": {
+                "size": "1152x2048",
+                "quality": "high",
+                "output_format": "png"
+              }
+            },
+            "aspect_ratio": "9:16",
+            "resolution": "1080x1920",
+            "references": [
+              {
+                "subject": "poco",
+                "view": "turnaround: front / side / back",
+                "path": "references/characters/poco/poco_reference.png",
+                "sha256": "0cfb9f9a03b6b3039800fd83cffc7469d20ef0dc5c352e77306e9d3579969e06"
+              },
+              {
+                "subject": "mochi",
+                "view": "turnaround: front / three-quarter / side",
+                "path": "references/characters/mochi/mochi_reference.png",
+                "sha256": "f8cdd2c97c4fce63e1777d8e3cdeb9c022b254bd371f4049e29a0db4845fe5dd"
+              },
+              {
+                "subject": "vending-corner",
+                "view": "front, night",
+                "path": "references/locations/vending-corner/vending_corner_reference.png",
+                "sha256": "28caa9124e45c69733f005efbaf79edc3e11c5c02ea732ba305bb5dd245ecd52"
+              },
+              {
+                "subject": "cut01_start",
+                "view": "previous adopted shot",
+                "path": "media/ep002/images/cut01_start-27ee01fe08193244.png",
+                "sha256": "ea354654434e0be188843cbb6c6e6036d761f1f0c730649c2667be32c6a8b8fc"
+              }
+            ]
+          },
+          "seed": null,
+          "created_at": "2026-12-02T11:30:56+00:00",
+          "request": {
+            "endpoint": "/images/edits",
+            "model": "gpt-image-2.6-sunburst",
+            "size": "1152x2048",
+            "quality": "high",
+            "reference_images": 4
+          },
+          "usage": {
+            "input_tokens": 6826,
+            "input_tokens_details": {
+              "image_tokens": 6022,
+              "text_tokens": 804
+            },
+            "output_tokens": 1413,
+            "output_tokens_details": {
+              "image_tokens": 1413,
+              "text_tokens": 0
+            },
+            "total_tokens": 8239
+          },
+          "cost_usd": 0.094586,
+          "status": "complete",
+          "file": "media/ep002/images/cut02_start-255774c66884f85f.png",
+          "format": "png",
+          "width": 1152,
+          "height": 2048,
+          "bytes": 3763646,
+          "sha256": "a059f981e00290485fe491a8bc6e6eaedf5a816cbb2f950d9562bb64e4b34ca0",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://15waIZjI8ddpXufaFVBXSdGYPfOjjb5ey",
+            "at": "2026-12-02T11:31:41+00:00"
+          }
+        }
+      ]
+    },
+    "cut03_start": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:c95ed9aaa4fb9f904cd95932b62db6b15b9f2c22c2387c8dc2ec516fd0967b28",
+          "cut_number": 3,
+          "conditions": {
+            "kind": "image",
+            "prompt_sha256": "4cdd5e4426f80000e3bbfe059ead0763a84724b96972af50bd6f46892b034ab5",
+            "negative_prompt_sha256": "0180d525fd0ea0b62bff9af7ecdfcee911fcd2365c34d035d8eb30e377191741",
+            "model": {
+              "provider": "openai",
+              "model": "gpt-image-2.6-sunburst",
+              "params": {
+                "size": "1152x2048",
+                "quality": "high",
+                "output_format": "png"
+              }
+            },
+            "aspect_ratio": "9:16",
+            "resolution": "1080x1920",
+            "references": [
+              {
+                "subject": "poco",
+                "view": "turnaround: front / side / back",
+                "path": "references/characters/poco/poco_reference.png",
+                "sha256": "0cfb9f9a03b6b3039800fd83cffc7469d20ef0dc5c352e77306e9d3579969e06"
+              },
+              {
+                "subject": "mochi",
+                "view": "turnaround: front / three-quarter / side",
+                "path": "references/characters/mochi/mochi_reference.png",
+                "sha256": "f8cdd2c97c4fce63e1777d8e3cdeb9c022b254bd371f4049e29a0db4845fe5dd"
+              },
+              {
+                "subject": "vending-corner",
+                "view": "front, night",
+                "path": "references/locations/vending-corner/vending_corner_reference.png",
+                "sha256": "28caa9124e45c69733f005efbaf79edc3e11c5c02ea732ba305bb5dd245ecd52"
+              },
+              {
+                "subject": "cut02_start",
+                "view": "previous adopted shot",
+                "path": "media/ep002/images/cut02_start-255774c66884f85f.png",
+                "sha256": "a059f981e00290485fe491a8bc6e6eaedf5a816cbb2f950d9562bb64e4b34ca0"
+              }
+            ]
+          },
+          "seed": null,
+          "created_at": "2026-12-02T11:31:41+00:00",
+          "request": {
+            "endpoint": "/images/edits",
+            "model": "gpt-image-2.6-sunburst",
+            "size": "1152x2048",
+            "quality": "high",
+            "reference_images": 4
+          },
+          "usage": {
+            "input_tokens": 6832,
+            "input_tokens_details": {
+              "image_tokens": 6022,
+              "text_tokens": 810
+            },
+            "output_tokens": 1413,
+            "output_tokens_details": {
+              "image_tokens": 1413,
+              "text_tokens": 0
+            },
+            "total_tokens": 8245
+          },
+          "cost_usd": 0.094616,
+          "status": "complete",
+          "file": "media/ep002/images/cut03_start-c95ed9aaa4fb9f90.png",
+          "format": "png",
+          "width": 1152,
+          "height": 2048,
+          "bytes": 3604975,
+          "sha256": "d2cb577b58891fd36a6488f4165d6966c2c5ae6c306cdced34ff1f63e1b9a933",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1Az2oKmcsnNWAuXtWLygwLhBF5FO9qLSK",
+            "at": "2026-12-02T11:32:19+00:00"
+          }
+        }
+      ]
+    },
+    "cut04_start": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:5d6d4654e596339cff5591a02ebfd5fda2ce51545ab38e23c7cb66009587fdd9",
+          "cut_number": 4,
+          "conditions": {
+            "kind": "image",
+            "prompt_sha256": "a13764b3ee1ce0610bc0aa9a7dbccf24ae6a62732441a36e4eda337ca93e35c4",
+            "negative_prompt_sha256": "0180d525fd0ea0b62bff9af7ecdfcee911fcd2365c34d035d8eb30e377191741",
+            "model": {
+              "provider": "openai",
+              "model": "gpt-image-2.6-sunburst",
+              "params": {
+                "size": "1152x2048",
+                "quality": "high",
+                "output_format": "png"
+              }
+            },
+            "aspect_ratio": "9:16",
+            "resolution": "1080x1920",
+            "references": [
+              {
+                "subject": "poco",
+                "view": "turnaround: front / side / back",
+                "path": "references/characters/poco/poco_reference.png",
+                "sha256": "0cfb9f9a03b6b3039800fd83cffc7469d20ef0dc5c352e77306e9d3579969e06"
+              },
+              {
+                "subject": "mochi",
+                "view": "turnaround: front / three-quarter / side",
+                "path": "references/characters/mochi/mochi_reference.png",
+                "sha256": "f8cdd2c97c4fce63e1777d8e3cdeb9c022b254bd371f4049e29a0db4845fe5dd"
+              },
+              {
+                "subject": "vending-corner",
+                "view": "front, night",
+                "path": "references/locations/vending-corner/vending_corner_reference.png",
+                "sha256": "28caa9124e45c69733f005efbaf79edc3e11c5c02ea732ba305bb5dd245ecd52"
+              },
+              {
+                "subject": "cut03_start",
+                "view": "previous adopted shot",
+                "path": "media/ep002/images/cut03_start-c95ed9aaa4fb9f90.png",
+                "sha256": "d2cb577b58891fd36a6488f4165d6966c2c5ae6c306cdced34ff1f63e1b9a933"
+              }
+            ]
+          },
+          "seed": null,
+          "created_at": "2026-12-02T11:32:20+00:00",
+          "request": {
+            "endpoint": "/images/edits",
+            "model": "gpt-image-2.6-sunburst",
+            "size": "1152x2048",
+            "quality": "high",
+            "reference_images": 4
+          },
+          "usage": {
+            "input_tokens": 6826,
+            "input_tokens_details": {
+              "image_tokens": 6022,
+              "text_tokens": 804
+            },
+            "output_tokens": 1413,
+            "output_tokens_details": {
+              "image_tokens": 1413,
+              "text_tokens": 0
+            },
+            "total_tokens": 8239
+          },
+          "cost_usd": 0.094586,
+          "status": "complete",
+          "file": "media/ep002/images/cut04_start-5d6d4654e596339c.png",
+          "format": "png",
+          "width": 1152,
+          "height": 2048,
+          "bytes": 3608799,
+          "sha256": "bb9bafa5e8502b5d227607e1210af453e57c64d73eab1e130c9f99a80ef1767c",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1PkW-rvX_kstUxrIZjdihxUbY_GW9L34q",
+            "at": "2026-12-02T11:33:01+00:00"
+          }
+        }
+      ]
+    },
+    "cut05_start": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:b7f13ba533f9b88d7ca7a4f11f0ac3b554a7dbcd8d7661d8496cddb2276f946e",
+          "cut_number": 5,
+          "conditions": {
+            "kind": "image",
+            "prompt_sha256": "fde05674b2eb5f328d89bd88b5f181d4a410cdcecdc381cf1bbd67daeee2ddeb",
+            "negative_prompt_sha256": "0180d525fd0ea0b62bff9af7ecdfcee911fcd2365c34d035d8eb30e377191741",
+            "model": {
+              "provider": "openai",
+              "model": "gpt-image-2.6-sunburst",
+              "params": {
+                "size": "1152x2048",
+                "quality": "high",
+                "output_format": "png"
+              }
+            },
+            "aspect_ratio": "9:16",
+            "resolution": "1080x1920",
+            "references": [
+              {
+                "subject": "poco",
+                "view": "turnaround: front / side / back",
+                "path": "references/characters/poco/poco_reference.png",
+                "sha256": "0cfb9f9a03b6b3039800fd83cffc7469d20ef0dc5c352e77306e9d3579969e06"
+              },
+              {
+                "subject": "mochi",
+                "view": "turnaround: front / three-quarter / side",
+                "path": "references/characters/mochi/mochi_reference.png",
+                "sha256": "f8cdd2c97c4fce63e1777d8e3cdeb9c022b254bd371f4049e29a0db4845fe5dd"
+              },
+              {
+                "subject": "vending-corner",
+                "view": "front, night",
+                "path": "references/locations/vending-corner/vending_corner_reference.png",
+                "sha256": "28caa9124e45c69733f005efbaf79edc3e11c5c02ea732ba305bb5dd245ecd52"
+              },
+              {
+                "subject": "cut04_start",
+                "view": "previous adopted shot",
+                "path": "media/ep002/images/cut04_start-5d6d4654e596339c.png",
+                "sha256": "bb9bafa5e8502b5d227607e1210af453e57c64d73eab1e130c9f99a80ef1767c"
+              }
+            ]
+          },
+          "seed": null,
+          "created_at": "2026-12-02T11:33:01+00:00",
+          "request": {
+            "endpoint": "/images/edits",
+            "model": "gpt-image-2.6-sunburst",
+            "size": "1152x2048",
+            "quality": "high",
+            "reference_images": 4
+          },
+          "usage": {
+            "input_tokens": 6831,
+            "input_tokens_details": {
+              "image_tokens": 6022,
+              "text_tokens": 809
+            },
+            "output_tokens": 1413,
+            "output_tokens_details": {
+              "image_tokens": 1413,
+              "text_tokens": 0
+            },
+            "total_tokens": 8244
+          },
+          "cost_usd": 0.094611,
+          "status": "complete",
+          "file": "media/ep002/images/cut05_start-b7f13ba533f9b88d.png",
+          "format": "png",
+          "width": 1152,
+          "height": 2048,
+          "bytes": 3632818,
+          "sha256": "5beefd9b7b9d08e798dd32125df294cce9ae066c23d43a5ec0ba918e8d10d160",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1cf7H1_QFzdfiMihbxBhZp3M71uHtsKse",
+            "at": "2026-12-02T11:33:43+00:00"
+          }
+        }
+      ]
+    },
+    "roughcut": {
+      "kind": "video",
+      "versions": [
+        {
+          "key": "sha256:3f95bbc9a067e6be7fcc71f9f9e2c41f3c723299b3550d4260e0e0964d622854",
+          "status": "complete",
+          "kind": "roughcut",
+          "conditions": {
+            "kind": "roughcut",
+            "version": 1,
+            "episode": 2,
+            "spec": {
+              "episode": 2,
+              "purpose": "第2話の完成版の編集（追加の有料生成なし。利用者の選択1: 生成画像をそのまま使い、合成・編集で補う）",
+              "notes": [
+                "画像に写っていない正立の立方体を、虹の画面左の石畳へ合成（透明な箱と中で降る雨）",
+                "カット3〜5の違いは寄り・移動・揺れで見せる（目が合う・身を引く・額を寄せる）",
+                "ボタンの点灯（中段・画面左端）は光の合成。押下・品物の排出は描かない"
+              ],
+              "output": {
+                "width": 1080,
+                "height": 1920,
+                "fps": 30
+              },
+              "assets": {
+                "cube": {
+                  "op": "glassbox",
+                  "size": [
+                    136,
+                    136
+                  ],
+                  "depth": [
+                    28,
+                    22
+                  ],
+                  "border": 4
+                },
+                "cube_s": {
+                  "op": "glassbox",
+                  "size": [
+                    120,
+                    120
+                  ],
+                  "depth": [
+                    24,
+                    19
+                  ],
+                  "border": 4
+                },
+                "rain_c": {
+                  "op": "rain",
+                  "size": [
+                    120,
+                    120
+                  ],
+                  "density": 1.4,
+                  "seed": 21
+                },
+                "rain_s": {
+                  "op": "rain",
+                  "size": [
+                    104,
+                    104
+                  ],
+                  "density": 1.4,
+                  "seed": 22
+                },
+                "rain_box": {
+                  "op": "blank",
+                  "size": [
+                    136,
+                    136
+                  ]
+                },
+                "rain_box_s": {
+                  "op": "blank",
+                  "size": [
+                    120,
+                    120
+                  ]
+                },
+                "cube_shadow": {
+                  "op": "glow",
+                  "radius": 90,
+                  "ry": 16,
+                  "color": [
+                    16,
+                    10,
+                    6
+                  ],
+                  "alpha": 0.55
+                },
+                "btn_glow": {
+                  "op": "glow",
+                  "radius": 64,
+                  "color": [
+                    255,
+                    186,
+                    90
+                  ]
+                },
+                "touch_glow": {
+                  "op": "glow",
+                  "radius": 70,
+                  "color": [
+                    255,
+                    228,
+                    180
+                  ],
+                  "alpha": 0.45
+                }
+              },
+              "shots": [
+                {
+                  "name": "立方体を置く",
+                  "duration": 1.6,
+                  "base": "media/ep002/images/cut01_start-27ee01fe08193244.png",
+                  "camera": [
+                    [
+                      0,
+                      1.0,
+                      0.5,
+                      0.6
+                    ],
+                    [
+                      1.6,
+                      1.1,
+                      0.4,
+                      0.75
+                    ]
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.3
+                  }
+                },
+                {
+                  "name": "虹へ手を伸ばす",
+                  "duration": 1.4,
+                  "base": "media/ep002/images/cut02_start-255774c66884f85f.png",
+                  "camera": [
+                    [
+                      0,
+                      1.2,
+                      0.42,
+                      0.78
+                    ],
+                    [
+                      1.4,
+                      1.25,
+                      0.45,
+                      0.79
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "cube_shadow",
+                      "x": 344,
+                      "y": 1772
+                    },
+                    {
+                      "asset": "cube",
+                      "x": 366,
+                      "y": 1628
+                    },
+                    {
+                      "asset": "rain_box",
+                      "x": 366,
+                      "y": 1650,
+                      "rain": {
+                        "asset": "rain_c",
+                        "speed": 300,
+                        "dir": "down",
+                        "opacity": 0.8,
+                        "inset": 8
+                      }
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.35
+                  }
+                },
+                {
+                  "name": "向こうの気配",
+                  "duration": 4.0,
+                  "base": "media/ep002/images/cut03_start-c95ed9aaa4fb9f90.png",
+                  "camera": [
+                    [
+                      0,
+                      1.25,
+                      0.47,
+                      0.79
+                    ],
+                    [
+                      2.2,
+                      1.35,
+                      0.63,
+                      0.7
+                    ],
+                    [
+                      2.6,
+                      1.35,
+                      0.63,
+                      0.7
+                    ],
+                    [
+                      4.0,
+                      1.18,
+                      0.52,
+                      0.72
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "cube_shadow",
+                      "x": 344,
+                      "y": 1772
+                    },
+                    {
+                      "asset": "cube",
+                      "x": 366,
+                      "y": 1628
+                    },
+                    {
+                      "asset": "rain_box",
+                      "x": 366,
+                      "y": 1650,
+                      "rain": {
+                        "asset": "rain_c",
+                        "speed": 300,
+                        "dir": "down",
+                        "opacity": 0.8,
+                        "inset": 8
+                      }
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.3
+                  }
+                },
+                {
+                  "name": "目が合った",
+                  "duration": 4.0,
+                  "base": "media/ep002/images/cut04_start-5d6d4654e596339c.png",
+                  "camera": [
+                    [
+                      0,
+                      1.32,
+                      0.52,
+                      0.71
+                    ],
+                    [
+                      0.8,
+                      1.34,
+                      0.52,
+                      0.71
+                    ],
+                    [
+                      1.6,
+                      1.2,
+                      0.5,
+                      0.72
+                    ],
+                    [
+                      4.0,
+                      1.22,
+                      0.5,
+                      0.72
+                    ]
+                  ],
+                  "shake": [
+                    {
+                      "at": 0.8,
+                      "dur": 0.25,
+                      "amp": 3
+                    }
+                  ],
+                  "layers": [
+                    {
+                      "asset": "cube_shadow",
+                      "x": 344,
+                      "y": 1772
+                    },
+                    {
+                      "asset": "cube",
+                      "x": 366,
+                      "y": 1628
+                    },
+                    {
+                      "asset": "rain_box",
+                      "x": 366,
+                      "y": 1650,
+                      "rain": {
+                        "asset": "rain_c",
+                        "speed": 300,
+                        "dir": "down",
+                        "opacity": 0.8,
+                        "inset": 8
+                      }
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.35
+                  }
+                },
+                {
+                  "name": "そっと、こんにちは",
+                  "duration": 5.0,
+                  "base": "media/ep002/images/cut05_start-b7f13ba533f9b88d.png",
+                  "camera": [
+                    [
+                      0,
+                      1.05,
+                      0.48,
+                      0.66
+                    ],
+                    [
+                      3.6,
+                      1.45,
+                      0.53,
+                      0.67
+                    ],
+                    [
+                      5.0,
+                      1.45,
+                      0.53,
+                      0.67
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "cube_shadow",
+                      "x": 342,
+                      "y": 1786
+                    },
+                    {
+                      "asset": "cube_s",
+                      "x": 372,
+                      "y": 1661
+                    },
+                    {
+                      "asset": "rain_box_s",
+                      "x": 372,
+                      "y": 1680,
+                      "rain": {
+                        "asset": "rain_s",
+                        "speed": 300,
+                        "dir": "down",
+                        "opacity": 0.8,
+                        "inset": 8
+                      }
+                    },
+                    {
+                      "asset": "touch_glow",
+                      "anchor": "center",
+                      "x": 614,
+                      "y": 1365,
+                      "fade_in": [
+                        3.6,
+                        0.6
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "cut"
+                  }
+                },
+                {
+                  "name": "ふたりと、ひとつの光",
+                  "duration": 4.0,
+                  "base": "media/ep002/images/cut05_start-b7f13ba533f9b88d.png",
+                  "camera": [
+                    [
+                      0,
+                      1.45,
+                      0.53,
+                      0.67
+                    ],
+                    [
+                      1.4,
+                      1.0,
+                      0.5,
+                      0.5
+                    ],
+                    [
+                      4.0,
+                      1.0,
+                      0.5,
+                      0.5
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "cube_shadow",
+                      "x": 342,
+                      "y": 1786
+                    },
+                    {
+                      "asset": "cube_s",
+                      "x": 372,
+                      "y": 1661
+                    },
+                    {
+                      "asset": "rain_box_s",
+                      "x": 372,
+                      "y": 1680,
+                      "rain": {
+                        "asset": "rain_s",
+                        "speed": 300,
+                        "dir": "down",
+                        "opacity": 0.8,
+                        "inset": 8
+                      }
+                    },
+                    {
+                      "asset": "touch_glow",
+                      "anchor": "center",
+                      "x": 614,
+                      "y": 1365,
+                      "fade_out": [
+                        0.3,
+                        0.8
+                      ]
+                    },
+                    {
+                      "asset": "btn_glow",
+                      "anchor": "center",
+                      "x": 812,
+                      "y": 863,
+                      "fade_in": [
+                        1.5,
+                        1.0
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "sound": {
+                "seed": 11,
+                "ambience": [
+                  {
+                    "type": "hum",
+                    "freq": 50,
+                    "gain_db": -34,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 0.6
+                  },
+                  {
+                    "type": "wind",
+                    "gain_db": -38,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 1.0
+                  },
+                  {
+                    "type": "rain",
+                    "gain_db": -36,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 1.0
+                  }
+                ],
+                "events": [
+                  {
+                    "t": 1.6,
+                    "type": "knock",
+                    "freq": 330,
+                    "dur": 0.1,
+                    "gain_db": -18
+                  },
+                  {
+                    "t": 3.7,
+                    "type": "squeak",
+                    "freq": 800,
+                    "to": 1050,
+                    "dur": 0.4,
+                    "gain_db": -26,
+                    "pan": 0.4
+                  },
+                  {
+                    "t": 7.8,
+                    "type": "knock",
+                    "freq": 240,
+                    "dur": 0.12,
+                    "gain_db": -20
+                  },
+                  {
+                    "t": 9.8,
+                    "type": "pop",
+                    "freq": 1100,
+                    "gain_db": -26
+                  },
+                  {
+                    "t": 14.6,
+                    "type": "knock",
+                    "freq": 520,
+                    "dur": 0.08,
+                    "gain_db": -24,
+                    "pan": 0.2
+                  },
+                  {
+                    "t": 17.7,
+                    "type": "bell",
+                    "note": "E6",
+                    "gain_db": -16,
+                    "pan": 0.2
+                  }
+                ],
+                "music": {
+                  "gain_db": -16,
+                  "notes": [
+                    [
+                      0.4,
+                      "musicbox",
+                      "F5",
+                      1.4
+                    ],
+                    [
+                      1.2,
+                      "musicbox",
+                      "C6",
+                      1.6
+                    ],
+                    [
+                      3.2,
+                      "musicbox",
+                      "F5",
+                      1.4
+                    ],
+                    [
+                      4.0,
+                      "musicbox",
+                      "C6",
+                      1.6
+                    ],
+                    [
+                      5.6,
+                      "musicbox",
+                      "A5",
+                      1.4
+                    ],
+                    [
+                      7.8,
+                      "celesta",
+                      "G6",
+                      0.6,
+                      {
+                        "gain_db": -2
+                      }
+                    ],
+                    [
+                      11.4,
+                      "musicbox",
+                      "C6",
+                      1.2
+                    ],
+                    [
+                      12.2,
+                      "musicbox",
+                      "A5",
+                      1.2
+                    ],
+                    [
+                      13.0,
+                      "celesta",
+                      "F6",
+                      0.8
+                    ],
+                    [
+                      14.6,
+                      "musicbox",
+                      "F5",
+                      1.6
+                    ],
+                    [
+                      15.0,
+                      "musicbox",
+                      "C6",
+                      1.6
+                    ],
+                    [
+                      16.2,
+                      "glass",
+                      "F4",
+                      2.6,
+                      {
+                        "gain_db": -6
+                      }
+                    ],
+                    [
+                      16.2,
+                      "glass",
+                      "C5",
+                      2.6,
+                      {
+                        "gain_db": -8
+                      }
+                    ],
+                    [
+                      16.3,
+                      "musicbox",
+                      "A5",
+                      2.0
+                    ],
+                    [
+                      19.2,
+                      "musicbox",
+                      "F5",
+                      0.8
+                    ]
+                  ]
+                }
+              }
+            },
+            "inputs": {
+              "media/ep002/images/cut01_start-27ee01fe08193244.png": "ea354654434e0be188843cbb6c6e6036d761f1f0c730649c2667be32c6a8b8fc",
+              "media/ep002/images/cut02_start-255774c66884f85f.png": "a059f981e00290485fe491a8bc6e6eaedf5a816cbb2f950d9562bb64e4b34ca0",
+              "media/ep002/images/cut03_start-c95ed9aaa4fb9f90.png": "d2cb577b58891fd36a6488f4165d6966c2c5ae6c306cdced34ff1f63e1b9a933",
+              "media/ep002/images/cut04_start-5d6d4654e596339c.png": "bb9bafa5e8502b5d227607e1210af453e57c64d73eab1e130c9f99a80ef1767c",
+              "media/ep002/images/cut05_start-b7f13ba533f9b88d.png": "5beefd9b7b9d08e798dd32125df294cce9ae066c23d43a5ec0ba918e8d10d160"
+            }
+          },
+          "file": "media/ep002/videos/roughcut-3f95bbc9a067e6be.mp4",
+          "format": "mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 20.0,
+          "bytes": 19537708,
+          "sha256": "50b8c12abbdb3886448d8b219cea60a38b506f49f344160815fcc97088bf9d4d",
+          "cost_usd": 0.0,
+          "created_at": "2026-12-02T11:46:24+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1TE7KtLZI08zrqIovRQPGcmTzfxktyLD0",
+            "at": "2026-12-02T11:49:50+00:00"
+          }
+        }
+      ]
+    },
+    "final": {
+      "kind": "video",
+      "versions": [
+        {
+          "key": "sha256:21a900c09ecc2172879912f97dd62dee8ee6ab46a1f26c4e8be9a8aca5bad006",
+          "status": "complete",
+          "kind": "final",
+          "role": "final_candidate",
+          "conditions": {
+            "kind": "final",
+            "version": 1,
+            "source": {
+              "slot": "roughcut",
+              "sha256": "50b8c12abbdb3886448d8b219cea60a38b506f49f344160815fcc97088bf9d4d"
+            },
+            "crf": 17,
+            "preset": "slow",
+            "gop_sec": 1.0,
+            "fps": 30.0
+          },
+          "file": "media/ep002/videos/ep002-final-21a900c09ecc2172.mp4",
+          "format": "mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 20.0,
+          "bytes": 24121115,
+          "sha256": "ba1579110f66287e5b544725c059b365f90f1cbec4b45f6bf93134f549e37486",
+          "source_file": "media/ep002/videos/roughcut-3f95bbc9a067e6be.mp4",
+          "checks": {
+            "ok": true,
+            "items": [
+              {
+                "item": "大きさ",
+                "value": "1080x1920",
+                "ok": true
+              },
+              {
+                "item": "フレームレート（一定）",
+                "value": "30fps",
+                "ok": true
+              },
+              {
+                "item": "映像",
+                "value": "h264 High yuv420p",
+                "ok": true
+              },
+              {
+                "item": "音声",
+                "value": "aac 48000Hz 2ch",
+                "ok": true
+              },
+              {
+                "item": "長さ",
+                "value": "20.000秒",
+                "ok": true
+              },
+              {
+                "item": "映像と音声の長さの差",
+                "value": "0ms",
+                "ok": true
+              },
+              {
+                "item": "音量（ラウドネス）",
+                "value": "-15.7 LUFS",
+                "ok": true
+              },
+              {
+                "item": "ピーク（音割れ）",
+                "value": "-3.8 dBTP",
+                "ok": true
+              },
+              {
+                "item": "キーフレーム間隔（最大）",
+                "value": "1.00秒",
+                "ok": true
+              },
+              {
+                "item": "faststart（先頭に目次）",
+                "value": "あり",
+                "ok": true
+              },
+              {
+                "item": "色の情報",
+                "value": "bt709/bt709/bt709",
+                "ok": true
+              }
+            ],
+            "loudness": {
+              "integrated_lufs": -15.7,
+              "lra_lu": 6.8,
+              "true_peak_dbfs": -3.8
+            }
+          },
+          "note": "",
+          "cost_usd": 0.0,
+          "created_at": "2026-12-02T11:47:27+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1hi5XblOJWnrytInRSBRD131Ig4fLfoF2",
+            "at": "2026-12-02T11:49:55+00:00"
+          }
+        }
+      ]
+    },
+    "cover_A-touch": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:ca23108fd3116564d30647f1c583d38fdada0196070b1f1b85187123f6cfd4c3",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "ba1579110f66287e5b544725c059b365f90f1cbec4b45f6bf93134f549e37486",
+            "cover": {
+              "name": "A-touch",
+              "label": "A 腕先と額（ふたりが触れる）",
+              "time": 15.2,
+              "shade": {
+                "y": 0,
+                "top": 0.6,
+                "height": 0.36
+              },
+              "lines": [
+                {
+                  "text": "午前0時の自販機",
+                  "size": 58,
+                  "y": 292,
+                  "color": "0xFFE7B8"
+                },
+                {
+                  "text": "第2話　にじのはしっこ",
+                  "size": 86,
+                  "y": 372,
+                  "color": "white",
+                  "border": 5
+                },
+                {
+                  "text": "はじめまして、の合図。",
+                  "size": 52,
+                  "y": 500,
+                  "color": "0xFFE7B8"
+                }
+              ]
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep002/covers/cover-A-touch-ca23108fd3116564.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4016115,
+          "sha256": "3bba1efb0f5f6e9a2d28fc10dfb554db80c961f0b9e70339ee5892ca37b14efa",
+          "cost_usd": 0.0,
+          "source_file": "media/ep002/videos/ep002-final-21a900c09ecc2172.mp4",
+          "created_at": "2026-12-02T11:47:43+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1idAkD2XLxr1H1fW9ZYjcAeePfEa5eMgT",
+            "at": "2026-12-02T11:49:58+00:00"
+          }
+        }
+      ]
+    },
+    "cover_B-eyes": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:fd12982c0dee27cbc68e790067f4b2c13de7d513aa46dd58d0de7d3164ee803f",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "ba1579110f66287e5b544725c059b365f90f1cbec4b45f6bf93134f549e37486",
+            "cover": {
+              "name": "B-eyes",
+              "label": "B 目が合う（気配の正体）",
+              "time": 5.5,
+              "shade": {
+                "y": 0,
+                "top": 0.6,
+                "height": 0.36
+              },
+              "lines": [
+                {
+                  "text": "午前0時の自販機",
+                  "size": 58,
+                  "y": 292,
+                  "color": "0xFFE7B8"
+                },
+                {
+                  "text": "第2話　にじのはしっこ",
+                  "size": 86,
+                  "y": 372,
+                  "color": "white",
+                  "border": 5
+                },
+                {
+                  "text": "虹の向こうに、だれか。",
+                  "size": 52,
+                  "y": 500,
+                  "color": "0xFFE7B8"
+                }
+              ]
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep002/covers/cover-B-eyes-fd12982c0dee27cb.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4005763,
+          "sha256": "10089351a6ffd68b7e430bf9c958a53c7faf2327fa1c815e4fc575aaa31fcc13",
+          "cost_usd": 0.0,
+          "source_file": "media/ep002/videos/ep002-final-21a900c09ecc2172.mp4",
+          "created_at": "2026-12-02T11:47:45+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1Yh4u21mw2I7kCcdXQMol8yFeYSzkiDjI",
+            "at": "2026-12-02T11:50:01+00:00"
+          }
+        }
+      ]
+    },
+    "cover_C-button": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:6173ba65c52e6eaaac70d2e936a8c969f58feafc42c52ddb8278a911d8866dd1",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "ba1579110f66287e5b544725c059b365f90f1cbec4b45f6bf93134f549e37486",
+            "cover": {
+              "name": "C-button",
+              "label": "C 別のボタンが光る（次への入口）",
+              "time": 19.3,
+              "shade": {
+                "y": 0,
+                "top": 0.6,
+                "height": 0.36
+              },
+              "lines": [
+                {
+                  "text": "午前0時の自販機",
+                  "size": 58,
+                  "y": 292,
+                  "color": "0xFFE7B8"
+                },
+                {
+                  "text": "第2話　にじのはしっこ",
+                  "size": 86,
+                  "y": 372,
+                  "color": "white",
+                  "border": 5
+                },
+                {
+                  "text": "また、ボタンが光った。",
+                  "size": 52,
+                  "y": 500,
+                  "color": "0xFFE7B8"
+                }
+              ]
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep002/covers/cover-C-button-6173ba65c52e6eaa.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4262614,
+          "sha256": "907bff1c4d97f686114a4733689d35106606e26ad53228d273d5751809fca689",
+          "cost_usd": 0.0,
+          "source_file": "media/ep002/videos/ep002-final-21a900c09ecc2172.mp4",
+          "created_at": "2026-12-02T11:47:47+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1vm80uo0lLjRx6jS5wI4HKGigiUbfuG5S",
+            "at": "2026-12-02T11:50:05+00:00"
+          }
+        }
+      ]
+    },
+    "post": {
+      "kind": "video",
+      "versions": [
+        {
+          "key": "sha256:77bd6c3e2dd6bccbd7ba982ce63ca3fd1ee676e7674a5caa87272e84f585c9c1",
+          "status": "complete",
+          "kind": "post",
+          "conditions": {
+            "kind": "post",
+            "version": 1,
+            "master_sha256": "ba1579110f66287e5b544725c059b365f90f1cbec4b45f6bf93134f549e37486",
+            "logo": {
+              "text": "moyrr_s",
+              "font_size": 34,
+              "opacity": 0.7,
+              "position": {
+                "x": "W-w-36",
+                "y": "232"
+              }
+            },
+            "brand_status": "final"
+          },
+          "file": "media/ep002/videos/ep002-post-77bd6c3e2dd6bccb.mp4",
+          "format": "mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 20.0,
+          "bytes": 23028425,
+          "sha256": "977ad1f451273f2949d171ba2143528c02345fe4b4f031daeae05fb4361a77cd",
+          "master_file": "media/ep002/videos/ep002-final-21a900c09ecc2172.mp4",
+          "checks": {
+            "ok": true,
+            "items": [
+              {
+                "item": "大きさ",
+                "value": "1080x1920",
+                "ok": true
+              },
+              {
+                "item": "フレームレート（一定）",
+                "value": "30fps",
+                "ok": true
+              },
+              {
+                "item": "映像",
+                "value": "h264 High yuv420p",
+                "ok": true
+              },
+              {
+                "item": "音声",
+                "value": "aac 48000Hz 2ch",
+                "ok": true
+              },
+              {
+                "item": "長さ",
+                "value": "20.000秒",
+                "ok": true
+              },
+              {
+                "item": "映像と音声の長さの差",
+                "value": "0ms",
+                "ok": true
+              },
+              {
+                "item": "音量（ラウドネス）",
+                "value": "-15.7 LUFS",
+                "ok": true
+              },
+              {
+                "item": "ピーク（音割れ）",
+                "value": "-3.8 dBTP",
+                "ok": true
+              },
+              {
+                "item": "キーフレーム間隔（最大）",
+                "value": "1.00秒",
+                "ok": true
+              },
+              {
+                "item": "faststart（先頭に目次）",
+                "value": "あり",
+                "ok": true
+              },
+              {
+                "item": "色の情報",
+                "value": "bt709/bt709/bt709",
+                "ok": true
+              }
+            ],
+            "loudness": {
+              "integrated_lufs": -15.7,
+              "lra_lu": 6.8,
+              "true_peak_dbfs": -3.8
+            }
+          },
+          "cost_usd": 0.0,
+          "created_at": "2026-12-02T11:48:38+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1g_fnX6BOie_E1K5_QOM-ET9ew9aNZ3VK",
+            "at": "2026-12-02T11:50:10+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-01.00s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:8dc91845ef188f673196d28441c06ba2630bd5bd268cfbcd9d632f9abc967dd0",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "ba1579110f66287e5b544725c059b365f90f1cbec4b45f6bf93134f549e37486",
+            "cover": {
+              "name": "still-01.00s",
+              "time": 1.0
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep002/covers/cover-still-01.00s-8dc91845ef188f67.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4334943,
+          "sha256": "b5b19557fd868742de8c9f66fd65b23aa7cce23862c61a79ac484e7ec43a69bb",
+          "cost_usd": 0.0,
+          "source_file": "media/ep002/videos/ep002-final-21a900c09ecc2172.mp4",
+          "created_at": "2026-12-02T11:48:39+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1Ki41duIAgC7t1N8cVsSAG8Si7LfVG_Ft",
+            "at": "2026-12-02T11:50:13+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-02.40s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:91c17fa4722fdbc66049ca503a2164739ea1847d90317cea53d5f23e331b3634",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "ba1579110f66287e5b544725c059b365f90f1cbec4b45f6bf93134f549e37486",
+            "cover": {
+              "name": "still-02.40s",
+              "time": 2.4
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep002/covers/cover-still-02.40s-91c17fa4722fdbc6.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4179048,
+          "sha256": "23c8c9132306244e19cf87f2f9551c9b26b73f5262d7cac16562090638c39bdc",
+          "cost_usd": 0.0,
+          "source_file": "media/ep002/videos/ep002-final-21a900c09ecc2172.mp4",
+          "created_at": "2026-12-02T11:48:39+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1Jse9_HITsjDfHsSnWnHSeUAg1X85ELMo",
+            "at": "2026-12-02T11:50:16+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-05.50s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:c2f8bdfa3053ff5d790c5179760f86eea2d4bf33baa2feac22a413bab6f128d6",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "ba1579110f66287e5b544725c059b365f90f1cbec4b45f6bf93134f549e37486",
+            "cover": {
+              "name": "still-05.50s",
+              "time": 5.5
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep002/covers/cover-still-05.50s-c2f8bdfa3053ff5d.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4296955,
+          "sha256": "c336211079c981709a9cb929a1184347eb2577653730461ace07a73417cb4d87",
+          "cost_usd": 0.0,
+          "source_file": "media/ep002/videos/ep002-final-21a900c09ecc2172.mp4",
+          "created_at": "2026-12-02T11:48:40+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1_6nv8AtlFd9wcfcdV90ZK8a64ZRJlK3B",
+            "at": "2026-12-02T11:50:19+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-09.00s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:f51ad1d3c2d09b1f1fb687d295dec0b44846ce5bf3a661711fb7a96462a0e86d",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "ba1579110f66287e5b544725c059b365f90f1cbec4b45f6bf93134f549e37486",
+            "cover": {
+              "name": "still-09.00s",
+              "time": 9.0
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep002/covers/cover-still-09.00s-f51ad1d3c2d09b1f.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4296389,
+          "sha256": "5ba73e637a81e6f73d6260fa713b02476a5a60899f1a58ed859dde5b3d7fb315",
+          "cost_usd": 0.0,
+          "source_file": "media/ep002/videos/ep002-final-21a900c09ecc2172.mp4",
+          "created_at": "2026-12-02T11:48:40+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1HNkQTK6oWiMH2prOwqDAJB71nVLzNWeI",
+            "at": "2026-12-02T11:50:22+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-15.20s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:54f4d32b5e6437960616a1b0afd42cfabbab87877923a72b03663e7185be58b0",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "ba1579110f66287e5b544725c059b365f90f1cbec4b45f6bf93134f549e37486",
+            "cover": {
+              "name": "still-15.20s",
+              "time": 15.2
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep002/covers/cover-still-15.20s-54f4d32b5e643796.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4304264,
+          "sha256": "d1e20037e91c87454f1cb823d4a1a786b6aee7eb7159a53e3297bb4f55580301",
+          "cost_usd": 0.0,
+          "source_file": "media/ep002/videos/ep002-final-21a900c09ecc2172.mp4",
+          "created_at": "2026-12-02T11:48:41+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://11xKW1GN5yh9-Yz-S_K1W0NcoYvSSkZtX",
+            "at": "2026-12-02T11:50:25+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-19.30s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:9db8c61a66a8035ddb5cfbe9f6d1eddd3d27c69548828c87d0e385ab31bc352d",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "ba1579110f66287e5b544725c059b365f90f1cbec4b45f6bf93134f549e37486",
+            "cover": {
+              "name": "still-19.30s",
+              "time": 19.3
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep002/covers/cover-still-19.30s-9db8c61a66a8035d.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4577560,
+          "sha256": "b7e1520330d2ee0830c2c41ca9aff28387485f0f0ba926093cc2c8cce718c601",
+          "cost_usd": 0.0,
+          "source_file": "media/ep002/videos/ep002-final-21a900c09ecc2172.mp4",
+          "created_at": "2026-12-02T11:48:42+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1PtzRXJQG70ZQnvVrN2HTjOecNyqOC2EE",
+            "at": "2026-12-02T11:50:28+00:00"
+          }
+        }
+      ]
+    }
+  }
+}
