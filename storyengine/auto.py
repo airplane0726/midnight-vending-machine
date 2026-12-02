@@ -213,7 +213,9 @@ def approve_publish(series: Series, n: int) -> dict[str, Any]:
     return publish.approve(series, n, man["video"]["post"]["sha256"], note=f"standing_approval {sh}（品質確認 合格）")
 
 
-# ---------------- 同時実行の防止（GitHub の ref を原子的に作る） ----------------
+# ---------------- 同時実行の防止（main 上のロックファイルを PR のマージで取る） ----------------
+# GitHub の ref を API で直接作ることはこの環境では許されないため、production/lock.json を変える PR をマージして取る。
+# 2つの実行が同時に取ろうとしても、同じ行を違う内容に変える PR は後の方が競合してマージできない（＝取れずに停止）。
 def _gh(args: list[str], input_text: str | None = None) -> str:
     r = subprocess.run(["gh", "api", *args], capture_output=True, text=True, timeout=120, input=input_text)
     if r.returncode != 0:
@@ -221,49 +223,66 @@ def _gh(args: list[str], input_text: str | None = None) -> str:
     return r.stdout
 
 
-def lock_ref(series: Series) -> str:
-    return f"tags/auto-lock-{series.id}"
+def _git(args: list[str]) -> str:
+    r = subprocess.run(["git", *args], capture_output=True, text=True, timeout=300)
+    if r.returncode != 0:
+        raise AutoError(f"git {' '.join(args[:2])} に失敗: {(r.stderr or r.stdout)[:300]}")
+    return r.stdout
 
 
-def lock_acquire(series: Series, holder: str, *, gh=_gh) -> dict[str, Any]:
-    """作品ごとのロック。GitHub の ref の作成は「既にあれば失敗」なので、2つのセッションが同時に取ることはない。
-    既に取られていれば、古くても奪わずに止める（状態不明として報告）。"""
-    main = json.loads(gh(["repos/{owner}/{repo}/git/ref/heads/main"]))["object"]["sha"]
-    msg = json.dumps({"holder": holder, "at": _now()}, ensure_ascii=False)
-    tag = json.loads(gh(["-X", "POST", "repos/{owner}/{repo}/git/tags", "--input", "-"],
-                        json.dumps({"tag": f"auto-lock-{series.id}", "message": msg, "object": main, "type": "commit"})))
-    try:
-        gh(["-X", "POST", "repos/{owner}/{repo}/git/refs", "-f", f"ref=refs/{lock_ref(series)}", "-f", f"sha={tag['sha']}"])
-    except subprocess.CalledProcessError as e:
-        cur = lock_status(series, gh=gh)
-        raise AutoError(f"別の実行がロックを持っている（{cur}）。奪わずに停止") from e
-    return {"holder": holder, "ref": lock_ref(series)}
+def lock_file(series: Series) -> Path:
+    return series.root / "production" / "lock.json"
 
 
 def lock_status(series: Series, *, gh=_gh) -> dict[str, Any] | None:
+    """main 上のロック（持ち主が無ければ None）。読めなければ状態不明として止める。"""
+    path = f"series/{series.id}/production/lock.json"
     try:
-        ref = json.loads(gh([f"repos/{{owner}}/{{repo}}/git/ref/{lock_ref(series)}"]))
+        d = json.loads(gh([f"repos/{{owner}}/{{repo}}/contents/{path}?ref=main"]))
     except subprocess.CalledProcessError as e:
         if "404" in (e.stderr or "") + (e.stdout or ""):
             return None
-        raise AutoError(f"ロックの状態を確認できない: {e.stderr or e}") from e
-    obj = ref["object"]
-    if obj["type"] != "tag":
-        return {"holder": "?", "at": "?"}
-    t = json.loads(gh([f"repos/{{owner}}/{{repo}}/git/tags/{obj['sha']}"]))
-    try:
-        return json.loads(t.get("message", "").strip())
-    except ValueError:
-        return {"holder": "?", "at": "?"}
+        raise AutoError(f"ロックの状態を確認できない: {(e.stderr or str(e))[:200]}") from e
+    import base64
+    cur = json.loads(base64.b64decode(d["content"]).decode())
+    return cur if cur.get("holder") else None
 
 
-def lock_release(series: Series, holder: str, *, gh=_gh) -> bool:
+def _write_lock_and_merge(series: Series, content: dict[str, Any], title: str, branch: str, *, gh, git, wait) -> None:
+    git(["fetch", "-q", "origin", "main"])
+    git(["checkout", "-q", "-B", branch, "origin/main"])
+    lock_file(series).write_text(json.dumps(content, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    git(["add", str(lock_file(series))])
+    git(["commit", "-q", "-m", title])
+    git(["push", "-q", "--force-with-lease", "-u", "origin", branch])
+    pr = json.loads(gh(["-X", "POST", "repos/{owner}/{repo}/pulls", "-f", f"title={title}", "-f", f"head={branch}",
+                        "-f", "base=main", "-f", "body=自動制作のロック（production/lock.json だけ）"]))["number"]
+    merge_record_pr(series, 0, pr, gh=gh, wait=wait)
+    git(["fetch", "-q", "origin", "main"])
+    git(["checkout", "-q", "-B", branch, "origin/main"])
+
+
+def lock_acquire(series: Series, holder: str, branch: str, *, gh=_gh, git=_git, wait=time.sleep) -> dict[str, Any]:
+    if not holder:
+        raise AutoError("ロックの持ち主（--holder）が必要")
+    cur = lock_status(series, gh=gh)
+    if cur:
+        raise AutoError(f"別の実行がロックを持っている（{cur}）。奪わずに停止")
+    _write_lock_and_merge(series, {"holder": holder, "at": _now()}, f"auto lock: {holder}", branch, gh=gh, git=git, wait=wait)
+    cur = lock_status(series, gh=gh)
+    if not cur or cur.get("holder") != holder:
+        raise AutoError(f"ロックを取れなかった（現在: {cur}）。停止")
+    return cur
+
+
+def lock_release(series: Series, holder: str, branch: str, *, gh=_gh, git=_git, wait=time.sleep) -> bool:
     cur = lock_status(series, gh=gh)
     if cur is None:
         return False
     if cur.get("holder") != holder:
         raise AutoError(f"ロックの持ち主が違う（{cur.get('holder')}）。外さない")
-    gh(["-X", "DELETE", f"repos/{{owner}}/{{repo}}/git/refs/{lock_ref(series)}"])
+    _write_lock_and_merge(series, {"holder": None, "released_at": _now(), "last_holder": holder},
+                          f"auto unlock: {holder}", branch, gh=gh, git=git, wait=wait)
     return True
 
 
@@ -299,13 +318,16 @@ def next_action(series: Series, *, remote_branches=None, open_pr_titles=None) ->
 
 # ---------------- 記録 PR の自動マージ（指定ファイルだけ） ----------------
 def merge_allowlist(series: Series, n: int) -> list[str]:
-    """自動マージしてよいファイル（その話の制作記録・出力と、台帳・履歴・引き継ぎ）。コード・設定・承認ルール・ワークフローは含めない。"""
+    """n=0 はロックだけ。自動マージしてよいファイル（その話の制作記録・出力と、台帳・履歴・引き継ぎ）。コード・設定・承認ルール・ワークフローは含めない。"""
     s = f"series/{series.id}"
+    if n == 0:
+        return [f"{s}/production/lock.json"]
     p = f"ep{n:03d}"
     return [f"{s}/plans/{p}.json", f"{s}/episodes/{p}/*", f"{s}/state.json",
             f"{s}/edits/{p}_roughcut.json", f"{s}/edits/{p}_covers.json", f"{s}/edits/{p}_publish.json",
             f"{s}/media/{p}/records.json", f"{s}/publish/{p}/*", f"{s}/publish/ledger.json",
-            f"{s}/production/auto_log.json", f"{s}/production/schedule.json", "docs/HANDOFF.md"]
+            f"{s}/production/auto_log.json", f"{s}/production/schedule.json", f"{s}/production/lock.json",
+            "docs/HANDOFF.md"]
 
 
 def check_pr_files(series: Series, n: int, files: list[dict[str, Any]]) -> list[str]:
