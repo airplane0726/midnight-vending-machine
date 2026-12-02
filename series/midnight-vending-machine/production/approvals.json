@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "episodes": {
+    "2": {
+      "draft": {
+        "file": "plans/ep002.json",
+        "sha256": "35010fdf98cd132d2885f6b0cc26d507c1584214e9b05d42016f7da958c661e6",
+        "at": "2026-12-02T11:13:55+00:00",
+        "note": "利用者が Draft PR #7（docs/ep002_draft.json）の物語内容を承認済み。plans/ep002.json は同じ内容の写し。制作・有料生成・公開の承認ではない"
+      }
+    }
+  }
+}

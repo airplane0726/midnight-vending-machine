@@ -1,0 +1,169 @@
+from __future__ import annotations
+
+import datetime as dt
+import json
+import shutil
+import tempfile
+import unittest
+import urllib.request
+from pathlib import Path
+from unittest import mock
+
+from storyengine import budget, pipeline, publish
+from storyengine.series import load_series
+from tests.test_media import SERIES_SRC
+
+APPROVED_SHA = "e267b707af45d97fc794af7f5fb19e5b110eeb312cf7a5526d0237060b4ae5fc"
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.root = self.tmp / "s"
+        # 素材（media の動画・画像）は写さない。台帳・manifest・下書き・承認記録は写す
+        shutil.copytree(SERIES_SRC, self.root, ignore=shutil.ignore_patterns("drafts", "videos", "images", "covers", ".lock"))
+        self.set_gate(None)  # 既定（従来どおり全投稿先）から始め、各テストで条件を明示する
+        self.series = load_series(self.root)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def set_gate(self, platforms):
+        p = self.root / "publish" / "config.json"
+        c = json.loads(p.read_text(encoding="utf-8"))
+        if platforms is None:
+            c.pop("next_episode_gate", None)
+        else:
+            c["next_episode_gate"] = {"required_platforms": platforms}
+        p.write_text(json.dumps(c, ensure_ascii=False), encoding="utf-8")
+
+    def stage(self, r, name):
+        return next(x for x in r["stages"] if x["stage"] == name)
+
+
+class TestPipelineStatus(Base):
+    def test_status_makes_no_external_calls(self):
+        with mock.patch.object(urllib.request, "urlopen", side_effect=AssertionError("通信してはいけない")):
+            r = pipeline.status(self.series)
+        self.assertEqual(r["episode"], 2)
+        self.assertEqual(r["stopped_at"], "previous")  # 第1話は TikTok・X・note が未記録
+        self.assertEqual(self.stage(r, "draft")["status"], "done")  # PR #7 の下書きは承認済みとして記録
+        self.assertEqual(self.stage(r, "paid")["status"], "waiting")
+
+    def test_gate_policy_does_not_rewrite_ledger(self):
+        before = (self.root / "publish" / "ledger.json").read_text(encoding="utf-8")
+        self.set_gate(["youtube", "instagram"])
+        r = pipeline.status(self.series)
+        self.assertEqual(self.stage(r, "previous")["status"], "done")
+        self.assertEqual((self.root / "publish" / "ledger.json").read_text(encoding="utf-8"), before)
+        self.set_gate(["youtube", "instagram", "tiktok"])
+        self.assertEqual(self.stage(pipeline.status(self.series), "previous")["status"], "waiting")
+        with self.assertRaises(publish.GateError):  # CLI の関門（commit・images）も同じ判定
+            publish.assert_can_generate(self.series, 2)
+
+    def test_changed_draft_needs_new_approval(self):
+        p = pipeline.plan_path(self.series, 2)
+        d = json.loads(p.read_text(encoding="utf-8"))
+        d["logline"] = d["logline"] + "（変更）"
+        p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        self.assertEqual(self.stage(pipeline.status(self.series), "draft")["status"], "waiting")
+
+    def test_budget_unknown_or_exhausted_blocks(self):
+        with mock.patch.object(budget, "summary", side_effect=budget.BudgetError("読めない")):
+            self.assertEqual(self.stage(pipeline.status(self.series), "budget")["status"], "blocked")
+        fake = {"month": "2026-12", "month_remaining_jpy": 0, "monthly_cap_jpy": 3000}
+        with mock.patch.object(budget, "summary", return_value=fake):
+            self.assertEqual(self.stage(pipeline.status(self.series), "budget")["status"], "blocked")
+
+
+class TestPipelineRun(Base):
+    def test_run_registers_then_stops_at_paid_and_is_idempotent(self):
+        r = pipeline.run(self.series, 2)
+        self.assertEqual((r["ran"], r["stopped_at"]), ([], "previous"))  # 関門があるうちは登録もしない
+        self.set_gate(["youtube", "instagram"])
+        r = pipeline.run(self.series, 2)
+        self.assertEqual((r["ran"], r["stopped_at"]), (["register"], "paid"))
+        r2 = pipeline.run(self.series, 2)
+        self.assertEqual((r2["ran"], r2["stopped_at"]), ([], "paid"))  # 二重に登録しない
+
+    def test_paid_approval_below_estimate_blocks_and_runner_not_called(self):
+        self.set_gate(["youtube", "instagram"])
+        pipeline.approve_paid(self.series, 2, max_usd=0.01)
+        called = []
+        r = pipeline.run(self.series, 2, image_runner=lambda n: called.append(n))
+        self.assertEqual(r["stopped_at"], "paid")
+        self.assertEqual(called, [])
+
+    def test_paid_approval_lets_runner_run_once(self):
+        self.set_gate(["youtube", "instagram"])
+        pipeline.approve_paid(self.series, 2, max_usd=1.0)
+        called = []
+        pipeline.run(self.series, 2, image_runner=lambda n: called.append(n))
+        self.assertEqual(called, [2])
+
+
+class TestSchedule(Base):
+    def write(self, **kw):
+        p = pipeline.schedule_path(self.series)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(dict({"enabled": True, "interval_days": 3, "last_started_at": None}, **kw)))
+
+    def test_disabled_is_never_due(self):
+        self.write(enabled=False)
+        self.assertFalse(pipeline.schedule_due(self.series)["due"])
+
+    def test_interval_across_month_boundary_and_no_double_start(self):
+        self.write(last_started_at="2026-01-30T10:00:00+00:00")
+        before = dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc).replace(year=2026, month=2, day=2, hour=9)
+        self.assertFalse(pipeline.schedule_due(self.series, before)["due"])
+        at = before.replace(hour=10)
+        self.assertTrue(pipeline.schedule_due(self.series, at)["due"])
+        pipeline.mark_started(self.series, at)
+        with self.assertRaises(pipeline.PipelineError):  # 同じ回の二重開始を防ぐ
+            pipeline.mark_started(self.series, at)
+        self.assertEqual(pipeline.schedule_due(self.series, at)["next_due_at"], "2026-02-05T10:00:00+00:00")
+
+
+class TestRecordWithoutLocalFile(Base):
+    def test_missing_local_requires_exact_verified_sha(self):
+        self.assertFalse(self.series.resolve("media/ep001/videos/ep001-post-24fa0afd687c3ea5.mp4").exists())
+        with self.assertRaises(publish.GateError):  # 手元に無く、照合した sha256 も無い
+            publish.record_post(self.series, 1, "tiktok", url="https://example.invalid/t")
+        with self.assertRaises(publish.GateError):  # 不一致は受け付けない
+            publish.record_post(self.series, 1, "tiktok", url="https://example.invalid/t", verified_sha="0" * 64)
+        e = publish.record_post(self.series, 1, "tiktok", url="https://example.invalid/t", verified_sha=APPROVED_SHA,
+                                verification="manual_declared_sha")
+        self.assertEqual(e["posts"]["tiktok"]["verification"], "manual_declared_sha")
+        self.assertEqual(e["status"], "approved")  # 全投稿先がそろうまで published にしない
+        with self.assertRaises(publish.GateError):  # 二重記録の防止
+            publish.record_post(self.series, 1, "tiktok", url="x", verified_sha=APPROVED_SHA)
+
+    def test_instagram_result_log_records_without_local_file(self):
+        from storyengine import instagram
+        led = publish.load_ledger(self.series)
+        led["episodes"]["1"]["posts"].pop("instagram")
+        publish.save_ledger(self.series, led)
+        rid = "ab" * 16
+        good = {"episode": 1, "status": "published", "media_id": "m1", "permalink": "https://www.instagram.com/reel/X/",
+                "video_sha256": APPROVED_SHA}
+        log = self.tmp / "job.log"
+        log.write_text("t " + f"{instagram.RESULT_PREFIX} {rid} {json.dumps(dict(good, video_sha256='f' * 64))}\n",
+                       encoding="utf-8")
+        with self.assertRaises(publish.GateError):  # 結果ログの sha256 が承認と違えば記録しない
+            instagram.record_from_log(self.series, 1, log, rid)
+        log.write_text("t " + f"{instagram.RESULT_PREFIX} {rid} {json.dumps(good)}\n", encoding="utf-8")
+        e = instagram.record_from_log(self.series, 1, log, rid)
+        self.assertEqual(e["posts"]["instagram"]["verification"], f"actions_result:{rid}")
+
+
+class TestDoneFlagRefused(Base):
+    def test_cli_refuses_done(self):
+        from storyengine.cli import main
+        with mock.patch("sys.argv", ["storyengine", "--series", str(self.root), "publish", "record", "--episode", "1",
+                                     "--platform", "tiktok", "--url", "x", "--done"]):
+            self.assertEqual(main(), 1)
+        self.assertNotIn("tiktok", publish.load_ledger(self.series)["episodes"]["1"]["posts"])
+
+
+if __name__ == "__main__":
+    unittest.main()

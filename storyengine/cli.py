@@ -561,7 +561,13 @@ def cmd_publish(series: Series, args) -> int:
             print(f"第{n}話 → {args.platform}: 投稿できます（{man['video']['post']['file']}）")
             return 0
         if args.action == "record":
-            e = publish.record_post(series, n, args.platform, url=args.url, post_id=args.post_id, done=args.done)
+            if args.done:
+                print("エラー: --done（全投稿先がそろわなくても公開済みにする）は使えません。次の話へ進む条件は "
+                      "publish/config.json の next_episode_gate で決めます", file=sys.stderr)
+                return 1
+            e = publish.record_post(series, n, args.platform, url=args.url, post_id=args.post_id,
+                                    verified_sha=args.sha if args.sha and len(args.sha) == 64 else None,
+                                    verification="manual" + ("_declared_sha" if args.sha else ""))
             print(f"第{n}話 → {args.platform}: 投稿を記録しました（状態: {e['status']}）")
             return 0
     except publish.PublishError as e:
@@ -637,6 +643,50 @@ def cmd_youtube(series: Series, args) -> int:
                               store=store, request_id=args.request_id or "")
             return 0 if res.get("status") else 1
     except (youtube.YouTubeError, publish.PublishError, FileNotFoundError) as e:
+        print(f"エラー: {e}", file=sys.stderr)
+        return 1
+    return 2
+
+
+def cmd_pipeline(series: Series, args) -> int:
+    from . import pipeline
+
+    try:
+        if args.action == "status":
+            r = pipeline.status(series, args.episode)
+            if args.json:
+                print(json.dumps(r, ensure_ascii=False, indent=1))
+                return 0
+            print(f"第{r['episode']}話の準備状況（読み取りだけ。外部 API・有料処理・公開は呼ばない）")
+            mark = {"done": "済", "ready": "可", "waiting": "待", "blocked": "止", "not_started": "－"}
+            for x in r["stages"]:
+                print(f"  [{mark.get(x['status'], '?')}] {x['stage']:9} {x['detail']}")
+                if x["next"] and x["status"] in ("waiting", "blocked", "ready"):
+                    print(f"            → {x['next']}")
+            print(f"  止まっている工程: {r['stopped_at'] or 'なし'}")
+            return 0
+        if args.action == "run":
+            r = pipeline.run(series, args.episode or pipeline.status(series)["episode"])
+            print(f"実行した工程: {', '.join(r['ran']) or 'なし'} / 止まった工程: {r['stopped_at']}（{r.get('reason', '')}）")
+            if r.get("next"):
+                print(f"  → {r['next']}")
+            return 0
+        n = args.episode or pipeline.status(series)["episode"]
+        if args.action == "approve-draft":
+            e = pipeline.approve_draft(series, n, note=args.note or "")
+            print(f"第{n}話の下書きを承認済みとして記録（sha256 {e['draft']['sha256'][:12]}。制作・有料生成・公開の承認ではない）")
+            return 0
+        if args.action == "approve-paid":
+            e = pipeline.approve_paid(series, n, max_usd=args.max_usd, note=args.note or "")
+            print(f"第{n}話の画像の有料生成を承認額 ${e['paid']['images']['max_usd']} で記録")
+            return 0
+        if args.action == "due":
+            print(json.dumps(pipeline.schedule_due(series), ensure_ascii=False))
+            return 0
+        if args.action == "mark-started":
+            print(json.dumps(pipeline.mark_started(series), ensure_ascii=False))
+            return 0
+    except pipeline.PipelineError as e:
         print(f"エラー: {e}", file=sys.stderr)
         return 1
     return 2
@@ -806,7 +856,7 @@ def main(argv: list[str] | None = None) -> int:
     pb = sub.add_parser("publish", help="投稿パッケージ・確認・承認・投稿記録（公開そのものはしない）")
     pb.add_argument("action", choices=["status", "package", "request-review", "approve", "check", "record"])
     pb.add_argument("--episode", type=int)
-    pb.add_argument("--sha", help="approve: 利用者が確認した投稿版の sha256 の先頭8文字以上")
+    pb.add_argument("--sha", help="approve: 利用者が確認した投稿版の sha256 の先頭8文字以上 / record: 手元に投稿版が無いときだけ、投稿した版の sha256（64文字。承認と完全一致のときだけ記録）")
     pb.add_argument("--platform", help="check / record: youtube・instagram・tiktok・note・x")
     pb.add_argument("--url", help="record: 投稿した URL")
     pb.add_argument("--post-id", help="record: 投稿の ID")
@@ -826,6 +876,12 @@ def main(argv: list[str] | None = None) -> int:
     yt.add_argument("--sha", help="承認済み投稿版の sha256 の先頭16文字以上")
     yt.add_argument("--mode", choices=["check", "upload", "publish", "inspect", "playlist"], default="check")
     yt.add_argument("--request-id", help="依頼 ID（結果の行と対応付ける）")
+    pp = sub.add_parser("pipeline", help="次の話の準備状況（status は読み取りだけ）・承認の記録・承認済みの範囲だけの実行")
+    pp.add_argument("action", choices=["status", "run", "approve-draft", "approve-paid", "due", "mark-started"])
+    pp.add_argument("--episode", type=int)
+    pp.add_argument("--max-usd", type=float, help="approve-paid: 利用者が承認した上限額（ドル）")
+    pp.add_argument("--note", help="承認のメモ")
+    pp.add_argument("--json", action="store_true", help="status: JSON で出す")
     sp = sub.add_parser("site", help="作品サイトのローカル下書き（静的 HTML）を作る。公開はしない")
     sp.add_argument("--out", help="出力先（既定 site_draft/）")
     sp.add_argument("--public-only", action="store_true", help="公開済みの話だけを載せる")
@@ -867,7 +923,7 @@ def main(argv: list[str] | None = None) -> int:
     handlers = {"brief": cmd_brief, "scaffold": cmd_scaffold, "validate": cmd_validate,
                 "commit": cmd_commit, "render": cmd_render, "rebuild": cmd_rebuild, "status": cmd_status, "images": cmd_images, "persist": cmd_persist,
                 "restore": cmd_restore, "import-zip": cmd_import_zip,
-                "drive-token": cmd_drive_token, "animatic": cmd_animatic, "roughcut": cmd_roughcut, "finalize": cmd_finalize, "cover": cmd_cover, "brand": cmd_brand, "publish": cmd_publish, "site": cmd_site, "instagram": cmd_instagram, "youtube": cmd_youtube,
+                "drive-token": cmd_drive_token, "animatic": cmd_animatic, "roughcut": cmd_roughcut, "finalize": cmd_finalize, "cover": cmd_cover, "brand": cmd_brand, "publish": cmd_publish, "site": cmd_site, "instagram": cmd_instagram, "youtube": cmd_youtube, "pipeline": cmd_pipeline,
                 "video-trial": cmd_video_trial, "budget": cmd_budget}
     try:
         series = load_series(args.series)

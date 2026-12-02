@@ -398,7 +398,8 @@ def record_from_log(series: Series, n: int, log_path: Path, request_id: str) -> 
         up = publish.assert_can_publish_upload(series, n, "youtube")
         if res.get("video_id") != up["video_id"] or res.get("video_sha256") != up["post_sha256"]:
             raise YouTubeError("公開した動画が、承認台帳のアップロード記録と一致しません")
-        return publish.record_post(series, n, "youtube", url=res["url"], post_id=res["video_id"])
+        return publish.record_post(series, n, "youtube", url=res["url"], post_id=res["video_id"],
+                                   verified_sha=res["video_sha256"], verification=f"actions_result:{request_id}")
     if res.get("episode") != n or res.get("status") != "uploaded_private":
         raise YouTubeError(f"記録できるアップロード結果ではありません: {res.get('status')}")
     return publish.record_upload(series, n, "youtube", video_id=res["video_id"], url=res["url"], privacy="private",

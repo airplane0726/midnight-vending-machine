@@ -373,8 +373,10 @@ def approve(series: Series, n: int, sha_prefix: str, *, note: str = "") -> dict[
         return e
 
 
-def assert_can_post(series: Series, n: int, platform: str) -> dict[str, Any]:
-    """投稿の直前に必ず呼ぶ。承認済み・ファイル一致・未投稿のときだけ通す。"""
+def assert_can_post(series: Series, n: int, platform: str, *, verified_sha: str | None = None) -> dict[str, Any]:
+    """投稿の直前（と記録の前）に必ず呼ぶ。承認済み・ファイル一致・未投稿のときだけ通す。
+    手元に投稿版があれば、その sha256 を必ず照合する。手元に無いとき（Actions の結果を後で記録する場合など）は、
+    verified_sha（送信時に保存先の中身で照合した sha256、または利用者が指定した sha256）が承認と完全に一致するときだけ通す。"""
     led = load_ledger(series)
     e = led["episodes"].get(str(n))
     if not e or e.get("status") not in ("approved", "published"):
@@ -384,23 +386,32 @@ def assert_can_post(series: Series, n: int, platform: str) -> dict[str, Any]:
     man = read_json(package_dir(series, n) / "manifest.json")
     if man["package_sha256"] != e["approved"]["package_sha256"]:
         raise GateError("承認後にパッケージが作り直されています。もう一度確認・承認が必要です")
-    cur = file_sha256(series.resolve(man["video"]["post"]["file"]))
-    if cur != e["approved"]["post_sha256"]:
-        raise GateError("承認した投稿版とファイルが一致しません")
+    local = series.resolve(man["video"]["post"]["file"])
+    if local.exists():
+        if file_sha256(local) != e["approved"]["post_sha256"]:
+            raise GateError("承認した投稿版とファイルが一致しません")
+    elif verified_sha is None:
+        raise GateError(f"手元に投稿版がありません（{man['video']['post']['file']}）。restore で取り戻すか、"
+                        "送信時に照合した sha256 を指定してください")
+    if verified_sha is not None and verified_sha != e["approved"]["post_sha256"]:
+        raise GateError("指定の sha256 が承認した投稿版と一致しません")
     if platform not in man.get("platforms", []):
         raise GateError(f"{platform} はこの話の投稿先に入っていません")
     return man
 
 
 def record_post(series: Series, n: int, platform: str, *, url: str | None = None, post_id: str | None = None,
-                done: bool = False) -> dict[str, Any]:
-    """利用者が投稿したことを記録する（手動投稿・API 投稿のどちらも）。同じ投稿先への二重記録は拒否。"""
+                done: bool = False, verified_sha: str | None = None, verification: str = "") -> dict[str, Any]:
+    """利用者が投稿したことを記録する（手動投稿・API 投稿のどちらも）。同じ投稿先への二重記録は拒否。
+    verified_sha は assert_can_post と同じ（手元に投稿版が無いときだけ使う）。verification に照合の根拠を残す。"""
     with exclusive_lock(series.root / "publish" / ".ledger.lock"):
-        man = assert_can_post(series, n, platform)
+        man = assert_can_post(series, n, platform, verified_sha=verified_sha)
         led = load_ledger(series)
         e = led["episodes"][str(n)]
+        local = series.resolve(man["video"]["post"]["file"]).exists()
         e.setdefault("posts", {})[platform] = {"at": _now(), "url": url, "post_id": post_id,
-                                               "post_sha256": man["video"]["post"]["sha256"]}
+                                               "post_sha256": man["video"]["post"]["sha256"],
+                                               "verification": verification or ("local_file" if local else "verified_sha")}
         if done or set(e["posts"]) >= set(man.get("platforms", [])):
             e["status"] = "published"
         _log(e, "posted", platform=platform)
@@ -451,17 +462,36 @@ def assert_can_publish_upload(series: Series, n: int, platform: str) -> dict[str
     return up
 
 
-def assert_can_generate(series: Series, n: int) -> None:
-    """第n話の生成・登録の前に呼ぶ。それより前の話が公開（または取り下げ）まで済んでいなければ止める。"""
+def previous_pending(series: Series, n: int) -> list[str]:
+    """n より前の話のうち、次の話へ進む条件を満たしていないものの説明（空なら進んでよい）。
+    条件は publish/config.json の next_episode_gate.required_platforms（利用者が決める）。無ければ従来どおり
+    「承認台帳が published（manifest の全投稿先）か withdrawn」。台帳の status は書き換えない。"""
     led = load_ledger(series)
-    pending = []
+    req = (publish_config(series).get("next_episode_gate") or {}).get("required_platforms")
+    out = []
     for e in load_episodes(series):
         m = e["episode_number"]
         if m >= n:
             continue
-        st = (led["episodes"].get(str(m)) or {}).get("status", "preparing")
-        if st not in DONE_STATUSES:
-            pending.append(f"第{m}話（{st}）")
+        le = led["episodes"].get(str(m)) or {}
+        st = le.get("status", "preparing")
+        if st in DONE_STATUSES:
+            continue
+        posted = set((le.get("posts") or {}).keys())
+        if req:
+            missing = [p for p in req if p not in posted]
+            if not missing and st in ("approved", "published"):
+                continue
+            out.append(f"第{m}話（{st}、必要な投稿先のうち未記録: {', '.join(missing)}）")
+        else:
+            out.append(f"第{m}話（{st}、投稿済み: {', '.join(sorted(posted)) or 'なし'}。全投稿先の記録か、"
+                       "next_episode_gate の決定が必要）")
+    return out
+
+
+def assert_can_generate(series: Series, n: int) -> None:
+    """第n話の生成・登録の前に呼ぶ。前の話が条件（previous_pending）を満たしていなければ止める。"""
+    pending = previous_pending(series, n)
     if pending:
         raise GateError("前の話の公開準備が終わっていないため、次の話は生成しません: " + "、".join(pending))
 

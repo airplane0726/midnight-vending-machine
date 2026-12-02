@@ -1,4 +1,4 @@
-# 公開準備（2026-11-25 時点）
+# 公開準備（2026-11-25 作成、2026-12-02 更新。最新の状況は docs/HANDOFF.md）
 
 方針: 3日に1作品。月の上限 3,000円（失敗・作り直し・保存・投稿・サイト運営を含む）、1作品は原則 300円以内。
 自動入金は禁止。当面は、完成作品を利用者が確認してから公開する。
@@ -17,9 +17,10 @@
 | Google ドライブ保存・照合 | 自動化済み | `drive-token … --then persist + restore --check` |
 | 承認と二重投稿の防止 | 自動化済み（記録と関門） | `publish request-review / approve / check / record`（publish/ledger.json） |
 | 作品サイト | ローカル下書きのみ | `site`（site_draft/。公開しない） |
-| 作者ブランド名・ロゴ | **未確定**（仮名で動く） | `brand/brand.json`（status: provisional） |
-| SNS への投稿 | Instagram・YouTube（非公開アップロード）: 実装済み（模擬テストまで。接続は未設定）。他は未実装 | `instagram`・`youtube`、Actions の instagram-publish・youtube-publish（docs/instagram_setup.md・docs/youtube_setup.md） |
-| 定期実行（3日ごと） | **未開始** | 投稿の流れが決まってから |
+| 作者ブランド名・ロゴ | 確定（moyrr_s、文字の署名） | `brand/brand.json`（status: final） |
+| SNS への投稿 | **YouTube・Instagram: 動作済み**（第1話を公開・記録済み）。TikTok・X・note: API 接続なし（手動投稿の文章を用意し、`publish record` で記録） | Actions の youtube-publish・instagram-publish（docs/youtube_setup.md・docs/instagram_setup.md） |
+| 次の話の準備（一連の工程） | 実装済み（無料の状態確認と、承認のそろった範囲だけの実行） | `pipeline status / run / approve-draft / approve-paid`（docs/HANDOFF.md） |
+| 定期実行（3日ごと） | 判定の仕組みだけ実装、**無効**（schedule.json の enabled=false） | `pipeline due / mark-started`（docs/automation.md） |
 
 ## 2. 利用者の操作が必要なこと
 

@@ -8,10 +8,12 @@ from pathlib import Path
 
 from storyengine import cover, finalize, roughcut
 from storyengine.series import load_series
+from tests.fonts import requires_cover_font
 from tests.test_media import SERIES_SRC
 
 
 @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg が必要")
+@requires_cover_font
 class TestFinalizeCover(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())

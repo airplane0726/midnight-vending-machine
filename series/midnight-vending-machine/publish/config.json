@@ -25,5 +25,12 @@
    "id": "PLRTPFMg6wfhc",
    "url": "https://www.youtube.com/playlist?list=PLRTPFMg6wfhc"
   }
+ },
+ "next_episode_gate": {
+  "required_platforms": [
+   "youtube",
+   "instagram"
+  ],
+  "decided": "2026-12-02 利用者が A を選択（YouTube・Instagram の公開記録で次の話へ進む）。TikTok・X・note は未投稿のまま台帳で管理し、投稿したら publish record で記録する"
  }
 }
