@@ -39,7 +39,9 @@ class FakeGraph:
         path = u.path.split("/", 2)[2]
         body = dict(urllib.parse.parse_qsl(req.data.decode())) if req.data else {}
         self.requests.append((req.get_method(), path, body, req.get_header("Authorization")))
-        if path == "me":
+        if path == "17841":
+            out = {"id": "17841", "username": "moyrr_s"}
+        elif path == "me":
             out = {"user_id": "17841", "username": "moyrr_s", "account_type": "MEDIA_CREATOR"}
         elif path.endswith("content_publishing_limit"):
             out = {"data": [{"quota_usage": 0, "config": {"quota_total": 50}}]}
@@ -198,14 +200,75 @@ class TestInstagram(unittest.TestCase):
         self.assertEqual(g2.requests, [])
 
 
+class TestUnifiedLogin(unittest.TestCase):
+    def test_inspect_reads_explicit_instagram_id_and_limit_without_posting(self):
+        requests, logs = [], []
+
+        def opener(req, timeout=None):
+            requests.append(req)
+            path = urllib.parse.urlparse(req.full_url).path
+            payload = ({"data": [{"quota_usage": 0, "config": {"quota_total": 100}}]}
+                       if path.endswith("/content_publishing_limit") else {"id": "17841", "username": "moyrr_s"})
+            return FakeResp(json.dumps(payload).encode())
+
+        client = instagram.InstagramClient("TOKEN-SECRET", "17841", opener=opener)
+        result = instagram.inspect(client, request_id="ab" * 16, log=logs.append)
+        self.assertEqual(result["status"], "inspected")
+        self.assertEqual(result["username"], "moyrr_s")
+        self.assertEqual(result["quota_total"], 100)
+        self.assertEqual([r.get_method() for r in requests], ["GET", "GET"])
+        self.assertEqual(requests[0].full_url, "https://graph.facebook.com/v27.0/17841?fields=id%2Cusername")
+        self.assertNotIn("TOKEN-SECRET", "\n".join(logs))
+
+    def test_unified_refuses_me_before_network(self):
+        with self.assertRaises(instagram.InstagramError):
+            instagram.InstagramClient("TOKEN-SECRET")
+
+    def test_mismatched_account_and_missing_quota_fail(self):
+        for response in ({"id": "999", "username": "other"}, {}):
+            client = instagram.InstagramClient("TOKEN-SECRET", "17841",
+                opener=lambda *a, **kw: FakeResp(json.dumps(response).encode()))
+            with self.assertRaises(instagram.InstagramError):
+                instagram.inspect(client, log=lambda s: None)
+        class MissingQuota(FakeGraph):
+            def __call__(self, req, timeout=None):
+                if "content_publishing_limit" in req.full_url:
+                    return FakeResp(b'{"data": []}')
+                return super().__call__(req, timeout)
+        with self.assertRaises(instagram.InstagramError):
+            instagram.inspect(instagram.InstagramClient("TOKEN-SECRET", "17841", opener=MissingQuota()))
+
+    def test_legacy_instagram_login_keeps_old_host_and_me(self):
+        requests = []
+        def opener(req, timeout=None):
+            requests.append(req.full_url)
+            return FakeResp(b'{"user_id":"17841","username":"moyrr_s"}')
+        client = instagram.InstagramClient("TOKEN-SECRET", login_mode="instagram", opener=opener)
+        self.assertEqual(client.me()["username"], "moyrr_s")
+        self.assertTrue(requests[0].startswith("https://graph.instagram.com/v27.0/me?"))
+
+    def test_error_response_cannot_echo_token(self):
+        import urllib.error
+        def opener(req, timeout=None):
+            raise urllib.error.HTTPError(req.full_url, 400, "Bad Request", {},
+                FakeResp(b'{"error":{"message":"invalid TOKEN-SECRET"}}'))
+        client = instagram.InstagramClient("TOKEN-SECRET", "17841", opener=opener)
+        with self.assertRaises(instagram.InstagramError) as raised:
+            client.me()
+        self.assertNotIn("TOKEN-SECRET", str(raised.exception))
+
+
 class TestWorkflowStatic(unittest.TestCase):
     def test_workflow_is_minimal(self):
         y = (ROOT / ".github" / "workflows" / "instagram-publish.yml").read_text(encoding="utf-8")
         self.assertNotRegex(y, r"(?m)^\s*-?\s*uses:")
         self.assertIn("contents: read", y)
         self.assertNotRegex(y, r"contents:\s*write")
-        self.assertIn("options: [check, container, publish]", y)
-        self.assertIn("default: check", y)
+        self.assertIn("options: [inspect, check, container, publish]", y)
+        self.assertIn("default: inspect", y)
+        inspect_step = y.split("- name: Inspect Instagram connection (GET only)")[1].split("- name: Post to Instagram")[0]
+        self.assertNotIn("GOOGLE_", inspect_step)
+        self.assertIn("instagram inspect", inspect_step)
         # 入力やシークレットを run の命令文へ直接埋め込まない
         for block in re.findall(r"run: \|\n((?:\s{10}.*\n?)+)", y):
             self.assertNotIn("${{", block)
