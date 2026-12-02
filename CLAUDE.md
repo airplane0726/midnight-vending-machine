@@ -79,7 +79,7 @@ python3 -m storyengine youtube record --episode N --log <ジョブログ> --requ
 
 ## 引き継ぎ
 
-最初に `docs/HANDOFF.md` を読む（現在の状態・利用者の判断待ち・次の操作）。次の話へ進む条件は `publish/config.json` の `next_episode_gate`（利用者が決める）。承認台帳の status を手で書き換えない。`publish record --done` は使えない。
+最初に `docs/HANDOFF.md` を読む（現在の状態・利用者の判断待ち・次の操作）。作業の区切りごとに、その「現在の状況」（完了・未完了と理由・次に行うこと・費用と残予算・承認待ち・関連 PR と投稿 URL）を更新する。秘密情報は書かない。利用者への通常の返答は「結果・承認が必要なこと・引き継ぎを保存した PR かコミットのリンク」だけにする。次の話へ進む条件は `publish/config.json` の `next_episode_gate`（利用者が決める）。承認台帳の status を手で書き換えない。`publish record --done` は使えない。
 
 ## 守ること
 

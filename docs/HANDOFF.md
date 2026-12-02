@@ -1,4 +1,40 @@
-# 引き継ぎ（2026-12-02）
+# 引き継ぎ
+
+主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
+
+## 現在の状況（2026-12-02 更新）
+
+**完了したこと**
+- 第1話・第2話: YouTube・Instagram で公開・記録済み
+- 次話の台本の自動作成（`pipeline next`・prompts/scheduled_draft.md）と手動投稿用シート（`publish manual`）を実装（PR #14）
+
+**未完了・止まっている理由**
+- 定期実行: 未有効（利用者の「有効に」の指示待ち。production/schedule.json は enabled=false）
+- TikTok・X・note: 第1話・第2話とも未記録（利用者の手動投稿と URL 待ち）
+- 第3話: 未着手（定期実行の有効化、または利用者の依頼待ち）
+
+**次に行うこと**
+- 有効化の指示があれば: schedule.json を enabled=true → 予約タスク（毎日1回、新しいセッション、prompts/scheduled_draft.md）を作成
+- URL を受け取ったら: `publish record --episode N --platform tiktok|x|note --url <URL>`
+
+**費用と残予算（budget/）**
+- 2026-12: 消費 74円（$0.4608、第2話の画像5枚）/ 上限 3,000円 / 残り 2,926円
+- 定期実行（Claude Code の予約タスク）・台本作成: 外部 API の課金なし（プランの利用枠）
+
+**承認待ち**
+- 定期実行の有効化
+- （第3話の台本 PR ができたら）台本の承認 → 画像の有料生成の見積もり承認 → 公開承認
+
+**関連 PR・投稿 URL**
+- PR: #11（第2話の制作）、#12・#13（第2話の投稿記録）、#14（台本の自動作成）
+- 第1話: YouTube https://youtube.com/shorts/hzKXg3_BOXo / Instagram https://www.instagram.com/reel/DgcUWxWzUQ9/
+- 第2話: YouTube https://youtube.com/shorts/NSBSIQM1miA / Instagram https://www.instagram.com/reel/Dgc2GD3BGkL/
+- 再生リスト: https://www.youtube.com/playlist?list=PLRTPFMg6wfhc
+- 手動投稿用: series/midnight-vending-machine/publish/ep00N/manual.md（Google ドライブのリンク＋コピペ文）
+
+---
+
+## 詳細（2026-12-02 時点の記録）
 
 この文書とリポジトリだけで作業を続けられるようにまとめる。最初に次を実行して状態を確かめる（どれも読み取りだけ）。
 
