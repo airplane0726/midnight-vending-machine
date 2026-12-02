@@ -44,7 +44,7 @@ STATUS_KEEP = ("embeddable", "license", "publicStatsViewable", "selfDeclaredMade
 REDIRECT_URI = "https://developers.google.com/oauthplayground"
 TITLE_MAX, DESCRIPTION_MAX, TAGS_TOTAL_MAX = 100, 5000, 500
 CATEGORY_FILM_ANIMATION = "1"
-MODES = ("check", "upload", "publish")
+MODES = ("check", "upload", "publish", "inspect", "playlist")
 RESULT_PREFIX = "YOUTUBE_RESULT"
 
 
@@ -128,6 +128,56 @@ class YouTubeClient:
                                    "（docs/youtube_setup.md の手順でリフレッシュトークンを発行し直す）") from None
             raise
 
+    # ---- 読み取り（inspect）と再生リスト（playlist）
+    def _get(self, path: str, params: dict[str, Any]) -> dict[str, Any]:
+        url = f"{API}/{path}?" + urllib.parse.urlencode(params)
+        with self._send(urllib.request.Request(url, headers=self._auth())) as r:
+            return json.loads(r.read().decode() or "{}")
+
+    def _post(self, path: str, params: dict[str, Any], body: dict[str, Any]) -> dict[str, Any]:
+        url = f"{API}/{path}?" + urllib.parse.urlencode(params)
+        req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
+                                     headers=self._auth({"Content-Type": "application/json; charset=UTF-8"}))
+        with self._send(req) as r:
+            return json.loads(r.read().decode() or "{}")
+
+    def video_full(self, video_id: str) -> dict[str, Any] | None:
+        items = self._get("videos", {"part": "snippet,status,contentDetails,fileDetails", "id": video_id}).get("items") or []
+        return items[0] if items else None
+
+    def category_title(self, category_id: str, hl: str = "ja") -> str | None:
+        items = self._get("videoCategories", {"part": "snippet", "id": category_id, "hl": hl}).get("items") or []
+        return (items[0].get("snippet") or {}).get("title") if items else None
+
+    def channel_full(self) -> dict[str, Any]:
+        items = self._get("channels", {"part": "snippet,brandingSettings,status", "mine": "true"}).get("items") or []
+        if not items:
+            raise YouTubeError("この認証に紐づく YouTube チャンネルが見つかりません")
+        return items[0]
+
+    def my_playlists(self) -> list[dict[str, Any]]:
+        return self._get("playlists", {"part": "snippet,status,contentDetails", "mine": "true", "maxResults": 50}
+                         ).get("items") or []
+
+    def playlist_video_ids(self, playlist_id: str) -> list[str]:
+        items = self._get("playlistItems", {"part": "contentDetails", "playlistId": playlist_id, "maxResults": 50}
+                          ).get("items") or []
+        return [(i.get("contentDetails") or {}).get("videoId") for i in items]
+
+    def create_playlist(self, title: str, description: str, privacy: str = "public") -> str:
+        d = self._post("playlists", {"part": "snippet,status"},
+                       {"snippet": {"title": title, "description": description}, "status": {"privacyStatus": privacy}})
+        if not d.get("id"):
+            raise YouTubeError("再生リストを作れませんでした")
+        return d["id"]
+
+    def add_to_playlist(self, playlist_id: str, video_id: str, position: int | None = None) -> str:
+        sn: dict[str, Any] = {"playlistId": playlist_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}}
+        if position is not None:
+            sn["position"] = position
+        d = self._post("playlistItems", {"part": "snippet"}, {"snippet": sn})
+        return d.get("id", "")
+
     def upload_private(self, path: Path, meta: dict[str, Any]) -> str:
         """再開可能アップロードで、非公開の動画を1本作る。動画 ID を返す。"""
         size = Path(path).stat().st_size
@@ -163,7 +213,9 @@ def metadata_for(series: Series, n: int) -> dict[str, Any]:
         raise YouTubeError("説明が長すぎるか、使えない文字（< >）を含みます")
     if sum(len(t) for t in tags) + len(tags) > TAGS_TOTAL_MAX:
         raise YouTubeError("タグが長すぎます")
-    return {"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": CATEGORY_FILM_ANIMATION},
+    yt = (publish.publish_config(series).get("youtube") or {})
+    return {"snippet": {"title": title, "description": desc, "tags": tags,
+                        "categoryId": str(yt.get("category_id") or CATEGORY_FILM_ANIMATION)},
             "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "embeddable": True}}
 
 
@@ -209,12 +261,101 @@ def publish_uploaded(series: Series, n: int, *, expected_sha: str, client: YouTu
     return result
 
 
+def inspect(series: Series, n: int, *, client: YouTubeClient, request_id: str = "",
+            log: Callable[[str], None] = print) -> dict[str, Any]:
+    """読み取りだけ。アップロード済みの動画の実際の設定・チャンネルの未設定項目・再生リストを、
+    この話の投稿文（publish/epNNN/youtube.md）と設定（publish/config.json の youtube）と比べて報告する。何も変更しない。"""
+    e = publish.load_ledger(series)["episodes"].get(str(n)) or {}
+    up = (e.get("uploads") or {}).get("youtube")
+    if not up:
+        raise YouTubeError(f"第{n}話の YouTube アップロード記録がありません")
+    v = client.video_full(up["video_id"])
+    if not v:
+        raise YouTubeError(f"動画 {up['video_id']} が見つかりません")
+    sn, st, cd = v.get("snippet") or {}, v.get("status") or {}, v.get("contentDetails") or {}
+    want = metadata_for(series, n)
+    ch = client.channel_full()
+    csn, cbr = ch.get("snippet") or {}, (ch.get("brandingSettings") or {})
+    cfg = publish.publish_config(series).get("youtube") or {}
+    pl_title = (cfg.get("playlist") or {}).get("title")
+    pls = client.my_playlists()
+    series_pl = next((p for p in pls if (p.get("snippet") or {}).get("title") == pl_title), None)
+    in_pl = bool(series_pl) and up["video_id"] in client.playlist_video_ids(series_pl["id"])
+    video = {
+        "id": up["video_id"], "title": sn.get("title"), "title_matches": sn.get("title") == want["snippet"]["title"],
+        "description": sn.get("description"), "description_matches": (sn.get("description") or "").strip()
+        == want["snippet"]["description"].strip(),
+        "tags": sn.get("tags") or [], "tags_match": sorted(sn.get("tags") or []) == sorted(want["snippet"]["tags"]),  # 順序は YouTube 側で変わる
+        "category_id": sn.get("categoryId"), "category_title": client.category_title(sn.get("categoryId") or ""),
+        "privacy": st.get("privacyStatus"), "upload_status": st.get("uploadStatus"),
+        "made_for_kids": st.get("madeForKids"), "self_declared_made_for_kids": st.get("selfDeclaredMadeForKids"),
+        "contains_synthetic_media": st.get("containsSyntheticMedia"), "license": st.get("license"),
+        "embeddable": st.get("embeddable"), "default_language": sn.get("defaultLanguage"),
+        "default_audio_language": sn.get("defaultAudioLanguage"), "duration": cd.get("duration"),
+        "definition": cd.get("definition"), "in_series_playlist": in_pl,
+        # 持ち主だけが読める、YouTube が受け取ったファイルの実測（ミリ秒）。contentDetails.duration は秒単位の表記
+        "file_duration_ms": (v.get("fileDetails") or {}).get("durationMs"),
+        "file_size": (v.get("fileDetails") or {}).get("fileSize"),
+        "file_streams": [{k: x.get(k) for k in ("widthPixels", "heightPixels", "frameRateFps", "codec")}
+                         for x in (v.get("fileDetails") or {}).get("videoStreams") or []]}
+    channel = {
+        "id": ch.get("id"), "title": csn.get("title"), "handle": csn.get("customUrl"),
+        "description_set": bool((csn.get("description") or "").strip()),
+        "description": csn.get("description") or "",
+        "banner_set": bool((cbr.get("image") or {}).get("bannerExternalUrl")),
+        "keywords": (cbr.get("channel") or {}).get("keywords"), "country": csn.get("country"),
+        "default_language": (cbr.get("channel") or {}).get("defaultLanguage"),
+        "made_for_kids": (ch.get("status") or {}).get("madeForKids"),
+        "playlists": [{"title": (p.get("snippet") or {}).get("title"), "items": (p.get("contentDetails") or {}).get("itemCount"),
+                       "privacy": (p.get("status") or {}).get("privacyStatus")} for p in pls],
+        "series_playlist": pl_title, "series_playlist_exists": bool(series_pl)}
+    result = {"episode": n, "mode": "inspect", "status": "inspected", "video": video, "channel": channel}
+    log(f"{RESULT_PREFIX} {request_id or '-'} {json.dumps(result, ensure_ascii=False, sort_keys=True)}")
+    return result
+
+
+def ensure_in_playlist(series: Series, n: int, *, client: YouTubeClient, request_id: str = "",
+                       log: Callable[[str], None] = print) -> dict[str, Any]:
+    """公開済みとして記録した動画を、連載の再生リスト（publish/config.json の youtube.playlist）へ入れる。
+    再生リストが無ければ作る。すでに入っていれば何もしない（何度実行しても同じ結果）。"""
+    e = publish.load_ledger(series)["episodes"].get(str(n)) or {}
+    post = (e.get("posts") or {}).get("youtube")
+    if not post:
+        raise YouTubeError(f"第{n}話は YouTube で公開済みとして記録されていません（再生リストに入れません）")
+    cfg = (publish.publish_config(series).get("youtube") or {}).get("playlist") or {}
+    title = cfg.get("title")
+    if not title:
+        raise YouTubeError("publish/config.json の youtube.playlist.title がありません")
+    pls = client.my_playlists()
+    pl = next((p for p in pls if (p.get("snippet") or {}).get("title") == title), None)
+    created = False
+    if pl is None:
+        pid = client.create_playlist(title, cfg.get("description", ""), cfg.get("privacy", "public"))
+        created = True
+    else:
+        pid = pl["id"]
+    vid = post["post_id"]
+    added = False
+    if vid not in client.playlist_video_ids(pid):
+        client.add_to_playlist(pid, vid)
+        added = True
+    result = {"episode": n, "mode": "playlist", "status": "in_playlist", "playlist_id": pid,
+              "playlist_url": f"https://www.youtube.com/playlist?list={pid}", "playlist_created": created,
+              "video_id": vid, "added": added}
+    log(f"{RESULT_PREFIX} {request_id or '-'} {json.dumps(result, ensure_ascii=False, sort_keys=True)}")
+    return result
+
+
 def run(series: Series, n: int, *, mode: str, expected_sha: str, client: YouTubeClient, store,
         request_id: str = "", log: Callable[[str], None] = print) -> dict[str, Any]:
     if mode not in MODES:
         raise YouTubeError(f"mode は {', '.join(MODES)} のどれか")
     if mode == "publish":
         return publish_uploaded(series, n, expected_sha=expected_sha, client=client, request_id=request_id, log=log)
+    if mode == "inspect":
+        return inspect(series, n, client=client, request_id=request_id, log=log)
+    if mode == "playlist":
+        return ensure_in_playlist(series, n, client=client, request_id=request_id, log=log)
     if mode == "upload":
         publish.assert_not_uploaded(series, n, "youtube")   # 記録済みなら二度と送らない
     try:

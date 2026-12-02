@@ -19,6 +19,11 @@
           "event": "uploaded",
           "platform": "youtube",
           "privacy": "private"
+        },
+        {
+          "at": "2026-12-02T04:20:21+00:00",
+          "event": "posted",
+          "platform": "youtube"
         }
       ],
       "package_sha256": "sha256:11e0a8df1016d218b7d636018041ff37ea8ae2f2ba3614294d45683a94799e2c",
@@ -37,6 +42,14 @@
           "privacy": "private",
           "post_sha256": "e267b707af45d97fc794af7f5fb19e5b110eeb312cf7a5526d0237060b4ae5fc",
           "request_id": "e25b036249bce8d1f15a97a9ba18851b"
+        }
+      },
+      "posts": {
+        "youtube": {
+          "at": "2026-12-02T04:20:21+00:00",
+          "url": "https://youtube.com/shorts/hzKXg3_BOXo",
+          "post_id": "hzKXg3_BOXo",
+          "post_sha256": "e267b707af45d97fc794af7f5fb19e5b110eeb312cf7a5526d0237060b4ae5fc"
         }
       }
     }

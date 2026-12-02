@@ -84,3 +84,24 @@ Google の **OAuth 2.0 Playground** に、作成中のウェブ アプリケー�
 2. OAuth Playground（歯車で自分のクライアント ID と最新のシークレット）で、次の3つのスコープを空白区切りで入れて承認し、@moyrr_s を選ぶ:
    `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl`
 3. 新しい Refresh token で GitHub の `YOUTUBE_REFRESH_TOKEN` を上書き（クライアント ID・シークレットはそのまま）。
+
+- 2026-12-02: youtube.force-ssl を含む3つの権限で再認証。check 成功（@moyrr_s）。
+- 2026-12-02: 第1話（動画 ID hzKXg3_BOXo）を publish モードで公開（再アップロードなし。公開範囲 private → public、
+  変更後の取り直しで public・処理済みを確認）。https://youtube.com/shorts/hzKXg3_BOXo 。承認台帳の posts.youtube に記録。
+
+## 実際の設定（2026-12-02 inspect で取得。変更はしていない）
+
+| 項目 | 実際の値 |
+|---|---|
+| タイトル | The Rain Cube｜中だけ雨が降る立方体を逆さにしたら…｜午前0時の自販機 第1話 #shorts（投稿文と一致） |
+| 説明 | 英語 → 日本語、AI 利用の説明は両言語、作者リンク（投稿文と一致） |
+| タグ | 11個（投稿文と同じ。並び順だけ YouTube 側で変わる） |
+| カテゴリ | 1＝映画とアニメ |
+| 公開範囲 | public（処理済み） |
+| 視聴対象 | 子ども向けではない（madeForKids=false、自己申告 false） |
+| AI・合成の申告（containsSyntheticMedia） | 未設定（現実と見間違う改変・合成が対象。アニメ調のため対象外の見込み） |
+| 言語 | 既定の言語 ja、音声の言語 ja（YouTube の自動設定） |
+| ライセンス・埋め込み | 標準の YouTube ライセンス・埋め込み可 |
+| 長さ・画質 | PT21S・HD |
+| チャンネル | 名前 moyrr_s、@moyrr_s、紹介文あり、バナーあり、キーワード・国は未設定 |
+| 再生リスト | なし（連載の再生リスト「The Midnight Vending Machine｜午前0時の自販機」は未作成） |

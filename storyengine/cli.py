@@ -821,7 +821,7 @@ def main(argv: list[str] | None = None) -> int:
     yt.add_argument("--log", help="record: Actions のジョブログを保存したファイル")
     yt.add_argument("--episode", type=int)
     yt.add_argument("--sha", help="承認済み投稿版の sha256 の先頭16文字以上")
-    yt.add_argument("--mode", choices=["check", "upload", "publish"], default="check")
+    yt.add_argument("--mode", choices=["check", "upload", "publish", "inspect", "playlist"], default="check")
     yt.add_argument("--request-id", help="依頼 ID（結果の行と対応付ける）")
     sp = sub.add_parser("site", help="作品サイトのローカル下書き（静的 HTML）を作る。公開はしない")
     sp.add_argument("--out", help="出力先（既定 site_draft/）")
