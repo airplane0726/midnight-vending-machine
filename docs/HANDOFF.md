@@ -14,7 +14,7 @@
 
 **次に行うこと**
 - 定期実行（2026-12-02 有効化）: Claude Code の予約タスク「午前0時の自販機 台本の定期作成」、毎月 1,4,7,…,31 日 12:47 JST、
-  新しいセッション・環境 midnight-vending-machine・コネクタなし。手順 prompts/scheduled_draft.md（台本 PR を作って停止）。
+  新しいセッション・環境 midnight-vending-machine・コネクタなし（ID trig_01McxSRHYJ9Hq68zJZr7KnJD、初回 2026-12-04 12:47 JST、終了時にスマホ通知）。手順 prompts/scheduled_draft.md（台本 PR を作って停止）。
   判定 `pipeline due`（3日、余裕12時間）・`pipeline next`（重複防止）。止めるときは予約タスクを無効化し schedule.json の enabled=false
 - URL を受け取ったら: `publish record --episode N --platform tiktok|x|note --url <URL>`
 
