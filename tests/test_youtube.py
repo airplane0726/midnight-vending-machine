@@ -3,6 +3,7 @@ from __future__ import annotations
 import io
 import json
 import re
+import urllib.error
 import shutil
 import unittest
 import urllib.parse
@@ -27,8 +28,12 @@ class Resp(io.BytesIO):
 
 
 class FakeGoogle:
-    def __init__(self, channel=True):
+    def __init__(self, channel=True, video_channel="UC1", forbid_update=False, missing_video=False):
         self.requests, self.channel = [], channel
+        self.video_channel, self.forbid_update, self.missing_video = video_channel, forbid_update, missing_video
+        self.updates = []
+        self.vstatus = {"privacyStatus": "private", "embeddable": True, "license": "youtube",
+                        "publicStatsViewable": True, "selfDeclaredMadeForKids": False, "uploadStatus": "processed"}
 
     def __call__(self, req, timeout=None):
         self.requests.append((req.get_method(), req.full_url, req.data, dict(req.header_items())))
@@ -40,6 +45,18 @@ class FakeGoogle:
             return Resp(json.dumps({"items": items}).encode())
         if u.startswith(youtube.UPLOAD) and req.get_method() == "POST":
             return Resp(b"", {"Location": youtube.UPLOAD + "?upload_id=XYZ"})
+        if "/videos?" in u and req.get_method() == "GET" and not u.startswith(youtube.UPLOAD):
+            items = [] if self.missing_video else [{"id": "vid123", "snippet": {"channelId": self.video_channel},
+                                                    "status": dict(self.vstatus)}]
+            return Resp(json.dumps({"items": items}).encode())
+        if "/videos?" in u and req.get_method() == "PUT" and not u.startswith(youtube.UPLOAD):
+            if self.forbid_update:
+                raise urllib.error.HTTPError(u, 403, "Forbidden", {}, io.BytesIO(
+                    json.dumps({"error": {"message": "Request had insufficient authentication scopes."}}).encode()))
+            body = json.loads(req.data)
+            self.updates.append(body)
+            self.vstatus = dict(body["status"], uploadStatus="processed")
+            return Resp(json.dumps(body).encode())
         if req.get_method() == "PUT":
             return Resp(json.dumps({"id": "vid123", "status": {"privacyStatus": "private"}}).encode())
         return Resp(b"{}")
@@ -115,6 +132,56 @@ class TestYouTube(unittest.TestCase):
         self.assertEqual(g2.requests, [])
         self.go("check", c2)  # 確認はできる
 
+    def uploaded(self):
+        self.approve()
+        c, g = self.client()
+        logs = []
+        self.go("upload", c, logs=logs)
+        log = self.tmp / "up.log"
+        log.write_text("\n".join("t " + x for x in logs), encoding="utf-8")
+        youtube.record_from_log(self.series, 1, log, "cd" * 16)
+
+    def test_publish_changes_only_privacy_and_records(self):
+        self.uploaded()
+        c, g = self.client()
+        logs = []
+        res = self.go("publish", c, logs=logs)
+        self.assertEqual((res["status"], res["privacy_before"], res["privacy_after"]), ("published", "private", "public"))
+        self.assertNotIn(youtube.UPLOAD, " ".join(u for _, u, _, _ in g.requests))  # 再アップロードしない
+        self.assertEqual(len(g.updates), 1)
+        st = g.updates[0]["status"]
+        self.assertEqual((st["privacyStatus"], st["selfDeclaredMadeForKids"], st["embeddable"]), ("public", False, True))
+        self.assertNotIn("publishAt", st)
+        log = self.tmp / "pub.log"
+        log.write_text("\n".join("t " + x for x in logs), encoding="utf-8")
+        e = youtube.record_from_log(self.series, 1, log, "cd" * 16)
+        self.assertEqual(e["posts"]["youtube"]["url"], "https://youtube.com/shorts/vid123")
+        c2, g2 = self.client()
+        with self.assertRaises(youtube.YouTubeError):  # 公開済みとして記録した後は、もう変更しない
+            self.go("publish", c2)
+        self.assertEqual(g2.requests, [])
+
+    def test_publish_requires_recorded_upload_and_own_channel(self):
+        self.approve()
+        c, g = self.client()
+        with self.assertRaises(youtube.YouTubeError):  # アップロードの記録がない
+            self.go("publish", c)
+        self.assertEqual(g.requests, [])
+        self.uploaded()
+        for kw in ({"video_channel": "UC_other"}, {"missing_video": True}):
+            c, g = self.client(**kw)
+            with self.assertRaises(youtube.YouTubeError):
+                self.go("publish", c)
+            self.assertEqual(g.updates, [])
+
+    def test_publish_without_scope_explains_and_does_not_reupload(self):
+        self.uploaded()
+        c, g = self.client(forbid_update=True)
+        with self.assertRaises(youtube.YouTubeError) as cm:
+            self.go("publish", c)
+        self.assertIn("youtube.force-ssl", str(cm.exception))
+        self.assertNotIn(youtube.UPLOAD, " ".join(u for _, u, _, _ in g.requests))
+
     def test_missing_channel_stops_before_upload(self):
         self.approve()
         c, g = self.client(channel=False)
@@ -128,7 +195,7 @@ class TestYouTubeStatic(unittest.TestCase):
         y = (ROOT / ".github" / "workflows" / "youtube-publish.yml").read_text(encoding="utf-8")
         self.assertNotRegex(y, r"(?m)^\s*-?\s*uses:")
         self.assertNotRegex(y, r"contents:\s*write")
-        self.assertIn("options: [check, upload]", y)
+        self.assertIn("options: [check, upload, publish]", y)
         for block in re.findall(r"run: \|\n((?:\s{10}.*\n?)+)", y):
             self.assertNotIn("${{", block)
         self.assertIn("secrets.YOUTUBE_REFRESH_TOKEN", y)

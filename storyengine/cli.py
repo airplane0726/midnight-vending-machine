@@ -621,8 +621,12 @@ def cmd_youtube(series: Series, args) -> int:
             return 0
         if args.action == "record":
             e = youtube.record_from_log(series, n, Path(args.log), args.request_id or "")
-            up = e["uploads"]["youtube"]
-            print(f"第{n}話 → youtube: 非公開アップロードを記録しました（動画 ID {up['video_id']} / {up['url']}。公開済みにはしていません）")
+            if "youtube" in (e.get("posts") or {}):
+                p = e["posts"]["youtube"]
+                print(f"第{n}話 → youtube: 公開を記録しました（{p['url']} / 動画 ID {p['post_id']} / 状態: {e['status']}）")
+            else:
+                up = e["uploads"]["youtube"]
+                print(f"第{n}話 → youtube: 非公開アップロードを記録しました（動画 ID {up['video_id']} / {up['url']}。公開済みにはしていません）")
             return 0
         if args.action == "run":   # GitHub Actions の中で使う（認証情報は環境変数から）
             store = create_asset_store(series.config.get("asset_storage"))
@@ -817,7 +821,7 @@ def main(argv: list[str] | None = None) -> int:
     yt.add_argument("--log", help="record: Actions のジョブログを保存したファイル")
     yt.add_argument("--episode", type=int)
     yt.add_argument("--sha", help="承認済み投稿版の sha256 の先頭16文字以上")
-    yt.add_argument("--mode", choices=["check", "upload"], default="check")
+    yt.add_argument("--mode", choices=["check", "upload", "publish"], default="check")
     yt.add_argument("--request-id", help="依頼 ID（結果の行と対応付ける）")
     sp = sub.add_parser("site", help="作品サイトのローカル下書き（静的 HTML）を作る。公開はしない")
     sp.add_argument("--out", help="出力先（既定 site_draft/）")

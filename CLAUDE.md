@@ -69,7 +69,7 @@ python3 -m storyengine youtube record --episode N --log <ジョブログ> --requ
 - 承認（`publish approve`）は、利用者がその投稿版を確認したと明示したときだけ行う。承認は投稿版の sha256 に結びつき、作り直すと無効になる。仮のブランド名のままでは承認できない。
 - 投稿の前に `publish check`、投稿したら `publish record`。同じ話を同じ投稿先へ二度記録しない。
 - Instagram への送信は GitHub Actions の instagram-publish だけで行う（check → container → publish の順）。publish は利用者が「投稿してよい」と明示したときだけ起動する。失敗しても自動で作り直さない。Instagram のトークンは GitHub の Actions シークレットにだけ置く。
-- YouTube への送信は GitHub Actions の youtube-publish だけで行い、常に「非公開」で送る（公開は利用者が YouTube の画面で行う）。認証は OAuth Playground で発行したリフレッシュトークンを YOUTUBE_* の Actions シークレットにだけ置く（Drive 用の GOOGLE_* とは別。変更しない）。
+- YouTube への送信は GitHub Actions の youtube-publish だけで行い、常に「非公開」で送る。公開は、利用者が非公開の動画を確認して公開を承認したときだけ publish モード（記録済みの動画の公開範囲だけを変える。再アップロードしない）で行う。認証は OAuth Playground で発行したリフレッシュトークンを YOUTUBE_* の Actions シークレットにだけ置く（Drive 用の GOOGLE_* とは別。変更しない）。
 - ロゴなしの原版（final）と投稿版（post）の両方を保存する。
 
 ## 守ること
