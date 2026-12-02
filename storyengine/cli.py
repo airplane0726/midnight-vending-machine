@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import subprocess
 import os
 import sys
 from pathlib import Path
@@ -741,10 +742,10 @@ def cmd_auto(series: Series, args) -> int:
             show(auto.next_action(series))
             return 0
         if a == "lock-acquire":
-            show(auto.lock_acquire(series, args.holder))
+            show(auto.lock_acquire(series, args.holder, args.branch or _current_branch()))
             return 0
         if a == "lock-release":
-            show({"released": auto.lock_release(series, args.holder)})
+            show({"released": auto.lock_release(series, args.holder, args.branch or _current_branch())})
             return 0
         if a == "lock-status":
             show(auto.lock_status(series))
@@ -772,9 +773,13 @@ def cmd_auto(series: Series, args) -> int:
         elif a == "allowlist":
             show(auto.merge_allowlist(series, n))
         return 0
-    except (auto.AutoError, publish_errors()) as e:
+    except (auto.AutoError, subprocess.CalledProcessError) + publish_errors() as e:
         print(f"停止: {e}", file=sys.stderr)
         return 3
+
+
+def _current_branch() -> str:
+    return subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, text=True).stdout.strip()
 
 
 def publish_errors():
@@ -982,6 +987,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--checks", help="qa: 確認項目の JSON（[{item, ok, note}]）")
     ap.add_argument("--note")
     ap.add_argument("--pr", type=int)
+    ap.add_argument("--branch", help="lock: ロックの PR に使う作業ブランチ（既定は今のブランチ）")
     ap.add_argument("--remote", action="store_true", help="status: GitHub のロックも確認する")
     sp = sub.add_parser("site", help="作品サイトのローカル下書き（静的 HTML）を作る。公開はしない")
     sp.add_argument("--out", help="出力先（既定 site_draft/）")

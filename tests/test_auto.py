@@ -89,50 +89,53 @@ class TestQA(AutoBase):
             auto.approve_publish(self.series, 2)
 
 
-class FakeGH:
-    """gh api の代わり（ref の作成は既にあれば失敗）。"""
+class TestLock(AutoBase):
+    """main 上の lock.json を PR のマージで変える。後から来た方は競合でマージできない。"""
 
-    def __init__(self):
-        self.refs, self.tags, self.calls = {}, {}, []
+    def setUp(self):
+        super().setUp()
+        self.main = {"holder": None}
 
-    def __call__(self, args, input_text=None):
-        self.calls.append(args)
-        if args[0] == "repos/{owner}/{repo}/git/ref/heads/main":
-            return json.dumps({"object": {"sha": "m" * 40}})
-        if args[:3] == ["-X", "POST", "repos/{owner}/{repo}/git/tags"]:
-            sha = f"t{len(self.tags)}"
-            self.tags[sha] = json.loads(input_text)["message"]
-            return json.dumps({"sha": sha})
-        if args[:3] == ["-X", "POST", "repos/{owner}/{repo}/git/refs"]:
-            ref = args[4].split("=", 1)[1]
-            if ref in self.refs:
-                raise subprocess.CalledProcessError(1, "gh", "", "HTTP 422 Reference already exists")
-            self.refs[ref] = args[6].split("=", 1)[1]
-            return "{}"
-        if args[0].startswith("repos/{owner}/{repo}/git/ref/tags/"):
-            ref = "refs/" + args[0].split("/git/ref/", 1)[1]
-            if ref not in self.refs:
-                raise subprocess.CalledProcessError(1, "gh", "", "HTTP 404")
-            return json.dumps({"object": {"type": "tag", "sha": self.refs[ref]}})
-        if args[0].startswith("repos/{owner}/{repo}/git/tags/"):
-            return json.dumps({"message": self.tags[args[0].rsplit("/", 1)[1]]})
-        if args[:2] == ["-X", "DELETE"]:
-            self.refs.pop("refs/" + args[2].split("/git/refs/", 1)[1])
-            return ""
+    def gh(self, args, input_text=None):
+        import base64
+        if "contents/" in args[0]:
+            return json.dumps({"content": base64.b64encode(json.dumps(self.main).encode()).decode()})
         raise AssertionError(args)
 
+    def merge(self, base_seen):
+        def f(series, content, title, branch, **kw):
+            if self.main != base_seen:          # 読んだ後に main が変わっていれば競合
+                raise auto.AutoError("競合")
+            self.main = content
+        return f
 
-class TestLock(AutoBase):
-    def test_second_holder_is_refused_and_not_stolen(self):
-        gh = FakeGH()
-        auto.lock_acquire(self.series, "A", gh=gh)
+    def test_second_holder_refused_and_not_stolen(self):
+        with mock.patch.object(auto, "_write_lock_and_merge", side_effect=self.merge(dict(self.main))):
+            auto.lock_acquire(self.series, "A", "b", gh=self.gh)
+        with mock.patch.object(auto, "_write_lock_and_merge", side_effect=AssertionError("送らない")):
+            with self.assertRaises(auto.AutoError):
+                auto.lock_acquire(self.series, "B", "b", gh=self.gh)
+            with self.assertRaises(auto.AutoError):
+                auto.lock_release(self.series, "B", "b", gh=self.gh)
+        self.assertEqual(auto.lock_status(self.series, gh=self.gh)["holder"], "A")
+        with mock.patch.object(auto, "_write_lock_and_merge", side_effect=self.merge(dict(self.main))):
+            self.assertTrue(auto.lock_release(self.series, "A", "b", gh=self.gh))
+        self.assertIsNone(auto.lock_status(self.series, gh=self.gh))
+
+    def test_race_loser_stops(self):
+        seen = dict(self.main)                   # B も「空き」と読んだが、A が先にマージした
+        self.main = {"holder": "A", "at": "t"}
+        with mock.patch.object(auto, "lock_status", return_value=None), \
+                mock.patch.object(auto, "_write_lock_and_merge", side_effect=self.merge(seen)):
+            with self.assertRaises(auto.AutoError):
+                auto.lock_acquire(self.series, "B", "b", gh=self.gh)
+        self.assertEqual(self.main["holder"], "A")
+
+    def test_unreadable_lock_stops(self):
+        def gh(args, input_text=None):
+            raise subprocess.CalledProcessError(1, "gh", "", "HTTP 500")
         with self.assertRaises(auto.AutoError):
-            auto.lock_acquire(self.series, "B", gh=gh)
-        with self.assertRaises(auto.AutoError):
-            auto.lock_release(self.series, "B", gh=gh)
-        self.assertEqual(auto.lock_status(self.series, gh=gh)["holder"], "A")
-        self.assertTrue(auto.lock_release(self.series, "A", gh=gh))
-        self.assertIsNone(auto.lock_status(self.series, gh=gh))
+            auto.lock_status(self.series, gh=gh)
 
 
 class TestMergeAllowlist(AutoBase):
@@ -147,6 +150,8 @@ class TestMergeAllowlist(AutoBase):
                     "budget/policy.json"):
             self.assertEqual(auto.check_pr_files(self.series, 3, [{"filename": bad, "status": "modified"}]), [bad])
         self.assertTrue(auto.check_pr_files(self.series, 3, [{"filename": f"{s}/publish/ledger.json", "status": "removed"}]))
+        self.assertEqual(auto.check_pr_files(self.series, 0, [{"filename": f"{s}/production/lock.json", "status": "modified"}]), [])
+        self.assertTrue(auto.check_pr_files(self.series, 0, [{"filename": f"{s}/publish/ledger.json", "status": "modified"}]))
 
     def test_merge_refused_without_merge_call(self):
         calls = []
