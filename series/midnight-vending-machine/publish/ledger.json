@@ -76,6 +76,12 @@
           "at": "2026-12-02T15:02:58+00:00",
           "event": "approved",
           "post_sha256": "977ad1f451273f2949d171ba2143528c02345fe4b4f031daeae05fb4361a77cd"
+        },
+        {
+          "at": "2026-12-02T15:07:23+00:00",
+          "event": "uploaded",
+          "platform": "youtube",
+          "privacy": "private"
         }
       ],
       "package_sha256": "sha256:1fb0030b57a33a18a6a2e768726d293bf5a58edc456997a5b683be5fafc78627",
@@ -85,6 +91,16 @@
         "package_sha256": "sha256:1fb0030b57a33a18a6a2e768726d293bf5a58edc456997a5b683be5fafc78627",
         "at": "2026-12-02T15:02:58+00:00",
         "note": ""
+      },
+      "uploads": {
+        "youtube": {
+          "at": "2026-12-02T15:07:23+00:00",
+          "video_id": "NSBSIQM1miA",
+          "url": "https://youtube.com/shorts/NSBSIQM1miA",
+          "privacy": "private",
+          "post_sha256": "977ad1f451273f2949d171ba2143528c02345fe4b4f031daeae05fb4361a77cd",
+          "request_id": "9db0bbfaae789562a1b5ac0ecd95a11f"
+        }
       }
     }
   }
