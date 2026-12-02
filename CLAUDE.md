@@ -49,6 +49,7 @@ python3 -m storyengine site                   # 作品サイトのローカル�
 python3 -m storyengine instagram plan --episode N --sha <先頭16文字>   # Instagram 送信計画（通信なし）。送信は Actions の instagram-publish（docs/instagram_setup.md）
 python3 -m storyengine instagram record --episode N --log <ジョブログ> --request-id <ID>  # 公開結果を承認台帳に記録
 python3 -m storyengine youtube plan --episode N --sha <先頭16文字>     # YouTube 送信計画（通信なし。常に非公開）。送信は Actions の youtube-publish（docs/youtube_setup.md）
+python3 -m storyengine youtube record --episode N --log <ジョブログ> --request-id <ID>   # 非公開アップロードを承認台帳に記録（公開済みにはしない。記録後は再アップロードを拒否）
 ```
 
 別の連載は `--series series/<id>` を付ける。標準ライブラリのみ（Python 3.10+）。

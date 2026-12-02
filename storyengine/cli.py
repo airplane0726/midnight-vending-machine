@@ -619,6 +619,11 @@ def cmd_youtube(series: Series, args) -> int:
             print("  GitHub Actions の youtube-publish に渡す入力:")
             print(f"    episode={n} sha={pl['video_sha256'][:16]} mode=check|upload request_id=<16進32文字>")
             return 0
+        if args.action == "record":
+            e = youtube.record_from_log(series, n, Path(args.log), args.request_id or "")
+            up = e["uploads"]["youtube"]
+            print(f"第{n}話 → youtube: 非公開アップロードを記録しました（動画 ID {up['video_id']} / {up['url']}。公開済みにはしていません）")
+            return 0
         if args.action == "run":   # GitHub Actions の中で使う（認証情報は環境変数から）
             store = create_asset_store(series.config.get("asset_storage"))
             res = youtube.run(series, n, mode=args.mode, expected_sha=args.sha or "", client=youtube.from_env(),
@@ -808,7 +813,8 @@ def main(argv: list[str] | None = None) -> int:
     ig.add_argument("--request-id", help="依頼 ID（結果の行と対応付ける）")
     ig.add_argument("--log", help="record: Actions のジョブログを保存したファイル")
     yt = sub.add_parser("youtube", help="承認済みの投稿版を YouTube へ非公開で送る（plan は通信なし、run は Actions 用）")
-    yt.add_argument("action", choices=["plan", "run"])
+    yt.add_argument("action", choices=["plan", "run", "record"])
+    yt.add_argument("--log", help="record: Actions のジョブログを保存したファイル")
     yt.add_argument("--episode", type=int)
     yt.add_argument("--sha", help="承認済み投稿版の sha256 の先頭16文字以上")
     yt.add_argument("--mode", choices=["check", "upload"], default="check")

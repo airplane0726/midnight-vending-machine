@@ -97,6 +97,24 @@ class TestYouTube(unittest.TestCase):
         self.assertEqual(len(put[2]), self.series.resolve(self.post_rel).stat().st_size)
         self.assertEqual(g.methods().count("PUT"), 1)  # 作り直さない
 
+    def test_record_upload_and_refuse_second_upload(self):
+        self.approve()
+        c, g = self.client()
+        logs = []
+        self.go("upload", c, logs=logs)
+        log = self.tmp / "job.log"
+        log.write_text("\n".join("2026-01-01T00:00:00Z " + x for x in logs), encoding="utf-8")
+        e = youtube.record_from_log(self.series, 1, log, "cd" * 16)
+        self.assertEqual(e["uploads"]["youtube"]["video_id"], "vid123")
+        self.assertEqual(e["status"], "approved")  # 非公開は「公開済み」にしない
+        with self.assertRaises(publish.PublishError):
+            youtube.record_from_log(self.series, 1, log, "cd" * 16)
+        c2, g2 = self.client()
+        with self.assertRaises(publish.PublishError):  # 二度目のアップロードは送らない
+            self.go("upload", c2)
+        self.assertEqual(g2.requests, [])
+        self.go("check", c2)  # 確認はできる
+
     def test_missing_channel_stops_before_upload(self):
         self.approve()
         c, g = self.client(channel=False)

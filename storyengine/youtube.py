@@ -151,6 +151,8 @@ def run(series: Series, n: int, *, mode: str, expected_sha: str, client: YouTube
         request_id: str = "", log: Callable[[str], None] = print) -> dict[str, Any]:
     if mode not in MODES:
         raise YouTubeError(f"mode は {', '.join(MODES)} のどれか")
+    if mode == "upload":
+        publish.assert_not_uploaded(series, n, "youtube")   # 記録済みなら二度と送らない
     try:
         local = fetch_verified_post(series, n, store)
     except publish.PublishError as e:
@@ -169,6 +171,26 @@ def run(series: Series, n: int, *, mode: str, expected_sha: str, client: YouTube
         log(f"非公開でアップロードしました: {result['url']}（公開は YouTube の画面で利用者が行う）")
     log(f"{RESULT_PREFIX} {request_id or '-'} {json.dumps(result, ensure_ascii=False, sort_keys=True)}")
     return result
+
+
+def parse_result(log_text: str, request_id: str) -> dict[str, Any]:
+    for line in log_text.splitlines():
+        i = line.find(RESULT_PREFIX + " ")
+        if i == -1:
+            continue
+        _, rid, payload = line[i:].split(" ", 2)
+        if rid == request_id:
+            return json.loads(payload)
+    raise YouTubeError(f"依頼 {request_id} の結果がログにありません")
+
+
+def record_from_log(series: Series, n: int, log_path: Path, request_id: str) -> dict[str, Any]:
+    """Actions の結果行から、非公開アップロードを承認台帳に記録する（公開済みにはしない）。"""
+    res = parse_result(Path(log_path).read_text(encoding="utf-8", errors="replace"), request_id)
+    if res.get("episode") != n or res.get("status") != "uploaded_private":
+        raise YouTubeError(f"記録できるアップロード結果ではありません: {res.get('status')}")
+    return publish.record_upload(series, n, "youtube", video_id=res["video_id"], url=res["url"], privacy="private",
+                                 post_sha256=res["video_sha256"], request_id=request_id)
 
 
 def from_env(opener=None) -> YouTubeClient:

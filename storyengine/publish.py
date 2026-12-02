@@ -408,6 +408,33 @@ def record_post(series: Series, n: int, platform: str, *, url: str | None = None
         return e
 
 
+def record_upload(series: Series, n: int, platform: str, *, video_id: str, url: str, privacy: str,
+                  post_sha256: str, request_id: str = "") -> dict[str, Any]:
+    """非公開などで「送ったが公開していない」ことを記録する（公開済みとは数えない）。同じ投稿先への二重記録は拒否。"""
+    with exclusive_lock(series.root / "publish" / ".ledger.lock"):
+        led = load_ledger(series)
+        e = led["episodes"].get(str(n))
+        if not e or e.get("status") not in ("approved", "published"):
+            raise GateError(f"第{n}話は承認されていません")
+        if (e.get("approved") or {}).get("post_sha256") != post_sha256:
+            raise GateError("送った動画が承認した投稿版と一致しません")
+        ups = e.setdefault("uploads", {})
+        if platform in ups:
+            raise GateError(f"第{n}話は {platform} にアップロード済みです（{ups[platform].get('url')}）。二重アップロードを防ぐため記録しません")
+        ups[platform] = {"at": _now(), "video_id": video_id, "url": url, "privacy": privacy,
+                         "post_sha256": post_sha256, "request_id": request_id}
+        _log(e, "uploaded", platform=platform, privacy=privacy)
+        save_ledger(series, led)
+        return e
+
+
+def assert_not_uploaded(series: Series, n: int, platform: str) -> None:
+    e = load_ledger(series)["episodes"].get(str(n)) or {}
+    up = (e.get("uploads") or {}).get(platform)
+    if up:
+        raise GateError(f"第{n}話は {platform} にアップロード済みです（{up.get('url')}）。新しいアップロードはしません")
+
+
 def assert_can_generate(series: Series, n: int) -> None:
     """第n話の生成・登録の前に呼ぶ。それより前の話が公開（または取り下げ）まで済んでいなければ止める。"""
     led = load_ledger(series)
