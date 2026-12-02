@@ -31,7 +31,7 @@ class FakeGoogle:
     def __init__(self, channel=True, video_channel="UC1", forbid_update=False, missing_video=False):
         self.requests, self.channel = [], channel
         self.video_channel, self.forbid_update, self.missing_video = video_channel, forbid_update, missing_video
-        self.updates = []
+        self.updates, self.playlists, self.pl_items = [], [], []
         self.vstatus = {"privacyStatus": "private", "embeddable": True, "license": "youtube",
                         "publicStatsViewable": True, "selfDeclaredMadeForKids": False, "uploadStatus": "processed"}
 
@@ -45,8 +45,27 @@ class FakeGoogle:
             return Resp(json.dumps({"items": items}).encode())
         if u.startswith(youtube.UPLOAD) and req.get_method() == "POST":
             return Resp(b"", {"Location": youtube.UPLOAD + "?upload_id=XYZ"})
+        if "/videoCategories?" in u:
+            return Resp(json.dumps({"items": [{"id": "1", "snippet": {"title": "映画とアニメ"}}]}).encode())
+        if "/playlistItems?" in u and req.get_method() == "GET":
+            return Resp(json.dumps({"items": [{"contentDetails": {"videoId": v}} for v in self.pl_items]}).encode())
+        if "/playlistItems?" in u and req.get_method() == "POST":
+            self.pl_items.append(json.loads(req.data)["snippet"]["resourceId"]["videoId"])
+            return Resp(json.dumps({"id": "pli1"}).encode())
+        if "/playlists?" in u and req.get_method() == "GET":
+            return Resp(json.dumps({"items": self.playlists}).encode())
+        if "/playlists?" in u and req.get_method() == "POST":
+            body = json.loads(req.data)
+            self.playlists.append({"id": "PL1", "snippet": body["snippet"], "status": body["status"],
+                                   "contentDetails": {"itemCount": 0}})
+            return Resp(json.dumps({"id": "PL1"}).encode())
+        if "/channels?" in u and "brandingSettings" in u:
+            return Resp(json.dumps({"items": [{"id": "UC1", "snippet": {"title": "moyu", "customUrl": "@moyrr_s",
+                                                                       "description": ""},
+                                               "brandingSettings": {"channel": {}, "image": {}},
+                                               "status": {"madeForKids": False}}]}).encode())
         if "/videos?" in u and req.get_method() == "GET" and not u.startswith(youtube.UPLOAD):
-            items = [] if self.missing_video else [{"id": "vid123", "snippet": {"channelId": self.video_channel},
+            items = [] if self.missing_video else [{"id": "vid123", "snippet": {"channelId": self.video_channel, "categoryId": "1"},
                                                     "status": dict(self.vstatus)}]
             return Resp(json.dumps({"items": items}).encode())
         if "/videos?" in u and req.get_method() == "PUT" and not u.startswith(youtube.UPLOAD):
@@ -182,6 +201,37 @@ class TestYouTube(unittest.TestCase):
         self.assertIn("youtube.force-ssl", str(cm.exception))
         self.assertNotIn(youtube.UPLOAD, " ".join(u for _, u, _, _ in g.requests))
 
+    def test_inspect_reads_only_and_reports_missing_channel_items(self):
+        self.uploaded()
+        c, g = self.client()
+        res = self.go("inspect", c)
+        writes = [m for m, u, *_ in g.requests if m != "GET" and not u.startswith(youtube.TOKEN_URL)]
+        self.assertEqual(writes, [])  # 読み取りだけ
+        v, ch = res["video"], res["channel"]
+        self.assertEqual((v["category_id"], v["category_title"], v["privacy"]), ("1", "映画とアニメ", "private"))
+        self.assertFalse(ch["description_set"])
+        self.assertFalse(ch["banner_set"])
+        self.assertFalse(ch["series_playlist_exists"])
+
+    def test_playlist_requires_publish_and_is_idempotent(self):
+        self.uploaded()
+        c, g = self.client()
+        with self.assertRaises(youtube.YouTubeError):  # 公開記録の前は入れない
+            self.go("playlist", c)
+        self.assertEqual(g.requests, [])
+        logs = []
+        self.go("publish", c, logs=logs)
+        log = self.tmp / "pub.log"
+        log.write_text("\n".join("t " + x for x in logs), encoding="utf-8")
+        youtube.record_from_log(self.series, 1, log, "cd" * 16)
+        r1 = self.go("playlist", c)
+        self.assertEqual((r1["playlist_created"], r1["added"]), (True, True))
+        r2 = self.go("playlist", c)
+        self.assertEqual((r2["playlist_created"], r2["added"]), (False, False))  # 二重に作らない・入れない
+        self.assertEqual(len(g.playlists), 1)
+        self.assertEqual(g.pl_items, ["vid123"])
+        self.assertEqual(g.playlists[0]["status"]["privacyStatus"], "public")
+
     def test_missing_channel_stops_before_upload(self):
         self.approve()
         c, g = self.client(channel=False)
@@ -195,7 +245,7 @@ class TestYouTubeStatic(unittest.TestCase):
         y = (ROOT / ".github" / "workflows" / "youtube-publish.yml").read_text(encoding="utf-8")
         self.assertNotRegex(y, r"(?m)^\s*-?\s*uses:")
         self.assertNotRegex(y, r"contents:\s*write")
-        self.assertIn("options: [check, upload, publish]", y)
+        self.assertIn("options: [check, upload, publish, inspect, playlist]", y)
         for block in re.findall(r"run: \|\n((?:\s{10}.*\n?)+)", y):
             self.assertNotIn("${{", block)
         self.assertIn("secrets.YOUTUBE_REFRESH_TOKEN", y)

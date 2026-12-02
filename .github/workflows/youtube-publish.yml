@@ -2,7 +2,9 @@
 #
 # - 関門: 承認台帳で「承認済み・sha256 一致・未投稿」を確かめ、Google ドライブの投稿版を中身で照合してから送る。
 # - 段階: check＝トークンとチャンネルの確認だけ（送信なし）／upload＝非公開でアップロード／
-#   publish＝承認台帳に記録済みの動画（ID は台帳から読む）の公開範囲だけを public に変え、実際の状態を取り直して確かめる。
+#   publish＝承認台帳に記録済みの動画（ID は台帳から読む）の公開範囲だけを public に変え、実際の状態を取り直して確かめる／
+#   inspect＝動画・チャンネル・再生リストの実際の設定を読むだけ（変更しない）／
+#   playlist＝公開済みとして記録した動画を連載の再生リストへ入れる（無ければ作る。入っていれば何もしない）。
 # - 権限はリポジトリの読み取りだけ。外部のアクションは使わない。入力は env 経由でだけ受け取る。
 # - 認証情報はシークレットからだけ読み、表示しない（Drive 用と YouTube 用は別の名前）。結果は「YOUTUBE_RESULT <依頼ID> <JSON>」。
 # - 失敗しても自動で作り直さない。同時に2本は走らせない。
@@ -21,10 +23,10 @@ on:
         required: true
         type: string
       mode:
-        description: "check（確認だけ）／upload（非公開でアップロード）／publish（アップロード済みの動画を公開に変更。再アップロードしない）"
+        description: "check（確認だけ）／upload（非公開でアップロード）／publish（アップロード済みの動画を公開に変更。再アップロードしない）／inspect（実際の設定を読むだけ）／playlist（公開済みの動画を連載の再生リストへ）"
         required: true
         type: choice
-        options: [check, upload, publish]
+        options: [check, upload, publish, inspect, playlist]
         default: check
       request_id:
         description: "依頼 ID（16進32文字）"
