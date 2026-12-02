@@ -336,7 +336,9 @@ def ensure_in_playlist(series: Series, n: int, *, client: YouTubeClient, request
         pid = pl["id"]
     vid = post["post_id"]
     added = False
-    if vid not in client.playlist_video_ids(pid):
+    # 作ったばかりの再生リストは、中身の一覧がすぐには読めない（404 になる）ことがある。新規なら空なので読まずに入れる
+    current = [] if created else client.playlist_video_ids(pid)
+    if vid not in current:
         client.add_to_playlist(pid, vid)
         added = True
     result = {"episode": n, "mode": "playlist", "status": "in_playlist", "playlist_id": pid,
