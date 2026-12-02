@@ -10,6 +10,7 @@ from pathlib import Path
 from unittest import mock
 
 from storyengine import budget, pipeline, publish
+from storyengine.commit import rebuild_state
 from storyengine.series import load_series
 from tests.test_media import SERIES_SRC
 
@@ -21,9 +22,12 @@ class Base(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         self.root = self.tmp / "s"
         # 素材（media の動画・画像）は写さない。台帳・manifest・下書き・承認記録は写す
-        shutil.copytree(SERIES_SRC, self.root, ignore=shutil.ignore_patterns("drafts", "videos", "images", "covers", ".lock"))
+        # 第2話は実データでは登録済み。登録前の状態から試すため、第2話の登録と素材は写さず、履歴を作り直す
+        shutil.copytree(SERIES_SRC, self.root,
+                        ignore=shutil.ignore_patterns("drafts", "videos", "images", "covers", ".lock", "ep002"))
         self.set_gate(None)  # 既定（従来どおり全投稿先）から始め、各テストで条件を明示する
         self.series = load_series(self.root)
+        rebuild_state(self.series)
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
@@ -85,6 +89,9 @@ class TestPipelineRun(Base):
         self.assertEqual((r["ran"], r["stopped_at"]), (["register"], "paid"))
         r2 = pipeline.run(self.series, 2)
         self.assertEqual((r2["ran"], r2["stopped_at"]), ([], "paid"))  # 二重に登録しない
+        st = pipeline.status(self.series)  # 既定は制作中の第2話
+        self.assertEqual(st["episode"], 2)
+        self.assertEqual(st["estimate"]["to_generate"], 5)  # 前カットを参照するカットも見積もりに入れる
 
     def test_paid_approval_below_estimate_blocks_and_runner_not_called(self):
         self.set_gate(["youtube", "instagram"])

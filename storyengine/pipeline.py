@@ -109,7 +109,8 @@ def image_estimate(series: Series, n: int, cuts: int, *, registered: bool) -> di
     if registered:
         from .media import plan_images
         plans, _ = plan_images(series, n)
-        todo = sum(1 for p in plans if p.action not in ("reuse", "restore", "blocked"))
+        # 前のカットの画像を参照するカットは、今は「参照が未完成」で blocked でも、順に生成するので数に入れる
+        todo = sum(1 for p in plans if p.action not in ("reuse", "restore"))
         reuse = sum(1 for p in plans if p.action in ("reuse", "restore"))
     try:
         gen = create_image_generator(cfg)
@@ -136,7 +137,11 @@ def status(series: Series, n: int | None = None) -> dict[str, Any]:
     from .state import replay
     eps = {e["episode_number"]: e for e in load_episodes(series)}
     nxt = max(eps, default=0) + 1
-    n = n or nxt
+    if n is None:
+        # 既定は「制作中の話」: 最新の登録済みの話が公開承認（approved/published）前ならその話、そうでなければ次の話
+        latest = max(eps, default=0)
+        st_latest = (publish.load_ledger(series)["episodes"].get(str(latest)) or {}).get("status")
+        n = latest if latest and st_latest not in ("approved", "published") + publish.DONE_STATUSES else nxt
     registered = n in eps
     st: list[dict[str, Any]] = []
     # 1. 連載

@@ -666,7 +666,7 @@ def cmd_pipeline(series: Series, args) -> int:
             print(f"  止まっている工程: {r['stopped_at'] or 'なし'}")
             return 0
         if args.action == "run":
-            r = pipeline.run(series, args.episode or pipeline.status(series)["episode"])
+            r = pipeline.run(series, args.episode or pipeline.status(series)["episode"])  # 既定は制作中の話
             print(f"実行した工程: {', '.join(r['ran']) or 'なし'} / 止まった工程: {r['stopped_at']}（{r.get('reason', '')}）")
             if r.get("next"):
                 print(f"  → {r['next']}")
