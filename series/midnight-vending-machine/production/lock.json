@@ -1,4 +1,4 @@
 {
- "holder": null,
- "note": "自動制作のロック。auto lock-acquire / lock-release だけが PR で変更する（手で書き換えない）"
+ "holder": "verify-A",
+ "at": "2026-12-02T15:50:41+00:00"
 }
