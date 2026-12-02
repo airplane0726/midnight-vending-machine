@@ -74,6 +74,19 @@ class TestAttempts(AutoBase):
         with self.assertRaises(auto.AutoError):      # 送ったのに記録が無い＝課金結果不明
             auto.before_paid_image(self.series, 2, "cut05_start")
 
+    def test_insufficient_balance_is_distinct_and_stops(self):
+        from storyengine.media import failure_kind
+        self.assertEqual(failure_kind("OpenAI API エラー HTTP 429 insufficient_quota/insufficient_quota: ...", {}), "insufficient_balance")
+        self.assertEqual(failure_kind("timeout", {}), "billing_unknown")
+        self.assertEqual(failure_kind("bad", {"cost_usd": 0.01}), "cost_known")
+        self.standing()
+        rec = load_records(self.series, 2)
+        rec["slots"]["cut02_start"] = {"kind": "image", "versions": [
+            {"status": "failed", "failure_kind": "insufficient_balance", "cost_usd": 0.0}]}
+        save_records(self.series, 2, rec)
+        with self.assertRaisesRegex(auto.AutoError, "残高不足"):
+            auto.before_paid_image(self.series, 2, "cut02_start")
+
     def test_failed_without_cost_stops(self):
         self.standing()
         rec = load_records(self.series, 2)
