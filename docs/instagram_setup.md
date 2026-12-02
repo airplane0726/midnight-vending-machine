@@ -67,3 +67,16 @@ Actions の `instagram-publish` を次の入力で **手動** 起動する。
 依頼 ID: ad029fed3471450e9ee3b86cb327d902
 
 検証: Instagram 関連13件成功。全体146件中142件成功、4件は実行環境の指定フォント ipag.ttf 不在で停止（表紙・投稿パッケージ関連）。
+
+## 第1話の公開とプロフィール整備（2026-12-02）
+
+利用者がプロフィール修正後の第1話公開を承認。表示名を moyrr_s、自己紹介を作品用の137文字に変更。トプ画は本人指定で維持。以前の写真6件は本人確認後に一括アーカイブし、投稿一覧が空になったことを確認した。専用リンク欄は Web 編集不可（スマホアプリでの変更が必要）なので未追加。
+
+- PR #8 を main へ反映（193336642b20d604c9b06b71714c04076b8c6b3a）。
+- check は1回成功。動画の sha256 と承認を照合。https://github.com/airplane0726/midnight-vending-machine/actions/runs/46858942894
+- publish は1回実行して成功。取り込みを待ってから公開し、一時共有リンクの解除失敗の警告はなし。https://github.com/airplane0726/midnight-vending-machine/actions/runs/46859319654
+- 公開 URL: https://www.instagram.com/reel/DgcUWxWzUQ9/
+- media_id: 18106232528374711 / container_id: 18184575478435727
+- request_id: 7ba902dec31840ed95c245033235a37f
+- 投稿ページで @moyrr_s と第1話の投稿文を確認。生成や動画の作り直しなし。
+- ローカルに動画がなく instagram record は停止したため、Actions の公開成功結果に含まれる sha256・話数・作者名を承認台帳と manifest に照合し、実際の公開ページも確認してから台帳に記録した。秘密情報は保存していない。
