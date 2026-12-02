@@ -232,6 +232,11 @@ def _image_budget_guard(series: Series, n: int, generator, args):
         usd = (est.get("output_usd") or 0.0) + max(IMAGE_INPUT_MARGIN_USD, 0.0125 * refs + 0.01)
         budget.check(usd, series=series.id, episode=n, allow_over_episode=args.allow_over_episode_cap)
         _paid_approval_guard(series, n, usd)
+        from . import auto
+        try:
+            auto.before_paid_image(series, n, plan.slot)   # 事前承認のときだけ: 試行回数・費用不明の確認
+        except auto.AutoError as e:
+            raise budget.BudgetError(str(e)) from None
     return guard
 
 
@@ -239,7 +244,9 @@ def _paid_approval_guard(series: Series, n: int, next_usd: float) -> None:
     """pipeline approve-paid の承認額がある話は、その話の画像の実際の消費＋次の1枚の見込みが承認額を超えたら送らない。"""
     from . import pipeline
     from .media import load_records
-    paid = ((pipeline.load_approvals(series)["episodes"].get(str(n)) or {}).get("paid") or {}).get("images")
+    from . import auto
+    paid = ((pipeline.load_approvals(series)["episodes"].get(str(n)) or {}).get("paid") or {}).get("images") \
+        or auto.standing_paid(series, n)
     if not paid:
         return
     spent = sum(v.get("cost_usd") or 0.0 for slot, e in load_records(series, n)["slots"].items()
@@ -716,6 +723,65 @@ def cmd_pipeline(series: Series, args) -> int:
     return 2
 
 
+def cmd_auto(series: Series, args) -> int:
+    from . import auto, pipeline
+
+    def show(x):
+        print(json.dumps(x, ensure_ascii=False, indent=1))
+    try:
+        a = args.action
+        if a == "status":
+            st = auto.load_standing(series)
+            n = args.episode or pipeline.status(series)["episode"]
+            ok, why = auto.standing_active(series, n)
+            show({"episode": n, "standing_active": ok, "reason": why, "standing": st,
+                  "lock": auto.lock_status(series) if args.remote else "（--remote で確認）"})
+            return 0
+        if a == "next":
+            show(auto.next_action(series))
+            return 0
+        if a == "lock-acquire":
+            show(auto.lock_acquire(series, args.holder))
+            return 0
+        if a == "lock-release":
+            show({"released": auto.lock_release(series, args.holder)})
+            return 0
+        if a == "lock-status":
+            show(auto.lock_status(series))
+            return 0
+        n = args.episode
+        if not n:
+            print("エラー: --episode が必要", file=sys.stderr)
+            return 2
+        if a == "approve-draft":
+            show(auto.approve_draft(series, n))
+        elif a == "qa":
+            checks = json.loads(Path(args.checks).read_text(encoding="utf-8"))
+            r = auto.qa_record(series, n, args.stage, passed=args.result == "pass", checks=checks, notes=args.note or "")
+            show({"stage": args.stage, "passed": r["passed"]})
+            if not r["passed"]:
+                print("品質確認に不合格: 停止して報告する", file=sys.stderr)
+                return 3
+        elif a == "approve-publish":
+            e = auto.approve_publish(series, n)
+            show({"status": e["status"], "post_sha256": e["approved"]["post_sha256"][:16]})
+        elif a == "publish":
+            show(auto.publish_episode(series, n))
+        elif a == "merge":
+            show(auto.merge_record_pr(series, n, args.pr))
+        elif a == "allowlist":
+            show(auto.merge_allowlist(series, n))
+        return 0
+    except (auto.AutoError, publish_errors()) as e:
+        print(f"停止: {e}", file=sys.stderr)
+        return 3
+
+
+def publish_errors():
+    from . import budget, instagram, publish, youtube
+    return (publish.PublishError, budget.BudgetError, youtube.YouTubeError, instagram.InstagramError)
+
+
 def cmd_site(series: Series, args) -> int:
     from . import publish, site
 
@@ -890,7 +956,7 @@ def main(argv: list[str] | None = None) -> int:
     ig.add_argument("action", choices=["plan", "run", "record", "inspect"])
     ig.add_argument("--episode", type=int)
     ig.add_argument("--sha", help="承認済み投稿版の sha256 の先頭16文字以上")
-    ig.add_argument("--mode", choices=["check", "container", "publish"], default="check")
+    ig.add_argument("--mode", choices=["check", "container", "publish", "find"], default="check")
     ig.add_argument("--request-id", help="依頼 ID（結果の行と対応付ける）")
     ig.add_argument("--log", help="record: Actions のジョブログを保存したファイル")
     yt = sub.add_parser("youtube", help="承認済みの投稿版を YouTube へ非公開で送る（plan は通信なし、run は Actions 用）")
@@ -898,7 +964,7 @@ def main(argv: list[str] | None = None) -> int:
     yt.add_argument("--log", help="record: Actions のジョブログを保存したファイル")
     yt.add_argument("--episode", type=int)
     yt.add_argument("--sha", help="承認済み投稿版の sha256 の先頭16文字以上")
-    yt.add_argument("--mode", choices=["check", "upload", "publish", "inspect", "playlist"], default="check")
+    yt.add_argument("--mode", choices=["check", "upload", "publish", "inspect", "playlist", "auto", "find"], default="check")
     yt.add_argument("--request-id", help="依頼 ID（結果の行と対応付ける）")
     pp = sub.add_parser("pipeline", help="次の話の準備状況（status は読み取りだけ）・承認の記録・承認済みの範囲だけの実行")
     pp.add_argument("action", choices=["status", "run", "approve-draft", "approve-paid", "due", "mark-started", "next"])
@@ -906,6 +972,17 @@ def main(argv: list[str] | None = None) -> int:
     pp.add_argument("--max-usd", type=float, help="approve-paid: 利用者が承認した上限額（ドル）")
     pp.add_argument("--note", help="承認のメモ")
     pp.add_argument("--json", action="store_true", help="status: JSON で出す")
+    ap = sub.add_parser("auto", help="事前承認による自動制作・自動公開の関門（production/standing_approval.json。無効なら従来の承認制）")
+    ap.add_argument("action", choices=["status", "next", "lock-acquire", "lock-release", "lock-status", "approve-draft",
+                                       "qa", "approve-publish", "publish", "merge", "allowlist"])
+    ap.add_argument("--episode", type=int)
+    ap.add_argument("--holder", default="", help="lock: 持ち主の名前（セッション ID など）")
+    ap.add_argument("--stage", choices=["images", "video"])
+    ap.add_argument("--result", choices=["pass", "fail"])
+    ap.add_argument("--checks", help="qa: 確認項目の JSON（[{item, ok, note}]）")
+    ap.add_argument("--note")
+    ap.add_argument("--pr", type=int)
+    ap.add_argument("--remote", action="store_true", help="status: GitHub のロックも確認する")
     sp = sub.add_parser("site", help="作品サイトのローカル下書き（静的 HTML）を作る。公開はしない")
     sp.add_argument("--out", help="出力先（既定 site_draft/）")
     sp.add_argument("--public-only", action="store_true", help="公開済みの話だけを載せる")
@@ -947,7 +1024,7 @@ def main(argv: list[str] | None = None) -> int:
     handlers = {"brief": cmd_brief, "scaffold": cmd_scaffold, "validate": cmd_validate,
                 "commit": cmd_commit, "render": cmd_render, "rebuild": cmd_rebuild, "status": cmd_status, "images": cmd_images, "persist": cmd_persist,
                 "restore": cmd_restore, "import-zip": cmd_import_zip,
-                "drive-token": cmd_drive_token, "animatic": cmd_animatic, "roughcut": cmd_roughcut, "finalize": cmd_finalize, "cover": cmd_cover, "brand": cmd_brand, "publish": cmd_publish, "site": cmd_site, "instagram": cmd_instagram, "youtube": cmd_youtube, "pipeline": cmd_pipeline,
+                "drive-token": cmd_drive_token, "animatic": cmd_animatic, "roughcut": cmd_roughcut, "finalize": cmd_finalize, "cover": cmd_cover, "brand": cmd_brand, "publish": cmd_publish, "site": cmd_site, "instagram": cmd_instagram, "youtube": cmd_youtube, "pipeline": cmd_pipeline, "auto": cmd_auto,
                 "video-trial": cmd_video_trial, "budget": cmd_budget}
     try:
         series = load_series(args.series)

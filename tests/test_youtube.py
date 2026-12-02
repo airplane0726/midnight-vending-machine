@@ -253,7 +253,7 @@ class TestYouTubeStatic(unittest.TestCase):
         y = (ROOT / ".github" / "workflows" / "youtube-publish.yml").read_text(encoding="utf-8")
         self.assertNotRegex(y, r"(?m)^\s*-?\s*uses:")
         self.assertNotRegex(y, r"contents:\s*write")
-        self.assertIn("options: [check, upload, publish, inspect, playlist]", y)
+        self.assertIn("options: [check, upload, publish, inspect, playlist, auto, find]", y)
         for block in re.findall(r"run: \|\n((?:\s{10}.*\n?)+)", y):
             self.assertNotIn("${{", block)
         self.assertIn("secrets.YOUTUBE_REFRESH_TOKEN", y)

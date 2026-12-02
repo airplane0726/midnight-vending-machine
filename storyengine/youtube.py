@@ -44,7 +44,7 @@ STATUS_KEEP = ("embeddable", "license", "publicStatsViewable", "selfDeclaredMade
 REDIRECT_URI = "https://developers.google.com/oauthplayground"
 TITLE_MAX, DESCRIPTION_MAX, TAGS_TOTAL_MAX = 100, 5000, 500
 CATEGORY_FILM_ANIMATION = "1"
-MODES = ("check", "upload", "publish", "inspect", "playlist")
+MODES = ("check", "upload", "publish", "inspect", "playlist", "auto", "find")
 RESULT_PREFIX = "YOUTUBE_RESULT"
 
 
@@ -163,6 +163,12 @@ class YouTubeClient:
         items = self._get("playlistItems", {"part": "contentDetails", "playlistId": playlist_id, "maxResults": 50}
                           ).get("items") or []
         return [(i.get("contentDetails") or {}).get("videoId") for i in items]
+
+    def uploads_playlist_id(self) -> str:
+        items = self._get("channels", {"part": "contentDetails", "mine": "true"}).get("items") or []
+        if not items:
+            raise YouTubeError("この認証に紐づく YouTube チャンネルが見つかりません")
+        return ((items[0].get("contentDetails") or {}).get("relatedPlaylists") or {}).get("uploads")
 
     def create_playlist(self, title: str, description: str, privacy: str = "public") -> str:
         d = self._post("playlists", {"part": "snippet,status"},
@@ -314,6 +320,80 @@ def inspect(series: Series, n: int, *, client: YouTubeClient, request_id: str = 
     return result
 
 
+def _add_to_series_playlist(client: YouTubeClient, cfg: dict[str, Any], vid: str) -> tuple[str, bool, bool]:
+    """連載の再生リストへ入れる（無ければ作る。入っていれば何もしない）。"""
+    title = cfg.get("title")
+    pls = client.my_playlists()
+    pl = next((p for p in pls if (p.get("snippet") or {}).get("title") == title), None)
+    created = False
+    if pl is None:
+        pid = client.create_playlist(title, cfg.get("description", ""), cfg.get("privacy", "public"))
+        created = True
+    else:
+        pid = pl["id"]
+    added = False
+    # 作ったばかりの再生リストは、中身の一覧がすぐには読めない（404 になる）ことがある。新規なら空なので読まずに入れる
+    current = [] if created else client.playlist_video_ids(pid)
+    if vid not in current:
+        client.add_to_playlist(pid, vid)
+        added = True
+    return pid, created, added
+
+
+def find(series: Series, n: int, *, client: YouTubeClient, request_id: str = "",
+         log: Callable[[str], None] = print) -> dict[str, Any]:
+    """読み取りだけ。結果が分からなかった送信のあと、チャンネルの最近のアップロードからこの話の動画を題名で探す。"""
+    want = metadata_for(series, n)["snippet"]["title"]
+    match = None
+    for vid in client.playlist_video_ids(client.uploads_playlist_id()):
+        v = client.video(vid) or {}
+        if (v.get("snippet") or {}).get("title") == want:
+            match = {"id": vid, "video_id": vid, "url": f"https://youtube.com/shorts/{vid}",
+                     "privacy": (v.get("status") or {}).get("privacyStatus")}
+            break
+    result = {"episode": n, "mode": "find", "status": "found" if match else "not_found", "match": match}
+    log(f"{RESULT_PREFIX} {request_id or '-'} {json.dumps(result, ensure_ascii=False, sort_keys=True)}")
+    return result
+
+
+def auto_publish(series: Series, n: int, *, expected_sha: str, client: YouTubeClient, store, request_id: str = "",
+                 log: Callable[[str], None] = print) -> dict[str, Any]:
+    """事前承認（production/standing_approval.json が有効）の話だけ: 非公開でアップロード → 公開に変更 → 再生リスト。
+    記録済みなら送らない。公開の確認に失敗しても作り直さない（結果行に途中の状態を残す）。"""
+    from . import auto
+    ok, why = auto.standing_active(series, n)
+    if not ok:
+        raise YouTubeError(f"自動公開できません: {why}")
+    publish.assert_not_uploaded(series, n, "youtube")
+    try:
+        local = fetch_verified_post(series, n, store)
+    except publish.PublishError as e:
+        raise YouTubeError(str(e)) from None
+    pl = plan(series, n, expected_sha)
+    ch = client.my_channel()
+    vid = client.upload_private(local, pl["meta"])
+    result: dict[str, Any] = {"episode": n, "mode": "auto", "status": "uploaded_private", "video_id": vid,
+                              "url": f"https://youtube.com/shorts/{vid}", "video_sha256": pl["video_sha256"],
+                              "channel": ch.get("handle") or ch.get("title")}
+    try:
+        v = client.video(vid)
+        if not v:
+            raise YouTubeError("アップロードした動画を読み取れません")
+        client.make_public(v)
+        after = (client.video(vid) or {}).get("status") or {}
+        if after.get("privacyStatus") != "public":
+            raise YouTubeError(f"公開範囲が public になっていません（{after.get('privacyStatus')}）")
+        result["status"] = "auto_published"
+        cfg = (publish.publish_config(series).get("youtube") or {}).get("playlist") or {}
+        if cfg.get("title"):
+            pid, _, _ = _add_to_series_playlist(client, cfg, vid)
+            result["playlist_id"] = pid
+    except Exception as e:  # noqa: BLE001 - 途中の状態を結果行に残して止める（再送しない）
+        result["error"] = str(e)[:300]
+    log(f"{RESULT_PREFIX} {request_id or '-'} {json.dumps(result, ensure_ascii=False, sort_keys=True)}")
+    return result
+
+
 def ensure_in_playlist(series: Series, n: int, *, client: YouTubeClient, request_id: str = "",
                        log: Callable[[str], None] = print) -> dict[str, Any]:
     """公開済みとして記録した動画を、連載の再生リスト（publish/config.json の youtube.playlist）へ入れる。
@@ -326,21 +406,8 @@ def ensure_in_playlist(series: Series, n: int, *, client: YouTubeClient, request
     title = cfg.get("title")
     if not title:
         raise YouTubeError("publish/config.json の youtube.playlist.title がありません")
-    pls = client.my_playlists()
-    pl = next((p for p in pls if (p.get("snippet") or {}).get("title") == title), None)
-    created = False
-    if pl is None:
-        pid = client.create_playlist(title, cfg.get("description", ""), cfg.get("privacy", "public"))
-        created = True
-    else:
-        pid = pl["id"]
+    pid, created, added = _add_to_series_playlist(client, cfg, post["post_id"])
     vid = post["post_id"]
-    added = False
-    # 作ったばかりの再生リストは、中身の一覧がすぐには読めない（404 になる）ことがある。新規なら空なので読まずに入れる
-    current = [] if created else client.playlist_video_ids(pid)
-    if vid not in current:
-        client.add_to_playlist(pid, vid)
-        added = True
     result = {"episode": n, "mode": "playlist", "status": "in_playlist", "playlist_id": pid,
               "playlist_url": f"https://www.youtube.com/playlist?list={pid}", "playlist_created": created,
               "video_id": vid, "added": added}
@@ -358,6 +425,10 @@ def run(series: Series, n: int, *, mode: str, expected_sha: str, client: YouTube
         return inspect(series, n, client=client, request_id=request_id, log=log)
     if mode == "playlist":
         return ensure_in_playlist(series, n, client=client, request_id=request_id, log=log)
+    if mode == "find":
+        return find(series, n, client=client, request_id=request_id, log=log)
+    if mode == "auto":
+        return auto_publish(series, n, expected_sha=expected_sha, client=client, store=store, request_id=request_id, log=log)
     if mode == "upload":
         publish.assert_not_uploaded(series, n, "youtube")   # 記録済みなら二度と送らない
     try:
@@ -394,6 +465,13 @@ def parse_result(log_text: str, request_id: str) -> dict[str, Any]:
 def record_from_log(series: Series, n: int, log_path: Path, request_id: str) -> dict[str, Any]:
     """Actions の結果行から、非公開アップロードを承認台帳に記録する（公開済みにはしない）。"""
     res = parse_result(Path(log_path).read_text(encoding="utf-8", errors="replace"), request_id)
+    if res.get("episode") == n and res.get("mode") == "auto" and res.get("status") in ("auto_published", "uploaded_private"):
+        publish.record_upload(series, n, "youtube", video_id=res["video_id"], url=res["url"], privacy="private",
+                              post_sha256=res["video_sha256"], request_id=request_id)
+        if res["status"] != "auto_published":
+            raise YouTubeError(f"非公開のアップロードまでを記録（公開は未完了: {res.get('error')}）")
+        return publish.record_post(series, n, "youtube", url=res["url"], post_id=res["video_id"],
+                                   verified_sha=res["video_sha256"], verification=f"actions_result:{request_id}")
     if res.get("episode") == n and res.get("status") == "published":
         up = publish.assert_can_publish_upload(series, n, "youtube")
         if res.get("video_id") != up["video_id"] or res.get("video_sha256") != up["post_sha256"]:

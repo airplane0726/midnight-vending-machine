@@ -37,7 +37,7 @@ GRAPH = "https://graph.facebook.com"
 API_VERSION = "v27.0"          # 2026-12-02 公式資料で確認
 CAPTION_MAX = 2200
 HASHTAGS_MAX = 30
-MODES = ("check", "container", "publish")
+MODES = ("check", "container", "publish", "find")
 RESULT_PREFIX = "INSTAGRAM_RESULT"
 
 
@@ -118,6 +118,9 @@ class InstagramClient:
             raise InstagramError("公開した投稿の ID が返りませんでした")
         return d["id"]
 
+    def recent_media(self, limit: int = 25) -> list[dict[str, Any]]:
+        return self._req("GET", f"{self.user_id}/media", {"fields": "id,caption,permalink,timestamp", "limit": limit}).get("data") or []
+
     def permalink(self, media_id: str) -> str | None:
         return self._req("GET", media_id, {"fields": "permalink"}).get("permalink")
 
@@ -179,6 +182,17 @@ def fetch_verified_post(series: Series, n: int, store) -> Path:
     return series.resolve(rel)
 
 
+def find(series: Series, n: int, *, client: InstagramClient, request_id: str = "",
+         log: Callable[[str], None] = print) -> dict[str, Any]:
+    """読み取りだけ。結果が分からなかった送信のあと、最近の投稿からこの話のキャプションと一致するものを探す。"""
+    want = caption_for(series, n).strip()
+    match = next(({"id": m["id"], "media_id": m["id"], "url": m.get("permalink")} for m in client.recent_media()
+                  if (m.get("caption") or "").strip() == want), None)
+    result = {"episode": n, "mode": "find", "status": "found" if match else "not_found", "match": match}
+    _emit(request_id, result, log)
+    return result
+
+
 def _storage_uri(series: Series, n: int, rel: str) -> str:
     for slot in load_records(series, n)["slots"].values():
         for v in slot["versions"]:
@@ -206,6 +220,8 @@ def run(series: Series, n: int, *, mode: str, expected_sha: str, client: Instagr
         poll_interval: float = 60, max_wait: float = 600) -> dict[str, Any]:
     if mode not in MODES:
         raise InstagramError(f"mode は {', '.join(MODES)} のどれか")
+    if mode == "find":
+        return find(series, n, client=client, request_id=request_id, log=log)
     try:
         fetch_verified_post(series, n, store)
     except publish.PublishError as e:

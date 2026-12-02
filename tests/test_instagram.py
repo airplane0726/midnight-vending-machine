@@ -264,7 +264,7 @@ class TestWorkflowStatic(unittest.TestCase):
         self.assertNotRegex(y, r"(?m)^\s*-?\s*uses:")
         self.assertIn("contents: read", y)
         self.assertNotRegex(y, r"contents:\s*write")
-        self.assertIn("options: [inspect, check, container, publish]", y)
+        self.assertIn("options: [inspect, check, container, publish, find]", y)
         self.assertIn("default: inspect", y)
         inspect_step = y.split("- name: Inspect Instagram connection (GET only)")[1].split("- name: Post to Instagram")[0]
         self.assertNotIn("GOOGLE_", inspect_step)

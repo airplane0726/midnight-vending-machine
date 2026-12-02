@@ -52,6 +52,7 @@ python3 -m storyengine youtube plan --episode N --sha <先頭16文字>     # You
 python3 -m storyengine pipeline status       # 次の話の工程ごとの状態と止まっている理由（読み取りだけ。外部API・有料処理なし）
 python3 -m storyengine pipeline next         # 次話の台本を今書いてよいか（重複防止。定期実行の入口。prompts/scheduled_draft.md）
 python3 -m storyengine publish manual --episode N  # TikTok・X・note の手動投稿用シート（保存リンク＋コピペ文）
+python3 -m storyengine auto status|next|approve-draft|qa|approve-publish|publish|merge|lock-*  # 事前承認による自動制作（standing_approval.json。無効なら従来どおり。prompts/scheduled_auto.md）
 python3 -m storyengine pipeline run          # 承認のそろった範囲だけ進める（登録と、承認額以内の画像生成）。最初の承認待ちで止まる
 python3 -m storyengine pipeline approve-draft|approve-paid --episode N [--max-usd X]  # 利用者が明示したときだけ記録
 python3 -m storyengine youtube record --episode N --log <ジョブログ> --request-id <ID>   # 非公開アップロードを承認台帳に記録（公開済みにはしない。記録後は再アップロードを拒否）

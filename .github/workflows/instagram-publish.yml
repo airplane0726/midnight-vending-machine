@@ -24,7 +24,7 @@ on:
         description: "inspect（接続だけ）／check（投稿版確認）／container（取り込み）／publish（公開）"
         required: true
         type: choice
-        options: [inspect, check, container, publish]
+        options: [inspect, check, container, publish, find]
         default: inspect
       request_id:
         description: "依頼 ID（16進32文字）"
@@ -66,7 +66,7 @@ jobs:
           MODE: ${{ inputs.mode }}
         run: |
           set -eu
-          case "$MODE" in inspect|check|container|publish) ;; *) echo "invalid mode"; exit 1;; esac
+          case "$MODE" in inspect|check|container|publish|find) ;; *) echo "invalid mode"; exit 1;; esac
           if [ "$MODE" != inspect ]; then
             printf '%s' "$EPISODE" | grep -Eq '^[0-9]{1,4}$' || { echo "invalid episode"; exit 1; }
             printf '%s' "$SHA" | grep -Eq '^[0-9a-f]{16,64}$' || { echo "invalid sha"; exit 1; }

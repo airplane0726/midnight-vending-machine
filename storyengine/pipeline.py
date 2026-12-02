@@ -180,7 +180,8 @@ def status(series: Series, n: int | None = None) -> dict[str, Any]:
             draft = json.loads(p.read_text(encoding="utf-8"))
             pc = plan_commit(series, draft)
             sha = publish.file_sha256(p)
-            a = appr.get("draft") or {}
+            from . import auto
+            a = appr.get("draft") or auto.auto_draft(series, n) or {}
             if not pc.ok:
                 st.append(_stage("draft", "blocked", "検証失敗: " + " / ".join(pc.errors[:5]), "下書きを直す"))
             elif a.get("sha256") != sha:
@@ -197,7 +198,8 @@ def status(series: Series, n: int | None = None) -> dict[str, Any]:
                      f"（作り直しの余裕込みで最大 ${est.get('usd_with_retries')} ≒ {jpy:.0f}円）。動画は無料の合成・編集"
                      if jpy is not None else "単価が分からないため見積もれない（有料処理はしない）"))
     # 6. 有料の承認
-    paid = (appr.get("paid") or {}).get("images")
+    from . import auto
+    paid = (appr.get("paid") or {}).get("images") or auto.standing_paid(series, n)
     need = est.get("usd_with_retries") or 0
     if est.get("to_generate", 0) == 0:
         st.append(_stage("paid", "done", "生成する画像がない（有料処理なし）"))
