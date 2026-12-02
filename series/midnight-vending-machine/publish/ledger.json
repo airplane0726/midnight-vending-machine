@@ -13,6 +13,12 @@
           "at": "2026-11-27T12:41:31+00:00",
           "event": "approved",
           "post_sha256": "e267b707af45d97fc794af7f5fb19e5b110eeb312cf7a5526d0237060b4ae5fc"
+        },
+        {
+          "at": "2026-12-02T04:03:04+00:00",
+          "event": "uploaded",
+          "platform": "youtube",
+          "privacy": "private"
         }
       ],
       "package_sha256": "sha256:11e0a8df1016d218b7d636018041ff37ea8ae2f2ba3614294d45683a94799e2c",
@@ -22,6 +28,16 @@
         "package_sha256": "sha256:11e0a8df1016d218b7d636018041ff37ea8ae2f2ba3614294d45683a94799e2c",
         "at": "2026-11-27T12:41:31+00:00",
         "note": "利用者が moyrr_s 署名入りの第1話投稿版を確認し承認（2026-11-27）"
+      },
+      "uploads": {
+        "youtube": {
+          "at": "2026-12-02T04:03:04+00:00",
+          "video_id": "hzKXg3_BOXo",
+          "url": "https://youtube.com/shorts/hzKXg3_BOXo",
+          "privacy": "private",
+          "post_sha256": "e267b707af45d97fc794af7f5fb19e5b110eeb312cf7a5526d0237060b4ae5fc",
+          "request_id": "e25b036249bce8d1f15a97a9ba18851b"
+        }
       }
     }
   }

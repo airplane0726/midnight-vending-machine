@@ -62,3 +62,10 @@ Google の **OAuth 2.0 Playground** に、作成中のウェブ アプリケー�
 - `status.containsSyntheticMedia`（現実と見間違う改変・合成の申告）は送っていない。作品はアニメ調でこの対象ではない見込みだが、
   YouTube Studio の表示で必要なら利用者が設定する。説明文には AI 利用の説明を日英で入れている。
 - 連携の解除: Google アカウントの「サードパーティ製のアプリとサービス」からいつでも解除できる。
+
+## 実施記録
+
+- 2026-12-02: check 成功（認証 OK、接続先 @moyrr_s。チャンネル名の表示は「moyu」）。
+- 2026-12-02: 第1話を非公開で1回アップロード（動画 ID hzKXg3_BOXo、https://youtube.com/shorts/hzKXg3_BOXo）。
+  承認台帳の uploads.youtube に記録。公開・予約公開はしていない。記録後の同じ話の再アップロードはコードで拒否する
+  （この拒否は、承認台帳とコードが main に取り込まれてから Actions でも有効になる）。
