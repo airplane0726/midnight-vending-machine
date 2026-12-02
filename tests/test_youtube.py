@@ -28,10 +28,12 @@ class Resp(io.BytesIO):
 
 
 class FakeGoogle:
-    def __init__(self, channel=True, video_channel="UC1", forbid_update=False, missing_video=False):
+    def __init__(self, channel=True, video_channel="UC1", forbid_update=False, missing_video=False,
+                 new_playlist_unreadable=True):
         self.requests, self.channel = [], channel
         self.video_channel, self.forbid_update, self.missing_video = video_channel, forbid_update, missing_video
         self.updates, self.playlists, self.pl_items = [], [], []
+        self.new_playlist_unreadable, self.just_created = new_playlist_unreadable, False
         self.vstatus = {"privacyStatus": "private", "embeddable": True, "license": "youtube",
                         "publicStatsViewable": True, "selfDeclaredMadeForKids": False, "uploadStatus": "processed"}
 
@@ -47,15 +49,21 @@ class FakeGoogle:
             return Resp(b"", {"Location": youtube.UPLOAD + "?upload_id=XYZ"})
         if "/videoCategories?" in u:
             return Resp(json.dumps({"items": [{"id": "1", "snippet": {"title": "映画とアニメ"}}]}).encode())
+        if "/playlistItems?" in u and req.get_method() == "GET" and self.new_playlist_unreadable and self.just_created:
+            self.just_created = False
+            raise urllib.error.HTTPError(u, 404, "Not Found", {}, io.BytesIO(
+                json.dumps({"error": {"message": "playlist cannot be found"}}).encode()))
         if "/playlistItems?" in u and req.get_method() == "GET":
             return Resp(json.dumps({"items": [{"contentDetails": {"videoId": v}} for v in self.pl_items]}).encode())
         if "/playlistItems?" in u and req.get_method() == "POST":
+            self.just_created = False   # 追加の後は読めるようになる
             self.pl_items.append(json.loads(req.data)["snippet"]["resourceId"]["videoId"])
             return Resp(json.dumps({"id": "pli1"}).encode())
         if "/playlists?" in u and req.get_method() == "GET":
             return Resp(json.dumps({"items": self.playlists}).encode())
         if "/playlists?" in u and req.get_method() == "POST":
             body = json.loads(req.data)
+            self.just_created = True
             self.playlists.append({"id": "PL1", "snippet": body["snippet"], "status": body["status"],
                                    "contentDetails": {"itemCount": 0}})
             return Resp(json.dumps({"id": "PL1"}).encode())
