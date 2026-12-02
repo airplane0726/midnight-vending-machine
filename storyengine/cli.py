@@ -579,6 +579,9 @@ def cmd_instagram(series: Series, args) -> int:
 
     n = args.episode or _latest_episode(series)
     try:
+        if args.action == "inspect":
+            instagram.inspect(instagram.from_env(), request_id=args.request_id or "")
+            return 0
         if args.action == "plan":
             pl = instagram.plan(series, n, args.sha or "")
             print(f"第{n}話 → Instagram（リール）の送信計画（通信なし）")
@@ -810,7 +813,7 @@ def main(argv: list[str] | None = None) -> int:
     pb.add_argument("--done", action="store_true", help="record: 予定の投稿先がそろわなくても公開済みにする")
     pb.add_argument("--note", help="approve: メモ")
     ig = sub.add_parser("instagram", help="承認済みの投稿版を Instagram リールへ（plan は通信なし、run は Actions 用）")
-    ig.add_argument("action", choices=["plan", "run", "record"])
+    ig.add_argument("action", choices=["plan", "run", "record", "inspect"])
     ig.add_argument("--episode", type=int)
     ig.add_argument("--sha", help="承認済み投稿版の sha256 の先頭16文字以上")
     ig.add_argument("--mode", choices=["check", "container", "publish"], default="check")
