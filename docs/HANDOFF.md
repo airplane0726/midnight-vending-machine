@@ -8,8 +8,8 @@
 - 第1話・第2話: YouTube・Instagram で公開・記録済み
 - 次話の台本の自動作成（`pipeline next`・prompts/scheduled_draft.md）と手動投稿用シート（`publish manual`）を実装（PR #14）
 - **事前承認を有効化（2026-12-02、第3話から）**: production/standing_approval.json（enabled=true）。予約タスクの指示を
-  prompts/scheduled_auto.md に切り替え（次回 2026-12-04 12:47 JST から。台本→画像→品質確認→編集→YouTube・Instagram 公開→記録）。
-  ロックの同時取得の実地確認: 空きの状態から2つが同時に取得 → 片方だけ成功、もう片方はマージ競合で停止（PR #24 は自動で閉じる処理を追加）。
+  prompts/scheduled_auto.md に切り替え、名前を「午前0時の自販機 自動制作」に変更（ID trig_01McxSRHYJ9Hq68zJZr7KnJD、次回 2026-12-04 12:47 JST から。台本→画像→品質確認→編集→YouTube・Instagram 公開→記録）。
+  ロックの同時取得の実地確認: 空きの状態から2つが同時に取得 → 片方だけ成功、もう片方はマージ競合で停止（負けた側の PR は自動で閉じる処理を追加。確認用ブランチ claude/midnight-vending-machine-automation-jq5kkr-race が残っている）。
   課金結果が不明な画像生成（費用の記録が無い失敗・送信後の記録なし）は再試行せず停止
 - 事前承認による自動制作・自動公開を実装（PR #18・#19）: production/standing_approval.json、
   `auto` コマンド群、prompts/scheduled_auto.md。実地確認（課金・投稿なし）: ロックの取得→2本目拒否→解除、
@@ -20,7 +20,7 @@
 - 第3話: 未着手（2026-12-04 12:47 JST の予約で自動制作を開始予定）
 
 **次に行うこと**
-- 定期実行（2026-12-02 有効化）: Claude Code の予約タスク「午前0時の自販機 台本の定期作成」、毎月 1,4,7,…,31 日 12:47 JST、
+- 定期実行（2026-12-02 有効化）: Claude Code の予約タスク「午前0時の自販機 自動制作」、毎月 1,4,7,…,31 日 12:47 JST、
   新しいセッション・環境 midnight-vending-machine・コネクタなし（ID trig_01McxSRHYJ9Hq68zJZr7KnJD、初回 2026-12-04 12:47 JST、終了時にスマホ通知）。手順 prompts/scheduled_draft.md（台本 PR を作って停止）。
   判定 `pipeline due`（3日、余裕12時間）・`pipeline next`（重複防止）。止めるときは予約タスクを無効化し schedule.json の enabled=false
 - URL を受け取ったら: `publish record --episode N --platform tiktok|x|note --url <URL>`
@@ -31,7 +31,7 @@
 
 **承認待ち**
 - なし（事前承認の範囲内は自動で公開まで進む。停止したときは理由の報告を確認する）
-- **止める方法**: 予約タスク「午前0時の自販機 台本の定期作成」を無効にする（claude.ai の予約タスク、または Claude に依頼）。
+- **止める方法**: 予約タスク「午前0時の自販機 自動制作」を無効にする（claude.ai の予約タスク、または Claude に依頼）。
   事前承認だけ止めるなら standing_approval.json の enabled を false（従来の承認制に戻る）。停止後に残ったロックは
   `python3 -m storyengine auto lock-status` で確認し、状況を確かめてから `auto lock-release --holder <持ち主>`
 - （第3話の台本 PR ができたら）台本の承認 → 画像の有料生成の見積もり承認 → 公開承認
