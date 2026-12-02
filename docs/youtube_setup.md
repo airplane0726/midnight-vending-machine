@@ -104,4 +104,4 @@ Google の **OAuth 2.0 Playground** に、作成中のウェブ アプリケー�
 | ライセンス・埋め込み | 標準の YouTube ライセンス・埋め込み可 |
 | 長さ・画質 | PT21S・HD |
 | チャンネル | 名前 moyrr_s、@moyrr_s、紹介文あり、バナーあり、キーワード・国は未設定 |
-| 再生リスト | なし（連載の再生リスト「午前0時の自販機｜The Midnight Vending Machine」は未作成） |
+| 再生リスト | なし（連載の再生リスト「The Midnight Vending Machine｜午前0時の自販機」は未作成） |

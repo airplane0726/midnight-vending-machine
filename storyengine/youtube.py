@@ -142,7 +142,7 @@ class YouTubeClient:
             return json.loads(r.read().decode() or "{}")
 
     def video_full(self, video_id: str) -> dict[str, Any] | None:
-        items = self._get("videos", {"part": "snippet,status,contentDetails", "id": video_id}).get("items") or []
+        items = self._get("videos", {"part": "snippet,status,contentDetails,fileDetails", "id": video_id}).get("items") or []
         return items[0] if items else None
 
     def category_title(self, category_id: str, hl: str = "ja") -> str | None:
@@ -292,7 +292,12 @@ def inspect(series: Series, n: int, *, client: YouTubeClient, request_id: str = 
         "contains_synthetic_media": st.get("containsSyntheticMedia"), "license": st.get("license"),
         "embeddable": st.get("embeddable"), "default_language": sn.get("defaultLanguage"),
         "default_audio_language": sn.get("defaultAudioLanguage"), "duration": cd.get("duration"),
-        "definition": cd.get("definition"), "in_series_playlist": in_pl}
+        "definition": cd.get("definition"), "in_series_playlist": in_pl,
+        # 持ち主だけが読める、YouTube が受け取ったファイルの実測（ミリ秒）。contentDetails.duration は秒単位の表記
+        "file_duration_ms": (v.get("fileDetails") or {}).get("durationMs"),
+        "file_size": (v.get("fileDetails") or {}).get("fileSize"),
+        "file_streams": [{k: x.get(k) for k in ("widthPixels", "heightPixels", "frameRateFps", "codec")}
+                         for x in (v.get("fileDetails") or {}).get("videoStreams") or []]}
     channel = {
         "id": ch.get("id"), "title": csn.get("title"), "handle": csn.get("customUrl"),
         "description_set": bool((csn.get("description") or "").strip()),
