@@ -1682,6 +1682,135 @@
           }
         }
       ]
+    },
+    "cover_EN-A-touch": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:468afbd4c18c095a8d85b07b706d82ba0d56c76b49f35116c7f3eb7ef5352c2f",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "ba1579110f66287e5b544725c059b365f90f1cbec4b45f6bf93134f549e37486",
+            "cover": {
+              "name": "EN-A-touch",
+              "label": "英語 A-touch",
+              "time": 15.2,
+              "shade": {
+                "y": 0,
+                "top": 0.6,
+                "height": 0.36
+              },
+              "lines": [
+                {
+                  "text": "THE MIDNIGHT VENDING MACHINE",
+                  "size": 46,
+                  "y": 300,
+                  "color": "0xFFE7B8",
+                  "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+                },
+                {
+                  "text": "Ep. 2 — The Edge of the Rainbow",
+                  "size": 82,
+                  "y": 372,
+                  "color": "white",
+                  "border": 5,
+                  "font": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
+                },
+                {
+                  "text": "A tiny rainbow. Someone on the other side.",
+                  "size": 50,
+                  "y": 492,
+                  "color": "0xFFE7B8",
+                  "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+                }
+              ]
+            },
+            "font": "InterDisplay-SemiBold.otf"
+          },
+          "file": "media/ep002/covers/cover-EN-A-touch-468afbd4c18c095a.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 3978033,
+          "sha256": "1c6efe6cf67a6e018c2010ee18d04677fb0dd907bc4fa6b6896ef6634c735e4b",
+          "cost_usd": 0.0,
+          "source_file": "media/ep002/videos/ep002-final-21a900c09ecc2172.mp4",
+          "created_at": "2026-12-03T06:35:32+00:00",
+          "storage": {
+            "status": "local_only",
+            "note": "persist で永続保存する"
+          }
+        },
+        {
+          "key": "sha256:094867378d415891bfe711d506df62a19cb26d36d86c619c3f7ac82f60de810a",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "ba1579110f66287e5b544725c059b365f90f1cbec4b45f6bf93134f549e37486",
+            "cover": {
+              "name": "EN-A-touch",
+              "label": "英語 A-touch",
+              "time": 15.2,
+              "shade": {
+                "y": 0,
+                "top": 0.6,
+                "height": 0.42
+              },
+              "lines": [
+                {
+                  "text": "THE MIDNIGHT VENDING MACHINE",
+                  "size": 44,
+                  "y": 296,
+                  "color": "0xFFE7B8",
+                  "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+                },
+                {
+                  "text": "Ep. 2",
+                  "size": 54,
+                  "y": 364,
+                  "color": "white",
+                  "border": 4,
+                  "font": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
+                },
+                {
+                  "text": "The Edge of the Rainbow",
+                  "size": 74,
+                  "y": 432,
+                  "color": "white",
+                  "border": 5,
+                  "font": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
+                },
+                {
+                  "text": "A tiny rainbow. Someone on the other side.",
+                  "size": 44,
+                  "y": 542,
+                  "color": "0xFFE7B8",
+                  "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+                }
+              ]
+            },
+            "font": "InterDisplay-SemiBold.otf"
+          },
+          "file": "media/ep002/covers/cover-EN-A-touch-094867378d415891.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 3956293,
+          "sha256": "ffe0b52a9759ff8e2a3a3ae8015a310edad0adca03372f49a1d917bf39ec99a4",
+          "cost_usd": 0.0,
+          "source_file": "media/ep002/videos/ep002-final-21a900c09ecc2172.mp4",
+          "created_at": "2026-12-03T06:35:48+00:00",
+          "storage": {
+            "status": "local_only",
+            "note": "persist で永続保存する"
+          }
+        }
+      ]
     }
   }
 }

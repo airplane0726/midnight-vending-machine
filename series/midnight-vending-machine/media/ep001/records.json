@@ -3489,6 +3489,135 @@
           }
         }
       ]
+    },
+    "cover_EN-A-float": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:96eba27da6763743bf1c9a643d9cc3a66404efb064d6e0c9068702f9a01c6606",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "47e63422bed9d85aa5239db71633950514bc1803fe222c9e8a1a9126190e1545",
+            "cover": {
+              "name": "EN-A-float",
+              "label": "英語 A-float",
+              "time": 13.1,
+              "shade": {
+                "y": 0,
+                "top": 0.6,
+                "height": 0.36
+              },
+              "lines": [
+                {
+                  "text": "THE MIDNIGHT VENDING MACHINE",
+                  "size": 46,
+                  "y": 300,
+                  "color": "0xFFE7B8",
+                  "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+                },
+                {
+                  "text": "Ep. 1 — The Rain Cube",
+                  "size": 82,
+                  "y": 372,
+                  "color": "white",
+                  "border": 5,
+                  "font": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
+                },
+                {
+                  "text": "What if you turn it upside down?",
+                  "size": 50,
+                  "y": 492,
+                  "color": "0xFFE7B8",
+                  "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+                }
+              ]
+            },
+            "font": "InterDisplay-SemiBold.otf"
+          },
+          "file": "media/ep001/covers/cover-EN-A-float-96eba27da6763743.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4295638,
+          "sha256": "8ae8ec6e26b536657fe67331660e8f766fb336b7388d0ecc347aea5fa35ab444",
+          "cost_usd": 0.0,
+          "source_file": "media/ep001/videos/ep001-final-ab61c1e291f98621.mp4",
+          "created_at": "2026-12-03T06:35:30+00:00",
+          "storage": {
+            "status": "local_only",
+            "note": "persist で永続保存する"
+          }
+        },
+        {
+          "key": "sha256:368d2c33204072a21a0c234011c70018087646826543993805795fbb9ad92077",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "47e63422bed9d85aa5239db71633950514bc1803fe222c9e8a1a9126190e1545",
+            "cover": {
+              "name": "EN-A-float",
+              "label": "英語 A-float",
+              "time": 13.1,
+              "shade": {
+                "y": 0,
+                "top": 0.6,
+                "height": 0.42
+              },
+              "lines": [
+                {
+                  "text": "THE MIDNIGHT VENDING MACHINE",
+                  "size": 44,
+                  "y": 296,
+                  "color": "0xFFE7B8",
+                  "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+                },
+                {
+                  "text": "Ep. 1",
+                  "size": 54,
+                  "y": 364,
+                  "color": "white",
+                  "border": 4,
+                  "font": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
+                },
+                {
+                  "text": "The Rain Cube",
+                  "size": 80,
+                  "y": 432,
+                  "color": "white",
+                  "border": 5,
+                  "font": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
+                },
+                {
+                  "text": "What if you turn it upside down?",
+                  "size": 44,
+                  "y": 542,
+                  "color": "0xFFE7B8",
+                  "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+                }
+              ]
+            },
+            "font": "InterDisplay-SemiBold.otf"
+          },
+          "file": "media/ep001/covers/cover-EN-A-float-368d2c33204072a2.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4272007,
+          "sha256": "fd88daa5c775f97cdbeef8d4c72fac46d7d152165a735f0bc5a92be6c6379911",
+          "cost_usd": 0.0,
+          "source_file": "media/ep001/videos/ep001-final-ab61c1e291f98621.mp4",
+          "created_at": "2026-12-03T06:35:46+00:00",
+          "storage": {
+            "status": "local_only",
+            "note": "persist で永続保存する"
+          }
+        }
+      ]
     }
   }
 }

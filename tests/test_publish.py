@@ -120,3 +120,38 @@ class TestPublishFlow(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestInstagramCaption(unittest.TestCase):
+    """第2話で英語の紹介文と AI 表示が前に二重に付いた件の再発防止。"""
+    TPL = Path(__file__).resolve().parents[1] / "series/midnight-vending-machine/publish/templates/instagram.md"
+
+    def _render(self, caption):
+        import storyengine.publish as P
+        orig = P.episode
+        P.episode = lambda s, n: {"title": "t", "ai_disclosure": "AI表示JA",
+                                  "posts": {"instagram": {"caption": caption, "hashtags": ["#a"]}}}
+        try:
+            class S:  # 最小の連載
+                id, config = "x", {"ai_disclosure": "AI表示JA"}
+            orig_b, orig_c = P.load_brand, P.publish_config
+            P.load_brand, P.publish_config = (lambda s: {"links": {}}), (lambda s: {})
+            ctx = P.context(S(), 3, {"package": {"ai_disclosure": "AI表示JA",
+                                                 "en": {"caption": "EN intro.", "ai_disclosure": "AI label EN"}}})
+            return P.render_template(self.TPL, ctx)
+        finally:
+            P.episode, P.load_brand, P.publish_config = orig, orig_b, orig_c
+
+    def test_english_in_body_no_double_intro(self):
+        out = self._render("A little rainbow.\nEpisode 3\n\n小さな虹。\n※AI表示JA")
+        self.assertNotIn("EN intro.", out)
+        self.assertEqual(out.count("AI表示JA"), 1)
+        self.assertEqual(out.count("AI label EN"), 1)
+        self.assertTrue(out.startswith("A little rainbow."))
+        self.assertLess(out.index("小さな虹"), out.index("AI表示JA"))
+        self.assertNotIn("\n\n\n", out)
+
+    def test_japanese_only_body_gets_intro(self):
+        out = self._render("小さな虹。")
+        self.assertTrue(out.startswith("EN intro."))
+        self.assertEqual(out.count("AI label EN"), 1)
