@@ -74,6 +74,8 @@ class Fake(BaseHTTPRequestHandler):
             c["github_auth"].append(self.headers.get("Authorization"))
             return self._json(200, [x for x in c["comments"] if x["id"] not in c["deleted"]])
         if self.path.startswith("/channels"):
+            if c.get("channels_error"):
+                return self._json(403, {"error": "forbidden"})
             ok = self.headers.get("Authorization") == f"Bearer {ACCESS}"
             return self._json(200 if ok else 401, {"items": [{"id": i} for i in c["channel_ids"]]} if ok else None)
         self._json(404)
@@ -92,8 +94,11 @@ class Fake(BaseHTTPRequestHandler):
             c["token_calls"].append(form)
             if c.get("token_error"):
                 return self._json(400, {"error": "invalid_grant"})
-            return self._json(200, {"access_token": ACCESS, "refresh_token": REFRESH, "expires_in": 3599,
-                                    "scope": c["scope"], "token_type": "Bearer"})
+            body = {"access_token": ACCESS, "refresh_token": REFRESH, "expires_in": 3599,
+                    "scope": c["scope"], "token_type": "Bearer"}
+            if c.get("no_refresh"):
+                body.pop("refresh_token")
+            return self._json(200, body)
         if self.path == "/revoke":
             c["revoked"].append(form.get("token", [""])[0])
             return self._json(200, {})
@@ -117,6 +122,8 @@ class YoutubeTokenFlow(unittest.TestCase):
     def tearDown(self):
         self.node.kill()
         self.node.wait()
+        self.node.stdin.close()
+        self.node.stdout.close()
         self.srv.shutdown()
         self.srv.server_close()
 
@@ -177,25 +184,28 @@ class YoutubeTokenFlow(unittest.TestCase):
         self.assertEqual(opened.get("token"), REFRESH)
         self.assertEqual(opened["header"]["channel_id"], EXPECTED)
 
-    def test_wrong_channel_is_revoked_and_stops(self):
+    def test_wrong_channel_discards_without_revoke(self):
         Fake.cfg["channel_ids"] = ["UCGznhN3RnFBtcNFat21hQNA"]  # 旧チャンネルを選んでしまった場合
         proc = self.start()
         self.post_code(proc)
         rc, out, err = self.finish(proc)
         self.assertEqual(rc, 1)
         self.assertIn("channel mismatch", out)
+        self.assertIn("discarded", out)
         self.assertNotIn("YT_TOKEN_ENVELOPE", out)
-        self.assertEqual(Fake.cfg["revoked"], [REFRESH])
+        self.assertEqual(Fake.cfg["revoked"], [])          # revoke は自動で呼ばない
         self.assert_no_plaintext(out, err)
 
-    def test_missing_scope_is_revoked_and_stops(self):
+    def test_missing_scope_discards_without_revoke(self):
         Fake.cfg["scope"] = "https://www.googleapis.com/auth/youtube.upload"
         proc = self.start()
         self.post_code(proc)
         rc, out, err = self.finish(proc)
         self.assertEqual(rc, 1)
         self.assertIn("missing scopes", out)
-        self.assertEqual(Fake.cfg["revoked"], [REFRESH])
+        self.assertIn("discarded", out)
+        self.assertEqual(Fake.cfg["revoked"], [])          # revoke は自動で呼ばない
+        self.assert_no_plaintext(out, err)
         self.assertNotIn("YT_TOKEN_ENVELOPE", out)
 
     def test_token_error_is_not_retried(self):
@@ -206,6 +216,28 @@ class YoutubeTokenFlow(unittest.TestCase):
         self.assertEqual(rc, 1)
         self.assertIn("not retried", out)
         self.assertEqual(len(Fake.cfg["token_calls"]), 1)
+        self.assertEqual(Fake.cfg["revoked"], [])
+        self.assert_no_plaintext(out, err)
+
+    def test_missing_refresh_token_discards_without_revoke(self):
+        Fake.cfg["no_refresh"] = True
+        proc = self.start()
+        self.post_code(proc)
+        rc, out, err = self.finish(proc)
+        self.assertEqual(rc, 1)
+        self.assertIn("no refresh_token", out)
+        self.assertEqual(Fake.cfg["revoked"], [])
+        self.assertNotIn("YT_TOKEN_ENVELOPE", out)
+        self.assert_no_plaintext(out, err)
+
+    def test_channels_error_discards_without_revoke(self):
+        Fake.cfg["channels_error"] = True
+        proc = self.start()
+        self.post_code(proc)
+        rc, out, err = self.finish(proc)
+        self.assertEqual(rc, 1)
+        self.assertIn("channels.list HTTP 403", out)
+        self.assertEqual(Fake.cfg["revoked"], [])
         self.assert_no_plaintext(out, err)
 
     def test_comment_from_other_user_is_ignored(self):
@@ -250,6 +282,8 @@ class WorkflowShape(unittest.TestCase):
         self.assertNotRegex(text, r"(?i)gh secret set|/actions/secrets")         # シークレットを書き込まない
         self.assertNotRegex(text, r"upload-artifact|actions/cache")              # 成果物・キャッシュに残さない
         self.assertIn('EXPECTED_CHANNEL_ID = "UCm8qhXwyx3mC4whT5Sk3uDw"', text)
+        self.assertNotIn("oauth2.googleapis.com/revoke", text)                   # revoke の宛先を持たない
+        self.assertNotRegex(text, r"(?i)YT_REVOKE_URL|def revoke")
 
     def test_page_does_not_send_anything(self):
         html = (ROOT / "docs" / "oauth-site" / "youtube-token.html").read_text(encoding="utf-8")

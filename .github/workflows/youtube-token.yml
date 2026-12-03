@@ -7,7 +7,8 @@
 #   秘密鍵はランナーの一時ディレクトリにだけ置き、終了時に消す。
 # - 発行したリフレッシュトークンは、依頼者（ブラウザー）の公開鍵で暗号化してログに出す。平文は出さない。
 # - チャンネル ID が UCm8qhXwyx3mC4whT5Sk3uDw でない、または 3 つの権限がそろわないときは、
-#   発行したトークンを取り消して（revoke）失敗で止まる。自動の再試行はしない。
+#   得た値を返さず・保存せず、メモリから捨てて失敗で止まる。Google の revoke は呼ばない
+#   （同じクライアントのほかの認証にも影響しうるため）。自動の再試行もしない。
 # - アップロード・公開・再生リスト・制作の予約には一切触れない。
 name: youtube-token
 run-name: youtube-token ${{ inputs.request_id }}
@@ -65,7 +66,6 @@ jobs:
           }
           REDIRECT_URI = "https://developers.google.com/oauthplayground"
           TOKEN_URL = "https://oauth2.googleapis.com/token"
-          REVOKE_URL = "https://oauth2.googleapis.com/revoke"
           CHANNELS_URL = "https://www.googleapis.com/youtube/v3/channels?part=id&mine=true"
           GITHUB_API = "https://api.github.com"
           CODE_PREFIX = "YT_CODE_ENVELOPE"
@@ -233,36 +233,34 @@ jobs:
               refresh = (tok or {}).get("refresh_token", "")
               # 値はどこにも出力しない（::add-mask:: も値を標準出力に書くので使わない）
 
-              def revoke_and_fail(msg):
-                  t = refresh or access
-                  if t:
-                      try:
-                          http(local_override("YT_REVOKE_URL", REVOKE_URL), method="POST",
-                               data=urllib.parse.urlencode({"token": t}).encode(),
-                               headers={"Content-Type": "application/x-www-form-urlencoded"})
-                          print("YT_TOKEN_INFO issued token revoked")
-                      except urllib.error.HTTPError as e:
-                          print(f"YT_TOKEN_WARN revoke HTTP {e.code}")
+              def discard_and_fail(msg):
+                  # 得た値は返さず・保存せず捨てる。Google の revoke は呼ばない（同じクライアントの
+                  # ほかの認証にも影響しうるため）。不要なら利用者が Google アカウントの画面で連携を外す
+                  global access, refresh, code
+                  access = refresh = code = ""
+                  tok.clear()
+                  print("YT_TOKEN_INFO obtained values discarded (not returned, not stored, not revoked)")
                   fail(msg)
+
 
               if not access:
                   fail("no access_token in response")
               if not refresh:
-                  revoke_and_fail("no refresh_token (consent must use access_type=offline and prompt=consent)")
+                  discard_and_fail("no refresh_token (consent must use access_type=offline and prompt=consent)")
               granted = set((tok.get("scope") or "").split())
               missing = sorted(REQUIRED_SCOPES - granted)
               if missing:
-                  revoke_and_fail("missing scopes: " + " ".join(s.rsplit("/", 1)[-1] for s in missing))
+                  discard_and_fail("missing scopes: " + " ".join(s.rsplit("/", 1)[-1] for s in missing))
 
               # 4) どのチャンネルのトークンかを確かめる（ID だけ取得）
               try:
                   _, ch = http(local_override("YT_CHANNELS_URL", CHANNELS_URL), headers={"Authorization": f"Bearer {access}"})
               except urllib.error.HTTPError as e:
-                  revoke_and_fail(f"channels.list HTTP {e.code}")
+                  discard_and_fail(f"channels.list HTTP {e.code}")
               ids = [it.get("id") for it in (ch or {}).get("items", [])]
               if ids != [EXPECTED_CHANNEL_ID]:
                   shown = ",".join(i for i in ids if isinstance(i, str) and re.fullmatch(r"UC[A-Za-z0-9_-]{22}", i)) or "none"
-                  revoke_and_fail(f"channel mismatch: got {shown}, expected {EXPECTED_CHANNEL_ID}")
+                  discard_and_fail(f"channel mismatch: got {shown}, expected {EXPECTED_CHANNEL_ID}")
               print(f"YT_TOKEN_OK channel={EXPECTED_CHANNEL_ID} scopes=upload,readonly,force-ssl")
 
               # 5) 依頼者の公開鍵で暗号化して返す（平文は出さない）
