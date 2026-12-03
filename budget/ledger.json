@@ -31,5 +31,18 @@
     }
   ],
   "planned_deposits": [],
-  "other_spends": []
+  "other_spends": [
+    {
+      "month": "2026-12",
+      "date": "2026-12-03",
+      "series": "strange-factory",
+      "episode": null,
+      "provider": "runway",
+      "item": "実写風の試作（gen4_image 4枚＋kling3.0_standard 5秒1回）",
+      "credits": 77,
+      "usd": 0.77,
+      "status": "succeeded",
+      "note": "利用者承認（上限 $1.50）。残高の前後差で計測 975→898。記録は claude/strange-factory-prototype の prototypes/strange-factory/photoreal/records.json"
+    }
+  ]
 }
