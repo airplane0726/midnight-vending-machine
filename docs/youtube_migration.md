@@ -17,7 +17,7 @@
 | | 名前 | ハンドル | ID | 状態 |
 |---|---|---|---|---|
 | 旧（本人用へ） | moyrr_s | @moyrr_s | UCGznhN3RnFBtcNFat21hQNA | 2026-12-03 whoami で確認・登録 |
-| 新（自販機用） | 未作成（2026-12-03 ブラウザーで一覧を確認） | 予定 @moyrr_midnight（未入力） | なし | 作成画面が「動画は審査中（24時間以内）」で止まる。審査後に作成 → トークン登録 → whoami |
+| 新（自販機用） | 午前0時の自販機 | @moyrr_midnight | UCm8qhXwyx3mC4whT5Sk3uDw | 2026-12-04 作成・トークン登録・whoami で確認（expected_channel_id は利用者の承認後に登録） |
 | UNSCRIPTED AI | UNSCRIPTED AI | @moyrr_ailab | UC8WV84HPTfKe48jRAqjCI7A | 2026-12-03 ブラウザーで確認。機能: 標準 有効／中級 有効／上級 保留（動画認証の審査待ち） |
 
 ## 移行する動画の版（作り直さない）
