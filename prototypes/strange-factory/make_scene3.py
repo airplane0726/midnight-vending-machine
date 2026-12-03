@@ -46,18 +46,19 @@ def droplet(f, cx, cy, rx, ry, neck, glow, alpha=1.0):
     v = np.where(v < 0, v * (1 + 0.45 * neck), v)
     d = np.sqrt(u * u + v * v); inside = d < 1
     sx = np.clip(cx - u * rx * 4, 0, W - 1).astype(int); sy = np.clip(cy - v * ry * 4 - 260, 0, H - 1).astype(int)
-    col = f[sy, sx] * 1.1 + 16
-    rim = np.clip((d - 0.72) / 0.28, 0, 1)[..., None]
+    behind = f[np.clip((Y + v * ry * 0.25).astype(int), 0, H - 1), np.clip((X - u * rx * 0.25).astype(int), 0, W - 1)]
+    col = behind * 0.55 + f[sy, sx] * 0.5 + 6                     # 向こうが透けて見える＋逆さの映り込み
+    rim = np.clip((d - 0.8) / 0.2, 0, 1)[..., None] ** 1.5
     warm = np.clip(u, 0, 1)[..., None]                            # 画面右上の暖色ランプ側
     rimcol = warm * np.array([255, 190, 115]) + (1 - warm) * np.array([150, 200, 255])
-    col = col * (1 - 0.75 * rim) + rimcol * 0.75 * rim
-    hl = np.exp(-(((u - 0.3) / 0.16) ** 2 + ((v + 0.45) / 0.12) ** 2))[..., None] * 255
+    col = col * (1 - 0.3 * rim) + rimcol * 0.22 * rim + col * 0.0
+    hl = np.exp(-(((u - 0.3) / 0.13) ** 2 + ((v + 0.48) / 0.09) ** 2))[..., None] * 200 + np.exp(-(((u + 0.35) / 0.25) ** 2 + ((v - 0.55) / 0.12) ** 2))[..., None] * 35
     col = np.clip(col + hl, 0, 255)
-    a = (np.clip((1 - d) * rx / 1.5, 0, 1) * inside)[..., None] * alpha
+    a = (np.clip((1 - d) * rx / 3.5, 0, 1) * inside)[..., None] * alpha * 0.92
     f[y0:y1, x0:x1] = f[y0:y1, x0:x1] * (1 - a) + col * a
     if glow > 0:
-        halo = (np.exp(-((d - 1) / 0.8) ** 2 * 2.5) * np.clip((3 - d), 0, 1))[..., None] * (~inside)[..., None]
-        f[y0:y1, x0:x1] += halo * np.array([70, 110, 190]) * glow * 0.5 * alpha
+        halo = (np.exp(-((d - 1) / 0.5) ** 2 * 2.5) * np.clip((3 - d), 0, 1))[..., None] * (~inside)[..., None]
+        f[y0:y1, x0:x1] += halo * np.array([60, 80, 110]) * glow * 0.12 * alpha
 
 # 雷の形（主幹＋小枝）を一度だけ決め、変化の途中も同じ形へ向かう
 R0 = np.random.default_rng(42)
@@ -72,6 +73,15 @@ def make_bolt():
         branches.append((i, np.array(pts)))
     return trunk, branches
 TRUNK, BRANCHES = make_bolt()
+FINE = []   # 主幹・枝から出る細い枝（毎コマ一部だけ光る）
+for _i in range(1, len(TRUNK) - 1):
+    for _ in range(3):
+        a0 = R0.uniform(-1.4, 1.4); L = R0.uniform(0.08, 0.2); pts = [np.zeros(2)]
+        for _s in range(4): a0 += R0.normal(0, 0.5); pts.append(pts[-1] + L / 4 * np.array([np.sin(a0), np.cos(a0) * 0.8]))
+        FINE.append((_i, np.array(pts)))
+def flicker(i):
+    r = np.random.default_rng(1000 + i); x = r.random()
+    return 0.35 if x < 0.12 else (1.45 if x > 0.9 else r.uniform(0.75, 1.1))
 
 def draw_bolt(f, cx, cy, half, k_shape, grow_br, inten, seed, width=3):
     """k_shape: 0=まっすぐな光の筋, 1=雷の形。half: 半分の長さ(px)。"""
@@ -87,10 +97,15 @@ def draw_bolt(f, cx, cy, half, k_shape, grow_br, inten, seed, width=3):
             nb = br * half + [cx, cy]; nb[0] = pts[i]
             seg = max(2, int(round(len(nb) * grow_br)))
             d.line([tuple(p + r.normal(0, 1.5, 2)) for p in nb[:seg]], fill=200, width=max(1, width - 1))
+    if k_shape > 0.5:
+        for i, br in FINE:
+            if r.random() < 0.6 * min((k_shape - 0.5) * 2, 1):
+                nb = br * half + pts[i]; d.line([tuple(p + r.normal(0, 0.8, 2)) for p in nb], fill=210, width=1)
+        m = m.filter(ImageFilter.GaussianBlur(0.6))
     core = np.asarray(m, np.float32)[..., None] / 255
     g1 = np.asarray(m.filter(ImageFilter.GaussianBlur(5)), np.float32)[..., None] / 255
     g2 = np.asarray(m.filter(ImageFilter.GaussianBlur(20)), np.float32)[..., None] / 255
-    f += (core * np.array([255, 255, 255]) * 1.2 + g1 * np.array([140, 190, 255]) * 2.0 + g2 * np.array([70, 120, 255]) * 2.2) * inten
+    f += (core * np.array([255, 255, 255]) * 1.2 + g1 * np.array([140, 190, 255]) * 2.0 + g2 * np.array([70, 120, 255]) * 1.6) * inten
 
 def light(f, cx, cy, amount, radius=380):
     """近くの濡れた金属・ガラスの明るい部分だけが光を受ける（画面全体は飛ばさない）。"""
@@ -98,46 +113,60 @@ def light(f, cx, cy, amount, radius=380):
     fall = np.exp(-(((xx - cx) ** 2 + (yy - cy) ** 2) / (2 * radius ** 2)))[..., None]
     f += amount * fall * (180 * lum ** 1.5 + 18) * np.array([0.65, 0.82, 1.0])
 
-def jar(f, base, glow_y, glow):
-    """透明なガラス瓶（開いた口）。厚みのある壁・端ほど強い屈折・映り込み・厚い底。"""
+def jar(f, base, bpos, bint):
+    """透明なガラス瓶。縁は背景程度に控えめ、反射光は雷に近い部分だけ。戻り値は瓶の範囲（ぼかし用）。"""
     x0, x1 = JX - JR - 12, JX + JR + 13; ery = JR * 0.2; TH = 11 / JR
-    Y, X = np.mgrid[JTOP - 40:JBOT + 50, x0:x1].astype(np.float32); u = (X - JX) / JR
+    ys0, ys1 = JTOP - 40, JBOT + 50
+    Y, X = np.mgrid[ys0:ys1, x0:x1].astype(np.float32); u = (X - JX) / JR
     au = np.clip(abs(u), 0, 1)
     body = (abs(u) < 1) & (Y > JTOP) & (Y < JBOT + ery * np.sqrt(np.clip(1 - u * u, 0, 1)))
-    # 屈折: 中央はわずかに拡大、端に近いほど内側へ大きく曲がる（円柱レンズ）
     bend = u * (0.86 - 0.5 * au ** 3)
     sx = np.clip(JX + bend * JR, 0, W - 1).astype(int); sy = np.clip(Y + 6 + 14 * au ** 2, 0, H - 1).astype(int)
-    refr = base[sy, sx] * np.array([0.88, 0.96, 1.04]) + 4
-    wall = np.clip((au - (1 - TH)) / TH, 0, 1)                  # 壁の厚みの部分
-    fres = au ** 5
-    g = np.clip(glow, 0, 3)
-    inner = np.exp(-(((X - JX) / (JR * 0.8)) ** 2 + ((Y - glow_y) / 170) ** 2))[..., None]
-    col = refr * (1 - 0.45 * wall[..., None]) + (wall * 0.55 + fres * 0.6)[..., None] * (np.array([105, 140, 170]) + g * np.array([90, 140, 255]))
-    col += inner * g * np.array([22, 42, 105])
+    refr = base[sy, sx] * np.array([0.9, 0.96, 1.0]) + 2
+    wall = np.clip((au - (1 - TH)) / TH, 0, 1); fres = au ** 5
+    # 雷に近いほど強い反射（ガラスの壁・縁・底）
+    if bpos is not None and bint > 0:
+        near = bint * np.exp(-((Y - bpos[1]) / 115) ** 2) * np.exp(-((X - bpos[0]) / 320) ** 2)
+    else:
+        near = np.zeros_like(X)
+    nb = near[..., None]
+    col = refr * (1 - 0.3 * wall[..., None]) + (wall * 0.3 + fres * 0.35)[..., None] * np.array([70, 85, 100])
+    col += (wall * 1.0 + fres * 0.8)[..., None] * nb * np.array([90, 140, 255])
+    col += nb * 0.25 * np.array([25, 45, 110])                       # 中の空気がうっすら照らされる
     yrel = (Y - JTOP) / (JBOT - JTOP)
-    st1 = (np.exp(-((u + 0.6) / 0.06) ** 2) * (0.9 - 0.6 * yrel))[..., None] * np.array([90, 105, 120])
-    st1b = (np.exp(-((u + 0.45) / 0.015) ** 2) * (1 - yrel))[..., None] * 60
-    lamp = np.exp(-(((u - 0.62) / 0.08) ** 2 + ((yrel - 0.18) / 0.12) ** 2))[..., None] * np.array([230, 170, 100])  # 暖色ランプ
-    st2 = np.exp(-((u - 0.82) / 0.02) ** 2)[..., None] * np.array([120, 110, 100]) * (1 - 0.5 * yrel)[..., None]
-    col = col + st1 + st1b + lamp * 0.8 + st2
-    # 厚い底（明るい屈折の帯）
+    st1 = (np.exp(-((u + 0.6) / 0.07) ** 2) * (0.6 - 0.45 * yrel))[..., None] * np.array([70, 80, 90])
+    lamp = np.exp(-(((u - 0.62) / 0.09) ** 2 + ((yrel - 0.18) / 0.13) ** 2))[..., None] * np.array([200, 150, 90])
+    col = col + st1 + lamp * 0.6
     bot = np.clip(1 - abs(Y - (JBOT - 6)) / 16, 0, 1) * (abs(u) < 0.98)
-    col += bot[..., None] * (np.array([70, 95, 120]) + g * np.array([60, 110, 230]))
+    col += bot[..., None] * (np.array([30, 40, 50]) + nb * np.array([60, 110, 230]) * 1.2)
     a = body[..., None].astype(np.float32)
-    sub = f[JTOP - 40:JBOT + 50, x0:x1]
-    f[JTOP - 40:JBOT + 50, x0:x1] = sub * (1 - a) + col * a
-    # 口の縁（外と内の2重）・底の縁
+    f[ys0:ys1, x0:x1] = f[ys0:ys1, x0:x1] * (1 - a) + col * a
+    # 縁: 均一な白線ではなく、ランプ側と雷の近くだけ見える
     m = Image.new("L", (W, H)); d = ImageDraw.Draw(m)
-    d.arc([JX - JR, JTOP - ery, JX + JR, JTOP + ery], 0, 180, fill=240, width=3)
-    d.arc([JX - JR, JTOP - ery, JX + JR, JTOP + ery], 180, 360, fill=150, width=2)
-    d.ellipse([JX - JR + 10, JTOP - ery + 3, JX + JR - 10, JTOP + ery - 3], outline=95, width=2)
-    d.arc([JX - JR, JBOT - ery, JX + JR, JBOT + ery], 0, 180, fill=150, width=3)
-    rim = np.asarray(m.filter(ImageFilter.GaussianBlur(1.0)), np.float32)[..., None] / 255
-    f += rim * (np.array([175, 195, 210]) * 0.75 + g * np.array([60, 110, 255]))
-    sh = np.exp(-(((xx - JX) / (JR * 1.4)) ** 2 + ((yy - JBOT - 22) / 22) ** 2))[..., None]
-    f *= 1 - 0.45 * sh
-    if g > 0:  # 置かれた面への青い照り返し
-        f += np.exp(-(((xx - JX) / (JR * 1.6)) ** 2 + ((yy - JBOT - 30) / 40) ** 2))[..., None] * g * np.array([10, 25, 70])
+    d.arc([JX - JR, JTOP - ery, JX + JR, JTOP + ery], 0, 180, fill=255, width=3)
+    d.arc([JX - JR, JTOP - ery, JX + JR, JTOP + ery], 180, 360, fill=170, width=2)
+    d.ellipse([JX - JR + 10, JTOP - ery + 3, JX + JR - 10, JTOP + ery - 3], outline=110, width=2)
+    d.arc([JX - JR, JBOT - ery, JX + JR, JBOT + ery], 0, 180, fill=200, width=3)
+    rim = np.asarray(m.filter(ImageFilter.GaussianBlur(1.6)), np.float32)[ys0:ys1, x0:x1, None] / 255
+    side = 0.18 + 0.25 * np.clip(u, 0, 1)[..., None]                 # 右上の暖色ランプ側だけ少し明るい
+    f[ys0:ys1, x0:x1] += rim * (side * np.array([170, 175, 175]) + nb * np.array([110, 160, 255]) * 0.9)
+    # 接地影: 底のすぐ下の濃い線＋広い柔らかい影
+    c1 = np.exp(-(((xx - JX) / (JR * 1.02)) ** 8 + ((yy - JBOT - ery * 0.6) / 7) ** 2))[..., None]
+    c2 = np.exp(-(((xx - JX - 25) / (JR * 1.7)) ** 2 + ((yy - JBOT - 18) / 34) ** 2))[..., None]
+    f *= (1 - 0.75 * c1) * (1 - 0.5 * c2)
+    if bpos is not None and bint > 0:  # 置かれた面への照り返し（雷が中にあるとき）
+        inside = np.clip((bpos[1] - JTOP) / 150, 0, 1)
+        f += np.exp(-(((xx - JX) / (JR * 1.5)) ** 2 + ((yy - JBOT - 28) / 30) ** 2))[..., None] * bint * inside * np.array([8, 20, 60])
+    mask = np.zeros((H, W), np.float32); mask[ys0:ys1, x0:x1] = np.maximum(body, rim[..., 0] > 0.05)
+    return mask
+
+def soften(f, mask, radius=1.5):
+    """瓶の部分を背景のぼけに合わせる。"""
+    y0, y1 = JTOP - 60, JBOT + 70; x0, x1 = JX - JR - 30, JX + JR + 31
+    sub = np.clip(f[y0:y1, x0:x1], 0, 255).astype(np.uint8)
+    bl = np.asarray(Image.fromarray(sub).filter(ImageFilter.GaussianBlur(radius)), np.float32)
+    mk = np.asarray(Image.fromarray((mask[y0:y1, x0:x1] * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3)), np.float32)[..., None] / 255
+    f[y0:y1, x0:x1] = f[y0:y1, x0:x1] * (1 - mk) + bl * mk
 
 def sparks(f, t0, t, cx, cy, n, seed, spread, life):
     e = t - t0
@@ -158,18 +187,18 @@ def render():
                          stdin=subprocess.PIPE)
     for i in range(n):
         t = i / FPS; f = base.copy()
-        jar_glow, glow_y = 0.0, (JTOP + JBOT) / 2
-        # 雷の位置・形
+        fl = flicker(i)
+        bpos, bint = None, 0.0
         if t >= T_TR:
             k = ease((t - T_TR) / (T_TR_END - T_TR))
             if t < T_TR_END:
-                bx, by, half, inten = CX, HY, 30 + 120 * k, 0.5 + 0.6 * k
+                bpos, bint = (CX, HY), (0.3 + 0.5 * k) * fl
             else:
                 q = ease((t - T_TR_END) / (T_IN - T_TR_END))
-                bx, by, half, inten = CX, HY + (1530 - HY) * q, 150 - 55 * q, 1.1
-                glow_y = by
-            if t >= T_TR_END + 0.35: jar_glow = min((t - T_TR_END - 0.35) / 0.3, 1) * (0.9 + 0.25 * np.sin(t * 47))
-        jar(f, base, glow_y, jar_glow)
+                bpos, bint = (CX, HY + (1530 - HY) * q), 1.0 * fl
+        elif t >= T_DET:
+            bpos, bint = (CX, HY), 0.15
+        jmask = jar(f, base, bpos, bint)
         if t < T_DET:   # 付け根でふくらむ
             g = t / T_DET; r = 14 + 30 * g ** 0.8
             droplet(f, AX, AY + r * 1.05, r, r * 1.15, 1 - 0.4 * g, glow=0.15 + 0.4 * g)
@@ -185,16 +214,17 @@ def render():
             alpha = 1 - ease((k - 0.35) / 0.45)
             if alpha > 0.01:
                 droplet(f, CX, HY, 46 * (1 - 0.45 * k), 46 * (1.2 + 1.6 * k), 0, glow=1.0, alpha=alpha)
-            draw_bolt(f, CX, HY, 30 + 120 * k, k, ease((k - 0.45) / 0.5), 0.6 + 0.6 * k, i, width=3)
+            draw_bolt(f, CX, HY, 30 + 120 * k, k, ease((k - 0.45) / 0.5), (0.6 + 0.6 * k) * (1 + (fl - 1) * k), i, width=3)
             light(f, CX, HY, 0.4 + 0.5 * k)
             sparks(f, T_TR + 0.55, t, CX, HY, 16, 7, 220, 0.6)   # 殻がはじけて水の粒が散る
         else:           # 容器へ降りて収まる
             q = ease((t - T_TR_END) / (T_IN - T_TR_END)); by = HY + (1530 - HY) * q; half = 150 - 55 * q
-            fl = 1.0 + 0.15 * np.sin(t * 61)
-            draw_bolt(f, CX, by, half, 1, 1, 1.0 * fl, i % 3 + 100 if t > T_IN else i, width=3)
+            draw_bolt(f, CX, by, half, 1, 1, 1.0 * fl, i, width=3)
             light(f, CX, by, 0.8 * fl, 420)
             sparks(f, T_TR_END + 0.38, t, CX, JTOP, 10, 8, 120, 0.5)  # 口を通るときの火花
-        f += rng.normal(0, 3, (H, W, 1))
+        soften(f, jmask)
+        # 粒状感: 背景と合わせて全体に（輝度＋わずかな色の粒）
+        f += rng.normal(0, 3.5, (H, W, 1)) + rng.normal(0, 1.2, (H, W, 3))
         p.stdin.write(np.clip(f, 0, 255).astype(np.uint8).tobytes())
     p.stdin.close(); p.wait()
 
