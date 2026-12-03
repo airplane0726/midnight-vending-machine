@@ -28,7 +28,7 @@
    - 人物の外見が基準画像と同じか（ポコの腕の先に指がない、赤いバッグ、モチに手足がない など series.json の規則）
    - 文字・透かし・余計な人物・崩れた形がないか、縦 9:16 か
 6. 編集: 画像に合わせて `edits/epNNN_roughcut.json`（JSON だけ。スクリプトは置かない）→ `roughcut` → `finalize`（不合格なら停止）
-   → `edits/epNNN_covers.json`・`edits/epNNN_publish.json` → `cover` → `publish package` → 保存・照合（persist + restore --check）。
+   → `edits/epNNN_covers.json`（新チャンネル向けは英語。`edits/ep002_covers_en.json` と同じ形：行ごとに Inter 字体、題が長いときは話数と題を2行に）・`edits/epNNN_publish.json` → `cover` → `publish package` → 保存・照合（persist + restore --check）。
 7. **完成動画の品質確認**: 投稿版の全体を1秒ごとのコマで見て、
    `auto qa --episode N --stage video --result pass|fail --checks <json>`。不合格なら停止。
    - 全カットがそろい、台本の流れどおりか／合成した物が見えるか／黒コマ・ちらつき・文字の欠けがないか／finalize の自動確認が合格か

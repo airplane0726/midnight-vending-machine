@@ -1,0 +1,50 @@
+{
+ "episode": 2,
+ "purpose": "新チャンネル（youtube_midnight）向けの英語の表紙。承認済みの投稿パッケージには含めない（旧チャンネル・Instagram の公開済み分は変えない）",
+ "source_slot": "final",
+ "font": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf",
+ "covers": [
+  {
+   "name": "EN-A-touch",
+   "label": "英語 A-touch",
+   "time": 15.2,
+   "shade": {
+    "y": 0,
+    "top": 0.6,
+    "height": 0.42
+   },
+   "lines": [
+    {
+     "text": "THE MIDNIGHT VENDING MACHINE",
+     "size": 44,
+     "y": 296,
+     "color": "0xFFE7B8",
+     "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+    },
+    {
+     "text": "Ep. 2",
+     "size": 54,
+     "y": 364,
+     "color": "white",
+     "border": 4,
+     "font": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
+    },
+    {
+     "text": "The Edge of the Rainbow",
+     "size": 74,
+     "y": 432,
+     "color": "white",
+     "border": 5,
+     "font": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
+    },
+    {
+     "text": "A tiny rainbow. Someone on the other side.",
+     "size": 44,
+     "y": 542,
+     "color": "0xFFE7B8",
+     "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+    }
+   ]
+  }
+ ]
+}

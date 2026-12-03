@@ -58,7 +58,10 @@ def _filter(c: dict[str, Any], font: str, work: Path, w: int, h: int) -> str:
         tf = work / f"{c['name']}-{i}.txt"
         tf.write_text(ln["text"], encoding="utf-8")
         x = ln.get("x", "(w-text_w)/2")
-        parts.append(f"drawtext=fontfile='{font}':textfile='{tf}':fontsize={ln.get('size', 64)}:"
+        lf = ln.get("font") or font   # 行ごとの字体（英語の行だけ欧文書体にする、など）
+        if not Path(lf).exists():
+            raise CoverError(f"字体がありません: {lf}")
+        parts.append(f"drawtext=fontfile='{lf}':textfile='{tf}':fontsize={ln.get('size', 64)}:"
                      f"fontcolor={ln.get('color', 'white')}:x={x}:y={ln['y']}:"
                      f"borderw={ln.get('border', 4)}:bordercolor={ln.get('border_color', 'black@0.55')}:"
                      f"shadowx=0:shadowy={ln.get('shadow', 4)}:shadowcolor=black@0.45")

@@ -133,6 +133,18 @@ def context(series: Series, n: int | None = None, extra: dict[str, Any] | None =
                 body = "\n".join(ln for ln in p["description"].splitlines()
                                  if not ln.startswith("※") and ln.strip() not in ai)
                 p["description_body"] = re.sub(r"\n{3,}", "\n\n", body).strip()
+            if isinstance(p, dict) and isinstance(p.get("caption"), str):
+                # キャプション本文（AI 表示の行は型の末尾で1回だけ入れる）。本文に英語の段落があれば、
+                # 英語の紹介文（package.en.caption）を前に重ねない（第2話で二重になった再発防止）
+                ai = {t.strip() for t in (ep.get("ai_disclosure"), cfg.get("ai_disclosure"),
+                                          ((extra or {}).get("package", {}).get("en") or {}).get("ai_disclosure")) if t}
+                body = "\n".join(ln for ln in p["caption"].splitlines()
+                                 if not ln.startswith("※") and ln.strip() not in ai)
+                p["caption_body"] = re.sub(r"\n{3,}", "\n\n", body).strip()
+                has_en = any(re.search(r"[A-Za-z]{3,}", ln) and not re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", ln)
+                             and not ln.lstrip().startswith("#") for ln in body.splitlines())
+                en = ((extra or {}).get("package", {}).get("en") or {}).get("caption") or ""
+                p["en_intro"] = "" if has_en else en.strip()
             if isinstance(p, dict) and isinstance(p.get("tags"), list):
                 p["tags_line"] = ", ".join(p["tags"])
         ctx["episode"] = {"number": n, "number_padded": f"{n:03d}", "title": ep["title"], "logline": ep.get("logline"),
@@ -158,7 +170,9 @@ def episode(series: Series, n: int) -> dict[str, Any]:
 
 
 def render_template(path: Path, ctx: dict[str, Any]) -> str:
-    return fill(path.read_text(encoding="utf-8"), ctx)
+    # 値が空の行（例: 条件つきの紹介文）で空行が重ならないよう詰める
+    out = fill(path.read_text(encoding="utf-8"), ctx)
+    return re.sub(r"\n{3,}", "\n\n", out).strip() + "\n"
 
 
 # ---------------- 作者ロゴ（文字）と投稿版の動画 ----------------
