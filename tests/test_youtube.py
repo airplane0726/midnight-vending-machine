@@ -344,6 +344,25 @@ class TestYouTubeChannels(unittest.TestCase):
         self.assertIn("youtube_midnight", e["uploads"])
         self.assertNotIn("youtube", e["uploads"])
 
+    def test_description_replace_only_for_that_channel(self):
+        self.approve()
+        self.set_channel("UC1")
+        p = self.series.root / "publish" / "config.json"
+        cfg = json.loads(p.read_text(encoding="utf-8"))
+        legacy_desc = youtube.metadata_for(self.series, 1)["snippet"]["description"]
+        old = "https://example.invalid/OLD_LINK"
+        (youtube.publish.package_dir(self.series, 1) / "youtube.md").write_text(
+            "# タイトル\nT\n\n# 説明\n本文 " + old + "\n\n# タグ\na\n", encoding="utf-8")
+        cfg["youtube"]["channels"]["midnight"]["description_replace"] = [[old, "https://example.invalid/NEW"]]
+        p.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
+        self.assertIn("NEW", youtube.metadata_for(self.series, 1, "midnight")["snippet"]["description"])
+        self.assertIn("OLD_LINK", youtube.metadata_for(self.series, 1)["snippet"]["description"])   # 旧チャンネルは元のまま
+        cfg["youtube"]["channels"]["midnight"]["description_replace"] = [["only-one"]]
+        p.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
+        with self.assertRaises(youtube.YouTubeError):
+            youtube.metadata_for(self.series, 1, "midnight")
+        self.assertTrue(legacy_desc)
+
     def test_missing_token_is_not_replaced_by_legacy(self):
         import os
         from unittest import mock

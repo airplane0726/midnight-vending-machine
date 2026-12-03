@@ -207,11 +207,17 @@ class YouTubeClient:
         return video["id"]
 
 
-def metadata_for(series: Series, n: int) -> dict[str, Any]:
-    """publish/epNNN/youtube.md（# タイトル / # 説明 / # タグ）から、送る内容を作る。常に非公開。"""
+def metadata_for(series: Series, n: int, channel: str = "legacy") -> dict[str, Any]:
+    """publish/epNNN/youtube.md（# タイトル / # 説明 / # タグ）から、送る内容を作る。常に非公開。
+    送信先チャンネルの description_replace（[[元, 新], ...]）があれば、説明の文字列をそのとおりに置き換える
+    （承認済みの投稿パッケージは変えずに、移行先のチャンネルだけ作者リンクを直すため。動画は同じ）。"""
     text = (publish.package_dir(series, n) / "youtube.md").read_text(encoding="utf-8")
     parts = {m.group(1).strip(): m.group(2).strip() for m in re.finditer(r"(?m)^# (.+)\n([\s\S]*?)(?=^# |\Z)", text)}
     title, desc = parts.get("タイトル", ""), parts.get("説明", "")
+    for pair in (channel_cfg(series, channel).get("description_replace") or []):
+        if not (isinstance(pair, list) and len(pair) == 2 and all(isinstance(x, str) and x for x in pair)):
+            raise YouTubeError("description_replace は [[元の文字列, 新しい文字列], ...] の形で書く")
+        desc = desc.replace(pair[0], pair[1])
     tags = [t.strip() for t in parts.get("タグ", "").split(",") if t.strip()]
     if not title or len(title) > TITLE_MAX:
         raise YouTubeError(f"タイトルが空か、{TITLE_MAX} 文字を超えています（{len(title)}）")
@@ -303,7 +309,7 @@ def plan(series: Series, n: int, expected_sha: str, channel: str = "legacy") -> 
     post = man["video"]["post"]
     if len(expected_sha) < 16 or not post["sha256"].startswith(expected_sha):
         raise YouTubeError("指定された sha256（先頭16文字以上）が承認済みの投稿版と一致しません")
-    return {"episode": n, "video_file": post["file"], "video_sha256": post["sha256"], "meta": metadata_for(series, n)}
+    return {"episode": n, "video_file": post["file"], "video_sha256": post["sha256"], "meta": metadata_for(series, n, channel)}
 
 
 def publish_uploaded(series: Series, n: int, *, expected_sha: str, client: YouTubeClient,
@@ -353,7 +359,7 @@ def inspect(series: Series, n: int, *, client: YouTubeClient, request_id: str = 
     if not v:
         raise YouTubeError(f"動画 {up['video_id']} が見つかりません")
     sn, st, cd = v.get("snippet") or {}, v.get("status") or {}, v.get("contentDetails") or {}
-    want = metadata_for(series, n)
+    want = metadata_for(series, n, channel)
     ch = client.channel_full()
     csn, cbr = ch.get("snippet") or {}, (ch.get("brandingSettings") or {})
     pl_title = (cc.get("playlist") or {}).get("title")
@@ -416,7 +422,7 @@ def _add_to_series_playlist(client: YouTubeClient, cfg: dict[str, Any], vid: str
 def find(series: Series, n: int, *, client: YouTubeClient, request_id: str = "",
          log: Callable[[str], None] = print, channel: str = "legacy") -> dict[str, Any]:
     """読み取りだけ。結果が分からなかった送信のあと、チャンネルの最近のアップロードからこの話の動画を題名で探す。"""
-    want = metadata_for(series, n)["snippet"]["title"]
+    want = metadata_for(series, n, channel)["snippet"]["title"]
     match = None
     for vid in client.playlist_video_ids(client.uploads_playlist_id()):
         v = client.video(vid) or {}
