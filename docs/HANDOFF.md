@@ -4,6 +4,8 @@
 
 ## 現在の状況
 
+- 2026-12-04: 新チャンネルのトークン YOUTUBE_MIDNIGHT_REFRESH_TOKEN を登録（youtube-token、PR #42・#44。権限 upload・readonly・force-ssl。旧 YOUTUBE_REFRESH_TOKEN・Drive の認証は変更なし。revoke なし）。whoami（Actions youtube-publish、読み取りだけ、run 47199821694）で 午前0時の自販機 / @moyrr_midnight / UCm8qhXwyx3mC4whT5Sk3uDw を確認。expected_channel_id は未登録（利用者の承認待ち）。アップロード・公開・有料生成・予約再開はしていない。次: 利用者の判断 ①ID 登録 ②作者リンク（説明文の @moyrr_s）をどうするか ③旧動画の扱い → docs/youtube_migration.md の手順 2 以降
+
 - 2026-12-03: チャンネル一覧をブラウザーで確認。moyrr_s（@moyrr_s, UCGznhN3RnFBtcNFat21hQNA）と UNSCRIPTED AI（@moyrr_ailab, UC8WV84HPTfKe48jRAqjCI7A）の2つだけ。自販機用の新チャンネルは未作成（本人確認動画の審査待ちで作成画面に進めない）。YOUTUBE_MIDNIGHT_REFRESH_TOKEN は未登録。審査後に作成 → トークン登録（PR #40 の3スコープ）→ whoami → 移行の提示。予約タスクは停止のまま。
 
 - 2026-12-03: 新チャンネル用の英語表紙（第1・2話、Inter 字体、承認済み投稿版とは別）を作成。旧チャンネル分は変更なし。Instagram キャプションは本文に英語があれば英語紹介文を重ねず、AI 表示は末尾に日英1回ずつ（第3話以降。第1・2話の投稿版は作り直さない）。（2026-12-03 更新・チャンネル移行の準備）
@@ -41,7 +43,7 @@
   whoami 以外を拒否、台帳は旧 youtube と新 youtube_midnight を分けて記録。手順と承認事項 docs/youtube_migration.md
 - ブラウザー側（Claude in Chrome サイドパネル）への引き継ぎ: docs/browser_handoff.md（アカウント整理・チャンネル作成・トークン発行は利用者の操作）
 - 旧チャンネルを whoami（読み取りだけ）で確認・登録: moyrr_s / @moyrr_s / UCGznhN3RnFBtcNFat21hQNA（PR #35・#36）
-- **新チャンネル作成（2026-12-04、ブラウザー側）**: 午前0時の自販機 / @moyrr_midnight / UCm8qhXwyx3mC4whT5Sk3uDw（標準機能 有効・中級/上級 利用資格あり）。既存の OAuth クライアントのシークレットは再表示できないため、トークンは youtube-token（暗号化した認可コードを Actions 内で交換し、暗号化して返す）で発行する方式を実装（PR、未実行）。手順と秘密情報の経路は docs/youtube_token_exchange.md。シークレット YOUTUBE_MIDNIGHT_REFRESH_TOKEN は未登録
+- **新チャンネル作成（2026-12-04、ブラウザー側）**: 午前0時の自販機 / @moyrr_midnight / UCm8qhXwyx3mC4whT5Sk3uDw（標準機能 有効・中級/上級 利用資格あり）。既存の OAuth クライアントのシークレットは再表示できないため、トークンは youtube-token（暗号化した認可コードを Actions 内で交換し、暗号化して返す）で発行する方式を実装（PR、未実行）。手順と秘密情報の経路は docs/youtube_token_exchange.md。シークレット YOUTUBE_MIDNIGHT_REFRESH_TOKEN は 2026-12-04 に登録済み
 - UNSCRIPTED AI #1 の公開準備（題・説明・キャプション案、未公開）: PR #29 の prototypes/ai-budget-series/publish/ep001.md
 
 **未完了・止まっている理由**
