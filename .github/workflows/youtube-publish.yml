@@ -10,7 +10,7 @@
 # - 認証情報はシークレットからだけ読み、表示しない（Drive 用と YouTube 用は別の名前）。結果は「YOUTUBE_RESULT <依頼ID> <JSON>」。
 # - 失敗しても自動で作り直さない。同時に2本は走らせない。
 name: youtube-publish
-run-name: youtube ${{ inputs.mode }} ep${{ inputs.episode }} ${{ inputs.request_id }}
+run-name: youtube ${{ inputs.mode }} ${{ inputs.channel }} ep${{ inputs.episode }} ${{ inputs.request_id }}
 
 on:
   workflow_dispatch:
@@ -27,8 +27,14 @@ on:
         description: "check（確認だけ）／upload（非公開でアップロード）／publish（アップロード済みの動画を公開に変更。再アップロードしない）／inspect（実際の設定を読むだけ）／playlist（公開済みの動画を連載の再生リストへ）"
         required: true
         type: choice
-        options: [check, upload, publish, inspect, playlist, auto, find]
+        options: [check, upload, publish, inspect, playlist, auto, find, whoami]
         default: check
+      channel:
+        description: "送信先チャンネル（legacy=旧チャンネル／midnight=自販機の新チャンネル／ailab=UNSCRIPTED AI）。トークンはチャンネルごとに別のシークレット"
+        required: true
+        type: choice
+        options: [legacy, midnight, ailab]
+        default: legacy
       request_id:
         description: "依頼 ID（16進32文字）"
         required: true
@@ -81,10 +87,13 @@ jobs:
           REQUEST_ID: ${{ inputs.request_id }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          CHANNEL: ${{ inputs.channel }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_MIDNIGHT_REFRESH_TOKEN: ${{ secrets.YOUTUBE_MIDNIGHT_REFRESH_TOKEN }}
+          YOUTUBE_AILAB_REFRESH_TOKEN: ${{ secrets.YOUTUBE_AILAB_REFRESH_TOKEN }}
           GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
           GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
           GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
         run: |
           set -eu
-          python3 -m storyengine youtube run --episode "$EPISODE" --sha "$SHA" --mode "$MODE" --request-id "$REQUEST_ID"
+          python3 -m storyengine youtube run --episode "$EPISODE" --sha "$SHA" --mode "$MODE" --channel "$CHANNEL" --request-id "$REQUEST_ID"

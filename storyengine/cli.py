@@ -646,30 +646,34 @@ def cmd_youtube(series: Series, args) -> int:
     from .integrations import create_asset_store
 
     n = args.episode or _latest_episode(series)
+    ch = getattr(args, "channel", None) or "legacy"
     try:
+        pf = youtube.channel_cfg(series, ch).get("ledger_platform") or ""
         if args.action == "plan":
-            pl = youtube.plan(series, n, args.sha or "")
+            pl = youtube.plan(series, n, args.sha or "", ch)
             sn = pl["meta"]["snippet"]
             print(f"第{n}話 → YouTube の送信計画（通信なし。常に「非公開」で送る）")
             print(f"  動画: {pl['video_file']}（sha256 {pl['video_sha256'][:16]}…）")
             print(f"  タイトル（{len(sn['title'])} 文字）: {sn['title']}")
             print(f"  説明: {len(sn['description'])} 文字 / タグ: {len(sn['tags'])} 個 / カテゴリ: 映画とアニメ")
             print("  GitHub Actions の youtube-publish に渡す入力:")
-            print(f"    episode={n} sha={pl['video_sha256'][:16]} mode=check|upload request_id=<16進32文字>")
+            print(f"    episode={n} sha={pl['video_sha256'][:16]} mode=check|upload channel={ch} request_id=<16進32文字>")
             return 0
         if args.action == "record":
-            e = youtube.record_from_log(series, n, Path(args.log), args.request_id or "")
-            if "youtube" in (e.get("posts") or {}):
-                p = e["posts"]["youtube"]
-                print(f"第{n}話 → youtube: 公開を記録しました（{p['url']} / 動画 ID {p['post_id']} / 状態: {e['status']}）")
+            e = youtube.record_from_log(series, n, Path(args.log), args.request_id or "", ch)
+            if pf in (e.get("posts") or {}):
+                p = e["posts"][pf]
+                print(f"第{n}話 → {pf}: 公開を記録しました（{p['url']} / 動画 ID {p['post_id']} / 状態: {e['status']}）")
             else:
-                up = e["uploads"]["youtube"]
-                print(f"第{n}話 → youtube: 非公開アップロードを記録しました（動画 ID {up['video_id']} / {up['url']}。公開済みにはしていません）")
+                up = e["uploads"][pf]
+                print(f"第{n}話 → {pf}: 非公開アップロードを記録しました（動画 ID {up['video_id']} / {up['url']}。公開済みにはしていません）")
             return 0
         if args.action == "run":   # GitHub Actions の中で使う（認証情報は環境変数から）
             store = create_asset_store(series.config.get("asset_storage"))
-            res = youtube.run(series, n, mode=args.mode, expected_sha=args.sha or "", client=youtube.from_env(),
-                              store=store, request_id=args.request_id or "")
+            cc = youtube.channel_cfg(series, ch)
+            res = youtube.run(series, n, mode=args.mode, expected_sha=args.sha or "",
+                              client=youtube.from_env(token_env=cc["token_env"]),
+                              store=store, request_id=args.request_id or "", channel=ch)
             return 0 if res.get("status") else 1
     except (youtube.YouTubeError, publish.PublishError, FileNotFoundError) as e:
         print(f"エラー: {e}", file=sys.stderr)
@@ -969,7 +973,9 @@ def main(argv: list[str] | None = None) -> int:
     yt.add_argument("--log", help="record: Actions のジョブログを保存したファイル")
     yt.add_argument("--episode", type=int)
     yt.add_argument("--sha", help="承認済み投稿版の sha256 の先頭16文字以上")
-    yt.add_argument("--mode", choices=["check", "upload", "publish", "inspect", "playlist", "auto", "find"], default="check")
+    yt.add_argument("--mode", choices=["check", "upload", "publish", "inspect", "playlist", "auto", "find", "whoami"], default="check")
+    yt.add_argument("--channel", choices=["legacy", "midnight", "ailab"], default="legacy",
+                    help="送信先チャンネル（legacy=旧チャンネル。台帳の投稿先名とトークンを分ける）")
     yt.add_argument("--request-id", help="依頼 ID（結果の行と対応付ける）")
     pp = sub.add_parser("pipeline", help="次の話の準備状況（status は読み取りだけ）・承認の記録・承認済みの範囲だけの実行")
     pp.add_argument("action", choices=["status", "run", "approve-draft", "approve-paid", "due", "mark-started", "next"])

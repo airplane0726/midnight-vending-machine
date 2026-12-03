@@ -398,7 +398,9 @@ def assert_can_post(series: Series, n: int, platform: str, *, verified_sha: str 
                         "送信時に照合した sha256 を指定してください")
     if verified_sha is not None and verified_sha != e["approved"]["post_sha256"]:
         raise GateError("指定の sha256 が承認した投稿版と一致しません")
-    if platform not in man.get("platforms", []):
+    plats = man.get("platforms", [])
+    # 同じ投稿先の別チャンネル（例: youtube_midnight）は、もとの投稿先（youtube）の承認済み投稿版をそのまま使う
+    if platform not in plats and platform.split("_", 1)[0] not in plats:
         raise GateError(f"{platform} はこの話の投稿先に入っていません")
     return man
 
