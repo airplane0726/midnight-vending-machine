@@ -42,12 +42,12 @@
      "privacy": "public",
      "description": "せりふのない20秒の連載ショートアニメ『午前0時の自販機』。3日に1話。\nA wordless 20-second serial short animation. One episode every three days.\n\nこの作品は、画像生成AIで作った絵をもとに、編集・合成で制作しています。\nMade from AI-generated images, then edited and composited."
     },
-    "note": "自販機の新チャンネル。第1・2話は承認済みの投稿版（動画・投稿パッケージ）をそのまま使い、説明の作者リンクだけ description_replace で @moyrr_midnight に置き換えて送る（2026-12-04 利用者が A を選択）",
+    "note": "自販機の新チャンネル。第1・2話は承認済みの投稿版（動画・投稿パッケージ）をそのまま使い、説明の作者リンクだけ description_replace で チャンネル ID の URL（ハンドルが変わっても切れない。2026-12-04 利用者が指定） に置き換えて送る（2026-12-04 利用者が A を選択）",
     "confirmed": "2026-12-04 whoami（Actions、読み取りだけ、run 47199821694）: 名前 午前0時の自販機・ハンドル @moyrr_midnight。利用者の承認で登録",
     "description_replace": [
      [
       "https://www.youtube.com/@moyrr_s",
-      "https://www.youtube.com/@moyrr_midnight"
+      "https://www.youtube.com/channel/UCm8qhXwyx3mC4whT5Sk3uDw"
      ]
     ]
    }
