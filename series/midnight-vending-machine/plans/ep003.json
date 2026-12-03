@@ -191,7 +191,7 @@
   {
    "cut_number": 4,
    "duration_sec": 5,
-   "title": "まよいのランタン",
+   "title": "着地と、落ちてきたもの",
    "location": "vending-corner",
    "characters_in_shot": [
     "poco",
@@ -207,23 +207,18 @@
    "motion": [
     {
      "start_sec": 0,
-     "end_sec": 1.8,
+     "end_sec": 2.5,
      "action": "ポコが立方体を正立に戻す。雨は下へ戻り、ポコはゆっくり降りて着地する。足元に2つ目の小さな虹が残る。"
     },
     {
-     "start_sec": 1.8,
-     "end_sec": 3,
-     "action": "取り出し口の中に小さなものが落ちる。フラップが内側から揺れる。"
-    },
-    {
-     "start_sec": 3,
+     "start_sec": 2.5,
      "end_sec": 5,
-     "action": "モチがフラップを押し上げて顔を出し、額で小さな紙のランタンを半分外へ押し出す。ポコが見下ろす。"
+     "action": "取り出し口に小さなものが落ちる音。フラップが内側から小さく揺れて止まる。ポコはそれを見下ろす（取り出さない）。"
     }
    ],
    "continuity": {
     "carry_in": "ポコは雨のしかくをポコ自身の左腕で逆さに胸に抱え、中の雨は上へ昇っている。体はボタン盤の中段の高さまでゆっくり浮き、ポコ自身の右の丸い腕先で中段・画面左端のボタンを押し終えたところ。ボタンはまだ光っている。足は石畳から離れている。",
-    "carry_out": "ポコは立方体を正立に戻してゆっくり着地し、両足を接地している。着地した足元に2つ目の小さな虹が残る（第1話の虹も元の位置に残る）。取り出し口のフラップの下から、手のひらほどの小さな紙のランタンが半分出ている。モチがフラップを押し上げて顔を出し、額でランタンを押し出したところ。ポコは立方体を正立で胸に抱えたまま見下ろしている。中段・画面左端のボタンはまだ光っている。",
+    "carry_out": "ポコは雨のしかくを正立に戻してポコ自身の左腕で胸に抱え、ゆっくり着地して両足を接地している。着地した足元に2つ目の小さな虹が残る（第1話の虹も元の位置）。取り出し口の黄ばんだ半透明のフラップの奥に、落ちてきた小さな丸い影が透けて見える。モチはフラップの陰で目だけを出している。中段・画面左端のボタンはまだ光っている。",
     "footing": "ポコは歩いて移動し、浮くのは雨のしかくを逆さにしている間だけ。走る・跳ぶ・飛ぶ動きはない。モチの体は取り出し口内に残る。",
     "props": "雨のしかくの性質は登録どおり（雨は底面へ、逆さで持つ者が浮く、戻すと着地、着地で足元に小さな虹）。第1話の虹は元の位置のまま。ランタンの火は熱くなく、紙は焦げない。"
    },
@@ -231,25 +226,20 @@
     "ambience": "作動音。着地の小さな音。",
     "sfx": [
      {
-      "at_sec": 1.7,
+      "at_sec": 2.3,
       "sound": "ポン",
       "description": "着地"
      },
      {
-      "at_sec": 2,
+      "at_sec": 2.8,
       "sound": "コトン",
       "description": "取り出し口に品物が落ちる音"
-     },
-     {
-      "at_sec": 3.4,
-      "sound": "カサ",
-      "description": "紙のランタンが石畳をこする音"
      }
     ],
     "music": "着地で和音、品物の音のあとに一拍の休み。"
    },
-   "image_prompt": "Poco stands on the cobblestones holding the upright rain cube at its chest, a second small rainbow at its feet; the first rainbow remains at its original spot screen-left. Mochi pushes up the yellowed retrieval flap and nudges a small round paper lantern half out with its forehead. The middle-row screen-left button still glows.",
-   "video_prompt": "Poco turns the cube upright and descends slowly to land; a small rainbow appears at its feet. Something drops into the retrieval slot. Mochi lifts the flap from inside and gently pushes a small paper lantern half out with its forehead, keeping its body inside. Do not show Mochi's limbs or let Mochi leave the slot."
+   "image_prompt": "Poco floats slightly above the cobblestones below the screen-left column of buttons, holding the upside-down rain cube against its chest with Poco's own left arm; the rain inside rises. The middle-row screen-left button glows amber. Mochi watches from the retrieval flap.",
+   "video_prompt": "Poco turns the cube upright; the rain falls downward again and Poco descends slowly and lands. A small rainbow appears on the cobblestones at its feet. Then something small drops into the retrieval slot and the yellowed flap sways slightly and stops. Poco only looks down. Nothing comes out of the slot in this cut."
   },
   {
    "cut_number": 5,
@@ -266,32 +256,27 @@
    ],
    "camera": "少し引いた低い正面。ポコ・ランタン・取り出し口のモチ・画面左奥の階段を収める。",
    "camera_en": "Static slightly wider low front view including Poco, the lantern, Mochi at the flap, and the stairs in the screen-left background.",
-   "start_image": "ポコは立方体を正立に戻してゆっくり着地し、両足を接地している。着地した足元に2つ目の小さな虹が残る（第1話の虹も元の位置に残る）。取り出し口のフラップの下から、手のひらほどの小さな紙のランタンが半分出ている。モチがフラップを押し上げて顔を出し、額でランタンを押し出したところ。ポコは立方体を正立で胸に抱えたまま見下ろしている。中段・画面左端のボタンはまだ光っている。 深い青の夜、暖かな陳列窓。赤いバッグはポコ自身の右肩から左腰、ふたは閉じたまま。モチの体は取り出し口の内側。",
+   "start_image": "ポコは雨のしかくを正立に戻してポコ自身の左腕で胸に抱え、ゆっくり着地して両足を接地している。着地した足元に2つ目の小さな虹が残る（第1話の虹も元の位置）。取り出し口の黄ばんだ半透明のフラップの奥に、落ちてきた小さな丸い影が透けて見える。モチはフラップの陰で目だけを出している。中段・画面左端のボタンはまだ光っている。 深い青の夜、暖かな陳列窓。赤いバッグはポコ自身の右肩から左腰、ふたは閉じたまま。モチの体は取り出し口の内側。",
    "motion": [
     {
      "start_sec": 0,
-     "end_sec": 1,
-     "action": "ポコが立方体を足元の画面左に正立で置く。"
+     "end_sec": 1.2,
+     "action": "モチがフラップを押し上げて顔を出し、額で小さな紙のランタンを外へ押し出す。"
     },
     {
-     "start_sec": 1,
-     "end_sec": 2,
-     "action": "ポコ自身の右の腕先でランタンの木の持ち手を取り、持ち上げる。光っていたボタンの灯りが消える。"
+     "start_sec": 1.2,
+     "end_sec": 2.2,
+     "action": "ポコが立方体を左腕で抱えたまま、ポコ自身の右の腕先でランタンの木の持ち手を取る。光っていたボタンの灯りが消える。"
     },
     {
-     "start_sec": 2,
-     "end_sec": 3.2,
-     "action": "ランタンの豆粒ほどの火が画面左奥の階段の方へ傾く。ポコが体の向きを少し変えても、火は同じ方角を指したまま。"
-    },
-    {
-     "start_sec": 3.2,
+     "start_sec": 2.2,
      "end_sec": 4,
-     "action": "ポコとモチが、火の指す画面左奥の階段の方を見る。"
+     "action": "ランタンの小さな火が画面左奥の階段の方へ傾く。ポコが体の向きを少し変えても火は同じ方角を指したまま。ポコとモチがその方を見る。"
     }
    ],
    "continuity": {
-    "carry_in": "ポコは立方体を正立に戻してゆっくり着地し、両足を接地している。着地した足元に2つ目の小さな虹が残る（第1話の虹も元の位置に残る）。取り出し口のフラップの下から、手のひらほどの小さな紙のランタンが半分出ている。モチがフラップを押し上げて顔を出し、額でランタンを押し出したところ。ポコは立方体を正立で胸に抱えたまま見下ろしている。中段・画面左端のボタンはまだ光っている。",
-    "carry_out": "ポコは雨のしかくを足元の画面左に正立で置き、ポコ自身の右の丸い腕先で紙のランタンの木の持ち手を下げて持っている。中の豆粒ほどの橙色の火は、ポコが体の向きを少し変えても、画面左奥の階段の方へ傾き続けている。ボタンはすべて消灯。モチは取り出し口から顔の上半分を出し、ポコと同じく画面左奥の階段の方を見ている。",
+    "carry_in": "ポコは雨のしかくを正立に戻してポコ自身の左腕で胸に抱え、ゆっくり着地して両足を接地している。着地した足元に2つ目の小さな虹が残る（第1話の虹も元の位置）。取り出し口の黄ばんだ半透明のフラップの奥に、落ちてきた小さな丸い影が透けて見える。モチはフラップの陰で目だけを出している。中段・画面左端のボタンはまだ光っている。",
+    "carry_out": "ポコは雨のしかくをポコ自身の左腕で正立のまま胸に抱え、ポコ自身の右の丸い腕先で紙のランタンの木の持ち手を下げて持っている。中の豆粒ほどの橙色の火は、ポコが体の向きを少し変えても、画面左奥の階段の方へ傾き続けている。ボタンはすべて消灯。モチは取り出し口から顔の上半分を出し、ポコと同じく画面左奥の階段の方を見ている。",
     "footing": "ポコは歩いて移動し、浮くのは雨のしかくを逆さにしている間だけ。走る・跳ぶ・飛ぶ動きはない。モチの体は取り出し口内に残る。",
     "props": "雨のしかくの性質は登録どおり（雨は底面へ、逆さで持つ者が浮く、戻すと着地、着地で足元に小さな虹）。第1話の虹は元の位置のまま。ランタンの火は熱くなく、紙は焦げない。"
    },
@@ -311,8 +296,8 @@
     ],
     "music": "問いかけで終わる単音。"
    },
-   "image_prompt": "Poco holds a small round paper lantern by its thin wooden handle with Poco's own right rounded arm tip; inside, a pea-sized orange flame leans toward the stairs in the screen-left background. The upright rain cube stands at Poco's screen-left. Mochi peeks from the flap. All twelve buttons are dark; two small rainbows on the cobblestones.",
-   "video_prompt": "Poco sets the cube down upright, picks up the lantern by its handle; the button light goes out. The tiny flame leans toward the screen-left background stairs and keeps pointing the same way even as Poco turns its body slightly. Poco and Mochi both look toward the stairs. The flame is not hot and the paper does not burn. Do not walk away or reveal anyone on the stairs."
+   "image_prompt": "Poco stands on the cobblestones holding the upright rain cube against its chest with Poco's own left arm, a second small rainbow at its feet and the first rainbow screen-left. Behind the yellowed translucent retrieval flap a small round shadow is visible. Mochi's eyes peek over the flap edge. The middle-row screen-left button still glows amber.",
+   "video_prompt": "Mochi lifts the flap from inside and nudges a small round paper lantern out with its forehead, keeping its body inside. Poco picks up the lantern by its thin wooden handle with Poco's own right arm tip while still holding the cube; the glowing button goes dark. The tiny flame leans toward the stairs in the screen-left background and keeps pointing there as Poco turns slightly. Both look toward the stairs. The flame is not hot; the paper does not burn. Do not reveal anyone on the stairs."
   }
  ],
  "posts": {
@@ -342,12 +327,12 @@
   }
  },
  "continuity": {
-  "end_state": "ポコは雨のしかくを足元の画面左に正立で置き、ポコ自身の右の丸い腕先で紙のランタンの木の持ち手を下げて持っている。中の豆粒ほどの橙色の火は、ポコが体の向きを少し変えても、画面左奥の階段の方へ傾き続けている。ボタンはすべて消灯。モチは取り出し口から顔の上半分を出し、ポコと同じく画面左奥の階段の方を見ている。",
+  "end_state": "ポコは雨のしかくをポコ自身の左腕で正立のまま胸に抱え、ポコ自身の右の丸い腕先で紙のランタンの木の持ち手を下げて持っている。中の豆粒ほどの橙色の火は、ポコが体の向きを少し変えても、画面左奥の階段の方へ傾き続けている。ボタンはすべて消灯。モチは取り出し口から顔の上半分を出し、ポコと同じく画面左奥の階段の方を見ている。",
   "new_facts": [
    "第2話と同じ夜、ポコはつま先立ちでも中段のボタンに届かなかった。",
    "ポコは雨のしかくを逆さにして浮き、中段・画面左端のボタンを押した。",
    "着地した足元に2つ目の小さな虹が残った。第1話の虹も元の位置に残っている。",
-   "自販機は小さな紙のランタン『まよいのランタン』を出し、モチが額で取り出し口から押し出した。",
+   "自販機は小さな紙のランタン『まよいのランタン』を出した。モチが額で取り出し口から押し出した。",
    "ランタンを持ち上げると、光っていたボタンの灯りは消えた。",
    "ランタンの火は、ポコが向きを変えても、画面左奥の階段の方を指し続けた。"
   ],
@@ -355,7 +340,7 @@
    {
     "character": "poco",
     "change": "雨のしかくの浮く性質を、自分から目的のために使った。",
-    "status": "まよいのランタンを持っている。雨のしかくは足元に正立で置いている。"
+    "status": "まよいのランタンを持っている。雨のしかくも左腕で抱えている。"
    },
    {
     "character": "mochi",
@@ -396,9 +381,10 @@
   "status": "制作下書き。正史・state.jsonには未登録。",
   "basis": "2026-12-03 利用者の依頼で手動作成（予約タスクは停止のまま）。",
   "format_exception": "第2話と同じ夜の続き。光っていたボタンは第2話の終わりで点灯済み。新しい品物は1つ（まよいのランタン）。雨のしかくは登録済みの性質どおりに再使用。",
-  "review_points": "第2カットの『届かない』は、中段のボタンの高さが下段（自販機の高さの約0.55）より上であることに基づく。第4カットは5秒に着地・落下・押し出しが入るため、生成時に詰まりすぎないか要確認。",
+  "review_points": "第4カットは『着地と虹』『品物が落ちる音』の2動作に減らし、モチの押し出しは第5カットへ移した。中段のボタンの高さは下段（自販機の高さの約0.55）より上なので、つま先立ちでは届かない。",
   "production_status": "画像・動画・音楽の生成は未実行。登録・投稿・予約も未実行。",
   "estimate": "第2話の実績（約74円）と同程度の見込み。1本300円・月3,000円（全作品合計）以内。有料生成は未承認。",
-  "english_cover": "完成後に edits/ep003_covers_en.json（Inter 字体・英語）で表紙を作る。"
+  "english_cover": "完成後に edits/ep003_covers_en.json（Inter 字体・英語）で表紙を作る。",
+  "setting_check": "『雨のしかくを逆さにすると持つ者が浮く』は第1話で登録済みの性質（新設定ではない）。新しいのは、ポコがそれを目的（高いボタンを押す）のために使う点と、浮いた状態で片腕で立方体を抱える持ち方。新しい品物『まよいのランタン』とその性質は新設定。"
  }
 }
