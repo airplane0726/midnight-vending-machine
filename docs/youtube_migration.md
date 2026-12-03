@@ -17,8 +17,8 @@
 | | 名前 | ハンドル | ID | 状態 |
 |---|---|---|---|---|
 | 旧（本人用へ） | moyrr_s | @moyrr_s | UCGznhN3RnFBtcNFat21hQNA | 2026-12-03 whoami で確認・登録 |
-| 新（自販機用） | 未作成 | 未定（@moyrr_s を推奨） | 未確認 | ブラウザー側で作成 → トークン登録 → whoami |
-| UNSCRIPTED AI | 利用者が変更済み（未確認） | 未確認 | UC8WV84HPTfKe48jRAqjCI7A | この環境から youtube.com は開けない。ブラウザー側で確認 |
+| 新（自販機用） | 未作成（2026-12-03 ブラウザーで一覧を確認） | 予定 @moyrr_midnight（未入力） | なし | 作成画面が「動画は審査中（24時間以内）」で止まる。審査後に作成 → トークン登録 → whoami |
+| UNSCRIPTED AI | UNSCRIPTED AI | @moyrr_ailab | UC8WV84HPTfKe48jRAqjCI7A | 2026-12-03 ブラウザーで確認。機能: 標準 有効／中級 有効／上級 保留（動画認証の審査待ち） |
 
 ## 移行する動画の版（作り直さない）
 | 話 | 投稿版 | sha256（先頭16） | 旧チャンネルの URL |

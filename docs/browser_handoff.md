@@ -32,7 +32,7 @@ icloud.com → メール → 設定 → アカウント（または iPhone/Mac �
 前提: 2 で自販機用の新チャンネルができていること。既存の `YOUTUBE_REFRESH_TOKEN`（旧チャンネル）・Drive 用の `GOOGLE_*` は触らない。
 1. https://developers.google.com/oauthplayground を開く → 右上の歯車 →「Use your own OAuth credentials」にチェック。
    クライアント ID とシークレットは既存のもの（GitHub には保存済みで読み出せない）。**利用者がその場で入力する**（Claude は入力しない・読まない）
-2. Step 1 の入力欄に `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly` を入れて「Authorize APIs」
+2. Step 1 の入力欄に `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl` を入れて（force-ssl は公開範囲の変更・再生リストに必要。2026-12-03 に API の公式定義で確認）「Authorize APIs」
 3. **利用者**が Google アカウントを選び、チャンネル選択で**自販機の新チャンネル**を選んで許可（本人用・UNSCRIPTED AI を選ばない）
 4. Step 2 の「Exchange authorization code for tokens」を押す
 5. 別のタブで GitHub → airplane0726/midnight-vending-machine → Settings → Secrets and variables → Actions →
