@@ -253,7 +253,10 @@ class TestYouTubeStatic(unittest.TestCase):
         y = (ROOT / ".github" / "workflows" / "youtube-publish.yml").read_text(encoding="utf-8")
         self.assertNotRegex(y, r"(?m)^\s*-?\s*uses:")
         self.assertNotRegex(y, r"contents:\s*write")
-        self.assertIn("options: [check, upload, publish, inspect, playlist, auto, find]", y)
+        self.assertIn("options: [check, upload, publish, inspect, playlist, auto, find, whoami]", y)
+        self.assertIn("options: [legacy, midnight, ailab]", y)
+        self.assertIn("YOUTUBE_MIDNIGHT_REFRESH_TOKEN: ${{ secrets.YOUTUBE_MIDNIGHT_REFRESH_TOKEN }}", y)
+        self.assertIn('--channel "$CHANNEL"', y)
         for block in re.findall(r"run: \|\n((?:\s{10}.*\n?)+)", y):
             self.assertNotIn("${{", block)
         self.assertIn("secrets.YOUTUBE_REFRESH_TOKEN", y)
@@ -263,3 +266,67 @@ class TestYouTubeStatic(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg が必要")
+class TestYouTubeChannels(unittest.TestCase):
+    """新旧チャンネルの取り違え防止と、台帳の投稿先名の分離。"""
+    setUp = ti.TestInstagram.setUp
+    tearDown = ti.TestInstagram.tearDown
+    approve = ti.TestInstagram.approve
+    client = TestYouTube.client
+
+    def set_channel(self, expected):
+        p = publish.publish_config_path(self.series) if hasattr(publish, "publish_config_path") else self.series.root / "publish" / "config.json"
+        cfg = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+        cfg.setdefault("youtube", {})["channels"] = {"midnight": {
+            "ledger_platform": "youtube_midnight", "token_env": "YOUTUBE_MIDNIGHT_REFRESH_TOKEN",
+            "expected_channel_id": expected, "playlist": {}}}
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
+
+    def go(self, mode, client, channel, logs=None):
+        return youtube.run(self.series, 1, mode=mode, expected_sha=self.sha[:16], client=client, store=self.store,
+                           request_id="ef" * 16, log=(logs.append if logs is not None else lambda s: None), channel=channel)
+
+    def test_unregistered_new_channel_only_allows_whoami(self):
+        self.approve()
+        self.set_channel(None)
+        c, g = self.client()
+        with self.assertRaises(youtube.YouTubeError):
+            self.go("upload", c, "midnight")
+        self.assertEqual(g.requests, [])
+        res = self.go("whoami", c, "midnight")
+        self.assertEqual((res["channel_id"], res["channel_key"]), ("UC1", "midnight"))
+        self.assertNotIn("PUT", g.methods())
+
+    def test_wrong_channel_is_refused_before_upload(self):
+        self.approve()
+        self.set_channel("UC_OTHER")
+        c, g = self.client()
+        with self.assertRaises(youtube.YouTubeError):
+            self.go("upload", c, "midnight")
+        self.assertNotIn("PUT", g.methods())
+        self.assertFalse(any(u.startswith(youtube.UPLOAD) for _, u, _, _ in g.requests))
+
+    def test_new_channel_records_separately_from_legacy(self):
+        self.approve()
+        self.set_channel("UC1")
+        c, g = self.client()
+        logs = []
+        self.go("upload", c, "midnight", logs)
+        log = self.tmp / "m.log"
+        log.write_text("\n".join("t " + x for x in logs), encoding="utf-8")
+        with self.assertRaises(youtube.YouTubeError):   # 旧チャンネルとしては記録しない
+            youtube.record_from_log(self.series, 1, log, "ef" * 16)
+        e = youtube.record_from_log(self.series, 1, log, "ef" * 16, "midnight")
+        self.assertIn("youtube_midnight", e["uploads"])
+        self.assertNotIn("youtube", e["uploads"])
+
+    def test_missing_token_is_not_replaced_by_legacy(self):
+        import os
+        from unittest import mock
+        with mock.patch.dict(os.environ, {"YOUTUBE_REFRESH_TOKEN": "x"}, clear=False):
+            os.environ.pop("YOUTUBE_MIDNIGHT_REFRESH_TOKEN", None)
+            with self.assertRaises(youtube.YouTubeError):
+                youtube.from_env(token_env="YOUTUBE_MIDNIGHT_REFRESH_TOKEN")

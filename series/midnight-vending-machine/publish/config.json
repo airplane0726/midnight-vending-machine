@@ -24,7 +24,28 @@
    "description": "せりふのない20秒の連載ショートアニメ『午前0時の自販機』。3日に1話。\nA wordless 20-second serial short animation. One episode every three days.\n\nこの作品は、画像生成AIで作った絵をもとに、編集・合成で制作しています。\nMade from AI-generated images, then edited and composited.",
    "id": "PLRTPFMg6wfhc",
    "url": "https://www.youtube.com/playlist?list=PLRTPFMg6wfhc"
-  }
+  },
+  "channels": {
+   "legacy": {
+    "ledger_platform": "youtube",
+    "token_env": "YOUTUBE_REFRESH_TOKEN",
+    "expected_channel_id": null,
+    "note": "旧チャンネル（現 moyrr_s。本人用 s_moyur へ戻す予定）。第1・2話の投稿履歴（台帳の投稿先名 youtube）はそのまま残す。再生リストは youtube.playlist"
+   },
+   "midnight": {
+    "ledger_platform": "youtube_midnight",
+    "token_env": "YOUTUBE_MIDNIGHT_REFRESH_TOKEN",
+    "expected_channel_id": null,
+    "playlist": {
+     "title": "The Midnight Vending Machine｜午前0時の自販機",
+     "privacy": "public",
+     "description": "せりふのない20秒の連載ショートアニメ『午前0時の自販機』。3日に1話。\nA wordless 20-second serial short animation. One episode every three days.\n\nこの作品は、画像生成AIで作った絵をもとに、編集・合成で制作しています。\nMade from AI-generated images, then edited and composited."
+    },
+    "note": "自販機の新チャンネル（未作成・未認証）。チャンネル ID は whoami で確認し、利用者の承認後に登録する。登録までは whoami 以外を拒否"
+   }
+  },
+  "active_channel": "legacy",
+  "active_channel_note": "自動制作の送信先。新チャンネルへの切り替えは移行の承認後（予約タスクは停止中）"
  },
  "next_episode_gate": {
   "required_platforms": [

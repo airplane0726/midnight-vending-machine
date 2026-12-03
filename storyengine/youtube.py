@@ -44,7 +44,7 @@ STATUS_KEEP = ("embeddable", "license", "publicStatsViewable", "selfDeclaredMade
 REDIRECT_URI = "https://developers.google.com/oauthplayground"
 TITLE_MAX, DESCRIPTION_MAX, TAGS_TOTAL_MAX = 100, 5000, 500
 CATEGORY_FILM_ANIMATION = "1"
-MODES = ("check", "upload", "publish", "inspect", "playlist", "auto", "find")
+MODES = ("check", "upload", "publish", "inspect", "playlist", "auto", "find", "whoami")
 RESULT_PREFIX = "YOUTUBE_RESULT"
 
 
@@ -225,8 +225,54 @@ def metadata_for(series: Series, n: int) -> dict[str, Any]:
             "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "embeddable": True}}
 
 
-def plan(series: Series, n: int, expected_sha: str) -> dict[str, Any]:
-    man = publish.assert_can_post(series, n, "youtube")
+CHANNEL_KEYS = ("legacy", "midnight", "ailab")
+TOKEN_ENV = {"legacy": "YOUTUBE_REFRESH_TOKEN", "midnight": "YOUTUBE_MIDNIGHT_REFRESH_TOKEN", "ailab": "YOUTUBE_AILAB_REFRESH_TOKEN"}
+
+
+def channel_cfg(series: Series, channel: str = "legacy") -> dict[str, Any]:
+    """送信先チャンネルの設定（publish/config.json の youtube.channels）。
+    legacy は旧チャンネル（第1・2話の投稿履歴。台帳の投稿先名 youtube）。ほかは台帳の投稿先名を分けて記録する。"""
+    if channel not in CHANNEL_KEYS:
+        raise YouTubeError(f"channel は {', '.join(CHANNEL_KEYS)} のどれか")
+    yt = publish.publish_config(series).get("youtube") or {}
+    c = dict((yt.get("channels") or {}).get(channel) or {})
+    if channel == "legacy":
+        c.setdefault("ledger_platform", "youtube")
+        c.setdefault("token_env", "YOUTUBE_REFRESH_TOKEN")
+        c.setdefault("playlist", yt.get("playlist") or {})
+    c.setdefault("token_env", TOKEN_ENV[channel])   # 未登録でも whoami（どのチャンネルか確かめるだけ）はできる
+    c.setdefault("playlist", {})
+    return c
+
+
+def verify_channel(client: "YouTubeClient", c: dict[str, Any], channel: str, mode: str) -> dict[str, Any]:
+    """認証したチャンネルが送信先として登録したものか確かめる（違えば何もしない）。
+    旧チャンネル以外は、登録（expected_channel_id）が無い間は whoami だけ許す。"""
+    want = c.get("expected_channel_id")
+    if mode != "whoami":   # 通信の前に止める
+        if not c.get("ledger_platform"):
+            raise YouTubeError(f"送信先 {channel} はこの作品の投稿先として登録されていません（publish/config.json の youtube.channels）")
+        if not want and channel != "legacy":
+            raise YouTubeError(f"送信先 {channel} のチャンネル ID が未登録です（whoami で確認し、利用者の承認後に登録）")
+    if not want:
+        return None   # 旧チャンネル（登録なし）は従来どおり、各操作の中で確かめる
+    ch = client.my_channel()
+    if ch.get("id") != want:
+        raise YouTubeError(f"認証したチャンネル（{ch.get('id')}）が送信先 {channel} の登録（{want}）と違います。何もしません")
+    return ch
+
+
+def whoami(client: "YouTubeClient", channel: str, *, request_id: str = "", log: Callable[[str], None] = print) -> dict[str, Any]:
+    """読み取りだけ。このトークンがどのチャンネルのものかを報告する（投稿・変更はしない）。"""
+    ch = client.my_channel()
+    result = {"mode": "whoami", "status": "identified", "channel_key": channel, "channel_id": ch.get("id"),
+              "title": ch.get("title"), "handle": ch.get("handle")}
+    log(f"{RESULT_PREFIX} {request_id or '-'} {json.dumps(result, ensure_ascii=False, sort_keys=True)}")
+    return result
+
+
+def plan(series: Series, n: int, expected_sha: str, channel: str = "legacy") -> dict[str, Any]:
+    man = publish.assert_can_post(series, n, channel_cfg(series, channel)["ledger_platform"])
     post = man["video"]["post"]
     if len(expected_sha) < 16 or not post["sha256"].startswith(expected_sha):
         raise YouTubeError("指定された sha256（先頭16文字以上）が承認済みの投稿版と一致しません")
@@ -234,11 +280,11 @@ def plan(series: Series, n: int, expected_sha: str) -> dict[str, Any]:
 
 
 def publish_uploaded(series: Series, n: int, *, expected_sha: str, client: YouTubeClient,
-                     request_id: str = "", log: Callable[[str], None] = print) -> dict[str, Any]:
+                     request_id: str = "", log: Callable[[str], None] = print, channel: str = "legacy") -> dict[str, Any]:
     """非公開でアップロード済み（承認台帳に記録済み）の動画を、再アップロードせずに公開にする。
     動画 ID は承認台帳から読む（入力では受け取らない）。公開後に実際の状態を取り直して確かめる。"""
     try:
-        up = publish.assert_can_publish_upload(series, n, "youtube")
+        up = publish.assert_can_publish_upload(series, n, channel_cfg(series, channel)["ledger_platform"])
     except publish.PublishError as e:
         raise YouTubeError(str(e)) from None
     if len(expected_sha) < 16 or not up["post_sha256"].startswith(expected_sha):
@@ -268,13 +314,14 @@ def publish_uploaded(series: Series, n: int, *, expected_sha: str, client: YouTu
 
 
 def inspect(series: Series, n: int, *, client: YouTubeClient, request_id: str = "",
-            log: Callable[[str], None] = print) -> dict[str, Any]:
+            log: Callable[[str], None] = print, channel: str = "legacy") -> dict[str, Any]:
     """読み取りだけ。アップロード済みの動画の実際の設定・チャンネルの未設定項目・再生リストを、
     この話の投稿文（publish/epNNN/youtube.md）と設定（publish/config.json の youtube）と比べて報告する。何も変更しない。"""
     e = publish.load_ledger(series)["episodes"].get(str(n)) or {}
-    up = (e.get("uploads") or {}).get("youtube")
+    cc = channel_cfg(series, channel)
+    up = (e.get("uploads") or {}).get(cc["ledger_platform"])
     if not up:
-        raise YouTubeError(f"第{n}話の YouTube アップロード記録がありません")
+        raise YouTubeError(f"第{n}話の YouTube アップロード記録がありません（{channel}）")
     v = client.video_full(up["video_id"])
     if not v:
         raise YouTubeError(f"動画 {up['video_id']} が見つかりません")
@@ -282,8 +329,7 @@ def inspect(series: Series, n: int, *, client: YouTubeClient, request_id: str = 
     want = metadata_for(series, n)
     ch = client.channel_full()
     csn, cbr = ch.get("snippet") or {}, (ch.get("brandingSettings") or {})
-    cfg = publish.publish_config(series).get("youtube") or {}
-    pl_title = (cfg.get("playlist") or {}).get("title")
+    pl_title = (cc.get("playlist") or {}).get("title")
     pls = client.my_playlists()
     series_pl = next((p for p in pls if (p.get("snippet") or {}).get("title") == pl_title), None)
     in_pl = bool(series_pl) and up["video_id"] in client.playlist_video_ids(series_pl["id"])
@@ -341,7 +387,7 @@ def _add_to_series_playlist(client: YouTubeClient, cfg: dict[str, Any], vid: str
 
 
 def find(series: Series, n: int, *, client: YouTubeClient, request_id: str = "",
-         log: Callable[[str], None] = print) -> dict[str, Any]:
+         log: Callable[[str], None] = print, channel: str = "legacy") -> dict[str, Any]:
     """読み取りだけ。結果が分からなかった送信のあと、チャンネルの最近のアップロードからこの話の動画を題名で探す。"""
     want = metadata_for(series, n)["snippet"]["title"]
     match = None
@@ -357,19 +403,20 @@ def find(series: Series, n: int, *, client: YouTubeClient, request_id: str = "",
 
 
 def auto_publish(series: Series, n: int, *, expected_sha: str, client: YouTubeClient, store, request_id: str = "",
-                 log: Callable[[str], None] = print) -> dict[str, Any]:
+                 log: Callable[[str], None] = print, channel: str = "legacy") -> dict[str, Any]:
     """事前承認（production/standing_approval.json が有効）の話だけ: 非公開でアップロード → 公開に変更 → 再生リスト。
     記録済みなら送らない。公開の確認に失敗しても作り直さない（結果行に途中の状態を残す）。"""
     from . import auto
     ok, why = auto.standing_active(series, n)
     if not ok:
         raise YouTubeError(f"自動公開できません: {why}")
-    publish.assert_not_uploaded(series, n, "youtube")
+    cc = channel_cfg(series, channel)
+    publish.assert_not_uploaded(series, n, cc["ledger_platform"])
     try:
         local = fetch_verified_post(series, n, store)
     except publish.PublishError as e:
         raise YouTubeError(str(e)) from None
-    pl = plan(series, n, expected_sha)
+    pl = plan(series, n, expected_sha, channel)
     ch = client.my_channel()
     vid = client.upload_private(local, pl["meta"])
     result: dict[str, Any] = {"episode": n, "mode": "auto", "status": "uploaded_private", "video_id": vid,
@@ -384,7 +431,7 @@ def auto_publish(series: Series, n: int, *, expected_sha: str, client: YouTubeCl
         if after.get("privacyStatus") != "public":
             raise YouTubeError(f"公開範囲が public になっていません（{after.get('privacyStatus')}）")
         result["status"] = "auto_published"
-        cfg = (publish.publish_config(series).get("youtube") or {}).get("playlist") or {}
+        cfg = cc.get("playlist") or {}
         if cfg.get("title"):
             pid, _, _ = _add_to_series_playlist(client, cfg, vid)
             result["playlist_id"] = pid
@@ -395,14 +442,15 @@ def auto_publish(series: Series, n: int, *, expected_sha: str, client: YouTubeCl
 
 
 def ensure_in_playlist(series: Series, n: int, *, client: YouTubeClient, request_id: str = "",
-                       log: Callable[[str], None] = print) -> dict[str, Any]:
+                       log: Callable[[str], None] = print, channel: str = "legacy") -> dict[str, Any]:
     """公開済みとして記録した動画を、連載の再生リスト（publish/config.json の youtube.playlist）へ入れる。
     再生リストが無ければ作る。すでに入っていれば何もしない（何度実行しても同じ結果）。"""
     e = publish.load_ledger(series)["episodes"].get(str(n)) or {}
-    post = (e.get("posts") or {}).get("youtube")
+    cc = channel_cfg(series, channel)
+    post = (e.get("posts") or {}).get(cc["ledger_platform"])
     if not post:
-        raise YouTubeError(f"第{n}話は YouTube で公開済みとして記録されていません（再生リストに入れません）")
-    cfg = (publish.publish_config(series).get("youtube") or {}).get("playlist") or {}
+        raise YouTubeError(f"第{n}話は YouTube（{channel}）で公開済みとして記録されていません（再生リストに入れません）")
+    cfg = cc.get("playlist") or {}
     title = cfg.get("title")
     if not title:
         raise YouTubeError("publish/config.json の youtube.playlist.title がありません")
@@ -416,31 +464,37 @@ def ensure_in_playlist(series: Series, n: int, *, client: YouTubeClient, request
 
 
 def run(series: Series, n: int, *, mode: str, expected_sha: str, client: YouTubeClient, store,
-        request_id: str = "", log: Callable[[str], None] = print) -> dict[str, Any]:
+        request_id: str = "", log: Callable[[str], None] = print, channel: str = "legacy") -> dict[str, Any]:
     if mode not in MODES:
         raise YouTubeError(f"mode は {', '.join(MODES)} のどれか")
+    cc = channel_cfg(series, channel)
+    verify_channel(client, cc, channel, mode)   # 送信先の取り違えを、どの操作より先に止める
+    kw = dict(client=client, request_id=request_id, log=log, channel=channel)
+    if mode == "whoami":
+        return whoami(client, channel, request_id=request_id, log=log)
     if mode == "publish":
-        return publish_uploaded(series, n, expected_sha=expected_sha, client=client, request_id=request_id, log=log)
+        return publish_uploaded(series, n, expected_sha=expected_sha, **kw)
     if mode == "inspect":
-        return inspect(series, n, client=client, request_id=request_id, log=log)
+        return inspect(series, n, **kw)
     if mode == "playlist":
-        return ensure_in_playlist(series, n, client=client, request_id=request_id, log=log)
+        return ensure_in_playlist(series, n, **kw)
     if mode == "find":
-        return find(series, n, client=client, request_id=request_id, log=log)
+        return find(series, n, **kw)
     if mode == "auto":
-        return auto_publish(series, n, expected_sha=expected_sha, client=client, store=store, request_id=request_id, log=log)
+        return auto_publish(series, n, expected_sha=expected_sha, store=store, **kw)
     if mode == "upload":
-        publish.assert_not_uploaded(series, n, "youtube")   # 記録済みなら二度と送らない
+        publish.assert_not_uploaded(series, n, cc["ledger_platform"])   # 記録済みなら二度と送らない
     try:
         local = fetch_verified_post(series, n, store)
     except publish.PublishError as e:
         raise YouTubeError(str(e)) from None
-    pl = plan(series, n, expected_sha)
+    pl = plan(series, n, expected_sha, channel)
     ch = client.my_channel()
     log(f"確認: 第{n}話 投稿版 {pl['video_sha256'][:12]} / チャンネル {ch.get('title')}（{ch.get('handle')}） / "
         f"タイトル {len(pl['meta']['snippet']['title'])} 文字 / 公開範囲 private")
     result: dict[str, Any] = {"episode": n, "mode": mode, "video_sha256": pl["video_sha256"],
-                              "channel": ch.get("handle") or ch.get("title")}
+                              "channel": ch.get("handle") or ch.get("title"), "channel_key": channel,
+                              "channel_id": ch.get("id")}
     if mode == "check":
         result["status"] = "checked"
     else:
@@ -462,28 +516,36 @@ def parse_result(log_text: str, request_id: str) -> dict[str, Any]:
     raise YouTubeError(f"依頼 {request_id} の結果がログにありません")
 
 
-def record_from_log(series: Series, n: int, log_path: Path, request_id: str) -> dict[str, Any]:
-    """Actions の結果行から、非公開アップロードを承認台帳に記録する（公開済みにはしない）。"""
+def record_from_log(series: Series, n: int, log_path: Path, request_id: str, channel: str = "legacy") -> dict[str, Any]:
+    """Actions の結果行から、非公開アップロードを承認台帳に記録する（公開済みにはしない）。
+    結果行の channel_key が指定と違えば記録しない（新旧チャンネルの記録を混ぜない）。"""
     res = parse_result(Path(log_path).read_text(encoding="utf-8", errors="replace"), request_id)
+    if res.get("channel_key", "legacy") != channel:
+        raise YouTubeError(f"結果は {res.get('channel_key', 'legacy')} のものです（指定 {channel}）。記録しません")
+    pf = channel_cfg(series, channel)["ledger_platform"]
     if res.get("episode") == n and res.get("mode") == "auto" and res.get("status") in ("auto_published", "uploaded_private"):
-        publish.record_upload(series, n, "youtube", video_id=res["video_id"], url=res["url"], privacy="private",
+        publish.record_upload(series, n, pf, video_id=res["video_id"], url=res["url"], privacy="private",
                               post_sha256=res["video_sha256"], request_id=request_id)
         if res["status"] != "auto_published":
             raise YouTubeError(f"非公開のアップロードまでを記録（公開は未完了: {res.get('error')}）")
-        return publish.record_post(series, n, "youtube", url=res["url"], post_id=res["video_id"],
+        return publish.record_post(series, n, pf, url=res["url"], post_id=res["video_id"],
                                    verified_sha=res["video_sha256"], verification=f"actions_result:{request_id}")
     if res.get("episode") == n and res.get("status") == "published":
-        up = publish.assert_can_publish_upload(series, n, "youtube")
+        up = publish.assert_can_publish_upload(series, n, pf)
         if res.get("video_id") != up["video_id"] or res.get("video_sha256") != up["post_sha256"]:
             raise YouTubeError("公開した動画が、承認台帳のアップロード記録と一致しません")
-        return publish.record_post(series, n, "youtube", url=res["url"], post_id=res["video_id"],
+        return publish.record_post(series, n, pf, url=res["url"], post_id=res["video_id"],
                                    verified_sha=res["video_sha256"], verification=f"actions_result:{request_id}")
     if res.get("episode") != n or res.get("status") != "uploaded_private":
         raise YouTubeError(f"記録できるアップロード結果ではありません: {res.get('status')}")
-    return publish.record_upload(series, n, "youtube", video_id=res["video_id"], url=res["url"], privacy="private",
+    return publish.record_upload(series, n, pf, video_id=res["video_id"], url=res["url"], privacy="private",
                                  post_sha256=res["video_sha256"], request_id=request_id)
 
 
-def from_env(opener=None) -> YouTubeClient:
+def from_env(opener=None, token_env: str = "YOUTUBE_REFRESH_TOKEN") -> YouTubeClient:
+    """token_env はチャンネルごとのリフレッシュトークンの環境変数名（旧チャンネルの値を代わりに使わない）。"""
+    tok = os.environ.get(token_env, "")
+    if not tok:
+        raise YouTubeError(f"{token_env} が設定されていません（ほかのチャンネルのトークンで代用しません）")
     return YouTubeClient(os.environ.get("YOUTUBE_CLIENT_ID", ""), os.environ.get("YOUTUBE_CLIENT_SECRET", ""),
-                         os.environ.get("YOUTUBE_REFRESH_TOKEN", ""), opener=opener)
+                         tok, opener=opener)
