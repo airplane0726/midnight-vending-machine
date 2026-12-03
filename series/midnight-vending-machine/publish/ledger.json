@@ -106,6 +106,12 @@
           "at": "2026-12-02T15:12:00+00:00",
           "event": "posted",
           "platform": "instagram"
+        },
+        {
+          "at": "2026-12-03T21:16:06+00:00",
+          "event": "uploaded",
+          "platform": "youtube_midnight",
+          "privacy": "private"
         }
       ],
       "package_sha256": "sha256:1fb0030b57a33a18a6a2e768726d293bf5a58edc456997a5b683be5fafc78627",
@@ -124,6 +130,14 @@
           "privacy": "private",
           "post_sha256": "977ad1f451273f2949d171ba2143528c02345fe4b4f031daeae05fb4361a77cd",
           "request_id": "9db0bbfaae789562a1b5ac0ecd95a11f"
+        },
+        "youtube_midnight": {
+          "at": "2026-12-03T21:16:06+00:00",
+          "video_id": "pU4mapdGeCA",
+          "url": "https://youtube.com/shorts/pU4mapdGeCA",
+          "privacy": "private",
+          "post_sha256": "977ad1f451273f2949d171ba2143528c02345fe4b4f031daeae05fb4361a77cd",
+          "request_id": "6f4c2e56ff5d653a5c3ebd993681ba56"
         }
       },
       "posts": {
