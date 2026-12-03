@@ -28,11 +28,20 @@ icloud.com → メール → 設定 → アカウント（または iPhone/Mac �
    自販機用 = moyrr.midnight@icloud.com、UNSCRIPTED AI = moyrr.ailab@icloud.com。本人用は変えない
 6. 結果をまとめて、クラウド側（Claude Code のセッション）へ貼る: チャンネル名・ハンドル・ID（秘密情報は含めない）
 
-## 3. YouTube の送信用トークン（自販機の新チャンネル。利用者の操作）
-docs/youtube_setup.md の手順（OAuth Playground）で、**ログイン後のアカウント選択で自販機の新チャンネルを選んで**
-リフレッシュトークンを発行し、GitHub → Settings → Secrets and variables → Actions に
-`YOUTUBE_MIDNIGHT_REFRESH_TOKEN` として利用者が貼る。既存の `YOUTUBE_REFRESH_TOKEN`（旧チャンネル）は上書きしない。
-トークンはチャットに貼らない。UNSCRIPTED AI 用（`YOUTUBE_AILAB_REFRESH_TOKEN`）は公開の承認後でよい。
+## 3. YouTube の送信用トークン（自販機の新チャンネル。サイドパネルが操作し、ログイン・同意だけ利用者）
+前提: 2 で自販機用の新チャンネルができていること。既存の `YOUTUBE_REFRESH_TOKEN`（旧チャンネル）・Drive 用の `GOOGLE_*` は触らない。
+1. https://developers.google.com/oauthplayground を開く → 右上の歯車 →「Use your own OAuth credentials」にチェック。
+   クライアント ID とシークレットは既存のもの（GitHub には保存済みで読み出せない）。**利用者がその場で入力する**（Claude は入力しない・読まない）
+2. Step 1 の入力欄に `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly` を入れて「Authorize APIs」
+3. **利用者**が Google アカウントを選び、チャンネル選択で**自販機の新チャンネル**を選んで許可（本人用・UNSCRIPTED AI を選ばない）
+4. Step 2 の「Exchange authorization code for tokens」を押す
+5. 別のタブで GitHub → airplane0726/midnight-vending-machine → Settings → Secrets and variables → Actions →
+   New repository secret、名前 `YOUTUBE_MIDNIGHT_REFRESH_TOKEN`（既存の名前と同じなら止まる。上書きしない）
+6. Playground の Refresh token 欄をクリック → 全選択・コピー（キーボード操作）→ GitHub の値の欄に貼り付け → Add secret。
+   **トークンの文字列を読み上げ・要約・メモ・チャットに書かない**。GitHub の再認証（パスワード・2段階）は利用者
+7. Playground の歯車で「Use your own OAuth credentials」を外し、タブを閉じる。完了したら「登録した」とだけクラウド側へ伝える
+   （クラウド側が読み取りだけの whoami で新チャンネルの ID を確かめる）
+UNSCRIPTED AI 用（`YOUTUBE_AILAB_REFRESH_TOKEN`）は、公開の承認後に同じ手順で（3 で UNSCRIPTED AI を選ぶ）。
 
 ## 4. Instagram
 1. @moyrr_s（自販機用として維持）: 設定 → アカウントセンター → 個人の情報 → 連絡先情報 で moyrr.midnight@icloud.com を追加し、
