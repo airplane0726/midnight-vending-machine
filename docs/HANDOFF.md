@@ -4,6 +4,8 @@
 
 ## 現在の状況
 
+- 2026-12-04 ハンドルの方針（利用者が決定）: 最終形は 本人用（旧チャンネル UCGznhN3RnFBtcNFat21hQNA）= @s_moyur、自販機（新チャンネル UCm8qhXwyx3mC4whT5Sk3uDw）= @moyrr_s。@moyrr_midnight は仮。本人用を @s_moyur に変え、@moyrr_s が新チャンネルで取得できるようになってから移す（YouTube は変更前のハンドルを14日間保持するため、それまでは仮ハンドルを使う）。説明文・brand.json の YouTube リンクは、その時点で実際に使えるもの（今は @moyrr_midnight）に合わせ、移したら @moyrr_s に戻す。UNSCRIPTED AI（@moyrr_ailab）は変更しない。新チャンネルの ID を expected_channel_id に登録し、第1・2話の説明は承認済みパッケージを変えずに description_replace で作者リンクだけ置き換える（動画は作り直さない）。旧チャンネルの第1・2話は、新チャンネルでの公開確認後に非公開にする（削除しない）。アップロード・公開は利用者の確認待ち
+
 - 2026-12-04: 新チャンネルのトークン YOUTUBE_MIDNIGHT_REFRESH_TOKEN を登録（youtube-token、PR #42・#44。権限 upload・readonly・force-ssl。旧 YOUTUBE_REFRESH_TOKEN・Drive の認証は変更なし。revoke なし）。whoami（Actions youtube-publish、読み取りだけ、run 47199821694）で 午前0時の自販機 / @moyrr_midnight / UCm8qhXwyx3mC4whT5Sk3uDw を確認。expected_channel_id は未登録（利用者の承認待ち）。アップロード・公開・有料生成・予約再開はしていない。次: 利用者の判断 ①ID 登録 ②作者リンク（説明文の @moyrr_s）をどうするか ③旧動画の扱い → docs/youtube_migration.md の手順 2 以降
 
 - 2026-12-03: チャンネル一覧をブラウザーで確認。moyrr_s（@moyrr_s, UCGznhN3RnFBtcNFat21hQNA）と UNSCRIPTED AI（@moyrr_ailab, UC8WV84HPTfKe48jRAqjCI7A）の2つだけ。自販機用の新チャンネルは未作成（本人確認動画の審査待ちで作成画面に進めない）。YOUTUBE_MIDNIGHT_REFRESH_TOKEN は未登録。審査後に作成 → トークン登録（PR #40 の3スコープ）→ whoami → 移行の提示。予約タスクは停止のまま。

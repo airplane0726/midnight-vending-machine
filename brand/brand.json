@@ -18,7 +18,7 @@
   "font": "/usr/share/fonts/opentype/ipafont-gothic/ipagp.ttf"
  },
  "links": {
-  "youtube": "https://www.youtube.com/@moyrr_s",
+  "youtube": "https://www.youtube.com/@moyrr_midnight",
   "instagram": "https://www.instagram.com/moyrr_s/",
   "tiktok": "https://www.tiktok.com/@moyrr_s",
   "note": "https://note.com/moyrr_s",
@@ -57,10 +57,10 @@
    "external_access_check": "未実施（この環境から各サイトに接続できないため）"
   },
   "youtube": {
-   "url": "https://www.youtube.com/@moyrr_s",
-   "basis": "本人申告（利用者が moyrr_s で登録・変更の完了を申告）",
-   "declared_at": "2026-11-27",
-   "external_access_check": "未実施（この環境から各サイトに接続できないため）"
+   "url": "https://www.youtube.com/@moyrr_midnight",
+   "basis": "2026-12-04 whoami（Actions、読み取りだけ）で 午前0時の自販機 / @moyrr_midnight / UCm8qhXwyx3mC4whT5Sk3uDw を確認。利用者の指示で旧 @moyrr_s から変更",
+   "declared_at": "2026-12-04",
+   "external_access_check": "whoami（YouTube Data API）で確認済み"
   },
   "note": {
    "url": "https://note.com/moyrr_s",
