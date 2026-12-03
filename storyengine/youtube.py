@@ -245,21 +245,48 @@ def channel_cfg(series: Series, channel: str = "legacy") -> dict[str, Any]:
     return c
 
 
-def verify_channel(client: "YouTubeClient", c: dict[str, Any], channel: str, mode: str) -> dict[str, Any]:
-    """認証したチャンネルが送信先として登録したものか確かめる（違えば何もしない）。
-    旧チャンネル以外は、登録（expected_channel_id）が無い間は whoami だけ許す。"""
+class _ChannelGuard:
+    """送信先チャンネルの照合をする包み。最初にチャンネルを読むとき、または書き込みの直前に ID を確かめる
+    （承認・sha256 などの手元の関門は、通信より先にそのまま働く）。"""
+    WRITES = ("upload_private", "make_public", "add_to_playlist", "create_playlist")
+
+    def __init__(self, client: "YouTubeClient", want: str, channel: str) -> None:
+        self._c, self._want, self._channel, self._ok = client, want, channel, False
+
+    def _check(self) -> dict[str, Any]:
+        ch = self._c.my_channel()
+        if ch.get("id") != self._want:
+            raise YouTubeError(f"認証したチャンネル（{ch.get('id')}）が送信先 {self._channel} の登録（{self._want}）と違います。何もしません")
+        self._ok = True
+        return ch
+
+    def my_channel(self) -> dict[str, Any]:
+        return self._check()
+
+    def __getattr__(self, name: str):
+        attr = getattr(self._c, name)
+        if name in self.WRITES:
+            def guarded(*a, **k):
+                if not self._ok:
+                    self._check()
+                return attr(*a, **k)
+            return guarded
+        return attr
+
+
+def verify_channel(client: "YouTubeClient", c: dict[str, Any], channel: str, mode: str):
+    """送信先の登録を確かめ、照合つきの client を返す（違うチャンネルなら書き込み前に止まる）。
+    新しいチャンネルは、ID の登録（expected_channel_id）が無い間は whoami だけ許す。この段階では通信しない。"""
     want = c.get("expected_channel_id")
-    if mode != "whoami":   # 通信の前に止める
-        if not c.get("ledger_platform"):
-            raise YouTubeError(f"送信先 {channel} はこの作品の投稿先として登録されていません（publish/config.json の youtube.channels）")
-        if not want and channel != "legacy":
-            raise YouTubeError(f"送信先 {channel} のチャンネル ID が未登録です（whoami で確認し、利用者の承認後に登録）")
+    if mode == "whoami":
+        return client
+    if not c.get("ledger_platform"):
+        raise YouTubeError(f"送信先 {channel} はこの作品の投稿先として登録されていません（publish/config.json の youtube.channels）")
     if not want:
-        return None   # 旧チャンネル（登録なし）は従来どおり、各操作の中で確かめる
-    ch = client.my_channel()
-    if ch.get("id") != want:
-        raise YouTubeError(f"認証したチャンネル（{ch.get('id')}）が送信先 {channel} の登録（{want}）と違います。何もしません")
-    return ch
+        if channel != "legacy":
+            raise YouTubeError(f"送信先 {channel} のチャンネル ID が未登録です（whoami で確認し、利用者の承認後に登録）")
+        return client
+    return _ChannelGuard(client, want, channel)
 
 
 def whoami(client: "YouTubeClient", channel: str, *, request_id: str = "", log: Callable[[str], None] = print) -> dict[str, Any]:
@@ -468,7 +495,7 @@ def run(series: Series, n: int, *, mode: str, expected_sha: str, client: YouTube
     if mode not in MODES:
         raise YouTubeError(f"mode は {', '.join(MODES)} のどれか")
     cc = channel_cfg(series, channel)
-    verify_channel(client, cc, channel, mode)   # 送信先の取り違えを、どの操作より先に止める
+    client = verify_channel(client, cc, channel, mode)   # 送信先の取り違えを、書き込みより先に止める
     kw = dict(client=client, request_id=request_id, log=log, channel=channel)
     if mode == "whoami":
         return whoami(client, channel, request_id=request_id, log=log)

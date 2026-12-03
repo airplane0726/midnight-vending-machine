@@ -94,8 +94,29 @@ class FakeGoogle:
 
 @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg が必要")
 class TestYouTube(unittest.TestCase):
-    setUp = ti.TestInstagram.setUp
     tearDown = ti.TestInstagram.tearDown
+
+    def setUp(self):
+        ti.TestInstagram.setUp(self)
+        # 実際の設定には旧チャンネルの ID が登録されている。テストの偽チャンネル（UC1）に合わせる
+        p = self.series.root / "publish" / "config.json"
+        if p.exists():
+            cfg = json.loads(p.read_text(encoding="utf-8"))
+            leg = ((cfg.get("youtube") or {}).get("channels") or {}).get("legacy")
+            if leg:
+                leg["expected_channel_id"] = "UC1"
+                p.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
+
+    def test_legacy_channel_id_mismatch_refuses(self):
+        self.approve()
+        p = self.series.root / "publish" / "config.json"
+        cfg = json.loads(p.read_text(encoding="utf-8"))
+        cfg.setdefault("youtube", {}).setdefault("channels", {})["legacy"] = {"expected_channel_id": "UC_REAL"}
+        p.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
+        c, g = self.client()
+        with self.assertRaises(youtube.YouTubeError):
+            self.go("upload", c)
+        self.assertNotIn("PUT", g.methods())
     approve = ti.TestInstagram.approve
 
     def client(self, **kw):
@@ -271,7 +292,7 @@ if __name__ == "__main__":
 @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg が必要")
 class TestYouTubeChannels(unittest.TestCase):
     """新旧チャンネルの取り違え防止と、台帳の投稿先名の分離。"""
-    setUp = ti.TestInstagram.setUp
+    setUp = TestYouTube.setUp
     tearDown = ti.TestInstagram.tearDown
     approve = ti.TestInstagram.approve
     client = TestYouTube.client
