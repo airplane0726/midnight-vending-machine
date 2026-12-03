@@ -91,3 +91,9 @@ Google の案内では、取り消しは同じクライアント（プロジェ�
 | 9 | Claude | 名前が一覧にあることだけ確認し、補助処理を読み込んだタブを閉じる。youtube-publish の whoami（channel=midnight、読み取りだけ）は、利用者の了承後に行う |
 
 利用者の操作は 0・5・8 の3回。失敗したらその場で止まり、自動ではやり直さない。
+
+## 失敗したときの手がかり（2026-12-04 追加）
+
+- 交換に失敗すると、ログに `token endpoint HTTP <番号> error=<種類> (not retried)` と出る。種類は既知の名前（invalid_grant、invalid_client、redirect_uri_mismatch など）だけで、それ以外は `other`。Google のエラー本文や説明文は出さない。
+- 実行の最初に `YT_TOKEN_INFO client_fp=<8桁>` を出す。これは Actions シークレットのクライアント ID の SHA-256 の先頭8桁で、認可 URL に使ったクライアント ID のハッシュと比べて、同じクライアントかを確かめる（ID そのものは出さない）。
+- 認可コードは数分で失効し、1回しか使えない。許可して Playground に戻ったら、すぐに暗号化して Issue に送る。途中でブラウザーの接続が切れたら、その回は使わずに止める。
