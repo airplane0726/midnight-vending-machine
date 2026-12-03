@@ -4,10 +4,16 @@ import subprocess, pathlib, wave, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = pathlib.Path(__file__).parent; SF = HERE.parent / "strange-factory"; OUT = HERE / "out/ep001_review.mp4"
 W, H, FPS, SR = 1080, 1920, 24, 48000
-FONT = "/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf"
+FONT_JA = "/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf"
+import json as _json, os as _os
+LANG = _os.environ.get("LANG_OUT", "en")   # 英語が基本（日本語は字幕・説明で補う）。LANG_OUT=ja で旧版
+EN = _json.loads(open(pathlib.Path(__file__).with_name("ep001_text_en.json"), encoding="utf-8").read())
+def T(s): return EN.get(s, s) if LANG == "en" else s
+FONT = "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf" if LANG == "en" else FONT_JA
+OUT = HERE / ("out/ep001_review_en.mp4" if LANG == "en" else "out/ep001_review.mp4")
 def font(s): return ImageFont.truetype(FONT, s)
-TAG = {"human": ((214, 120, 40), "人間の指示"), "ai": ((40, 110, 210), "AIの選択"),
-       "fail": ((190, 50, 50), "失敗"), "ok": ((60, 140, 80), "採用"), "result": ((90, 90, 90), "結果")}
+TAG = {"human": ((214, 120, 40), T("人間の指示")), "ai": ((40, 110, 210), T("AIの選択")),
+       "fail": ((190, 50, 50), T("失敗")), "ok": ((60, 140, 80), T("採用")), "result": ((90, 90, 90), T("結果"))}
 
 def clip(path, start, dur, src_fps):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-t", str(dur), "-i", str(path),
@@ -51,7 +57,7 @@ def compose(frame, draws):
     return np.asarray(Image.alpha_composite(im, ov).convert("RGB"))
 
 def FOOT(d):  # 常に小さく表示（上端）
-    f = font(36); s = "#1　記録を再構成（Git と生成記録から）"
+    f = font(36); s = T("#1　記録を再構成（Git と生成記録から）")
     b = d.textbbox((60, 80), s, font=f); d.rounded_rectangle([b[0] - 12, b[1] - 8, b[2] + 12, b[3] + 10], 8, fill=(0, 0, 0, 140))
     d.text((60, 80), s, font=f, fill=(225, 225, 225))
 
@@ -64,14 +70,14 @@ def main():
     # 1 つかみ: 完成した結末。1画面1メッセージ
     f = clip(SF / "out/scene3.mp4", 2.4, 2.2, 24)
     seg(f, audio(SF / "out/scene3.mp4", 2.4, 2.2), lambda i, n: [
-        (lambda d: big(d, 520, "AIに約240円渡した。", 92)) if half(i, n) else (lambda d: big(d, 520, "使ったのは123円", 120, (255, 225, 120)))])
+        (lambda d: big(d, 520, T("AIに約240円渡した。"), 92)) if half(i, n) else (lambda d: big(d, 520, T("使ったのは123円"), 120, (255, 225, 120)))])
     # 2 開示: お題は人間（図形版の試作の上に）
     f = clip(SF / "out/teaser.mp4", 6.0, 3.0, 30)
     seg(f, audio(SF / "out/teaser.mp4", 6.0, 3.0) * 0.6, lambda i, n: [FOOT,
-        (lambda d: label(d, 70, 300, "human", "お題は人間が出した")) if half(i, n) else (lambda d: label(d, 70, 300, "human", "実写に見える\n質感で"))])
+        (lambda d: label(d, 70, 300, "human", T("お題は人間が出した"))) if half(i, n) else (lambda d: label(d, 70, 300, "human", T("実写に見える\n質感で")))])
     # 3 静止画4枚（有料）
-    shots = [("start.png", "fail", "蒸気に見える"), ("start2.png", "ok", "これを使う"),
-             ("end.png", "fail", "構図が変わる"), ("end2.png", "fail", "別の場面になる")]
+    shots = [("start.png", "fail", T("蒸気に見える")), ("start2.png", "ok", T("これを使う")),
+             ("end.png", "fail", T("構図が変わる")), ("end2.png", "fail", T("別の場面になる"))]
     for name, kind, msg in shots:
         f = still(SF / "photoreal" / name, 1.3)
         tick = np.zeros(int(1.3 * SR)); L = 2400; tick[:L] = np.random.default_rng(1).normal(0, 0.3, L) * np.exp(-np.arange(L) / 300)
@@ -80,22 +86,22 @@ def main():
     # 4 AI の判断 → 生成動画
     f = clip(SF / "photoreal/squeeze.mp4", 0.6, 4.4, 24)
     seg(f, audio(SF / "photoreal/sound.wav", 0.6, 4.4), lambda i, n: [FOOT,
-        (lambda d: label(d, 70, 300, "ai", "始まりの1枚だけで\n動画にする")) if half(i, n) else (lambda d: label(d, 70, 1080, "result", "雲が隙間に\n引き込まれた"))])
+        (lambda d: label(d, 70, 300, "ai", T("始まりの1枚だけで\n動画にする"))) if half(i, n) else (lambda d: label(d, 70, 1080, "result", T("雲が隙間に\n引き込まれた")))])
     # 5 転機: 不採用の end2 を結末の背景に
     a = still(SF / "photoreal/end2.png", 1.4, zoom=0.0); b = clip(SF / "out/scene3.mp4", 0.0, 1.0, 24)
     mix = [((1 - k) * a[-1] + k * b[min(j, len(b) - 1)]).astype(np.uint8) for j, k in enumerate(np.linspace(0, 1, 10))]
     f = a + mix
     seg(f, np.concatenate([np.zeros(int(1.4 * SR)), audio(SF / "out/scene3.mp4", 0.0, len(mix) / FPS)])[: int(len(f) / FPS * SR)],
-        lambda i, n: [FOOT, lambda d: label(d, 70, 1080, "ai", "失敗作を\n結末の背景に")])
+        lambda i, n: [FOOT, lambda d: label(d, 70, 1080, "ai", T("失敗作を\n結末の背景に"))])
     # 6 結末（人間の方針 → 無料の合成）
     f = clip(SF / "out/scene3.mp4", 0.4, 4.2, 24)
     seg(f, audio(SF / "out/scene3.mp4", 0.4, 4.2), lambda i, n: [FOOT,
-        (lambda d: label(d, 70, 300, "human", "雷に変えて\n容器に入れる")) if i < n * 0.45 else (lambda d: label(d, 70, 300, "ai", "しずく・雷・瓶は\n無料で合成"))])
+        (lambda d: label(d, 70, 300, "human", T("雷に変えて\n容器に入れる"))) if i < n * 0.45 else (lambda d: label(d, 70, 300, "ai", T("しずく・雷・瓶は\n無料で合成")))])
     # 7 終わり: 実費と次回だけ
     last = Image.fromarray(f[-1]).filter(ImageFilter.GaussianBlur(18)); last = (np.asarray(last).astype(np.float32) * 0.35).astype(np.uint8)
     card = [last] * int(3.2 * FPS)
     seg(card, np.zeros(int(3.2 * SR)), lambda i, n: [FOOT,
-        (lambda d: big(d, 900, "実費123円", 130, (255, 225, 120))) if i < n * 0.45 else (lambda d: big(d, 900, "次回は、お題もAIが決める", 80))])
+        (lambda d: big(d, 900, T("実費123円"), 130, (255, 225, 120))) if i < n * 0.45 else (lambda d: big(d, 900, T("次回は、お題もAIが決める"), 80))])
 
     # 書き出し
     frames, aud = [], []

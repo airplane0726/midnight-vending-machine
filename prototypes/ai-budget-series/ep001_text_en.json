@@ -1,0 +1,23 @@
+{
+ "人間の指示": "HUMAN ASKED",
+ "AIの選択": "AI CHOSE",
+ "失敗": "FAILED",
+ "採用": "USED",
+ "結果": "RESULT",
+ "#1　記録を再構成（Git と生成記録から）": "#1  Reconstructed from Git & generation logs",
+ "AIに約240円渡した。": "I gave an AI ~¥240.",
+ "使ったのは123円": "It spent ¥123.",
+ "お題は人間が出した": "A human set the topic",
+ "実写に見える\n質感で": "Make it look\nphotoreal",
+ "蒸気に見える": "Looks like steam",
+ "これを使う": "Using this one",
+ "構図が変わる": "Framing changed",
+ "別の場面になる": "Became another scene",
+ "始まりの1枚だけで\n動画にする": "Animate from the\nstart frame only",
+ "雲が隙間に\n引き込まれた": "The cloud got\npulled into the gap",
+ "失敗作を\n結末の背景に": "Reuse the reject\nas the ending",
+ "雷に変えて\n容器に入れる": "Make it lightning,\nput it in a jar",
+ "しずく・雷・瓶は\n無料で合成": "Drop, bolt & jar:\nfree compositing",
+ "実費123円": "Actual cost ¥123",
+ "次回は、お題もAIが決める": "Next: the AI picks the topic"
+}
