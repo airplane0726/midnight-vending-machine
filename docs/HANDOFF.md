@@ -41,6 +41,7 @@
   whoami 以外を拒否、台帳は旧 youtube と新 youtube_midnight を分けて記録。手順と承認事項 docs/youtube_migration.md
 - ブラウザー側（Claude in Chrome サイドパネル）への引き継ぎ: docs/browser_handoff.md（アカウント整理・チャンネル作成・トークン発行は利用者の操作）
 - 旧チャンネルを whoami（読み取りだけ）で確認・登録: moyrr_s / @moyrr_s / UCGznhN3RnFBtcNFat21hQNA（PR #35・#36）
+- **新チャンネル作成（2026-12-04、ブラウザー側）**: 午前0時の自販機 / @moyrr_midnight / UCm8qhXwyx3mC4whT5Sk3uDw（標準機能 有効・中級/上級 利用資格あり）。既存の OAuth クライアントのシークレットは再表示できないため、トークンは youtube-token（暗号化した認可コードを Actions 内で交換し、暗号化して返す）で発行する方式を実装（PR、未実行）。手順と秘密情報の経路は docs/youtube_token_exchange.md。シークレット YOUTUBE_MIDNIGHT_REFRESH_TOKEN は未登録
 - UNSCRIPTED AI #1 の公開準備（題・説明・キャプション案、未公開）: PR #29 の prototypes/ai-budget-series/publish/ep001.md
 
 **未完了・止まっている理由**

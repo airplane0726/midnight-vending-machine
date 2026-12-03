@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>youtube-token 補助（新チャンネルのトークン発行）</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 16px; line-height: 1.6; }
+  textarea, input { width: 100%; box-sizing: border-box; font-family: ui-monospace, monospace; }
+  .step { border: 1px solid #ccc; border-radius: 8px; padding: 12px; margin: 12px 0; }
+  .ok { color: #16794a; } .err { color: #b42318; }
+</style>
+</head>
+<body>
+<h1>youtube-token 補助</h1>
+<p>このページは通信をしません（外部へ何も送りません）。鍵はこのタブのメモリだけにあり、閉じると消えます。
+手順と、秘密情報がどこを通るかは <code>docs/youtube_token_exchange.md</code> を参照。</p>
+
+<div class="step">
+  <h2>1. 依頼 ID と鍵を作る</h2>
+  <button id="gen">作る</button>
+  <p>依頼 ID（Actions の request_id）: <input id="rid" readonly></p>
+  <p>公開鍵（Actions の public_key。公開してよい値）: <textarea id="pub" rows="3" readonly></textarea></p>
+</div>
+
+<div class="step">
+  <h2>2. Google で許可する</h2>
+  <p>OAuth のクライアント ID（秘密ではない値）: <input id="cid" autocomplete="off"></p>
+  <button id="auth">許可の画面を開く</button>
+  <p>「午前0時の自販機」を選んで許可すると OAuth Playground に戻ります。そのときのアドレス欄の URL を下に貼ります（表示は伏せます）。</p>
+  <input id="code" type="password" autocomplete="off" placeholder="戻り先の URL（code=… を含む）">
+</div>
+
+<div class="step">
+  <h2>3. 認可コードを暗号化する</h2>
+  <p>Actions のログの <code>YT_RUNNER_PUBKEY …</code> の行を貼る:</p>
+  <textarea id="runner" rows="3"></textarea>
+  <button id="seal">暗号化してクリップボードへ</button>
+  <p>クリップボードの内容（<code>YT_CODE_ENVELOPE …</code>、暗号文だけ）を指定の Issue にコメントします。</p>
+</div>
+
+<div class="step">
+  <h2>4. 結果を開く</h2>
+  <p>Actions のログの <code>YT_TOKEN_ENVELOPE …</code> の行を貼る:</p>
+  <textarea id="result" rows="3"></textarea>
+  <button id="open">開いてクリップボードへ</button>
+  <p>リフレッシュトークンは画面に出さず、クリップボードにだけ入れます。GitHub の新しいシークレット
+  <code>YOUTUBE_MIDNIGHT_REFRESH_TOKEN</code> の値に貼って保存したら、クリップボードを別の文字で上書きしてください。</p>
+</div>
+
+<p id="msg"></p>
+<script type="module" src="youtube-token-page.js"></script>
+</body>
+</html>
