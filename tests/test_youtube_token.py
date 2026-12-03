@@ -93,7 +93,8 @@ class Fake(BaseHTTPRequestHandler):
         if self.path == "/token":
             c["token_calls"].append(form)
             if c.get("token_error"):
-                return self._json(400, {"error": "invalid_grant"})
+                return self._json(400, {"error": c.get("token_error_kind", "invalid_grant"),
+                                        "error_description": "SECRET_DESCRIPTION_SHOULD_NOT_LEAK"})
             body = {"access_token": ACCESS, "refresh_token": REFRESH, "expires_in": 3599,
                     "scope": c["scope"], "token_type": "Bearer"}
             if c.get("no_refresh"):
@@ -144,6 +145,9 @@ class YoutubeTokenFlow(unittest.TestCase):
 
     def runner_line(self, proc):
         line = proc.stdout.readline()
+        if line.startswith("YT_TOKEN_INFO client_fp="):      # 先頭の照合用ハッシュ行は読み飛ばす
+            self.client_fp_line = line
+            line = proc.stdout.readline()
         self.assertTrue(line.startswith(f"YT_RUNNER_PUBKEY {self.rid} "), line)
         return line
 
@@ -215,8 +219,22 @@ class YoutubeTokenFlow(unittest.TestCase):
         rc, out, err = self.finish(proc)
         self.assertEqual(rc, 1)
         self.assertIn("not retried", out)
+        self.assertIn("error=invalid_grant", out)          # 種類名だけを出す
         self.assertEqual(len(Fake.cfg["token_calls"]), 1)
         self.assertEqual(Fake.cfg["revoked"], [])
+        self.assert_no_plaintext(out, err)
+
+    def test_unknown_token_error_kind_is_not_echoed(self):
+        Fake.cfg["token_error"] = True
+        Fake.cfg["token_error_kind"] = "weird<script>"
+        proc = self.start()
+        self.post_code(proc)
+        rc, out, err = self.finish(proc)
+        self.assertEqual(rc, 1)
+        self.assertIn("error=other", out)
+        self.assertNotIn("weird", out + err)
+        self.assertNotIn("SECRET_DESCRIPTION_SHOULD_NOT_LEAK", out + err)
+        self.assertRegex(self.client_fp_line, r"^YT_TOKEN_INFO client_fp=[0-9a-f]{8}$")
         self.assert_no_plaintext(out, err)
 
     def test_missing_refresh_token_discards_without_revoke(self):

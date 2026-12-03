@@ -65,6 +65,8 @@ jobs:
               "https://www.googleapis.com/auth/youtube.force-ssl",
           }
           REDIRECT_URI = "https://developers.google.com/oauthplayground"
+          OAUTH_ERROR_KINDS = {"invalid_grant", "invalid_client", "unauthorized_client", "invalid_request",
+                               "redirect_uri_mismatch", "unsupported_grant_type", "invalid_scope", "access_denied"}
           TOKEN_URL = "https://oauth2.googleapis.com/token"
           CHANNELS_URL = "https://www.googleapis.com/youtube/v3/channels?part=id&mine=true"
           GITHUB_API = "https://api.github.com"
@@ -159,6 +161,8 @@ jobs:
           csec = os.environ.get("YOUTUBE_CLIENT_SECRET", "")
           if not (cid and csec):
               fail("YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET are not configured")
+          # 認可 URL に使ったクライアントと同じかを照合できるよう、ID の短いハッシュだけを出す（ID そのものは出さない）
+          print(f"YT_TOKEN_INFO client_fp={hashlib.sha256(cid.encode()).hexdigest()[:8]}", flush=True)
 
           work = tempfile.mkdtemp(prefix="yt-token-")
           os.chmod(work, 0o700)
@@ -228,7 +232,15 @@ jobs:
                   _, tok = http(local_override("YT_TOKEN_URL", TOKEN_URL), data=body, method="POST",
                                 headers={"Content-Type": "application/x-www-form-urlencoded"})
               except urllib.error.HTTPError as e:
-                  fail(f"token endpoint HTTP {e.code} (not retried)")
+                  # Google のエラー本文は出さない。既知の種類名だけを出す（値・説明文は出さない）
+                  kind = "other"
+                  try:
+                      k = json.loads(e.read().decode("utf-8", "replace") or "{}").get("error")
+                      if k in OAUTH_ERROR_KINDS:
+                          kind = k
+                  except Exception:
+                      pass
+                  fail(f"token endpoint HTTP {e.code} error={kind} (not retried)")
               access = (tok or {}).get("access_token", "")
               refresh = (tok or {}).get("refresh_token", "")
               # 値はどこにも出力しない（::add-mask:: も値を標準出力に書くので使わない）
