@@ -1,0 +1,67 @@
+[
+ {
+  "kind": "image",
+  "name": "start",
+  "model": "gen4_image",
+  "at": "2026-12-03T03:06:05.811624Z",
+  "balance_before": 975,
+  "status": "succeeded",
+  "task": "349a75a3-f1a5-45dc-bca7-1e9bf4c945cd",
+  "task_status": "SUCCEEDED",
+  "balance_after": 967,
+  "credits": 8,
+  "file": "photoreal/start.png"
+ },
+ {
+  "kind": "image",
+  "name": "start2",
+  "model": "gen4_image",
+  "at": "2026-12-03T03:06:49.675628Z",
+  "balance_before": 967,
+  "status": "succeeded",
+  "task": "4748231a-01f7-4629-aba1-b00af2a3d036",
+  "task_status": "SUCCEEDED",
+  "balance_after": 959,
+  "credits": 8,
+  "file": "photoreal/start2.png"
+ },
+ {
+  "kind": "image",
+  "name": "end",
+  "model": "gen4_image",
+  "at": "2026-12-03T03:07:35.184978Z",
+  "balance_before": 959,
+  "status": "succeeded",
+  "task": "c4934644-a9c0-4f7b-989b-8532163ff255",
+  "task_status": "SUCCEEDED",
+  "balance_after": 951,
+  "credits": 8,
+  "file": "photoreal/end.png"
+ },
+ {
+  "kind": "image",
+  "name": "end2",
+  "model": "gen4_image",
+  "at": "2026-12-03T03:08:16.286945Z",
+  "balance_before": 951,
+  "status": "succeeded",
+  "task": "4a81e1fa-beda-4440-88f7-1571ba8c86cc",
+  "task_status": "SUCCEEDED",
+  "balance_after": 943,
+  "credits": 8,
+  "file": "photoreal/end2.png"
+ },
+ {
+  "kind": "video",
+  "name": "squeeze",
+  "model": "kling3.0_standard",
+  "at": "2026-12-03T03:09:00.858874Z",
+  "balance_before": 943,
+  "status": "succeeded",
+  "task": "c29620bd-5dc3-4747-9f5b-416a1f6e4a2e",
+  "task_status": "SUCCEEDED",
+  "balance_after": 898,
+  "credits": 45,
+  "file": "photoreal/squeeze.mp4"
+ }
+]

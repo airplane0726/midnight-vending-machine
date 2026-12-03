@@ -1,0 +1,3 @@
+{"_est": 45, "model": "kling3.0_standard", "ratio": "720:1280", "duration": 5, "audio": false, "cfgScale": 0.6,
+"promptImage": [{"uri": "photoreal/start2.jpg", "position": "first"}],
+"promptText": "Locked-off static camera, photorealistic macro shot. The wet steel rollers slowly rotate inward toward each other. The soft white cloud resting on them is gradually pulled down and squeezed into the narrow gap between the two rollers; the cloud deforms, stretches and flattens, becoming thinner and slightly grey as it disappears into the seam. Squeezed water oozes out, thin threads of water run down the sides of the rollers and drip. No camera movement, no cuts, no people, no text."}

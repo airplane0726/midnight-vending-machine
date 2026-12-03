@@ -1,0 +1,3 @@
+{"_est": 8, "model": "gen4_image", "ratio": "1080:1920", "seed": 7103,
+"referenceImages": [{"uri": "photoreal/start2.jpg", "tag": "scene"}],
+"promptText": "The exact same photograph as @scene: same camera angle, same wet brushed-steel rollers with brass collars, same blue night factory and amber bokeh, same lighting. Only one change: the white cloud has now been almost completely squeezed down into the narrow gap between the rollers. Only a thin, flattened, slightly grey wisp of cloud remains on top of the seam. The rollers are much wetter, glistening, with thin threads of water running down their sides and dripping. Photorealistic, 100mm macro, shallow depth of field, no people, no text."}
