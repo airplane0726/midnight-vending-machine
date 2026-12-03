@@ -151,7 +151,7 @@ def sound():
     j = i + int(0.1 * SR); L2 = n - j; k2 = np.arange(L2) / SR
     out[j:] += 0.5 * noise(3, L2) * (np.random.default_rng(9).random(L2) > 0.985) * np.exp(-k2 * 2.5)
     out *= np.clip((DUR - t) / 0.3, 0, 1)
-    out = out / np.max(np.abs(out)); out = np.tanh(out * 2.5) / np.tanh(2.5) * 0.75
+    out = out / np.max(np.abs(out)); out = np.tanh(out * 2.5) / np.tanh(2.5) * 0.68
     st = np.stack([out, out * 0.97], 1)
     with wave.open(str(HERE / "photoreal/sound_v2.wav"), "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st * 32767).astype("<i2").tobytes())
