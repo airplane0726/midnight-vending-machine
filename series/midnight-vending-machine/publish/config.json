@@ -29,8 +29,9 @@
    "legacy": {
     "ledger_platform": "youtube",
     "token_env": "YOUTUBE_REFRESH_TOKEN",
-    "expected_channel_id": null,
-    "note": "旧チャンネル（現 moyrr_s。本人用 s_moyur へ戻す予定）。第1・2話の投稿履歴（台帳の投稿先名 youtube）はそのまま残す。再生リストは youtube.playlist"
+    "expected_channel_id": "UCGznhN3RnFBtcNFat21hQNA",
+    "note": "旧チャンネル（現 moyrr_s。本人用 s_moyur へ戻す予定）。第1・2話の投稿履歴（台帳の投稿先名 youtube）はそのまま残す。再生リストは youtube.playlist",
+    "confirmed": "2026-12-03 whoami（Actions、読み取りだけ）: 名前 moyrr_s・ハンドル @moyrr_s"
    },
    "midnight": {
     "ledger_platform": "youtube_midnight",
