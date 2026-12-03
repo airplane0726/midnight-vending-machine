@@ -36,6 +36,8 @@
   トークン（旧 YOUTUBE_REFRESH_TOKEN は変更しない／YOUTUBE_MIDNIGHT_REFRESH_TOKEN／YOUTUBE_AILAB_REFRESH_TOKEN）、新チャンネルの ID 登録までは
   whoami 以外を拒否、台帳は旧 youtube と新 youtube_midnight を分けて記録。手順と承認事項 docs/youtube_migration.md
 - ブラウザー側（Claude in Chrome サイドパネル）への引き継ぎ: docs/browser_handoff.md（アカウント整理・チャンネル作成・トークン発行は利用者の操作）
+- 旧チャンネルを whoami（読み取りだけ）で確認・登録: moyrr_s / @moyrr_s / UCGznhN3RnFBtcNFat21hQNA（PR #35・#36）
+- UNSCRIPTED AI #1 の公開準備（題・説明・キャプション案、未公開）: PR #29 の prototypes/ai-budget-series/publish/ep001.md
 
 **未完了・止まっている理由**
 - TikTok・X・note: 第1話・第2話とも未記録（利用者の手動投稿と URL 待ち）
