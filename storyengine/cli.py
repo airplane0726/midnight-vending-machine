@@ -785,6 +785,15 @@ def cmd_auto(series: Series, args) -> int:
         elif a == "settle":
             from . import budget
             show(budget.close_reservation(args.id, args.close or "settled", note=args.note or ""))
+        elif a == "exception-request":
+            from . import exceptions
+            r = exceptions.create_request(work=args.work, action=args.note or "", max_cost_jpy=args.usd_jpy or 0,
+                                          remaining_jpy=budget_remaining(series), effect=args.effect or "",
+                                          target=json.loads(args.target or "{}"), ttl_hours=args.ttl or 24)
+            show({"id": r["id"], "message": exceptions.message(r)})
+        elif a == "exception-reply":
+            from . import exceptions
+            show(exceptions.apply_reply(args.text or ""))
         elif a == "analytics-due":
             show(auto.analytics_due(series))
         elif a == "analytics":
@@ -795,6 +804,12 @@ def cmd_auto(series: Series, args) -> int:
     except (auto.AutoError, subprocess.CalledProcessError) + publish_errors() as e:
         print(f"停止: {e}", file=sys.stderr)
         return 3
+
+
+def budget_remaining(series: Series) -> float:
+    from . import budget
+    s = budget.summary(series=series.id)
+    return (s.get("work_cap_jpy") or 0) - (s.get("work_spent_jpy") or 0)
 
 
 def _current_branch() -> str:
@@ -1001,7 +1016,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = sub.add_parser("auto", help="事前承認による自動制作・自動公開の関門（production/standing_approval.json。無効なら従来の承認制）")
     ap.add_argument("action", choices=["status", "next", "lock-acquire", "lock-release", "lock-status", "approve-draft",
                                        "qa", "approve-publish", "publish", "merge", "allowlist", "analytics-due", "analytics",
-                                       "reserve", "settle"])
+                                       "reserve", "settle", "exception-request", "exception-reply"])
     ap.add_argument("--episode", type=int)
     ap.add_argument("--holder", default="", help="lock: 持ち主の名前（セッション ID など）")
     ap.add_argument("--stage", choices=["images", "video"])
@@ -1012,6 +1027,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--kind", help="analytics: day7 または month_end:YYYY-MM")
     ap.add_argument("--usd", type=float, help="reserve: この工程の最大額（ドル）")
     ap.add_argument("--id", help="settle: 予約 ID")
+    ap.add_argument("--work", help="exception-request: 対象作品")
+    ap.add_argument("--usd-jpy", dest="usd_jpy", type=float, help="exception-request: 最大費用（円）")
+    ap.add_argument("--effect", help="exception-request: 許可すると何が起きるか")
+    ap.add_argument("--target", help="exception-request: 承認の対象（JSON。内容が変われば許可を流用しない）")
+    ap.add_argument("--ttl", type=float, help="exception-request: 有効期限（時間）")
+    ap.add_argument("--text", help="exception-reply: 利用者の返信そのまま（「許可 A123」など）")
     ap.add_argument("--close", choices=["settled", "released"], help="settle: settled（消費を記録した）／released（使わなかった）")
     ap.add_argument("--branch", help="lock: ロックの PR に使う作業ブランチ（既定は今のブランチ）")
     ap.add_argument("--remote", action="store_true", help="status: GitHub のロックも確認する")

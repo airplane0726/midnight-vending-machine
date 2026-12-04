@@ -450,8 +450,11 @@ def production_due(series: Series, n: int, now: _dt.datetime | None = None) -> t
 def next_action(series: Series, *, remote_branches=None, open_pr_titles=None,
                 now: _dt.datetime | None = None) -> dict[str, Any]:
     """定期実行の入口（読み取りだけ）。制作中の話があれば再開、なければ間隔を満たすときだけ新しい話。"""
-    from . import pipeline
+    from . import pipeline, exceptions
     from .state import load_episodes
+    work = budget.work_of(budget.load()[0], series.id)
+    if exceptions.is_paused(work):
+        return {"action": "idle", "reason": f"{work} は利用者の「停止」で止めている（「再開 {work}」で再開）"}
     pd = publish_due(series, now)
     if pd and not pd.get("blocked"):
         return {"action": "publish", "episode": pd["episode"], "targets": pd["targets"], "slot": pd["slot"]}
