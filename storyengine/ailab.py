@@ -46,7 +46,15 @@ def package(n: int, root: Path | None = None) -> dict[str, Any] | None:
     return read_json(p) if p.exists() else None
 
 
+def held(n: int, root: Path | None = None) -> str:
+    """利用者が確認するまで公開しない回（config.json の hold_episodes）。理由を返す（なければ空）。"""
+    return str((config(root).get("hold_episodes") or {}).get(str(n)) or "")
+
+
 def qa_passed(n: int, root: Path | None = None) -> tuple[bool, str]:
+    why = held(n, root)
+    if why:
+        return False, f"利用者の確認待ち（公開しない）: {why}"
     pkg, p = package(n, root), ep_dir(n, root) / "qa.json"
     if not pkg:
         return False, "投稿版（package.json）がない"

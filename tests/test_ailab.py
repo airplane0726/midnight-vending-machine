@@ -41,7 +41,21 @@ class TestAilab(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         self.root = self.tmp / "w"
         shutil.copytree(SRC, self.root)
+        cfg = json.loads((self.root / "config.json").read_text(encoding="utf-8"))
+        cfg.pop("hold_episodes", None)   # 本番の一時保留は外して、仕組みだけを確かめる
+        (self.root / "config.json").write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
         self.at = lambda s: dt.datetime.fromisoformat(s)
+
+    def test_hold_blocks_publish_until_user_review(self):
+        cfg = json.loads((self.root / "config.json").read_text(encoding="utf-8"))
+        cfg["hold_episodes"] = {"1": "再編集版の確認待ち"}
+        (self.root / "config.json").write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
+        with mock.patch("storyengine.exceptions.is_paused", return_value=False):
+            r = ailab.next_action(self.root, self.at("2026-12-12T21:01:00+09:00"))
+        self.assertEqual(r["action"], "blocked")
+        self.assertIn("確認待ち", r["reason"])
+        with self.assertRaises(ailab.AilabError):
+            self.run_remote(FakeYT())
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
