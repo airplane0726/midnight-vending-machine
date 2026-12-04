@@ -959,6 +959,34 @@ def cmd_video_trial(series: Series, args) -> int:
     return 0
 
 
+def cmd_ailab(args) -> int:
+    """UNSCRIPTED AI。費用のかかる生成はここでは行わない（予約だけ）。送信は Actions の ailab-publish で行う。"""
+    from . import ailab, auto, budget, youtube
+
+    def show(x):
+        print(json.dumps(x, ensure_ascii=False, indent=1))
+    try:
+        a = args.action
+        if a == "next":
+            show(ailab.next_action())
+        elif a == "publish":
+            show(ailab.publish_episode(args.episode))
+        elif a == "run":   # Actions の中だけ（チャンネル ID で固定。トークンは YOUTUBE_AILAB_REFRESH_TOKEN だけ）
+            cfg = ailab.config()
+            client = youtube.from_env(token_env=cfg["token_env"])
+            ailab.remote_run(args.episode, args.mode, client, request_id=args.request_id)
+        elif a == "reserve":
+            show(budget.reserve(args.usd, series=ailab.config()["work"], episode=args.episode, holder=args.holder))
+        elif a == "settle":
+            show(budget.close_reservation(args.id, args.close or "settled"))
+        elif a == "merge":
+            show(ailab.merge_record_pr(args.episode, args.pr))
+        return 0
+    except (ailab.AilabError, auto.AutoError, budget.BudgetError, youtube.YouTubeError, subprocess.CalledProcessError) as e:
+        print(f"停止: {e}", file=sys.stderr)
+        return 3
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="storyengine", description="連載ショート動画の制作管理")
     p.add_argument("--series", default=DEFAULT_SERIES, help=f"連載ディレクトリ（既定: {DEFAULT_SERIES}）")

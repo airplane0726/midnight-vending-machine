@@ -118,3 +118,25 @@ class TestAilab(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestAilabCLI(unittest.TestCase):
+    def test_cli_next_runs_without_network(self):
+        import io
+        from contextlib import redirect_stdout
+        from storyengine.cli import main
+        buf = io.StringIO()
+        with mock.patch("urllib.request.urlopen", side_effect=AssertionError("network")), redirect_stdout(buf):
+            code = main(["ailab", "next"])
+        self.assertEqual(code, 0)
+        self.assertIn('"action"', buf.getvalue())
+
+    def test_cli_run_requires_token_and_stops(self):
+        import io
+        import os
+        from contextlib import redirect_stderr
+        from storyengine.cli import main
+        err = io.StringIO()
+        with mock.patch.dict(os.environ, {"YOUTUBE_AILAB_REFRESH_TOKEN": ""}), redirect_stderr(err):
+            code = main(["ailab", "run", "--episode", "1", "--mode", "check", "--request-id", "ab" * 16])
+        self.assertEqual(code, 3)
