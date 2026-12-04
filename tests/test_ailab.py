@@ -43,8 +43,18 @@ class TestAilab(unittest.TestCase):
         shutil.copytree(SRC, self.root)
         cfg = json.loads((self.root / "config.json").read_text(encoding="utf-8"))
         cfg.pop("hold_episodes", None)   # 本番の一時保留は外して、仕組みだけを確かめる
+        cfg["calendar"]["first_date"] = "2026-12-12"   # 暦の計算は固定の日付で確かめる
         (self.root / "config.json").write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
         self.at = lambda s: dt.datetime.fromisoformat(s)
+
+    def test_approval_bound_to_files(self):
+        self.assertEqual(ailab.qa_passed(1, self.root), (True, ""))
+        pkg = json.loads((self.root / "episodes/ep001/package.json").read_text(encoding="utf-8"))
+        pkg["title"] += " (edited)"
+        (self.root / "episodes/ep001/package.json").write_text(json.dumps(pkg, ensure_ascii=False), encoding="utf-8")
+        ok, why = ailab.qa_passed(1, self.root)
+        self.assertFalse(ok)
+        self.assertIn("承認", why)
 
     def test_hold_blocks_publish_until_user_review(self):
         cfg = json.loads((self.root / "config.json").read_text(encoding="utf-8"))
@@ -105,7 +115,7 @@ class TestAilab(unittest.TestCase):
             self.assertEqual(ailab.next_action(self.root, self.at("2026-12-12T21:30:00+09:00"))["action"], "blocked")
         q["result"] = "pass"
         (self.root / "episodes/ep001/qa.json").write_text(json.dumps(q))
-        with open(self.root / "episodes/ep001/video.mp4", "ab") as f:
+        with open(self.root / ailab.package(1, self.root)["video"]["file"], "ab") as f:
             f.write(b"x")
         with self.assertRaises(ailab.AilabError):
             self.run_remote(FakeYT())

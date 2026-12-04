@@ -1,0 +1,28 @@
+{
+ "episode": 1,
+ "title": "I gave an AI ¥240 — it put lightning in a jar #1 #shorts",
+ "description": "A log of letting an AI make a video with only a budget.\nIn #1, a human set the topic and the look. The AI chose the model, kept or rejected each shot, changed the plan, and decided how to composite.\nOn-screen records were reconstructed afterwards from Git and the generation service's logs.\n\nActual cost: ¥123 (77 Runway credits, $0.77; budget cap about ¥240). 3 of 5 paid generations ended up in the final cut.\nNext time, the AI picks the topic too.\n\nSome footage was made with image/video generation AI (Runway); the drop, lightning, jar and sound were added by compositing.\n\n— 日本語 —\nAIに予算だけ渡して、動画を作らせる記録です。\n第1回は、お題と見た目の方向を人間が指定しました。AIが選んだのは、使うモデル、採用と不採用、計画の変更、合成の作り方です。\n画面の記録は、Git と生成サービスの記録から後で再構成したものです。\n\n実費: 123円（Runway 77クレジット＝$0.77。予算の上限は約240円）\n有料の生成5回のうち、最終的に使ったのは3つ。\n\n次回から、お題もAIが決めます。\n\n映像の一部は画像・動画生成AI（Runway）で作り、しずく・雷・瓶・音は合成で加えています。",
+ "tags": [
+  "AI",
+  "generative AI",
+  "Runway",
+  "shorts",
+  "making-of",
+  "生成AI",
+  "制作記録"
+ ],
+ "category_id": "28",
+ "video": {
+  "file": "episodes/ep001/video.mp4",
+  "sha256": "6492c9800077162928c80c7b2754c9ee1ddfffc60964ce74225a6f1a295422d5",
+  "duration_sec": 23.875,
+  "format": "short",
+  "width": 1080,
+  "height": 1920
+ },
+ "made_for_kids": false,
+ "contains_synthetic_media": true,
+ "cost_jpy": 123,
+ "cost_note": "2026-12-03 の試作（budget/ledger.json other_spends: strange-factory、作品 unscripted-ai に集計済み）。追加費用0円で再利用",
+ "source": "PR #29 prototypes/ai-budget-series/out/ep001_review_en.mp4 と ep001_log.json だけを取り込み（ほかの試作は取り込まない）"
+}

@@ -65,6 +65,13 @@ def qa_passed(n: int, root: Path | None = None) -> tuple[bool, str]:
         return False, "品質確認が不合格"
     if q.get("video_sha256") != pkg["video"]["sha256"]:
         return False, "品質確認した動画と投稿版が違う（作り直した後は確認し直す）"
+    ap = ep_dir(n, root) / "approval.json"
+    if ap.exists():   # 利用者の承認がある回は、承認した動画・題・説明と一致するときだけ
+        a = read_json(ap)
+        h = lambda t: hashlib.sha256(str(t).encode()).hexdigest()
+        if (a.get("video_sha256") != pkg["video"]["sha256"] or a.get("title_sha256") != h(pkg["title"])
+                or a.get("description_sha256") != h(pkg["description"])):
+            return False, "利用者が承認した版と投稿版が違う（承認を流用しない）"
     return True, ""
 
 
