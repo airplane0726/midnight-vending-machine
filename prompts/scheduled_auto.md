@@ -36,9 +36,9 @@
    作業ブランチ: `git fetch origin main && git checkout -B auto/epNNN origin/main`（push が拒否されたら、このセッションに指定されたブランチ）。
 3. `new` のときだけ: `pipeline mark-started` → prompts/daily_episode.md の「状態を確認」「設定と履歴を読む」「台本を書く」に従い
    `plans/epNNN.json` を書く（世界観・人物の外見・品物の性質・形式を変えない）→ `validate` → `auto approve-draft --episode N`。
-4. `python3 -m storyengine pipeline run`（登録）→ `budget` で残りを確認 → `images --episode N --allow-paid`
+4. `python3 -m storyengine pipeline run`（登録）→ `budget` で残りを確認 → `auto reserve --episode N --usd <その工程の最大額> --holder <ID>`（作品別・全体の月上限と予約中の額で確認。通らなければ停止）→ `images --episode N --allow-paid`
    （1話 $0.70・1話300円・月3,000円・試行回数の上限はコードが確認する。エラーなら停止）。
-   画像は `drive-token … --then persist + restore --check` で保存・照合する。
+   画像は `drive-token … --then persist + restore --check` で保存・照合する。終わったら `auto settle --id <予約ID>`（消費が records に入ったとき）。課金結果が分からないときは予約を閉じずに停止する（使用中として残る）。
 5. **画像の品質確認**: 全カットの画像を見て、下の項目を JSON（`[{"item","ok","note"}]`）に書き、
    `auto qa --episode N --stage images --result pass|fail --checks <json>`。不合格なら停止して報告。
    - 台本の各カットで必ず写るもの（人物・品物）があるか、数・向き・位置（画面左／画面右）が台本どおりか

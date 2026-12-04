@@ -5,13 +5,39 @@
   "per_episode_cap_jpy": 300,
   "per_episode_cap_mode": "soft",
   "per_episode_cap_note": "1本は原則300円以内。超える場合は利用者の明示の指示が必要。月の上限が常に優先（超える依頼は送らない）。",
-  "cadence": "3日に1本",
+  "cadence": "自販機: 3日ごと19:00以降／UNSCRIPTED AI: 週1回 土曜21:00以降",
   "timezone": "Asia/Tokyo",
   "usd_jpy_rate": 160,
   "usd_jpy_rate_note": "円換算は安全側の固定レート。実際の請求額との差は月末に見直す。",
-  "includes": ["画像", "動画", "台本", "音楽・効果音", "編集", "保存", "投稿", "失敗・作り直しの費用"],
-  "excludes": ["既存の月額契約（Claude など）"],
+  "includes": [
+    "画像",
+    "動画",
+    "台本",
+    "音楽・効果音",
+    "編集",
+    "保存",
+    "投稿",
+    "失敗・作り直しの費用"
+  ],
+  "excludes": [
+    "既存の月額契約（Claude など）"
+  ],
   "auto_topup": false,
   "deposit_rule": "前払いの入金は、金額を事前に利用者が確認してから利用者が行う。入金（budget/ledger.json の deposits）と消費（生成記録の費用）は分けて記録する。",
-  "publish_rule": "制作は自動化し、投稿前に利用者が確認する。"
+  "publish_rule": "事前承認（作品ごとの standing_approval.json）の範囲は、予算・品質確認に合格した回を毎回の承認なしで公開する。それ以外は投稿前に利用者が確認する。",
+  "series_caps_jpy": {
+    "midnight-vending-machine": 1500,
+    "unscripted-ai": 1200
+  },
+  "series_episode_caps_jpy": {
+    "unscripted-ai": 240
+  },
+  "reserve_jpy": 300,
+  "reserve_auto_use": false,
+  "series_aliases": {
+    "strange-factory": "unscripted-ai",
+    "ai-budget-series": "unscripted-ai"
+  },
+  "estimate_margin": 1.15,
+  "allocation_note": "2026-12-04 利用者が了承: 全作品合計 月3,000円＝自販機 1,500円＋UNSCRIPTED AI 1,200円（1企画240円まで）＋予備 300円（自動では使わず、必要時に利用者へ申請）。使用済み・入力料金・失敗や再生成の費用を含む。見積もりは estimate_margin 倍で円換算し、有料処理の前に予約（budget/reservations.json）。新規契約・入金・自動購入は禁止。自販機の画像$0.70・1話300円も維持"
 }
