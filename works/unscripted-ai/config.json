@@ -1,0 +1,33 @@
+{
+ "work": "unscripted-ai",
+ "name": "UNSCRIPTED AI",
+ "channel_id": "UC8WV84HPTfKe48jRAqjCI7A",
+ "channel_key": "ailab",
+ "token_env": "YOUTUBE_AILAB_REFRESH_TOKEN",
+ "ledger_platform": "youtube_ailab",
+ "calendar": {
+  "timezone": "Asia/Tokyo",
+  "first_episode": 1,
+  "first_date": "2026-12-12",
+  "interval_days": 7,
+  "publish_time": "21:00",
+  "note": "毎週土曜21:00以降、処理完了次第（21:00ちょうどとは記録しない）。1回の起動で公開は1本まで。遅れた回はまとめて出さない"
+ },
+ "budget": {
+  "per_episode_cap_jpy": 240,
+  "monthly_cap_jpy": 1200,
+  "note": "budget/policy.json の作品別上限と予約で確認する"
+ },
+ "standing_approval": {
+  "enabled": true,
+  "approved_by_user_at": "2026-12-04T05:47:00+00:00",
+  "note": "利用者が 2026-12-04 に承認: 予算・品質確認に合格した回は、企画・生成・編集・品質確認・公開・記録を毎回の許可なしで進める。例外（追加費用・運用変更）は「許可 A123」の返信が必要"
+ },
+ "rules": [
+  "題材と制作方法は第2回から AI が選ぶ（人間の指示は「指示」と表示）",
+  "架空の失敗・費用・成果・内部思考を作らない（記録に対応する行だけ見せる）",
+  "AI 生成素材の使用を説明文と YouTube の表示で明示",
+  "実在の人物・ブランド・既存作品を再現しない",
+  "横長の制作記録の定期公開は提案してから"
+ ]
+}

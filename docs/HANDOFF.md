@@ -4,6 +4,8 @@
 
 ## 現在の状況
 
+- 2026-12-04 UNSCRIPTED AI の自動化を実装（利用者が承認）: works/unscripted-ai（自販機とは別の台帳 ledger.json・投稿版 package.json・品質確認 qa.json）。第1回は PR #29 の英語版（sha256 6492c980…）と行動記録だけを取り込み、品質確認は合格（再生成なし）。公開は毎週土曜21:00以降・初回 12/12（ailab-publish、チャンネル ID UC8WV84HPTfKe48jRAqjCI7A で固定、同じ題名があれば送らない、結果不明は find で照合し再送しない）。第2回以降は AI が題材・制作方法を選ぶ（prompts/scheduled_ailab.md）。ロックは自販機と共有。例外の承認は番号付き（「許可 A123」「却下 A123」）、停止・再開は「停止 unscripted-ai」「再開 unscripted-ai」（budget/exceptions.json）。通知テスト: この会話からの直接通知はスマホに届かなかった。予約タスクの完了通知のテスト（15:06）は実行成功、到着は利用者の確認待ち。タスクの会話への返信から自動で再開できるかは未確認
+
 - 2026-12-04 利用者が予算配分を了承: 全作品 月3,000円＝自販機 1,500円＋UNSCRIPTED AI 1,200円（1企画240円）＋予備300円（自動では使わず申請制）。budget/policy.json に作品別上限・見積もり1.15倍・予約（budget/reservations.json）を実装。今月の197円は自販機74円・UNSCRIPTED AI 123円（strange-factory を UNSCRIPTED AI に集計、二重計上なし）。作品をまたいで同時に動かさない（ほかの作品のロックを確認）。YOUTUBE_AILAB_REFRESH_TOKEN を登録し、保存後の whoami で UNSCRIPTED AI（@moyrr_ailab, UC8WV84HPTfKe48jRAqjCI7A）を確認
 
 - 2026-12-04 UNSCRIPTED AI の自動化の準備（docs/unscripted_ai_automation.md）。投稿用の認証 YOUTUBE_AILAB_REFRESH_TOKEN は未登録（whoami で確認）。youtube-token に target=ailab を追加（UC8WV84HPTfKe48jRAqjCI7A だけ受け付ける）。予算案: 自販機1,500円・UNSCRIPTED AI 1,200円・予備300円、UNSCRIPTED AI は週1回（土21:00）・1回240円上限。有料生成・公開・予約の有効化は利用者の了承後。自販機の公開予定は変更なし
