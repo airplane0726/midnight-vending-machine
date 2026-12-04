@@ -1,0 +1,12 @@
+{
+ "episode": 1,
+ "version": "v2",
+ "approved_by": "user",
+ "approved_at": "2026-12-05T05:24:00+09:00",
+ "statement": "再編集版を確認しました。この版の動画・タイトル・投稿文を承認します。",
+ "video_file": "episodes/ep001/video_v2.mp4",
+ "video_sha256": "d34da9da20b459a5be123fa3f173bc882c8a478b640d1e228b763326a3110784",
+ "title_sha256": "62c8167ef76f5b53b250e36de59233b32d5e2c22fe586aab9abe2dd91e0cb465",
+ "description_sha256": "70abe74772f9db33facfe64b13671c2404301d1e9aac4334fd195c533e1d2133",
+ "note": "この承認は video_v2.mp4 と package_v2.json の題・説明にだけ有効。旧版（package_v1.json / qa_v1.json / video.mp4 6492c980…）の承認・品質確認は流用しない。作り直したら無効"
+}
