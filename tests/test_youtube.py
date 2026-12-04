@@ -391,10 +391,12 @@ class TestStatsStates(unittest.TestCase):
             return youtube.stats(None, 1, client=C(), log=lambda x: None)
 
     def test_states(self):
-        self.assertEqual(self.run_stats({"rows": []}, 1)["analytics_state"], "pending")
-        self.assertEqual(self.run_stats({"rows": []}, 10)["analytics_state"], "no_rows")
+        r1, r10 = self.run_stats({"rows": []}, 1), self.run_stats({"rows": []}, 10)
+        self.assertEqual((r1["analytics_state"], r10["analytics_state"]), ("no_rows", "no_rows"))   # 経過日数で原因を決めない
+        self.assertIn("原因未確定", r1["unavailable"]["analytics"])
+        self.assertEqual(r1["metrics"]["viewCount"], 7)            # 取れた実測値は残す
         r = self.run_stats(youtube.YouTubeError("HTTP 403"), 10)
-        self.assertEqual(r["analytics_state"], "unavailable")
-        self.assertNotIn("views", r["metrics"])               # 0 で埋めない
+        self.assertEqual((r["analytics_state"], r["judgement"]), ("unavailable", "hold"))
+        self.assertNotIn("views", r["metrics"])                     # 0 で埋めない
         ok = self.run_stats({"columnHeaders": [{"name": "views"}], "rows": [[5]]}, 10)
-        self.assertEqual((ok["analytics_state"], ok["metrics"]["views"], ok["sample"]), ("ok", 5, "insufficient"))
+        self.assertEqual((ok["analytics_state"], ok["metrics"]["views"], ok["judgement"]), ("ok", 5, "hold"))  # 少ない再生は保留

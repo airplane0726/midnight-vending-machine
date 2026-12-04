@@ -21,7 +21,7 @@
 - 12/8 のように公開と記録が成功したら、同じ実行で `auto next` をもう一度見て、制作の条件を満たせば続けて制作する。
 
 ## 分析（読み取りだけ・有料サービスは使わない）
-- 毎回の最後に `auto analytics-due` を見て、あれば話ごとに `auto analytics --episode N --kind <種類>`（公開7日後＝day7、月末＝month_end:YYYY-MM）。結果は production/analytics.json。analytics_state で「取得不能（unavailable）・反映待ち（pending）・集計なし（no_rows）」を区別し、sample=insufficient（再生100未満）は「データ不足」として断定しない。どれも 0 とは扱わない。
+- 毎回の最後に `auto analytics-due` を見て、あれば話ごとに `auto analytics --episode N --kind <種類>`（公開7日後＝day7、月末＝month_end:YYYY-MM）。結果は production/analytics.json。analytics_state で「取得できなかった（unavailable、エラー内容つき）」と「行なし（no_rows、原因未確定）」を区別する。経過日数だけで反映遅延と決めない。3日・100再生は運用上の目安で、judgement=hold のときは取れた実測値を残したまま判断を保留する。どれも 0 とは扱わない。
 - 比べるときはショート（format=short）と通常動画を分け、公開からの日数をそろえる。視聴数が少ないうちは断定しない。事実（数値）と仮説を分けて書く。
 - 次の話を作るときは、改善点を1つだけ試し、production/experiments.json に「話・変えたこと・仮説・見る指標」を書く。その話の day7 の結果を同じ項目に追記する。人物・世界観・形式は変えない。
 - 予算の配分は変えない（未確定の提案で勝手に変更しない）。UNSCRIPTED AI の自動公開はしない。
