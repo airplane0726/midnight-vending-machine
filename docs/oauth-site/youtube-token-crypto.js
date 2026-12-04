@@ -8,7 +8,8 @@ export const SCOPES = [
   "https://www.googleapis.com/auth/youtube.readonly",
   "https://www.googleapis.com/auth/youtube.force-ssl",
 ];
-export const EXPECTED_CHANNEL_ID = "UCm8qhXwyx3mC4whT5Sk3uDw";
+export const TARGETS = { midnight: "UCm8qhXwyx3mC4whT5Sk3uDw", ailab: "UC8WV84HPTfKe48jRAqjCI7A" };
+export const EXPECTED_CHANNEL_ID = TARGETS.midnight;
 export const REDIRECT_URI = "https://developers.google.com/oauthplayground";
 
 const subtle = globalThis.crypto.subtle;
@@ -97,7 +98,7 @@ export async function sealCode(runnerLine, requestId, code) {
 }
 
 // ログの「YT_TOKEN_ENVELOPE <id> <base64>」行を秘密鍵で開く。チャンネル ID と権限を照合してから値を返す。
-export async function openToken(privateKey, line, requestId) {
+export async function openToken(privateKey, line, requestId, target = "midnight") {
   const m = line.trim().match(/YT_TOKEN_ENVELOPE ([0-9a-f]{32}) ([A-Za-z0-9+/=]+)/);
   if (!m || m[1] !== requestId) throw new Error("結果の行が、この依頼のものではありません");
   const env = JSON.parse(dec.decode(unb64(m[2])));
@@ -106,8 +107,8 @@ export async function openToken(privateKey, line, requestId) {
   const hk = await subtle.importKey("raw", key.slice(32), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
   if (!(await subtle.verify("HMAC", hk, mac, join([hb, wrapped, iv, ct])))) throw new Error("改ざん検出に失敗しました");
   const header = JSON.parse(dec.decode(hb));
-  if (header.request_id !== requestId || header.purpose !== "youtube_midnight_refresh_token") throw new Error("依頼が一致しません");
-  if (header.channel_id !== EXPECTED_CHANNEL_ID) throw new Error(`チャンネル ID が違います: ${header.channel_id}`);
+  if (header.request_id !== requestId || header.purpose !== `youtube_${target}_refresh_token`) throw new Error("依頼が一致しません");
+  if (header.channel_id !== TARGETS[target]) throw new Error(`チャンネル ID が違います: ${header.channel_id}`);
   if (SCOPES.some((s) => !(header.scopes || []).includes(s))) throw new Error("権限がそろっていません");
   const aes = await subtle.importKey("raw", key.slice(0, 32), "AES-CBC", false, ["decrypt"]);
   const token = dec.decode(await subtle.decrypt({ name: "AES-CBC", iv }, aes, ct));

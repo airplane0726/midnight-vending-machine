@@ -200,6 +200,18 @@ class YoutubeTokenFlow(unittest.TestCase):
         self.assertEqual(Fake.cfg["revoked"], [])          # revoke は自動で呼ばない
         self.assert_no_plaintext(out, err)
 
+    def test_ailab_target_requires_ailab_channel(self):
+        # target=ailab では UNSCRIPTED AI の ID だけ受け付ける（自販機のチャンネルを選んでも捨てて止める）
+        proc = self.start(YT_TARGET="ailab")
+        self.post_code(proc)
+        rc, out, err = self.finish(proc)
+        self.assertEqual(rc, 1)
+        self.assertIn("channel mismatch", out)
+        self.assertIn("UC8WV84HPTfKe48jRAqjCI7A", out)
+        self.assertNotIn("YT_TOKEN_ENVELOPE", out)
+        self.assertEqual(Fake.cfg["revoked"], [])
+        self.assert_no_plaintext(out, err)
+
     def test_missing_scope_discards_without_revoke(self):
         Fake.cfg["scope"] = "https://www.googleapis.com/auth/youtube.upload"
         proc = self.start()
@@ -299,7 +311,9 @@ class WorkflowShape(unittest.TestCase):
         self.assertEqual(used, {"YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET"})  # 読むだけ。ほかのシークレットは使わない
         self.assertNotRegex(text, r"(?i)gh secret set|/actions/secrets")         # シークレットを書き込まない
         self.assertNotRegex(text, r"upload-artifact|actions/cache")              # 成果物・キャッシュに残さない
-        self.assertIn('EXPECTED_CHANNEL_ID = "UCm8qhXwyx3mC4whT5Sk3uDw"', text)
+        self.assertIn('"midnight": "UCm8qhXwyx3mC4whT5Sk3uDw"', text)
+        self.assertIn('"ailab": "UC8WV84HPTfKe48jRAqjCI7A"', text)
+        self.assertIn("options: [midnight, ailab]", text)
         self.assertNotIn("oauth2.googleapis.com/revoke", text)                   # revoke の宛先を持たない
         self.assertNotRegex(text, r"(?i)YT_REVOKE_URL|def revoke")
 

@@ -4,6 +4,8 @@
 
 ## 現在の状況
 
+- 2026-12-04 UNSCRIPTED AI の自動化の準備（docs/unscripted_ai_automation.md）。投稿用の認証 YOUTUBE_AILAB_REFRESH_TOKEN は未登録（whoami で確認）。youtube-token に target=ailab を追加（UC8WV84HPTfKe48jRAqjCI7A だけ受け付ける）。予算案: 自販機1,500円・UNSCRIPTED AI 1,200円・予備300円、UNSCRIPTED AI は週1回（土21:00）・1回240円上限。有料生成・公開・予約の有効化は利用者の了承後。自販機の公開予定は変更なし
+
 - 2026-12-04 YouTube Analytics API をプロジェクト（midnight-vending-machine）で有効化。既存の認証（旧チャンネル）で読み取りが通った（403 なし。追加の権限・トークンの再発行は不要。投稿用トークンは変更なし・revoke なし）。第1話（旧チャンネル）は公開2日で Analytics の行なし（原因未確定。再生数7は取得できた）。指標は analytics_state（ok／no_rows＝原因未確定／unavailable）と judgement（目安: 3日・100再生。満たさなければ実測値を残して判断保留）で扱い、0 として扱わない。公開は19:01起動のため「19:01以降、処理完了次第」（利用者了承。19:00ちょうどとは記録しない）
 
 - 2026-12-04 公開時刻を日本時間19:00に設定（利用者の指定）。旧チャンネルの各話は、新チャンネルで公開を確認した後にその話だけ非公開（hide-legacy。削除しない）。分析は公開7日後と月末に読み取りだけ（production/analytics.json）。改善は1話に1つ（production/experiments.json）。UNSCRIPTED AI の自動公開は承認に含まない
