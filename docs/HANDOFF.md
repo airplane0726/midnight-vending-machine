@@ -4,6 +4,9 @@
 
 ## 現在の状況
 
+- 2026-12-04 公開時刻を日本時間19:00に設定（利用者の指定）。旧チャンネルの各話は、新チャンネルで公開を確認した後にその話だけ非公開（hide-legacy。削除しない）。分析は公開7日後と月末に読み取りだけ（production/analytics.json）。改善は1話に1つ（production/experiments.json）。UNSCRIPTED AI の自動公開は承認に含まない
+- 2026-12-04 誤実行の記録: 検証中に本番設定のまま `images --cuts 1`（第2話）を一度実行した。保存先（Google ドライブ）の空き容量確認で止まり、画像生成 API は呼ばれず費用なし・ファイル変更なし。以後の検証では本番の生成・投稿処理を呼ばず、モック（テスト）か dry-run を使う
+
 - 2026-12-04 利用者が自販機の自動制作・自動公開を承認。公開日（日本時間）: 第1話 12/5・第2話 12/8・第3話 12/11、以後3日ごと（production/publish_calendar.json）。公開時刻は利用者が別途指定（publish_time が null の間は公開しない）。送信先は新チャンネル UCm8qhXwyx3mC4whT5Sk3uDw（active_channel=midnight、ID で固定）。第1・2話は新チャンネルの非公開アップロード（DIKnz_27SOU・pU4mapdGeCA）を再送せず公開、Instagram は再投稿しない。第3話からは公開日の3日前から制作し、公開日時に公開（未完成・不合格なら公開しない、1日1話）。次の話へ進む条件は youtube_midnight＋instagram の公開記録。予算は1話300円・画像$0.70・月3,000円のまま。旧チャンネルの動画は変更しない。予約タスク「午前0時の自販機 自動制作」は公開時刻が決まるまで停止中（決まったら毎日その時刻に起動するよう更新する）
 
 - 2026-12-04 第1・2話を新チャンネル（UCm8qhXwyx3mC4whT5Sk3uDw）へ非公開でアップロード・記録（台帳 youtube_midnight。動画は承認済み投稿版のまま、説明の YouTube リンクはチャンネル ID の URL）。事前に find で既存なしを確認。第1話 https://youtube.com/shorts/DIKnz_27SOU（run 47204524683）、第2話 https://youtube.com/shorts/pU4mapdGeCA（run 47204690599）。次: 利用者が非公開の2本を確認 → 公開（mode=publish）→ 再生リスト → 旧チャンネルの第1・2話を非公開（削除しない）→ 送信先の切り替え → 予約再開。本垢のアイコンは保留

@@ -438,6 +438,14 @@ def record_post(series: Series, n: int, platform: str, *, url: str | None = None
         return e
 
 
+def record_event(series: Series, n: int, what: str, **kw: Any) -> None:
+    """台帳の履歴に出来事だけを書く（status や posts は変えない。例: 旧チャンネルの動画を非公開にした）。"""
+    with exclusive_lock(series.root / "publish" / ".ledger.lock"):
+        led = load_ledger(series)
+        _log(led["episodes"][str(n)], what, **kw)
+        save_ledger(series, led)
+
+
 def record_upload(series: Series, n: int, platform: str, *, video_id: str, url: str, privacy: str,
                   post_sha256: str, request_id: str = "") -> dict[str, Any]:
     """非公開などで「送ったが公開していない」ことを記録する（公開済みとは数えない）。同じ投稿先への二重記録は拒否。"""

@@ -274,7 +274,7 @@ class TestYouTubeStatic(unittest.TestCase):
         y = (ROOT / ".github" / "workflows" / "youtube-publish.yml").read_text(encoding="utf-8")
         self.assertNotRegex(y, r"(?m)^\s*-?\s*uses:")
         self.assertNotRegex(y, r"contents:\s*write")
-        self.assertIn("options: [check, upload, publish, inspect, playlist, auto, find, whoami]", y)
+        self.assertIn("options: [check, upload, publish, inspect, playlist, auto, find, whoami, hide-legacy, stats]", y)
         self.assertIn("options: [legacy, midnight, ailab]", y)
         self.assertIn("YOUTUBE_MIDNIGHT_REFRESH_TOKEN: ${{ secrets.YOUTUBE_MIDNIGHT_REFRESH_TOKEN }}", y)
         self.assertIn('--channel "$CHANNEL"', y)

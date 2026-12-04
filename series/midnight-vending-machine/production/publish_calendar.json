@@ -5,7 +5,7 @@
  "first_episode": 1,
  "first_date": "2026-12-05",
  "interval_days": 3,
- "publish_time": null,
+ "publish_time": "19:00",
  "lead_days": 3,
  "skip_platforms": {
   "1": [
@@ -23,5 +23,7 @@
   ],
   "approved_by_user_at": "2026-12-04T05:15:00+00:00",
   "note": "新チャンネルへ非公開でアップロード済みの第1話 DIKnz_27SOU・第2話 pU4mapdGeCA を、再送せずに公開日時に公開する（利用者が 2026-12-04 に承認）"
- }
+ },
+ "publish_time_note": "2026-12-04 利用者が日本時間19:00に指定",
+ "legacy_hide_note": "旧チャンネルの同じ話は、新チャンネルで公開を確認した後にその話だけ非公開（削除しない）。2026-12-04 利用者の指示"
 }

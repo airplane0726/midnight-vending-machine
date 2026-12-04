@@ -356,3 +356,40 @@ class TestCalendar(AutoBase):
     def test_production_starts_lead_days_before_slot(self):
         self.assertFalse(auto.production_due(self.series, 3, self.at("2026-12-07T23:59:00+09:00"))[0])
         self.assertTrue(auto.production_due(self.series, 3, self.at("2026-12-08T00:00:00+09:00"))[0])
+
+
+class TestLegacyHideAndAnalytics(TestCalendar):
+    def test_hide_legacy_requires_new_channel_public(self):
+        led = publish.load_ledger(self.series)
+        e = led["episodes"]["1"]
+        e["posts"]["youtube"] = {"at": "2026-12-02T00:00:00+00:00", "post_id": "LEG1"}
+        publish.save_ledger(self.series, led)
+
+        class C:
+            def __init__(s, new_status): s.new_status, s.changed = new_status, []
+            def video(s, vid):
+                if vid == "NEW1":
+                    return {"id": vid, "status": {"privacyStatus": s.new_status}}
+                return {"id": vid, "snippet": {"channelId": "UCold"}, "status": {"privacyStatus": "private" if s.changed else "public"}}
+            def my_channel(s): return {"id": "UCold"}
+            def make_private(s, v): s.changed.append(v["id"])
+        with self.assertRaises(youtube.YouTubeError):     # 新チャンネルでの公開記録がない
+            youtube.hide_legacy(self.series, 1, client=C("public"), log=lambda m: None)
+        led = publish.load_ledger(self.series)
+        led["episodes"]["1"]["posts"]["youtube_midnight"] = {"at": "2026-12-05T10:00:00+00:00", "post_id": "NEW1"}
+        publish.save_ledger(self.series, led)
+        c = C("private")
+        with self.assertRaises(youtube.YouTubeError):     # 新チャンネルの動画が public でない
+            youtube.hide_legacy(self.series, 1, client=c, log=lambda m: None)
+        self.assertEqual(c.changed, [])
+        c = C("public")
+        r = youtube.hide_legacy(self.series, 1, client=c, log=lambda m: None)
+        self.assertEqual((r["status"], c.changed), ("hidden", ["LEG1"]))
+
+    def test_analytics_due_day7_once(self):
+        led = publish.load_ledger(self.series)
+        led["episodes"]["1"]["posts"]["youtube_midnight"] = {"at": "2026-12-05T10:00:00+00:00", "post_id": "NEW1"}
+        publish.save_ledger(self.series, led)
+        self.assertEqual(auto.analytics_due(self.series, self.at("2026-12-11T12:00:00+09:00")), [])
+        self.assertEqual(auto.analytics_due(self.series, self.at("2026-12-12T20:00:00+09:00")), [{"episode": 1, "kind": "day7"}])
+        self.assertIn({"episode": 1, "kind": "month_end:2026-12"}, auto.analytics_due(self.series, self.at("2026-12-31T20:00:00+09:00")))

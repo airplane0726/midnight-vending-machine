@@ -471,6 +471,7 @@ def merge_allowlist(series: Series, n: int) -> list[str]:
             f"{s}/edits/{p}_roughcut.json", f"{s}/edits/{p}_covers.json", f"{s}/edits/{p}_publish.json",
             f"{s}/media/{p}/records.json", f"{s}/publish/{p}/*", f"{s}/publish/ledger.json",
             f"{s}/production/auto_log.json", f"{s}/production/schedule.json", f"{s}/production/lock.json",
+            f"{s}/production/analytics.json", f"{s}/production/experiments.json",
             "docs/HANDOFF.md"]
 
 
@@ -586,4 +587,70 @@ def publish_episode(series: Series, n: int, *, gh=_gh, wait=time.sleep, polls: i
         if is_yt:   # 再生リスト（失敗しても公開はやり直さない。結果だけ残す）
             pl = dispatch("youtube-publish", n, sha[:16], "playlist", gh=gh, wait=wait, polls=polls, channel=ch)
             out[pf]["playlist"] = (pl or {}).get("status", "unknown")
+            # 旧チャンネルの同じ話は、新チャンネルでの公開を確かめてから非公開に（削除しない。旧の記録がある話だけ）
+            if ch != "legacy" and "youtube" in (publish.load_ledger(series)["episodes"][str(n)].get("posts") or {}):
+                hd = dispatch("youtube-publish", n, sha[:16], "hide-legacy", gh=gh, wait=wait, polls=polls, channel="legacy")
+                st = (hd or {}).get("status", "unknown")
+                out[pf]["legacy"] = st
+                if st == "hidden":
+                    publish.record_event(series, n, "legacy_private", platform="youtube", video_id=hd.get("video_id"),
+                                         request_id=hd.get("_request_id"))
     return out
+
+
+# ---------------- 分析（読み取りだけ。公開7日後と月末） ----------------
+def analytics_path(series: Series) -> Path:
+    return series.root / "production" / "analytics.json"
+
+
+def load_analytics(series: Series) -> dict[str, Any]:
+    p = analytics_path(series)
+    return read_json(p) if p.exists() else {"note": "公開7日後と月末の指標（読み取りだけ）。取れない項目は unavailable（0 とは扱わない）。", "records": []}
+
+
+def analytics_due(series: Series, now: _dt.datetime | None = None) -> list[dict[str, Any]]:
+    """集計すべき（話, 種類）。day7＝公開から7日以上たった最初の1回、month_end＝月末日（日本時間）に公開済みの全話。"""
+    from . import youtube
+    now = now or _dt.datetime.now(_dt.timezone.utc)
+    pf = youtube.channel_cfg(series, active_channel(series))["ledger_platform"]
+    have = {(r["episode"], r["kind"]) for r in load_analytics(series)["records"]}
+    j = now.astimezone(JST)
+    month_end = (j + _dt.timedelta(days=1)).month != j.month
+    out = []
+    for k, e in sorted(publish.load_ledger(series)["episodes"].items(), key=lambda x: int(x[0])):
+        post = (e.get("posts") or {}).get(pf)
+        if not post:
+            continue
+        n = int(k)
+        if now >= _dt.datetime.fromisoformat(post["at"]) + _dt.timedelta(days=7) and (n, "day7") not in have:
+            out.append({"episode": n, "kind": "day7"})
+        if month_end and (n, f"month_end:{j:%Y-%m}") not in have:
+            out.append({"episode": n, "kind": f"month_end:{j:%Y-%m}"})
+    return out
+
+
+def collect_analytics(series: Series, n: int, kind: str, *, gh=_gh, wait=time.sleep, polls: int = 60) -> dict[str, Any]:
+    """stats（読み取り）を1回だけ動かして記録する。結果が取れなければ記録せず止める（推測で埋めない）。"""
+    e = publish.load_ledger(series)["episodes"].get(str(n)) or {}
+    sha = (e.get("approved") or {}).get("post_sha256") or "0" * 16
+    ch = active_channel(series)
+    res = dispatch("youtube-publish", n, sha[:16], "stats", gh=gh, wait=wait, polls=polls, channel=ch)
+    if not res or res.get("status") != "ok":
+        raise AutoError(f"第{n}話の指標を取得できなかった（{(res or {}).get('status', '結果不明')}）。記録しない")
+    dur = res.get("duration") or ""
+    import re
+    m = re.fullmatch(r"PT(?:(\d+)M)?(?:(\d+)S)?", dur)
+    secs = (int(m.group(1) or 0) * 60 + int(m.group(2) or 0)) if m else None
+    cost = budget.summary(series=series.id, episode=n)["episode_spent_jpy"]
+    rec = {"episode": n, "kind": kind, "collected_at": _now(), "channel_key": ch, "video_id": res.get("video_id"),
+           "format": ("short" if secs is not None and secs <= 180 else "long" if secs else "unknown"),
+           "duration_sec": secs, "days_since_publish": res.get("days_since_publish"),
+           "metrics": res.get("metrics") or {}, "unavailable": res.get("unavailable") or {},
+           "cost_jpy": round(cost), "request_id": res.get("_request_id")}
+    with exclusive_lock(series.root / "production" / ".analytics.lock"):
+        d = load_analytics(series)
+        if any(r["episode"] == n and r["kind"] == kind for r in d["records"]):
+            raise AutoError(f"第{n}話の {kind} は記録済み")
+        d["records"].append(rec)
+        atomic_write_json(analytics_path(series), d)
+    return rec
