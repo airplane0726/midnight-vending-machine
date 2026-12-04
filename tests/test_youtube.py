@@ -370,3 +370,33 @@ class TestYouTubeChannels(unittest.TestCase):
             os.environ.pop("YOUTUBE_MIDNIGHT_REFRESH_TOKEN", None)
             with self.assertRaises(youtube.YouTubeError):
                 youtube.from_env(token_env="YOUTUBE_MIDNIGHT_REFRESH_TOKEN")
+
+
+class TestStatsStates(unittest.TestCase):
+    """取得不能・反映待ち・集計なし・データ不足を区別し、0 として扱わない。"""
+    def run_stats(self, analytics, days):
+        import datetime as dt
+        from unittest import mock as m
+        at = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).isoformat()
+
+        class C:
+            def statistics(s, vid): return {"statistics": {"viewCount": "7"}, "contentDetails": {"duration": "PT21S"}}
+            def analytics(s, *a):
+                if isinstance(analytics, Exception):
+                    raise analytics
+                return analytics
+        led = {"episodes": {"1": {"posts": {"youtube": {"post_id": "V", "at": at}}}}}
+        with m.patch.object(youtube.publish, "load_ledger", return_value=led), \
+                m.patch.object(youtube, "channel_cfg", return_value={"ledger_platform": "youtube"}):
+            return youtube.stats(None, 1, client=C(), log=lambda x: None)
+
+    def test_states(self):
+        r1, r10 = self.run_stats({"rows": []}, 1), self.run_stats({"rows": []}, 10)
+        self.assertEqual((r1["analytics_state"], r10["analytics_state"]), ("no_rows", "no_rows"))   # 経過日数で原因を決めない
+        self.assertIn("原因未確定", r1["unavailable"]["analytics"])
+        self.assertEqual(r1["metrics"]["viewCount"], 7)            # 取れた実測値は残す
+        r = self.run_stats(youtube.YouTubeError("HTTP 403"), 10)
+        self.assertEqual((r["analytics_state"], r["judgement"]), ("unavailable", "hold"))
+        self.assertNotIn("views", r["metrics"])                     # 0 で埋めない
+        ok = self.run_stats({"columnHeaders": [{"name": "views"}], "rows": [[5]]}, 10)
+        self.assertEqual((ok["analytics_state"], ok["metrics"]["views"], ok["judgement"]), ("ok", 5, "hold"))  # 少ない再生は保留
