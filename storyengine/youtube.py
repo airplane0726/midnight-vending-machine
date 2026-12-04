@@ -339,7 +339,8 @@ def publish_uploaded(series: Series, n: int, *, expected_sha: str, client: YouTu
         raise YouTubeError(f"公開範囲が public になっていません（現在: {after.get('privacyStatus')}）。作り直しはしていません")
     result = {"episode": n, "mode": "publish", "status": "published", "video_id": up["video_id"],
               "url": f"https://youtube.com/shorts/{up['video_id']}", "video_sha256": up["post_sha256"],
-              "channel": ch.get("handle") or ch.get("title"), "privacy_before": before, "privacy_after": "public",
+              "channel": ch.get("handle") or ch.get("title"), "channel_key": channel, "channel_id": ch.get("id"),
+              "privacy_before": before, "privacy_after": "public",
               "upload_status": after.get("uploadStatus")}
     log(f"公開しました（再アップロードなし）: {result['url']}")
     log(f"{RESULT_PREFIX} {request_id or '-'} {json.dumps(result, ensure_ascii=False, sort_keys=True)}")
@@ -454,7 +455,8 @@ def auto_publish(series: Series, n: int, *, expected_sha: str, client: YouTubeCl
     vid = client.upload_private(local, pl["meta"])
     result: dict[str, Any] = {"episode": n, "mode": "auto", "status": "uploaded_private", "video_id": vid,
                               "url": f"https://youtube.com/shorts/{vid}", "video_sha256": pl["video_sha256"],
-                              "channel": ch.get("handle") or ch.get("title")}
+                              "channel": ch.get("handle") or ch.get("title"), "channel_key": channel,
+                              "channel_id": ch.get("id")}
     try:
         v = client.video(vid)
         if not v:
