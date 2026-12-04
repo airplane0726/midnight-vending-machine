@@ -11,8 +11,25 @@
 - 承認ルール・予算・ワークフロー・コード・standing_approval.json・approvals.json は変更しない。
 - 停止したときはロックを外さない（状態を利用者が確かめるまで次の実行を止めるため）。正常終了と「することがない」ときだけ外す。
 
+## 公開日の暦（production/publish_calendar.json）
+- 第n話の公開日 = first_date + (n − first_episode) × interval_days（日本時間。月をまたいでも一定）。公開時刻は `publish_time`（利用者が決める。null の間は公開しない）。
+- 公開は1日1話まで。遅れた回をまとめて出さない（未完成・品質不合格の回は公開せず、次の公開日に回る）。
+- 制作は公開日の `lead_days` 日前から（前の話が新チャンネルで公開済みになってから）。
+- YouTube の送信先は `publish/config.json` の `youtube.active_channel`（チャンネル ID で固定。ハンドル変更後も同じチャンネル）。
+- 非公開アップロード済みの話（第1・2話）は再送せず、公開範囲だけ変える（`approved_existing`）。`skip_platforms` の投稿先（第1・2話の Instagram）は送らない。
+- 旧チャンネルの同じ話は、新チャンネルで公開を確かめた後に、その話だけ非公開にする（`auto publish` が hide-legacy を呼ぶ。削除しない）。失敗しても公開はやり直さず、報告する。
+- 12/8 のように公開と記録が成功したら、同じ実行で `auto next` をもう一度見て、制作の条件を満たせば続けて制作する。
+
+## 分析（読み取りだけ・有料サービスは使わない）
+- 毎回の最後に `auto analytics-due` を見て、あれば話ごとに `auto analytics --episode N --kind <種類>`（公開7日後＝day7、月末＝month_end:YYYY-MM）。結果は production/analytics.json。取れない項目は「未取得」とし、推測で埋めない。
+- 比べるときはショート（format=short）と通常動画を分け、公開からの日数をそろえる。視聴数が少ないうちは断定しない。事実（数値）と仮説を分けて書く。
+- 次の話を作るときは、改善点を1つだけ試し、production/experiments.json に「話・変えたこと・仮説・見る指標」を書く。その話の day7 の結果を同じ項目に追記する。人物・世界観・形式は変えない。
+- 予算の配分は変えない（未確定の提案で勝手に変更しない）。UNSCRIPTED AI の自動公開はしない。
+
 ## 手順
 1. `python3 -m storyengine auto next`
+   - `publish` → ロックを取り（手順2）、`auto publish --episode N`（記録済み・除外の投稿先は送らない。結果不明なら再送せず停止）→
+     記録 PR「第N話 公開の記録」（台帳・docs/HANDOFF.md）→ `auto merge` → もう一度 `auto next` を見て、制作があれば手順3以降へ（ロックは持ったまま）。無ければロックを外して報告して終了。
    - `idle` → 1行で報告して終了（ほかのファイルを読まない）。
    - `manual` / `draft_only` → prompts/scheduled_draft.md に従う。
 2. ロック: `python3 -m storyengine auto lock-acquire --holder <このセッションの ID>`。失敗したら停止して報告。
@@ -36,6 +53,6 @@
    → `publish manual --episode N`。
 9. 制作 PR: 変更をコミットし push、PR「第N話 自動制作の記録」を作り、`auto merge --episode N --pr <番号>`
    （指定ファイル以外を含むと拒否される。拒否されたら停止）。
-10. 公開: `auto publish --episode N`（main 上の Actions で YouTube＝非公開→公開→再生リスト、Instagram＝公開。記録済みは送らない）。
-11. 記録 PR: 台帳の変更・`docs/HANDOFF.md`（現在の状況）をコミットし PR「第N話 公開の記録」→ `auto merge`。
-12. `auto lock-release --holder <ID>`。報告は完了時だけ、日本語で短く: 題名・YouTube と Instagram の URL・費用（その話と今月の残り）・PR。
+10. 公開しない（制作はここまで）。公開は暦の公開日時に手順1の `publish` で行う（`auto next` が判断する）。
+11. 記録 PR: 制作の記録・`docs/HANDOFF.md`（現在の状況）をコミットし PR「第N話 制作の記録」→ `auto merge`。
+12. 分析（上の「分析」）→ `auto lock-release --holder <ID>`。報告は日本語で短く: 公開したときは題名・YouTube と Instagram の URL・PR、制作したときは題名・公開予定日時・費用（その話と今月の残り）・PR。

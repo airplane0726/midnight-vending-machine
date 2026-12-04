@@ -24,10 +24,10 @@ on:
         required: true
         type: string
       mode:
-        description: "check（確認だけ）／upload（非公開でアップロード）／publish（アップロード済みの動画を公開に変更。再アップロードしない）／inspect（実際の設定を読むだけ）／playlist（公開済みの動画を連載の再生リストへ）"
+        description: "check（確認だけ）／upload（非公開でアップロード）／publish（アップロード済みの動画を公開に変更。再アップロードしない）／inspect（実際の設定を読むだけ）／playlist（公開済みの動画を連載の再生リストへ）／hide-legacy（新チャンネルで公開を確認した話だけ、旧チャンネルの動画を非公開に。削除しない）／stats（指標を読むだけ）"
         required: true
         type: choice
-        options: [check, upload, publish, inspect, playlist, auto, find, whoami]
+        options: [check, upload, publish, inspect, playlist, auto, find, whoami, hide-legacy, stats]
         default: check
       channel:
         description: "送信先チャンネル（legacy=旧チャンネル／midnight=自販機の新チャンネル／ailab=UNSCRIPTED AI）。トークンはチャンネルごとに別のシークレット"

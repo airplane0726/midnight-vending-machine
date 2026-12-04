@@ -234,7 +234,7 @@ class TestPublishFlow(AutoBase):
             e = publish.load_ledger(self.series)["episodes"]["1"]
             self.assertEqual(set(e["posts"]), {"youtube", "instagram"})
             self.assertEqual(auto.publish_episode(self.series, 1), {})  # 記録済みは送らない
-            self.assertEqual(d.call_count, 2)
+            self.assertEqual([c.args[3] for c in d.call_args_list], ["auto", "playlist", "publish"])  # 再生リストは YouTube の後
 
 
 class TestFind(AutoBase):
@@ -276,3 +276,120 @@ class TestNextAction(AutoBase):
         self.standing()
         r = auto.next_action(self.series, remote_branches=lambda: [], open_pr_titles=lambda: [])
         self.assertEqual((r["action"], r["episode"]), ("resume", 2))
+
+
+class TestCalendar(AutoBase):
+    """公開日の暦（月をまたいでも3日ごと・時刻は利用者が決める・1日1話・既存アップロードは再送しない）。"""
+    def setUp(self):
+        super().setUp()
+        import datetime as dt
+        self.dt = dt
+        self.standing(from_episode=3)
+        cp = self.root / "publish" / "config.json"
+        cfg = json.loads(cp.read_text(encoding="utf-8"))
+        cfg["youtube"]["active_channel"] = "midnight"
+        cp.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
+        self.cal = {"enabled": True, "first_episode": 1, "first_date": "2026-12-05", "interval_days": 3,
+                    "publish_time": None, "lead_days": 3, "skip_platforms": {"1": ["instagram"]},
+                    "approved_existing": {"episodes": [1], "approved_by_user_at": "2026-12-04T00:00:00+00:00"}}
+        self.write_cal()
+        led = publish.load_ledger(self.series)
+        e = led["episodes"]["1"]
+        e["status"] = "approved"
+        e["posts"] = {"instagram": {"at": "2026-12-02T00:00:00+00:00"}}
+        e["uploads"] = {"youtube_midnight": {"video_id": "OLDUP", "url": "https://youtube.com/shorts/OLDUP",
+                                             "privacy": "private", "post_sha256": APPROVED_SHA}}
+        publish.save_ledger(self.series, led)
+
+    def write_cal(self, **kw):
+        self.cal.update(kw)
+        auto.calendar_path(self.series).write_text(json.dumps(self.cal), encoding="utf-8")
+
+    def at(self, s):
+        return self.dt.datetime.fromisoformat(s)
+
+    def test_slots_cross_month_with_fixed_interval(self):
+        self.assertEqual(str(auto.slot_date(self.series, 1)), "2026-12-05")
+        self.assertEqual(str(auto.slot_date(self.series, 10)), "2027-01-01")   # 27日後（3日×9）
+        self.assertEqual(str(auto.slot_date(self.series, 11)), "2027-01-04")
+
+    def test_no_publish_until_time_is_set(self):
+        d = auto.publish_due(self.series, self.at("2026-12-05T23:00:00+09:00"))
+        self.assertEqual(d.get("blocked"), "公開時刻が未設定")
+
+    def test_publish_due_only_after_time_and_only_missing_targets(self):
+        self.write_cal(publish_time="19:00")
+        self.assertIsNone(auto.publish_due(self.series, self.at("2026-12-05T18:59:00+09:00")))
+        d = auto.publish_due(self.series, self.at("2026-12-05T19:00:00+09:00"))
+        self.assertEqual((d["episode"], d["targets"]), (1, ["youtube_midnight"]))   # Instagram は投稿済み・除外
+
+    def test_one_episode_per_day(self):
+        self.write_cal(publish_time="19:00")
+        led = publish.load_ledger(self.series)
+        led["episodes"]["1"]["posts"]["youtube_midnight"] = {"at": "2026-12-08T10:01:00+00:00"}  # 12/8 19:01 JST
+        publish.save_ledger(self.series, led)
+        self.assertEqual(auto.published_today(self.series, self.at("2026-12-08T20:00:00+09:00")), [1])
+
+    def test_existing_upload_is_published_without_resend(self):
+        self.write_cal(publish_time="19:00")
+        sent = []
+
+        def fake_dispatch(wf, n, sha, mode, **kw):
+            sent.append((wf, mode, kw.get("channel")))
+            rid = "cd" * 16
+            if mode == "playlist":
+                return {"status": "in_playlist", "_request_id": rid, "_log": ""}
+            res = {"episode": 1, "mode": "publish", "status": "published", "video_id": "OLDUP",
+                   "url": "https://youtube.com/shorts/OLDUP", "video_sha256": APPROVED_SHA, "channel_key": "midnight"}
+            return dict(res, _request_id=rid, _log=f"t {youtube.RESULT_PREFIX} {rid} {json.dumps(res)}\n")
+        with mock.patch.object(auto, "dispatch", side_effect=fake_dispatch):
+            out = auto.publish_episode(self.series, 1)
+        self.assertEqual(sent, [("youtube-publish", "publish", "midnight"), ("youtube-publish", "playlist", "midnight")])
+        self.assertEqual(set(out), {"youtube_midnight"})
+        self.assertIn("youtube_midnight", publish.load_ledger(self.series)["episodes"]["1"]["posts"])
+
+    def test_unapproved_existing_episode_is_not_published(self):
+        self.write_cal(publish_time="19:00", approved_existing={})
+        d = auto.publish_due(self.series, self.at("2026-12-05T19:30:00+09:00"))
+        self.assertIn("blocked", d)
+
+    def test_production_starts_lead_days_before_slot(self):
+        self.assertFalse(auto.production_due(self.series, 3, self.at("2026-12-07T23:59:00+09:00"))[0])
+        self.assertTrue(auto.production_due(self.series, 3, self.at("2026-12-08T00:00:00+09:00"))[0])
+
+
+class TestLegacyHideAndAnalytics(TestCalendar):
+    def test_hide_legacy_requires_new_channel_public(self):
+        led = publish.load_ledger(self.series)
+        e = led["episodes"]["1"]
+        e["posts"]["youtube"] = {"at": "2026-12-02T00:00:00+00:00", "post_id": "LEG1"}
+        publish.save_ledger(self.series, led)
+
+        class C:
+            def __init__(s, new_status): s.new_status, s.changed = new_status, []
+            def video(s, vid):
+                if vid == "NEW1":
+                    return {"id": vid, "status": {"privacyStatus": s.new_status}}
+                return {"id": vid, "snippet": {"channelId": "UCold"}, "status": {"privacyStatus": "private" if s.changed else "public"}}
+            def my_channel(s): return {"id": "UCold"}
+            def make_private(s, v): s.changed.append(v["id"])
+        with self.assertRaises(youtube.YouTubeError):     # 新チャンネルでの公開記録がない
+            youtube.hide_legacy(self.series, 1, client=C("public"), log=lambda m: None)
+        led = publish.load_ledger(self.series)
+        led["episodes"]["1"]["posts"]["youtube_midnight"] = {"at": "2026-12-05T10:00:00+00:00", "post_id": "NEW1"}
+        publish.save_ledger(self.series, led)
+        c = C("private")
+        with self.assertRaises(youtube.YouTubeError):     # 新チャンネルの動画が public でない
+            youtube.hide_legacy(self.series, 1, client=c, log=lambda m: None)
+        self.assertEqual(c.changed, [])
+        c = C("public")
+        r = youtube.hide_legacy(self.series, 1, client=c, log=lambda m: None)
+        self.assertEqual((r["status"], c.changed), ("hidden", ["LEG1"]))
+
+    def test_analytics_due_day7_once(self):
+        led = publish.load_ledger(self.series)
+        led["episodes"]["1"]["posts"]["youtube_midnight"] = {"at": "2026-12-05T10:00:00+00:00", "post_id": "NEW1"}
+        publish.save_ledger(self.series, led)
+        self.assertEqual(auto.analytics_due(self.series, self.at("2026-12-11T12:00:00+09:00")), [])
+        self.assertEqual(auto.analytics_due(self.series, self.at("2026-12-12T20:00:00+09:00")), [{"episode": 1, "kind": "day7"}])
+        self.assertIn({"episode": 1, "kind": "month_end:2026-12"}, auto.analytics_due(self.series, self.at("2026-12-31T20:00:00+09:00")))
