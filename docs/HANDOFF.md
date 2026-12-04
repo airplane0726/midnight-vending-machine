@@ -4,6 +4,8 @@
 
 ## 現在の状況
 
+- 2026-12-04 利用者が予算配分を了承: 全作品 月3,000円＝自販機 1,500円＋UNSCRIPTED AI 1,200円（1企画240円）＋予備300円（自動では使わず申請制）。budget/policy.json に作品別上限・見積もり1.15倍・予約（budget/reservations.json）を実装。今月の197円は自販機74円・UNSCRIPTED AI 123円（strange-factory を UNSCRIPTED AI に集計、二重計上なし）。作品をまたいで同時に動かさない（ほかの作品のロックを確認）。YOUTUBE_AILAB_REFRESH_TOKEN を登録し、保存後の whoami で UNSCRIPTED AI（@moyrr_ailab, UC8WV84HPTfKe48jRAqjCI7A）を確認
+
 - 2026-12-04 UNSCRIPTED AI の自動化の準備（docs/unscripted_ai_automation.md）。投稿用の認証 YOUTUBE_AILAB_REFRESH_TOKEN は未登録（whoami で確認）。youtube-token に target=ailab を追加（UC8WV84HPTfKe48jRAqjCI7A だけ受け付ける）。予算案: 自販機1,500円・UNSCRIPTED AI 1,200円・予備300円、UNSCRIPTED AI は週1回（土21:00）・1回240円上限。有料生成・公開・予約の有効化は利用者の了承後。自販機の公開予定は変更なし
 
 - 2026-12-04 YouTube Analytics API をプロジェクト（midnight-vending-machine）で有効化。既存の認証（旧チャンネル）で読み取りが通った（403 なし。追加の権限・トークンの再発行は不要。投稿用トークンは変更なし・revoke なし）。第1話（旧チャンネル）は公開2日で Analytics の行なし（原因未確定。再生数7は取得できた）。指標は analytics_state（ok／no_rows＝原因未確定／unavailable）と judgement（目安: 3日・100再生。満たさなければ実測値を残して判断保留）で扱い、0 として扱わない。公開は19:01起動のため「19:01以降、処理完了次第」（利用者了承。19:00ちょうどとは記録しない）

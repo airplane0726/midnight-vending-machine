@@ -278,16 +278,43 @@ def _write_lock_and_merge(series: Series, content: dict[str, Any], title: str, b
     git(["checkout", "-q", "-B", branch, "origin/main"])
 
 
+def other_locks(series: Series, *, gh=_gh) -> list[str]:
+    """ほかの作品の実行がロックを持っていないか（作品をまたいで同時に動かさない。共有の予算を守るため）。"""
+    root = series.root.parent
+    held = []
+    for d in sorted(root.iterdir()) if root.is_dir() else []:
+        if d.is_dir() and d.resolve() != series.root.resolve() and d.name != series.id and (d / "series.json").exists():
+            path = f"series/{d.name}/production/lock.json"
+            try:
+                raw = json.loads(gh([f"repos/{{owner}}/{{repo}}/contents/{path}?ref=main"]))
+            except subprocess.CalledProcessError as e:
+                if "404" in (e.stderr or "") + (e.stdout or ""):
+                    continue
+                raise AutoError(f"{d.name} のロックの状態を確認できない（停止）") from e
+            import base64
+            cur = json.loads(base64.b64decode(raw["content"]).decode())
+            if cur.get("holder"):
+                held.append(f"{d.name}: {cur['holder']}")
+    return held
+
+
 def lock_acquire(series: Series, holder: str, branch: str, *, gh=_gh, git=_git, wait=time.sleep) -> dict[str, Any]:
     if not holder:
         raise AutoError("ロックの持ち主（--holder）が必要")
     cur = lock_status(series, gh=gh)
     if cur:
         raise AutoError(f"別の実行がロックを持っている（{cur}）。奪わずに停止")
+    others = other_locks(series, gh=gh)
+    if others:
+        raise AutoError(f"ほかの作品の実行が動いている（{', '.join(others)}）。同時に動かさず停止")
     _write_lock_and_merge(series, {"holder": holder, "at": _now()}, f"auto lock: {holder}", branch, gh=gh, git=git, wait=wait)
     cur = lock_status(series, gh=gh)
     if not cur or cur.get("holder") != holder:
         raise AutoError(f"ロックを取れなかった（現在: {cur}）。停止")
+    others = other_locks(series, gh=gh)   # 同時に取った場合は、こちらが外して止まる（両方止まっても安全側）
+    if others:
+        lock_release(series, holder, branch, gh=gh, git=git, wait=wait)
+        raise AutoError(f"ほかの作品と同時にロックを取った（{', '.join(others)}）。外して停止")
     return cur
 
 
