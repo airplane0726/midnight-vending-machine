@@ -605,7 +605,7 @@ def analytics_path(series: Series) -> Path:
 
 def load_analytics(series: Series) -> dict[str, Any]:
     p = analytics_path(series)
-    return read_json(p) if p.exists() else {"note": "公開7日後と月末の指標（読み取りだけ）。取れない項目は unavailable（0 とは扱わない）。", "records": []}
+    return read_json(p) if p.exists() else {"note": "公開7日後と月末の指標（読み取りだけ）。analytics_state: ok／pending＝反映待ち／no_rows＝期間を過ぎても集計なし／unavailable＝取得不能（権限・API）。sample=insufficient は再生100未満＝データ不足で断定しない。取れない項目は 0 とは扱わない。", "records": []}
 
 
 def analytics_due(series: Series, now: _dt.datetime | None = None) -> list[dict[str, Any]]:
@@ -646,6 +646,7 @@ def collect_analytics(series: Series, n: int, kind: str, *, gh=_gh, wait=time.sl
            "format": ("short" if secs is not None and secs <= 180 else "long" if secs else "unknown"),
            "duration_sec": secs, "days_since_publish": res.get("days_since_publish"),
            "metrics": res.get("metrics") or {}, "unavailable": res.get("unavailable") or {},
+           "analytics_state": res.get("analytics_state", "unknown"), "sample": res.get("sample", "unknown"),
            "cost_jpy": round(cost), "request_id": res.get("_request_id")}
     with exclusive_lock(series.root / "production" / ".analytics.lock"):
         d = load_analytics(series)

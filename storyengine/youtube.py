@@ -37,6 +37,8 @@ TOKEN_URL = "https://oauth2.googleapis.com/token"
 API = "https://www.googleapis.com/youtube/v3"
 UPLOAD = "https://www.googleapis.com/upload/youtube/v3/videos"
 ANALYTICS = "https://youtubeanalytics.googleapis.com/v2/reports"
+ANALYTICS_LAG_DAYS = 3        # これより新しい話の「行なし」は反映待ちとみなす
+SMALL_SAMPLE_VIEWS = 100      # 再生数がこれ未満は「データ不足」（傾向を断定しない）
 ANALYTICS_METRICS = "views,averageViewPercentage,averageViewDuration,shares,subscribersGained,likes,comments"
 SCOPES = ("https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly")
 # 公開範囲の変更（videos.update）に必要。公式資料では youtube.force-ssl・youtube・youtubepartner のどれか
@@ -588,10 +590,18 @@ def stats(series: Series, n: int, *, client: YouTubeClient, request_id: str = ""
         rows = r.get("rows") or []
         if rows:
             out["metrics"].update(dict(zip(cols, rows[0])))
+            out["analytics_state"] = "ok"
+        elif out["days_since_publish"] < ANALYTICS_LAG_DAYS:
+            out["analytics_state"] = "pending"      # 反映待ち（YouTube Analytics は数日遅れて集計される）
+            out["unavailable"]["analytics"] = f"反映待ち（公開から {ANALYTICS_LAG_DAYS} 日未満。0 とは扱わない）"
         else:
-            out["unavailable"]["analytics"] = "行なし（集計前・視聴なしの可能性。0 とは扱わない）"
+            out["analytics_state"] = "no_rows"      # 期間を過ぎても行がない（視聴が少ない・集計対象外の可能性）
+            out["unavailable"]["analytics"] = "行なし（反映済みのはずの期間でも集計がない。0 とは扱わない）"
     except YouTubeError as e:
+        out["analytics_state"] = "unavailable"      # 取得不能（権限・API・割り当て）
         out["unavailable"]["analytics"] = str(e)[:200]
+    views = out["metrics"].get("viewCount")
+    out["sample"] = ("unknown" if views is None else "insufficient" if views < SMALL_SAMPLE_VIEWS else "ok")
     log(f"{RESULT_PREFIX} {request_id or '-'} {json.dumps(out, ensure_ascii=False, sort_keys=True)}")
     return out
 

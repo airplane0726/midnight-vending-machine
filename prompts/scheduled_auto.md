@@ -12,7 +12,7 @@
 - 停止したときはロックを外さない（状態を利用者が確かめるまで次の実行を止めるため）。正常終了と「することがない」ときだけ外す。
 
 ## 公開日の暦（production/publish_calendar.json）
-- 第n話の公開日 = first_date + (n − first_episode) × interval_days（日本時間。月をまたいでも一定）。公開時刻は `publish_time`（利用者が決める。null の間は公開しない）。
+- 第n話の公開日 = first_date + (n − first_episode) × interval_days（日本時間。月をまたいでも一定）。公開時刻は `publish_time`（利用者が決める。null の間は公開しない）。予約タスクは19:01起動のため、実際の公開は「19:01以降、処理が終わり次第」。報告・記録には実際の公開時刻（台帳の時刻）を書き、19:00ちょうどとは書かない。
 - 公開は1日1話まで。遅れた回をまとめて出さない（未完成・品質不合格の回は公開せず、次の公開日に回る）。
 - 制作は公開日の `lead_days` 日前から（前の話が新チャンネルで公開済みになってから）。
 - YouTube の送信先は `publish/config.json` の `youtube.active_channel`（チャンネル ID で固定。ハンドル変更後も同じチャンネル）。
@@ -21,7 +21,7 @@
 - 12/8 のように公開と記録が成功したら、同じ実行で `auto next` をもう一度見て、制作の条件を満たせば続けて制作する。
 
 ## 分析（読み取りだけ・有料サービスは使わない）
-- 毎回の最後に `auto analytics-due` を見て、あれば話ごとに `auto analytics --episode N --kind <種類>`（公開7日後＝day7、月末＝month_end:YYYY-MM）。結果は production/analytics.json。取れない項目は「未取得」とし、推測で埋めない。
+- 毎回の最後に `auto analytics-due` を見て、あれば話ごとに `auto analytics --episode N --kind <種類>`（公開7日後＝day7、月末＝month_end:YYYY-MM）。結果は production/analytics.json。analytics_state で「取得不能（unavailable）・反映待ち（pending）・集計なし（no_rows）」を区別し、sample=insufficient（再生100未満）は「データ不足」として断定しない。どれも 0 とは扱わない。
 - 比べるときはショート（format=short）と通常動画を分け、公開からの日数をそろえる。視聴数が少ないうちは断定しない。事実（数値）と仮説を分けて書く。
 - 次の話を作るときは、改善点を1つだけ試し、production/experiments.json に「話・変えたこと・仮説・見る指標」を書く。その話の day7 の結果を同じ項目に追記する。人物・世界観・形式は変えない。
 - 予算の配分は変えない（未確定の提案で勝手に変更しない）。UNSCRIPTED AI の自動公開はしない。
