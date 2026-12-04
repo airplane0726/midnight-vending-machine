@@ -450,8 +450,11 @@ def production_due(series: Series, n: int, now: _dt.datetime | None = None) -> t
 def next_action(series: Series, *, remote_branches=None, open_pr_titles=None,
                 now: _dt.datetime | None = None) -> dict[str, Any]:
     """定期実行の入口（読み取りだけ）。制作中の話があれば再開、なければ間隔を満たすときだけ新しい話。"""
-    from . import pipeline
+    from . import pipeline, exceptions
     from .state import load_episodes
+    work = budget.work_of(budget.load()[0], series.id)
+    if exceptions.is_paused(work):
+        return {"action": "idle", "reason": f"{work} は利用者の「停止」で止めている（「再開 {work}」で再開）"}
     pd = publish_due(series, now)
     if pd and not pd.get("blocked"):
         return {"action": "publish", "episode": pd["episode"], "targets": pd["targets"], "slot": pd["slot"]}
@@ -499,11 +502,12 @@ def merge_allowlist(series: Series, n: int) -> list[str]:
             f"{s}/media/{p}/records.json", f"{s}/publish/{p}/*", f"{s}/publish/ledger.json",
             f"{s}/production/auto_log.json", f"{s}/production/schedule.json", f"{s}/production/lock.json",
             f"{s}/production/analytics.json", f"{s}/production/experiments.json",
+            "budget/reservations.json", "budget/exceptions.json",
             "docs/HANDOFF.md"]
 
 
-def check_pr_files(series: Series, n: int, files: list[dict[str, Any]]) -> list[str]:
-    allow = merge_allowlist(series, n)
+def check_pr_files(series: Series, n: int, files: list[dict[str, Any]], allow: list[str] | None = None) -> list[str]:
+    allow = allow if allow is not None else merge_allowlist(series, n)
     bad = []
     for f in files:
         name = f["filename"]
@@ -512,12 +516,13 @@ def check_pr_files(series: Series, n: int, files: list[dict[str, Any]]) -> list[
     return bad
 
 
-def merge_record_pr(series: Series, n: int, pr: int, *, gh=_gh, wait=time.sleep) -> dict[str, Any]:
+def merge_record_pr(series: Series | None, n: int, pr: int, *, gh=_gh, wait=time.sleep,
+                    allow: list[str] | None = None) -> dict[str, Any]:
     info = json.loads(gh([f"repos/{{owner}}/{{repo}}/pulls/{pr}"]))
     if info["base"]["ref"] != "main" or info["state"] != "open":
         raise AutoError("main 向けの開いた PR ではない")
     files = json.loads(gh(["--paginate", f"repos/{{owner}}/{{repo}}/pulls/{pr}/files?per_page=100"]))
-    bad = check_pr_files(series, n, files)
+    bad = check_pr_files(series, n, files, allow)
     if bad or not files:
         raise AutoError("自動マージできないファイルを含む: " + ", ".join(bad[:10]))
     for _ in range(12):
