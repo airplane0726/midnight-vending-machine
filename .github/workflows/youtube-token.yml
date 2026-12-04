@@ -6,7 +6,7 @@
 # - 認可コードは、この実行の中だけで作る使い捨ての RSA 鍵で暗号化して受け取る（Issue コメント経由。読んだら削除）。
 #   秘密鍵はランナーの一時ディレクトリにだけ置き、終了時に消す。
 # - 発行したリフレッシュトークンは、依頼者（ブラウザー）の公開鍵で暗号化してログに出す。平文は出さない。
-# - チャンネル ID が UCm8qhXwyx3mC4whT5Sk3uDw でない、または 3 つの権限がそろわないときは、
+# - チャンネル ID が対象（target: midnight=UCm8qhXwyx3mC4whT5Sk3uDw／ailab=UC8WV84HPTfKe48jRAqjCI7A）でない、または 3 つの権限がそろわないときは、
 #   得た値を返さず・保存せず、メモリから捨てて失敗で止まる。Google の revoke は呼ばない
 #   （同じクライアントのほかの認証にも影響しうるため）。自動の再試行もしない。
 # - アップロード・公開・再生リスト・制作の予約には一切触れない。
@@ -28,6 +28,12 @@ on:
         description: "暗号化した認可コードを貼る Issue の番号"
         required: true
         type: string
+      target:
+        description: "発行するチャンネル（midnight=午前0時の自販機／ailab=UNSCRIPTED AI）。ID は下の固定表で照合する"
+        required: true
+        type: choice
+        options: [midnight, ailab]
+        default: midnight
 
 permissions: {}
 
@@ -47,6 +53,7 @@ jobs:
           REQUEST_ID: ${{ inputs.request_id }}
           PUBLIC_KEY_B64: ${{ inputs.public_key }}
           ISSUE_NUMBER: ${{ inputs.issue_number }}
+          YT_TARGET: ${{ inputs.target }}
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           REPO_OWNER: ${{ github.repository_owner }}
@@ -58,7 +65,14 @@ jobs:
           import base64, hashlib, hmac, json, os, re, secrets, shutil, subprocess, sys, tempfile, time
           import urllib.error, urllib.parse, urllib.request
 
-          EXPECTED_CHANNEL_ID = "UCm8qhXwyx3mC4whT5Sk3uDw"   # 午前0時の自販機（@moyrr_midnight）
+          TARGETS = {"midnight": "UCm8qhXwyx3mC4whT5Sk3uDw",   # 午前0時の自販機
+                     "ailab": "UC8WV84HPTfKe48jRAqjCI7A"}      # UNSCRIPTED AI（@moyrr_ailab）
+          TARGET = os.environ.get("YT_TARGET") or "midnight"
+          if TARGET not in TARGETS:
+              print("YT_TOKEN_ERROR unknown target", flush=True)
+              sys.exit(1)
+          EXPECTED_CHANNEL_ID = TARGETS[TARGET]
+          PURPOSE = f"youtube_{TARGET}_refresh_token"
           REQUIRED_SCOPES = {
               "https://www.googleapis.com/auth/youtube.upload",
               "https://www.googleapis.com/auth/youtube.readonly",
@@ -276,7 +290,7 @@ jobs:
               print(f"YT_TOKEN_OK channel={EXPECTED_CHANNEL_ID} scopes=upload,readonly,force-ssl")
 
               # 5) 依頼者の公開鍵で暗号化して返す（平文は出さない）
-              header = {"v": 1, "request_id": request_id, "purpose": "youtube_midnight_refresh_token",
+              header = {"v": 1, "request_id": request_id, "purpose": PURPOSE,
                         "channel_id": EXPECTED_CHANNEL_ID, "scopes": sorted(REQUIRED_SCOPES), "issued_at": int(time.time())}
               print(f"{OUT_PREFIX} {request_id} {seal(user_pub, header, refresh.encode())}")
           finally:
