@@ -18,6 +18,9 @@ commands:
 from __future__ import annotations
 
 import argparse
+import datetime as _dt
+import shutil
+import tempfile
 import hashlib
 import json
 import subprocess
@@ -270,6 +273,9 @@ def cmd_budget(series: Series, args) -> int:
     print(f"{s['month']} の制作費（1ドル={s['rate']}円で換算）")
     print(f"  消費: {s['month_spent_jpy']:.0f}円（${s['month_spent_usd']:.4f}）/ 月の上限 {s['monthly_cap_jpy']}円"
           f" / 残り {s['month_remaining_jpy']:.0f}円（うち予備 {s['reserve_jpy']}円は自動で使わない）")
+    if s.get("reserve_used_jpy"):
+        print(f"  予備からの充当（利用者が個別に許可）: {s['reserve_used_jpy']:.0f}円 / 予備 {s['reserve_jpy']}円"
+              f" / 予備の残り {s['reserve_jpy'] - s['reserve_used_jpy']:.0f}円")
     for w, cap in (s.get("series_caps_jpy") or {}).items():
         sp = (s.get("by_work_jpy") or {}).get(w, 0.0)
         print(f"  作品 {w}: 消費 {sp:.0f}円 / 上限 {cap}円 / 残り {cap - sp:.0f}円")
@@ -406,6 +412,40 @@ def cmd_persist(series: Series, args) -> int:
     if not results:
         print("  未保存の完成画像はありません。")
     return 1 if any(st != "persisted" for _, st, _ in results) else 0
+
+
+def cmd_archive(series: Series, args) -> int:
+    """作品のファイルを Google ドライブの指定フォルダ（非公開）へ保存し、ダウンロードして一致を確かめる。
+    公開リンクは作らない。結果（フォルダ ID・ファイル ID・sha256）を --manifest に書く。生成・投稿はしない。"""
+    from . import google_drive
+
+    base = Path(args.base).resolve()
+    store = google_drive.GoogleDriveStore({"params": {"folder_name": args.folder}})
+    files = []
+    try:
+        for f in args.files:
+            p = Path(f).resolve()
+            rel = p.relative_to(base).as_posix()
+            data = p.read_bytes()
+            digest = hashlib.sha256(data).hexdigest()
+            uri = store.upload(p, rel)              # 保存後にダウンロードして照合済み（違えば DriveError）
+            tmp = Path(tempfile.mkdtemp()) / "check"
+            store.download(uri, tmp)                # 念のためもう一度取り出して照合
+            ok = hashlib.sha256(tmp.read_bytes()).hexdigest() == digest
+            shutil.rmtree(tmp.parent, ignore_errors=True)
+            if not ok:
+                raise google_drive.DriveError(f"取り出した内容が一致しません: {rel}")
+            files.append({"path": rel, "bytes": len(data), "sha256": digest, "uri": uri, "verified": True})
+            print(f"  保存・照合 OK: {rel}（{len(data)} バイト）")
+        man = {"provider": "google-drive", "folder_name": args.folder, "folder_id": store.folder_id(),
+               "visibility": "private（共有・公開リンクなし）",
+               "saved_at": _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0).isoformat(), "files": files}
+    except (google_drive.DriveError, ValueError, OSError) as e:
+        print(f"エラー: {e}", file=sys.stderr)
+        return 1
+    Path(args.manifest).write_text(json.dumps(man, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"フォルダ「{args.folder}」（ID {man['folder_id']}）に {len(files)} 件を保存し、全件一致を確認しました → {args.manifest}")
+    return 0
 
 
 def cmd_restore(series: Series, args) -> int:
@@ -1004,6 +1044,11 @@ def main(argv: list[str] | None = None) -> int:
     rs = sub.add_parser("restore", help="永続保存した画像を取り戻す（生成はしない）。--check で全件を照合")
     rs.add_argument("--episode", type=int)
     rs.add_argument("--check", action="store_true", help="手元にある画像も保存先からダウンロードして照合する")
+    ar = sub.add_parser("archive", help="ファイルを Google ドライブの指定フォルダ（非公開）へ保存し、取り出して照合する")
+    ar.add_argument("--folder", required=True, help="保存先のフォルダ名（なければ作る。あれば再利用）")
+    ar.add_argument("--base", required=True, help="保存名の基準ディレクトリ（ここからの相対パスで保存）")
+    ar.add_argument("--manifest", required=True, help="結果（フォルダ ID・ファイル ID・sha256）を書くファイル")
+    ar.add_argument("files", nargs="+")
     iz = sub.add_parser("import-zip", help="記録と一致する画像だけを ZIP から手元に戻す（生成・通信なし）")
     iz.add_argument("zip")
     iz.add_argument("--episode", type=int)
@@ -1121,7 +1166,7 @@ def main(argv: list[str] | None = None) -> int:
 
     handlers = {"brief": cmd_brief, "scaffold": cmd_scaffold, "validate": cmd_validate,
                 "commit": cmd_commit, "render": cmd_render, "rebuild": cmd_rebuild, "status": cmd_status, "images": cmd_images, "persist": cmd_persist,
-                "restore": cmd_restore, "import-zip": cmd_import_zip,
+                "restore": cmd_restore, "archive": cmd_archive, "import-zip": cmd_import_zip,
                 "drive-token": cmd_drive_token, "animatic": cmd_animatic, "roughcut": cmd_roughcut, "finalize": cmd_finalize, "cover": cmd_cover, "brand": cmd_brand, "publish": cmd_publish, "site": cmd_site, "instagram": cmd_instagram, "youtube": cmd_youtube, "pipeline": cmd_pipeline, "auto": cmd_auto,
                 "video-trial": cmd_video_trial, "budget": cmd_budget}
     try:
