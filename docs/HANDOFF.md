@@ -6,6 +6,7 @@
 
 ## 現在の状況
 
+- 2026-12-05 21:00 JST 更新: 会話のツールで作った新タスク2件（リポジトリなし）は本番指示で起動させないよう無効化のうえ削除。予約は 自販機＝旧タスク trig_01RVKQqsevZmmck4m4YfEKBT（有効、12/6・12/9 の既存動画の公開用）、UNSCRIPTED AI＝なし（旧 trig_014TMXtBAKWo2jaKRR2SAGSs は無効）。利用者が PC で Repository＋midnight-vending-machine 環境の Code タスクを新規作成 → 接続確認だけ（docs/handoff/routine_prompts/check.md）→ 両方通ったら Claude が本番指示へ差し替え・自販機の旧タスクを無効化。手順は docs/handoff/scheduled_tasks_migration.md 冒頭。
 - 2026-12-05 予約タスクの実行環境の切り替え（利用者の指示。**設定は途中・公開成功ではない**）:
   - 原因: 有効な2タスク（自販機 trig_01RVKQqsevZmmck4m4YfEKBT・UNSCRIPTED AI trig_014TMXtBAKWo2jaKRR2SAGSs）は組み込みの既定環境で動いていた（API の許可・鍵なし。第2回の CONNECT 403 の原因）。タスクの環境はツールで変えられない。
   - 新タスクを midnight-vending-machine 環境で作成: 自販機 trig_01XZoc7zB78vMuVKbfMqkCFL（毎日19:01・**無効**のまま）、UNSCRIPTED AI trig_01GyJgxk3mgMJ64M3W1imPke（毎週土曜21:01・有効）。旧 UNSCRIPTED AI タスクは無効、旧自販機タスクは 12/6 の第1話公開のため**有効のまま**（公開は GitHub Actions だけで行い API 鍵は不要。新旧を同時に有効にしない）。

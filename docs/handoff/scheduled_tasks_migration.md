@@ -2,6 +2,7 @@
 
 ## 状況
 
+- **2026-12-05 決定（最新）**: 既存タスクの編集画面に Repository 欄はない（利用者が確認）。会話のツールで作るタスクにはリポジトリを付けられない（確認済み、作った2件は削除）。公式資料（code.claude.com/docs/en/web-scheduled-tasks）では、claude.ai/code/routines の **New task → Set up manually** の作成画面で **Repository** と **Cloud environment** を同時に選べる（行が無ければ Advanced settings > General）。→ 利用者が PC で Code タスクを2つ新規作成し、最初は `docs/handoff/routine_prompts/check.md`（接続確認だけ）で Run now。GitHub と生成 API の両方が通ってから、Claude が本番の指示（同じフォルダの mvm.md / ailab.md）へ差し替える。自販機の旧タスク trig_01RVKQqsevZmmck4m4YfEKBT は切り替えまで有効のまま（既存動画の公開予定を維持）。
 - **2026-12-05 追記（確認済みの制約）**: 会話からツールで作った予約タスクは、環境を指定できるが Repository を付けられない（midnight-vending-machine 環境で作った新タスクの実行で、OpenAI・Runway は 200、GitHub API・push は 403「not enabled for this session」）。既存タスクの環境はツールで変えられない。→ 利用者が claude.ai/code/routines で新タスクに Repository を追加する（下の A の手順。Cloud environment は midnight-vending-machine のまま）。
 - 自販機（毎日19:01、trig_01McxSRHYJ9Hq68zJZr7KnJD）と UNSCRIPTED AI（毎週土曜21:01、trig_015vk21vHJJ9rgrA7C8F3Hm5）の予約タスクは、会話の中からツールで作成した。作成ツールにリポジトリの指定項目はない。
 - 12/5 19:01 の自販機の実行で、gh api が 403、push が「このリポジトリはセッションの許可されたソースに入っていない」で拒否された（実行側の会話の報告）。GitHub 側に操作の記録はない。予約タスクの結果は「成功」だが、公開先では未公開。
