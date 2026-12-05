@@ -6,6 +6,8 @@
 
 ## 現在の状況
 
+- 2026-12-06 UNSCRIPTED AI 第2回の制作再開（利用者の指示: 第1回の問題解消までの保留を解除し、全自動の方針に戻す。12/12 21:01 以降の公開が目標）→ **停止**: この実行環境から OpenAI（api.openai.com）と Runway（api.dev.runwayml.com）への通信がプロキシで拒否（CONNECT 403）され、有料生成ができない。ロック取得・予算予約・生成・課金はしていない（費用なし）。利用者の選択:「通信を許可して再開」（0円の代替制作はしない）。利用者がすること: クラウド環境のネットワーク設定で2つの API を許可（変更は新しい会話から有効）。許可後、新しい会話か次の定期実行で、ロック → ailab reserve（240円以内）→ 生成 → 品質確認 → 投稿版 → 制作 PR の順に進める。12/12 21:01 までに品質確認に合格した投稿版がなければ、第2回は公開せず停止を通知する（ailab next は qa 不足で blocked）。自販機の予定は変更なし。第1回は再送しない
+
 - 2026-12-05 22:55 UNSCRIPTED AI 第1回 **公開を確認**（利用者の指示で調査）: ailab-publish の find（読み取りだけ）で接続先 UC8WV84HPTfKe48jRAqjCI7A・動画 v9TCOxMt2fE（題名一致、承認版 sha256 d34da9da… をアップロードしたもの）が **public** であることを API で確認し、台帳に found_public として記録。停止の理由: 21:02 の auto はアップロード直後に公開範囲の変更（videos.update）を送り、エラーは返らなかったが、直後の再読込では private だった（処理中の動画に対する反映の遅れと見られる。自販機第2話は処理完了 processed の後に同じ変更をして直後に public を確認できている）。その後に公開へ反映されたのか、利用者が画面で操作したのかは未確認。再アップロード・再送・公開範囲の再変更はしていない。プラットフォーム側の制限（非公開に固定）は見られない。第2回の有料制作は利用者の指示で行っていない（費用発生なし）。ロックは記録の後に解除
 
 - 2026-12-05 21:02 UNSCRIPTED AI 第1回の定期実行（trig_014TMXtBAKWo2jaKRR2SAGSs）: ailab publish で承認済みの再編集版（sha256 d34da9da…）を UNSCRIPTED AI（UC8WV84HPTfKe48jRAqjCI7A）へアップロード（動画 ID v9TCOxMt2fE）。ただし公開範囲が public にならず **private のまま**（Actions の結果: 公開範囲が public にならない（private））。手順どおり再送・作り直しをせず**停止**。台帳には uploaded_private として記録（公開済みにはしていない）。第2回の制作・予算の予約は行っていない（追加費用なし）。ロックは停止の原則に従い保持（holder ailab-session_01Jd9Qi59snT52JsZKvVVCmS）。利用者がすること: YouTube Studio で v9TCOxMt2fE の状態（API 経由のアップロードが非公開に固定されていないか等）を確認し、公開してよいか・どうするかを決める。決まったら会話で指示し、ロックを外す（auto lock-release --holder ailab-session_01Jd9Qi59snT52JsZKvVVCmS）
