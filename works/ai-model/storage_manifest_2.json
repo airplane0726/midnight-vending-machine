@@ -1,0 +1,23 @@
+{
+ "provider": "google-drive",
+ "folder_name": "AIモデル",
+ "folder_id": "1pGgy78yiegfY_9TSswMx3HTUDdv9TkQR",
+ "visibility": "private（共有・公開リンクなし）",
+ "saved_at": "2026-12-05T19:43:06+00:00",
+ "files": [
+  {
+   "path": "media/ep001/ep001_try1_first3s.mp4",
+   "bytes": 1298644,
+   "sha256": "1ed06a0d665284d8e91161e3ce371f223bcbe7c35125ec295040d941cb31225e",
+   "uri": "gdrive://1Rsf3cwTqf0MUnxFtPoygwB50rSjSiTGt",
+   "verified": true
+  },
+  {
+   "path": "assets.json",
+   "bytes": 1642,
+   "sha256": "b850ff62e1cc8be75d591c2d0597802b04422bbe778e9ffddc010a6bcb07e23f",
+   "uri": "gdrive://13438mlZ3IQHRXj2bELGdjVc_b2FIQ8vi",
+   "verified": true
+  }
+ ]
+}

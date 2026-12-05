@@ -15,8 +15,7 @@ python3 -m storyengine budget
 - 新チャンネル「午前0時の自販機」（@moyrr_midnight、ID `UCm8qhXwyx3mC4whT5Sk3uDw`）へ第1・2話を非公開でアップロード済み（第1話 DIKnz_27SOU、第2話 pU4mapdGeCA）。
 - 公開の暦（`series/midnight-vending-machine/production/publish_calendar.json`）: 19:00 JST、3日ごと。第1話 12/5・第2話 12/8・第3話 12/11・以後3日ごと。
   - 12/5 19:01 の第1話公開と、旧チャンネルの第1話の非公開化（削除しない）は、この文書の作成時点で**未確認**（20:00 に確認の予約あり）。
-- 第3話: 台本の下書き「まよいのランタン」が PR #41（未マージ・未登録）。自動制作は公開日の3日前（12/8）から始まる。
-  自動制作がこの下書きを使うか、自分で台本を書くかは**利用者の判断待ち**（PR #41 をマージすれば plans/ep003.json として使われる）。
+- 第3話: 「まよいのランタン」を利用者が採用（2026-12-05、PR #41 マージ、plans/ep003.json・未登録）。第2話の公開後（12/9 19:01 以降）に登録・制作、12/12 公開予定。
 - TikTok・X・note: 第1・2話とも未記録（手動投稿。URL を受け取ったら `publish record`）。
 
 ## 素材の保存先
@@ -48,6 +47,7 @@ python3 -m storyengine budget
 `YOUTUBE_MIDNIGHT_REFRESH_TOKEN`（新）・`YOUTUBE_REFRESH_TOKEN`（旧。上書きしない）・`YOUTUBE_CLIENT_ID/SECRET`・`INSTAGRAM_*`・`GOOGLE_*`
 
 ## 次の作業
+0. （2026-12-05）第3話は「まよいのランタン」を採用（PR #41 をマージ、plans/ep003.json）。`auto next` は下書きだけの話を、前の話の公開待ち・制作開始日（公開日の3日前）前なら idle にする（毎日の停止とロック保持を防ぐ修正）。予定: 第1話 12/6・第2話 12/9・第3話 12/12（制作開始 12/9、第2話の公開後）、以後3日ごと、19:01以降。予約タスクの環境の切り替えは docs/HANDOFF.md の 2026-12-05 の項（新タスク trig_01XZoc7zB78vMuVKbfMqkCFL は Repository 追加待ちで無効、旧タスク trig_01RVKQqsevZmmck4m4YfEKBT が有効）。第3話の画像生成には新タスクへの切り替えが必要（旧タスクの環境では OpenAI が 403）。
 1. 12/5 の第1話公開と旧動画の非公開化の結果を確認（予約の報告、または `docs/HANDOFF.md`）。
 2. PR #41（第3話の下書き）をどうするか利用者に確認。
 3. 12/8: 第2話の公開（自動）・第3話の制作開始（自動）・ハンドル変更（Chrome で利用者）。
