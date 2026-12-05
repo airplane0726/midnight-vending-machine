@@ -1,0 +1,37 @@
+{
+ "note": "AIモデルの素材の採否（2026-12-05 時点）。画像・動画そのものは公開リポジトリに入れず、Google ドライブ「AIモデル」（非公開）に保存。公開・追加生成は未承認",
+ "status_legend": {
+  "adopted": "採用済み（基準・入力として使っている）",
+  "trial_unadopted": "試作・未採用（公開も採否も利用者の判断待ち。削除しない）"
+ },
+ "files": [
+  {
+   "path": "references/ref_7view.png",
+   "status": "adopted",
+   "role": "人物の基準（7面図）。利用者の添付",
+   "sha256": "bb25c74772ba21ac548ae1b72b5d394b0602d7d69232fa62703716ca77250e80",
+   "storage": "storage_manifest.json"
+  },
+  {
+   "path": "references/start_mirror_ep001.png",
+   "status": "adopted",
+   "role": "初回の開始画像（鏡撮り 9:16）。最新の画像案。利用者の添付",
+   "sha256": "9f9dcd53df95dd514a32918e8130ce7799b757082b212a81d68b7dbbaeae2ece",
+   "storage": "storage_manifest.json"
+  },
+  {
+   "path": "media/ep001/ep001_try1.mp4",
+   "status": "trial_unadopted",
+   "role": "初回の試作 5秒（kling3.0_standard、1回、約72円・予備から）",
+   "sha256": "18ffae7c90e1b574a092c25436863cefe4b32962f1ee59ab71bfe45f88cdc65d",
+   "storage": "storage_manifest.json"
+  },
+  {
+   "path": "media/ep001/ep001_try1_first3s.mp4",
+   "status": "trial_unadopted",
+   "role": "比較用 3秒（試作の先頭3秒を等速で切り出し。補間・逆再生・引き伸ばしなし。無料）",
+   "storage": "storage_manifest_2.json",
+   "sha256": "1ed06a0d665284d8e91161e3ce371f223bcbe7c35125ec295040d941cb31225e"
+  }
+ ]
+}
