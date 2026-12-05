@@ -6,6 +6,8 @@
 
 ## 現在の状況
 
+- 2026-12-05 21:02 UNSCRIPTED AI 第1回の定期実行（trig_014TMXtBAKWo2jaKRR2SAGSs）: ailab publish で承認済みの再編集版（sha256 d34da9da…）を UNSCRIPTED AI（UC8WV84HPTfKe48jRAqjCI7A）へアップロード（動画 ID v9TCOxMt2fE）。ただし公開範囲が public にならず **private のまま**（Actions の結果: 公開範囲が public にならない（private））。手順どおり再送・作り直しをせず**停止**。台帳には uploaded_private として記録（公開済みにはしていない）。第2回の制作・予算の予約は行っていない（追加費用なし）。ロックは停止の原則に従い保持（holder ailab-session_01Jd9Qi59snT52JsZKvVVCmS）。利用者がすること: YouTube Studio で v9TCOxMt2fE の状態（API 経由のアップロードが非公開に固定されていないか等）を確認し、公開してよいか・どうするかを決める。決まったら会話で指示し、ロックを外す（auto lock-release --holder ailab-session_01Jd9Qi59snT52JsZKvVVCmS）
+
 - 2026-12-05 20:45 利用者の指示: 自販機の暦を第1話12/6・第2話12/9・第3話12/12、以後3日ごと（publish_calendar.json の first_date=2026-12-06。制作開始は公開日の3日前）に変更し、新タスク trig_01RVKQqsevZmmck4m4YfEKBT を有効化。UNSCRIPTED AI は「再開 unscripted-ai」を記録し、案A（第1回を今夜12/5 21:01の定期実行で公開、第2回12/12）で新タスク trig_014TMXtBAKWo2jaKRR2SAGSs を有効化。旧タスクは無効のまま。予算・承認条件は変更なし
 
 - 2026-12-05 20:45 予約タスクを移行（旧タスクは無効のまま残す。削除なし）: 新タスク「午前0時の自販機 自動公開・制作（毎日19:01・新）」trig_01RVKQqsevZmmck4m4YfEKBT と「UNSCRIPTED AI 自動公開・制作（毎週土曜21:01・新）」trig_014TMXtBAKWo2jaKRR2SAGSs。各タスク自身の1回目の実行で接続確認（公開・課金なし）: 取得・API読取（push=true）・ロック読取（なし）・書込（claude/access-check-mvm-202612051140 / claude/access-check-ailab-202612051141 を push）すべて成功、承認待ちなし。その後プロンプトを本番用（旧タスクと同じ内容＋「GitHub に書けなければ停止」「タスク終了と公開先での公開確認を分けて報告」）に差し替え、時刻を設定して**無効のまま**（利用者が公開日程を決めたら有効化）。旧タスク trig_01McxSRHYJ9Hq68zJZr7KnJD・trig_015vk21vHJJ9rgrA7C8F3Hm5・接続確認 trig_01Wrg5Jnm8WqipfArN3J1MqF は無効。UNSCRIPTED AI は作品の停止も継続。確認用ブランチ claude/access-check-* は削除できなかった（この会話から削除すると 403）。不要なら GitHub で削除してよい
