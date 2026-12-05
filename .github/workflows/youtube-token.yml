@@ -1,0 +1,299 @@
+# 新チャンネル（午前0時の自販機）用の YouTube リフレッシュトークンを、平文を残さずに発行する。
+#
+# 仕組みの全体と、秘密情報がどこを通るかは docs/youtube_token_exchange.md を参照。要点:
+# - 既存のシークレット YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET を読むだけ。どのシークレットも書き換えない
+#   （GITHUB_TOKEN にシークレットの書き込み権限はなく、このワークフローも要求しない）。
+# - 認可コードは、この実行の中だけで作る使い捨ての RSA 鍵で暗号化して受け取る（Issue コメント経由。読んだら削除）。
+#   秘密鍵はランナーの一時ディレクトリにだけ置き、終了時に消す。
+# - 発行したリフレッシュトークンは、依頼者（ブラウザー）の公開鍵で暗号化してログに出す。平文は出さない。
+# - チャンネル ID が対象（target: midnight=UCm8qhXwyx3mC4whT5Sk3uDw／ailab=UC8WV84HPTfKe48jRAqjCI7A）でない、または 3 つの権限がそろわないときは、
+#   得た値を返さず・保存せず、メモリから捨てて失敗で止まる。Google の revoke は呼ばない
+#   （同じクライアントのほかの認証にも影響しうるため）。自動の再試行もしない。
+# - アップロード・公開・再生リスト・制作の予約には一切触れない。
+name: youtube-token
+run-name: youtube-token ${{ inputs.request_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: "依頼 ID（16進32文字。補助ページが作る）"
+        required: true
+        type: string
+      public_key:
+        description: "依頼者の RSA 公開鍵（PEM を base64 にしたもの。補助ページが作る）"
+        required: true
+        type: string
+      issue_number:
+        description: "暗号化した認可コードを貼る Issue の番号"
+        required: true
+        type: string
+      target:
+        description: "発行するチャンネル（midnight=午前0時の自販機／ailab=UNSCRIPTED AI）。ID は下の固定表で照合する"
+        required: true
+        type: choice
+        options: [midnight, ailab]
+        default: midnight
+
+permissions: {}
+
+concurrency:
+  group: youtube-token
+  cancel-in-progress: false
+
+jobs:
+  exchange:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      issues: write   # 暗号化コメントを読み、読んだら削除するためだけ
+    steps:
+      - name: Exchange authorization code (encrypted in, encrypted out)
+        env:
+          REQUEST_ID: ${{ inputs.request_id }}
+          PUBLIC_KEY_B64: ${{ inputs.public_key }}
+          ISSUE_NUMBER: ${{ inputs.issue_number }}
+          YT_TARGET: ${{ inputs.target }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REPO_OWNER: ${{ github.repository_owner }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+        run: |
+          python3 - <<'YT_TOKEN_PY'
+          # --- BEGIN YOUTUBE TOKEN EXCHANGER (tests extract this block) ---
+          import base64, hashlib, hmac, json, os, re, secrets, shutil, subprocess, sys, tempfile, time
+          import urllib.error, urllib.parse, urllib.request
+
+          TARGETS = {"midnight": "UCm8qhXwyx3mC4whT5Sk3uDw",   # 午前0時の自販機
+                     "ailab": "UC8WV84HPTfKe48jRAqjCI7A"}      # UNSCRIPTED AI（@moyrr_ailab）
+          TARGET = os.environ.get("YT_TARGET") or "midnight"
+          if TARGET not in TARGETS:
+              print("YT_TOKEN_ERROR unknown target", flush=True)
+              sys.exit(1)
+          EXPECTED_CHANNEL_ID = TARGETS[TARGET]
+          PURPOSE = f"youtube_{TARGET}_refresh_token"
+          REQUIRED_SCOPES = {
+              "https://www.googleapis.com/auth/youtube.upload",
+              "https://www.googleapis.com/auth/youtube.readonly",
+              "https://www.googleapis.com/auth/youtube.force-ssl",
+          }
+          REDIRECT_URI = "https://developers.google.com/oauthplayground"
+          OAUTH_ERROR_KINDS = {"invalid_grant", "invalid_client", "unauthorized_client", "invalid_request",
+                               "redirect_uri_mismatch", "unsupported_grant_type", "invalid_scope", "access_denied"}
+          TOKEN_URL = "https://oauth2.googleapis.com/token"
+          CHANNELS_URL = "https://www.googleapis.com/youtube/v3/channels?part=id&mine=true"
+          GITHUB_API = "https://api.github.com"
+          CODE_PREFIX = "YT_CODE_ENVELOPE"
+          OUT_PREFIX = "YT_TOKEN_ENVELOPE"
+          MAX_CODE_AGE = 15 * 60
+
+          def fail(msg):
+              print(f"YT_TOKEN_ERROR {msg}")
+              sys.exit(1)
+
+          def local_override(name, default):
+              # テスト専用: 127.0.0.1 宛ての URL だけ差し替えを認める
+              v = os.environ.get(name, "")
+              return v if v.startswith("http://127.0.0.1:") else default
+
+          def number_override(name, default, lo, hi):
+              # テスト専用: 待ち時間を短くする。範囲外は既定値
+              try:
+                  v = float(os.environ.get(name, ""))
+              except ValueError:
+                  return default
+              return v if lo <= v <= hi else default
+
+          def b64(b):
+              return base64.b64encode(b).decode("ascii")
+
+          def run(args, data=None):
+              return subprocess.run(args, input=data, capture_output=True, check=True).stdout
+
+          def http(url, data=None, headers=None, method=None):
+              req = urllib.request.Request(url, data=data, headers=headers or {}, method=method)
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  body = r.read()
+                  return r.status, (json.loads(body.decode()) if body else None)
+
+          OAEP = ["-pkeyopt", "rsa_padding_mode:oaep", "-pkeyopt", "rsa_oaep_md:sha256", "-pkeyopt", "rsa_mgf1_md:sha256"]
+
+          def check_rsa_pub(path):
+              info = run(["openssl", "pkey", "-pubin", "-in", path, "-noout", "-text"]).decode()
+              m = re.search(r"Public-Key: \((\d+) bit\)", info)
+              if not m or int(m.group(1)) < 3072 or "Modulus:" not in info:
+                  fail("public_key must be RSA >= 3072 bits")
+
+          def seal(pub_path, header, plaintext):
+              # ハイブリッド暗号（drive-token と同じ形式）: 64バイト鍵を RSA-OAEP(SHA-256) で包み、
+              # 本文は AES-256-CBC、改ざん検出は HMAC-SHA256（暗号化してから MAC）
+              key = secrets.token_bytes(64)
+              iv = secrets.token_bytes(16)
+              wrapped = run(["openssl", "pkeyutl", "-encrypt", "-pubin", "-inkey", pub_path] + OAEP, data=key)
+              ct = run(["openssl", "enc", "-aes-256-cbc", "-K", key[:32].hex(), "-iv", iv.hex()], data=plaintext)
+              hb = json.dumps(header, sort_keys=True, separators=(",", ":")).encode()
+              mac = hmac.new(key[32:], b"|".join([hb, wrapped, iv, ct]), hashlib.sha256).digest()
+              return b64(json.dumps({"h": b64(hb), "k": b64(wrapped), "iv": b64(iv), "ct": b64(ct), "mac": b64(mac)},
+                                    separators=(",", ":")).encode())
+
+          def unseal(priv_path, envelope_b64):
+              try:
+                  env = json.loads(base64.b64decode(envelope_b64, validate=True))
+                  hb, wrapped, iv, ct, mac = (base64.b64decode(env[k], validate=True) for k in ("h", "k", "iv", "ct", "mac"))
+              except Exception:
+                  fail("code envelope is malformed")
+              try:
+                  key = run(["openssl", "pkeyutl", "-decrypt", "-inkey", priv_path] + OAEP, data=wrapped)
+              except subprocess.CalledProcessError:
+                  fail("code envelope was not encrypted for this run")
+              if len(key) != 64 or len(iv) != 16:
+                  fail("code envelope is malformed")
+              if not hmac.compare_digest(mac, hmac.new(key[32:], b"|".join([hb, wrapped, iv, ct]), hashlib.sha256).digest()):
+                  fail("code envelope failed integrity check")
+              pt = run(["openssl", "enc", "-d", "-aes-256-cbc", "-K", key[:32].hex(), "-iv", iv.hex()], data=ct)
+              return json.loads(hb), pt
+
+          request_id = os.environ.get("REQUEST_ID", "")
+          issue = os.environ.get("ISSUE_NUMBER", "")
+          repo = os.environ.get("REPO", "")
+          owner = os.environ.get("REPO_OWNER", "")
+          gh_token = os.environ.get("GH_TOKEN", "")
+          if not re.fullmatch(r"[0-9a-f]{32}", request_id):
+              fail("invalid request_id")
+          if not re.fullmatch(r"[1-9][0-9]{0,6}", issue):
+              fail("invalid issue_number")
+          if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo) or not owner:
+              fail("invalid repository context")
+          try:
+              pem = base64.b64decode(os.environ.get("PUBLIC_KEY_B64", ""), validate=True)
+          except Exception:
+              fail("public_key is not base64")
+          if len(pem) > 4096 or not pem.startswith(b"-----BEGIN PUBLIC KEY-----"):
+              fail("public_key is not a PEM public key")
+          cid = os.environ.get("YOUTUBE_CLIENT_ID", "")
+          csec = os.environ.get("YOUTUBE_CLIENT_SECRET", "")
+          if not (cid and csec):
+              fail("YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET are not configured")
+          # 認可 URL に使ったクライアントと同じかを照合できるよう、ID の短いハッシュだけを出す（ID そのものは出さない）
+          print(f"YT_TOKEN_INFO client_fp={hashlib.sha256(cid.encode()).hexdigest()[:8]}", flush=True)
+
+          work = tempfile.mkdtemp(prefix="yt-token-")
+          os.chmod(work, 0o700)
+          refresh = ""
+          try:
+              user_pub = os.path.join(work, "user_pub.pem")
+              with open(user_pub, "wb") as f:
+                  f.write(pem)
+              check_rsa_pub(user_pub)
+
+              # 1) この実行だけの鍵を作り、公開鍵だけをログに出す（秘密鍵は一時ディレクトリから出ない）
+              run_priv = os.path.join(work, "run_priv.pem")
+              run_pub = os.path.join(work, "run_pub.pem")
+              old = os.umask(0o077)
+              try:
+                  run(["openssl", "genpkey", "-algorithm", "RSA", "-pkeyopt", "rsa_keygen_bits:3072", "-out", run_priv])
+              finally:
+                  os.umask(old)
+              run(["openssl", "pkey", "-in", run_priv, "-pubout", "-out", run_pub])
+              with open(run_pub, "rb") as f:
+                  print(f"YT_RUNNER_PUBKEY {request_id} {b64(f.read())}", flush=True)
+
+              # 2) 暗号化した認可コードを Issue コメントで待つ（リポジトリ所有者のコメントだけ。読んだら削除）
+              api = local_override("YT_GITHUB_API", GITHUB_API)
+              gh_headers = {"Authorization": f"Bearer {gh_token}", "Accept": "application/vnd.github+json",
+                            "X-GitHub-Api-Version": "2022-11-28"}
+              wait_until = time.time() + number_override("YT_POLL_TIMEOUT", 900, 1, 900)
+              interval = number_override("YT_POLL_INTERVAL", 10, 0.05, 60)
+              envelope = None
+              pat = re.compile(rf"^{CODE_PREFIX} {request_id} ([A-Za-z0-9+/=]+)\s*$")
+              while envelope is None:
+                  try:
+                      _, comments = http(f"{api}/repos/{repo}/issues/{issue}/comments?per_page=100", headers=gh_headers)
+                  except urllib.error.HTTPError as e:
+                      fail(f"cannot read issue comments HTTP {e.code}")
+                  for c in comments or []:
+                      m = pat.match((c.get("body") or "").strip())
+                      if not m:
+                          continue
+                      if (c.get("user") or {}).get("login") != owner:
+                          continue  # 所有者以外のコメントは無視する
+                      envelope = m.group(1)
+                      try:
+                          http(f"{api}/repos/{repo}/issues/comments/{c['id']}", headers=gh_headers, method="DELETE")
+                          print("YT_TOKEN_INFO code comment deleted")
+                      except urllib.error.HTTPError as e:
+                          print(f"YT_TOKEN_WARN could not delete code comment HTTP {e.code} (ciphertext only)")
+                      break
+                  if envelope is None:
+                      if time.time() >= wait_until:
+                          fail("timed out waiting for the encrypted code comment")
+                      time.sleep(interval)
+
+              header, code_b = unseal(run_priv, envelope)
+              if header.get("request_id") != request_id or header.get("purpose") != "youtube_auth_code":
+                  fail("code envelope does not match this request")
+              if not isinstance(header.get("issued_at"), int) or abs(time.time() - header["issued_at"]) > MAX_CODE_AGE:
+                  fail("code envelope is too old")
+              code = code_b.decode().strip()
+              if not re.fullmatch(r"[A-Za-z0-9/_\-.~]{10,512}", code):
+                  fail("authorization code has an unexpected form")
+
+              # 3) 既存のクライアントで交換（1回だけ。再試行しない）
+              body = urllib.parse.urlencode({"grant_type": "authorization_code", "code": code, "client_id": cid,
+                                             "client_secret": csec, "redirect_uri": REDIRECT_URI}).encode()
+              try:
+                  _, tok = http(local_override("YT_TOKEN_URL", TOKEN_URL), data=body, method="POST",
+                                headers={"Content-Type": "application/x-www-form-urlencoded"})
+              except urllib.error.HTTPError as e:
+                  # Google のエラー本文は出さない。既知の種類名だけを出す（値・説明文は出さない）
+                  kind = "other"
+                  try:
+                      k = json.loads(e.read().decode("utf-8", "replace") or "{}").get("error")
+                      if k in OAUTH_ERROR_KINDS:
+                          kind = k
+                  except Exception:
+                      pass
+                  fail(f"token endpoint HTTP {e.code} error={kind} (not retried)")
+              access = (tok or {}).get("access_token", "")
+              refresh = (tok or {}).get("refresh_token", "")
+              # 値はどこにも出力しない（::add-mask:: も値を標準出力に書くので使わない）
+
+              def discard_and_fail(msg):
+                  # 得た値は返さず・保存せず捨てる。Google の revoke は呼ばない（同じクライアントの
+                  # ほかの認証にも影響しうるため）。不要なら利用者が Google アカウントの画面で連携を外す
+                  global access, refresh, code
+                  access = refresh = code = ""
+                  tok.clear()
+                  print("YT_TOKEN_INFO obtained values discarded (not returned, not stored, not revoked)")
+                  fail(msg)
+
+
+              if not access:
+                  fail("no access_token in response")
+              if not refresh:
+                  discard_and_fail("no refresh_token (consent must use access_type=offline and prompt=consent)")
+              granted = set((tok.get("scope") or "").split())
+              missing = sorted(REQUIRED_SCOPES - granted)
+              if missing:
+                  discard_and_fail("missing scopes: " + " ".join(s.rsplit("/", 1)[-1] for s in missing))
+
+              # 4) どのチャンネルのトークンかを確かめる（ID だけ取得）
+              try:
+                  _, ch = http(local_override("YT_CHANNELS_URL", CHANNELS_URL), headers={"Authorization": f"Bearer {access}"})
+              except urllib.error.HTTPError as e:
+                  discard_and_fail(f"channels.list HTTP {e.code}")
+              ids = [it.get("id") for it in (ch or {}).get("items", [])]
+              if ids != [EXPECTED_CHANNEL_ID]:
+                  shown = ",".join(i for i in ids if isinstance(i, str) and re.fullmatch(r"UC[A-Za-z0-9_-]{22}", i)) or "none"
+                  discard_and_fail(f"channel mismatch: got {shown}, expected {EXPECTED_CHANNEL_ID}")
+              print(f"YT_TOKEN_OK channel={EXPECTED_CHANNEL_ID} scopes=upload,readonly,force-ssl")
+
+              # 5) 依頼者の公開鍵で暗号化して返す（平文は出さない）
+              header = {"v": 1, "request_id": request_id, "purpose": PURPOSE,
+                        "channel_id": EXPECTED_CHANNEL_ID, "scopes": sorted(REQUIRED_SCOPES), "issued_at": int(time.time())}
+              print(f"{OUT_PREFIX} {request_id} {seal(user_pub, header, refresh.encode())}")
+          finally:
+              shutil.rmtree(work, ignore_errors=True)
+          # --- END YOUTUBE TOKEN EXCHANGER ---
+          YT_TOKEN_PY

@@ -274,7 +274,7 @@ class TestYouTubeStatic(unittest.TestCase):
         y = (ROOT / ".github" / "workflows" / "youtube-publish.yml").read_text(encoding="utf-8")
         self.assertNotRegex(y, r"(?m)^\s*-?\s*uses:")
         self.assertNotRegex(y, r"contents:\s*write")
-        self.assertIn("options: [check, upload, publish, inspect, playlist, auto, find, whoami]", y)
+        self.assertIn("options: [check, upload, publish, inspect, playlist, auto, find, whoami, hide-legacy, stats]", y)
         self.assertIn("options: [legacy, midnight, ailab]", y)
         self.assertIn("YOUTUBE_MIDNIGHT_REFRESH_TOKEN: ${{ secrets.YOUTUBE_MIDNIGHT_REFRESH_TOKEN }}", y)
         self.assertIn('--channel "$CHANNEL"', y)
@@ -344,6 +344,25 @@ class TestYouTubeChannels(unittest.TestCase):
         self.assertIn("youtube_midnight", e["uploads"])
         self.assertNotIn("youtube", e["uploads"])
 
+    def test_description_replace_only_for_that_channel(self):
+        self.approve()
+        self.set_channel("UC1")
+        p = self.series.root / "publish" / "config.json"
+        cfg = json.loads(p.read_text(encoding="utf-8"))
+        legacy_desc = youtube.metadata_for(self.series, 1)["snippet"]["description"]
+        old = "https://example.invalid/OLD_LINK"
+        (youtube.publish.package_dir(self.series, 1) / "youtube.md").write_text(
+            "# タイトル\nT\n\n# 説明\n本文 " + old + "\n\n# タグ\na\n", encoding="utf-8")
+        cfg["youtube"]["channels"]["midnight"]["description_replace"] = [[old, "https://example.invalid/NEW"]]
+        p.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
+        self.assertIn("NEW", youtube.metadata_for(self.series, 1, "midnight")["snippet"]["description"])
+        self.assertIn("OLD_LINK", youtube.metadata_for(self.series, 1)["snippet"]["description"])   # 旧チャンネルは元のまま
+        cfg["youtube"]["channels"]["midnight"]["description_replace"] = [["only-one"]]
+        p.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
+        with self.assertRaises(youtube.YouTubeError):
+            youtube.metadata_for(self.series, 1, "midnight")
+        self.assertTrue(legacy_desc)
+
     def test_missing_token_is_not_replaced_by_legacy(self):
         import os
         from unittest import mock
@@ -351,3 +370,33 @@ class TestYouTubeChannels(unittest.TestCase):
             os.environ.pop("YOUTUBE_MIDNIGHT_REFRESH_TOKEN", None)
             with self.assertRaises(youtube.YouTubeError):
                 youtube.from_env(token_env="YOUTUBE_MIDNIGHT_REFRESH_TOKEN")
+
+
+class TestStatsStates(unittest.TestCase):
+    """取得不能・反映待ち・集計なし・データ不足を区別し、0 として扱わない。"""
+    def run_stats(self, analytics, days):
+        import datetime as dt
+        from unittest import mock as m
+        at = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).isoformat()
+
+        class C:
+            def statistics(s, vid): return {"statistics": {"viewCount": "7"}, "contentDetails": {"duration": "PT21S"}}
+            def analytics(s, *a):
+                if isinstance(analytics, Exception):
+                    raise analytics
+                return analytics
+        led = {"episodes": {"1": {"posts": {"youtube": {"post_id": "V", "at": at}}}}}
+        with m.patch.object(youtube.publish, "load_ledger", return_value=led), \
+                m.patch.object(youtube, "channel_cfg", return_value={"ledger_platform": "youtube"}):
+            return youtube.stats(None, 1, client=C(), log=lambda x: None)
+
+    def test_states(self):
+        r1, r10 = self.run_stats({"rows": []}, 1), self.run_stats({"rows": []}, 10)
+        self.assertEqual((r1["analytics_state"], r10["analytics_state"]), ("no_rows", "no_rows"))   # 経過日数で原因を決めない
+        self.assertIn("原因未確定", r1["unavailable"]["analytics"])
+        self.assertEqual(r1["metrics"]["viewCount"], 7)            # 取れた実測値は残す
+        r = self.run_stats(youtube.YouTubeError("HTTP 403"), 10)
+        self.assertEqual((r["analytics_state"], r["judgement"]), ("unavailable", "hold"))
+        self.assertNotIn("views", r["metrics"])                     # 0 で埋めない
+        ok = self.run_stats({"columnHeaders": [{"name": "views"}], "rows": [[5]]}, 10)
+        self.assertEqual((ok["analytics_state"], ok["metrics"]["views"], ok["judgement"]), ("ok", 5, "hold"))  # 少ない再生は保留

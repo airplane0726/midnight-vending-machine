@@ -26,6 +26,12 @@ class Base(unittest.TestCase):
         shutil.copytree(SERIES_SRC, self.root,
                         ignore=shutil.ignore_patterns("drafts", "videos", "images", "covers", ".lock", "ep002"))
         self.set_gate(None)  # 既定（従来どおり全投稿先）から始め、各テストで条件を明示する
+        # 実データの公開暦・送信先チャンネルは写さない（暦なし・旧チャンネルの従来の動きから試す。暦は個別のテストで作る）
+        (self.root / "production" / "publish_calendar.json").unlink(missing_ok=True)
+        cp = self.root / "publish" / "config.json"
+        cfg = json.loads(cp.read_text(encoding="utf-8"))
+        cfg["youtube"]["active_channel"] = "legacy"
+        cp.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
         self.series = load_series(self.root)
         rebuild_state(self.series)
         # 実データの第2話の承認台帳（確認待ち・承認済み）も写さない（登録前の状態に合わせる）

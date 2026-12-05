@@ -1,0 +1,19 @@
+[
+ {
+  "name": "ep001_try1",
+  "model": "kling3.0_standard",
+  "at": "2026-12-05T08:10:40+00:00",
+  "start_image": "references/start_mirror_ep001.png",
+  "start_image_sent": "940x1671 JPEG",
+  "estimate_credits": 45,
+  "balance_before": 898,
+  "status": "succeeded",
+  "prompt": "A real handheld smartphone mirror selfie video, photorealistic, as if filmed on a phone. An adult woman in her twenties stands in front of a full-length mirror in a bright bedroom, holding a black smartphone in front of her face with the hand on screen-right; the phone covers her entire face for the whole clip. She breathes softly and naturally, shifts her weight gently from one leg to the other, and slowly turns her torso a little toward screen-left, about fifteen degrees, then settles, as if checking her outfit. One calm, simple motion only. The phone and hand show only tiny natural handheld micro-shake. Keep everything else identical: the same white cropped camisole, the same short black flared skirt, the same long straight black hair resting behind her shoulders with natural bangs, the same slim adult body proportions, five natural fingers on each hand, the thin bracelet, the same bedroom with beige curtains, desk lamp, pink chair and bed. Soft daylight from the window stays consistent, with consistent shadows and a consistent mirror reflection and mirror frame. Natural skin texture with fine pores and slight uneven skin tone, not airbrushed. Her face is never visible. No hip swaying, no bouncing, no fast spin, no zoom, no camera cut, no text.",
+  "task": "c4462a5c-a527-48af-9df0-0896ad65c0b2",
+  "task_status": "SUCCEEDED",
+  "balance_after": 853,
+  "credits": 45,
+  "file": "media/ep001/ep001_try1.mp4",
+  "sha256": "18ffae7c90e1b574a092c25436863cefe4b32962f1ee59ab71bfe45f88cdc65d"
+ }
+]

@@ -18,6 +18,9 @@ commands:
 from __future__ import annotations
 
 import argparse
+import datetime as _dt
+import shutil
+import tempfile
 import hashlib
 import json
 import subprocess
@@ -269,7 +272,15 @@ def cmd_budget(series: Series, args) -> int:
         return 2
     print(f"{s['month']} の制作費（1ドル={s['rate']}円で換算）")
     print(f"  消費: {s['month_spent_jpy']:.0f}円（${s['month_spent_usd']:.4f}）/ 月の上限 {s['monthly_cap_jpy']}円"
-          f" / 残り {s['month_remaining_jpy']:.0f}円")
+          f" / 残り {s['month_remaining_jpy']:.0f}円（うち予備 {s['reserve_jpy']}円は自動で使わない）")
+    if s.get("reserve_used_jpy"):
+        print(f"  予備からの充当（利用者が個別に許可）: {s['reserve_used_jpy']:.0f}円 / 予備 {s['reserve_jpy']}円"
+              f" / 予備の残り {s['reserve_jpy'] - s['reserve_used_jpy']:.0f}円")
+    for w, cap in (s.get("series_caps_jpy") or {}).items():
+        sp = (s.get("by_work_jpy") or {}).get(w, 0.0)
+        print(f"  作品 {w}: 消費 {sp:.0f}円 / 上限 {cap}円 / 残り {cap - sp:.0f}円")
+    if s.get("reserved_open_jpy"):
+        print(f"  予約中（実行中・結果不明）: {s['reserved_open_jpy']:.0f}円")
     per_ep: dict = {}
     for r in rows:
         if r["month"] == s["month"]:
@@ -401,6 +412,40 @@ def cmd_persist(series: Series, args) -> int:
     if not results:
         print("  未保存の完成画像はありません。")
     return 1 if any(st != "persisted" for _, st, _ in results) else 0
+
+
+def cmd_archive(series: Series, args) -> int:
+    """作品のファイルを Google ドライブの指定フォルダ（非公開）へ保存し、ダウンロードして一致を確かめる。
+    公開リンクは作らない。結果（フォルダ ID・ファイル ID・sha256）を --manifest に書く。生成・投稿はしない。"""
+    from . import google_drive
+
+    base = Path(args.base).resolve()
+    store = google_drive.GoogleDriveStore({"params": {"folder_name": args.folder}})
+    files = []
+    try:
+        for f in args.files:
+            p = Path(f).resolve()
+            rel = p.relative_to(base).as_posix()
+            data = p.read_bytes()
+            digest = hashlib.sha256(data).hexdigest()
+            uri = store.upload(p, rel)              # 保存後にダウンロードして照合済み（違えば DriveError）
+            tmp = Path(tempfile.mkdtemp()) / "check"
+            store.download(uri, tmp)                # 念のためもう一度取り出して照合
+            ok = hashlib.sha256(tmp.read_bytes()).hexdigest() == digest
+            shutil.rmtree(tmp.parent, ignore_errors=True)
+            if not ok:
+                raise google_drive.DriveError(f"取り出した内容が一致しません: {rel}")
+            files.append({"path": rel, "bytes": len(data), "sha256": digest, "uri": uri, "verified": True})
+            print(f"  保存・照合 OK: {rel}（{len(data)} バイト）")
+        man = {"provider": "google-drive", "folder_name": args.folder, "folder_id": store.folder_id(),
+               "visibility": "private（共有・公開リンクなし）",
+               "saved_at": _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0).isoformat(), "files": files}
+    except (google_drive.DriveError, ValueError, OSError) as e:
+        print(f"エラー: {e}", file=sys.stderr)
+        return 1
+    Path(args.manifest).write_text(json.dumps(man, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"フォルダ「{args.folder}」（ID {man['folder_id']}）に {len(files)} 件を保存し、全件一致を確認しました → {args.manifest}")
+    return 0
 
 
 def cmd_restore(series: Series, args) -> int:
@@ -774,12 +819,42 @@ def cmd_auto(series: Series, args) -> int:
             show(auto.publish_episode(series, n))
         elif a == "merge":
             show(auto.merge_record_pr(series, n, args.pr))
+        elif a == "reserve":
+            from . import budget
+            show(budget.reserve(args.usd, series=series.id, episode=n, holder=args.holder))
+        elif a == "settle":
+            from . import budget
+            show(budget.close_reservation(args.id, args.close or "settled", note=args.note or ""))
+        elif a == "exception-request":
+            from . import exceptions
+            r = exceptions.create_request(work=args.work, action=args.note or "", max_cost_jpy=args.usd_jpy or 0,
+                                          remaining_jpy=budget_remaining(series), effect=args.effect or "",
+                                          target=json.loads(args.target or "{}"), ttl_hours=args.ttl or 24)
+            show({"id": r["id"], "message": exceptions.message(r)})
+        elif a == "exception-reply":
+            from . import exceptions
+            show(exceptions.apply_reply(args.text or ""))
+        elif a == "analytics-due":
+            show(auto.analytics_due(series))
+        elif a == "analytics":
+            show(auto.collect_analytics(series, n, args.kind))
         elif a == "allowlist":
             show(auto.merge_allowlist(series, n))
         return 0
     except (auto.AutoError, subprocess.CalledProcessError) + publish_errors() as e:
         print(f"停止: {e}", file=sys.stderr)
         return 3
+
+
+def auto_error():
+    from . import auto
+    return auto.AutoError
+
+
+def budget_remaining(series: Series) -> float:
+    from . import budget
+    s = budget.summary(series=series.id)
+    return (s.get("work_cap_jpy") or 0) - (s.get("work_spent_jpy") or 0)
 
 
 def _current_branch() -> str:
@@ -924,6 +999,34 @@ def cmd_video_trial(series: Series, args) -> int:
     return 0
 
 
+def cmd_ailab(args) -> int:
+    """UNSCRIPTED AI。費用のかかる生成はここでは行わない（予約だけ）。送信は Actions の ailab-publish で行う。"""
+    from . import ailab, auto, budget, youtube
+
+    def show(x):
+        print(json.dumps(x, ensure_ascii=False, indent=1))
+    try:
+        a = args.action
+        if a == "next":
+            show(ailab.next_action())
+        elif a == "publish":
+            show(ailab.publish_episode(args.episode))
+        elif a == "run":   # Actions の中だけ（チャンネル ID で固定。トークンは YOUTUBE_AILAB_REFRESH_TOKEN だけ）
+            cfg = ailab.config()
+            client = youtube.from_env(token_env=cfg["token_env"])
+            ailab.remote_run(args.episode, args.mode, client, request_id=args.request_id)
+        elif a == "reserve":
+            show(budget.reserve(args.usd, series=ailab.config()["work"], episode=args.episode, holder=args.holder))
+        elif a == "settle":
+            show(budget.close_reservation(args.id, args.close or "settled"))
+        elif a == "merge":
+            show(ailab.merge_record_pr(args.episode, args.pr))
+        return 0
+    except (ailab.AilabError, auto.AutoError, budget.BudgetError, youtube.YouTubeError, subprocess.CalledProcessError) as e:
+        print(f"停止: {e}", file=sys.stderr)
+        return 3
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="storyengine", description="連載ショート動画の制作管理")
     p.add_argument("--series", default=DEFAULT_SERIES, help=f"連載ディレクトリ（既定: {DEFAULT_SERIES}）")
@@ -941,6 +1044,11 @@ def main(argv: list[str] | None = None) -> int:
     rs = sub.add_parser("restore", help="永続保存した画像を取り戻す（生成はしない）。--check で全件を照合")
     rs.add_argument("--episode", type=int)
     rs.add_argument("--check", action="store_true", help="手元にある画像も保存先からダウンロードして照合する")
+    ar = sub.add_parser("archive", help="ファイルを Google ドライブの指定フォルダ（非公開）へ保存し、取り出して照合する")
+    ar.add_argument("--folder", required=True, help="保存先のフォルダ名（なければ作る。あれば再利用）")
+    ar.add_argument("--base", required=True, help="保存名の基準ディレクトリ（ここからの相対パスで保存）")
+    ar.add_argument("--manifest", required=True, help="結果（フォルダ ID・ファイル ID・sha256）を書くファイル")
+    ar.add_argument("files", nargs="+")
     iz = sub.add_parser("import-zip", help="記録と一致する画像だけを ZIP から手元に戻す（生成・通信なし）")
     iz.add_argument("zip")
     iz.add_argument("--episode", type=int)
@@ -973,7 +1081,7 @@ def main(argv: list[str] | None = None) -> int:
     yt.add_argument("--log", help="record: Actions のジョブログを保存したファイル")
     yt.add_argument("--episode", type=int)
     yt.add_argument("--sha", help="承認済み投稿版の sha256 の先頭16文字以上")
-    yt.add_argument("--mode", choices=["check", "upload", "publish", "inspect", "playlist", "auto", "find", "whoami"], default="check")
+    yt.add_argument("--mode", choices=["check", "upload", "publish", "inspect", "playlist", "auto", "find", "whoami", "hide-legacy", "stats"], default="check")
     yt.add_argument("--channel", choices=["legacy", "midnight", "ailab"], default="legacy",
                     help="送信先チャンネル（legacy=旧チャンネル。台帳の投稿先名とトークンを分ける）")
     yt.add_argument("--request-id", help="依頼 ID（結果の行と対応付ける）")
@@ -985,7 +1093,8 @@ def main(argv: list[str] | None = None) -> int:
     pp.add_argument("--json", action="store_true", help="status: JSON で出す")
     ap = sub.add_parser("auto", help="事前承認による自動制作・自動公開の関門（production/standing_approval.json。無効なら従来の承認制）")
     ap.add_argument("action", choices=["status", "next", "lock-acquire", "lock-release", "lock-status", "approve-draft",
-                                       "qa", "approve-publish", "publish", "merge", "allowlist"])
+                                       "qa", "approve-publish", "publish", "merge", "allowlist", "analytics-due", "analytics",
+                                       "reserve", "settle", "exception-request", "exception-reply"])
     ap.add_argument("--episode", type=int)
     ap.add_argument("--holder", default="", help="lock: 持ち主の名前（セッション ID など）")
     ap.add_argument("--stage", choices=["images", "video"])
@@ -993,6 +1102,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--checks", help="qa: 確認項目の JSON（[{item, ok, note}]）")
     ap.add_argument("--note")
     ap.add_argument("--pr", type=int)
+    ap.add_argument("--kind", help="analytics: day7 または month_end:YYYY-MM")
+    ap.add_argument("--usd", type=float, help="reserve: この工程の最大額（ドル）")
+    ap.add_argument("--id", help="settle: 予約 ID")
+    ap.add_argument("--work", help="exception-request: 対象作品")
+    ap.add_argument("--usd-jpy", dest="usd_jpy", type=float, help="exception-request: 最大費用（円）")
+    ap.add_argument("--effect", help="exception-request: 許可すると何が起きるか")
+    ap.add_argument("--target", help="exception-request: 承認の対象（JSON。内容が変われば許可を流用しない）")
+    ap.add_argument("--ttl", type=float, help="exception-request: 有効期限（時間）")
+    ap.add_argument("--text", help="exception-reply: 利用者の返信そのまま（「許可 A123」など）")
+    ap.add_argument("--close", choices=["settled", "released"], help="settle: settled（消費を記録した）／released（使わなかった）")
     ap.add_argument("--branch", help="lock: ロックの PR に使う作業ブランチ（既定は今のブランチ）")
     ap.add_argument("--remote", action="store_true", help="status: GitHub のロックも確認する")
     sp = sub.add_parser("site", help="作品サイトのローカル下書き（静的 HTML）を作る。公開はしない")
@@ -1031,11 +1150,23 @@ def main(argv: list[str] | None = None) -> int:
     im.add_argument("--allow-paid", action="store_true", help="費用のかかる生成サービスで実際に生成する（見積もり確認後に指定）")
     im.add_argument("--allow-over-episode-cap", action="store_true", help="1本の上限（原則）を超えることを利用者が明示的に認めた場合だけ")
     sub.add_parser("status")
+    al = sub.add_parser("ailab", help="UNSCRIPTED AI（works/unscripted-ai）の公開・記録（自販機とは別の台帳）")
+    al.add_argument("action", choices=["next", "publish", "run", "reserve", "settle", "merge"])
+    al.add_argument("--pr", type=int)
+    al.add_argument("--episode", type=int)
+    al.add_argument("--mode", choices=["check", "find", "auto"], default="check")
+    al.add_argument("--request-id", dest="request_id", default="")
+    al.add_argument("--usd", type=float, help="reserve: この工程の最大額（ドル）")
+    al.add_argument("--holder", default="")
+    al.add_argument("--id", help="settle: 予約 ID")
+    al.add_argument("--close", choices=["settled", "released"])
     args = p.parse_args(argv)
+    if args.cmd == "ailab":
+        return cmd_ailab(args)
 
     handlers = {"brief": cmd_brief, "scaffold": cmd_scaffold, "validate": cmd_validate,
                 "commit": cmd_commit, "render": cmd_render, "rebuild": cmd_rebuild, "status": cmd_status, "images": cmd_images, "persist": cmd_persist,
-                "restore": cmd_restore, "import-zip": cmd_import_zip,
+                "restore": cmd_restore, "archive": cmd_archive, "import-zip": cmd_import_zip,
                 "drive-token": cmd_drive_token, "animatic": cmd_animatic, "roughcut": cmd_roughcut, "finalize": cmd_finalize, "cover": cmd_cover, "brand": cmd_brand, "publish": cmd_publish, "site": cmd_site, "instagram": cmd_instagram, "youtube": cmd_youtube, "pipeline": cmd_pipeline, "auto": cmd_auto,
                 "video-trial": cmd_video_trial, "budget": cmd_budget}
     try:

@@ -36,6 +36,10 @@ from .series import Series
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 API = "https://www.googleapis.com/youtube/v3"
 UPLOAD = "https://www.googleapis.com/upload/youtube/v3/videos"
+ANALYTICS = "https://youtubeanalytics.googleapis.com/v2/reports"
+ANALYTICS_LAG_DAYS = 3        # 運用上の目安（行なしの原因は決めない）
+SMALL_SAMPLE_VIEWS = 100      # 運用上の目安。これ未満は判断を保留（実測値は残す）
+ANALYTICS_METRICS = "views,averageViewPercentage,averageViewDuration,shares,subscribersGained,likes,comments"
 SCOPES = ("https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly")
 # 公開範囲の変更（videos.update）に必要。公式資料では youtube.force-ssl・youtube・youtubepartner のどれか
 SCOPE_PUBLISH = "https://www.googleapis.com/auth/youtube.force-ssl"
@@ -44,7 +48,7 @@ STATUS_KEEP = ("embeddable", "license", "publicStatsViewable", "selfDeclaredMade
 REDIRECT_URI = "https://developers.google.com/oauthplayground"
 TITLE_MAX, DESCRIPTION_MAX, TAGS_TOTAL_MAX = 100, 5000, 500
 CATEGORY_FILM_ANIMATION = "1"
-MODES = ("check", "upload", "publish", "inspect", "playlist", "auto", "find", "whoami")
+MODES = ("check", "upload", "publish", "inspect", "playlist", "auto", "find", "whoami", "hide-legacy", "stats")
 RESULT_PREFIX = "YOUTUBE_RESULT"
 
 
@@ -128,6 +132,29 @@ class YouTubeClient:
                                    "（docs/youtube_setup.md の手順でリフレッシュトークンを発行し直す）") from None
             raise
 
+    def make_private(self, video: dict[str, Any]) -> dict[str, Any]:
+        """既存の動画の公開範囲だけを private にする（削除しない）。他の status の値は写して保つ。"""
+        cur = video.get("status") or {}
+        status = {k: cur[k] for k in STATUS_KEEP if k in cur}
+        status["privacyStatus"] = "private"
+        body = json.dumps({"id": video["id"], "status": status}).encode()
+        url = f"{API}/videos?" + urllib.parse.urlencode({"part": "status"})
+        req = urllib.request.Request(url, data=body, method="PUT",
+                                     headers=self._auth({"Content-Type": "application/json; charset=UTF-8"}))
+        with self._send(req) as r:
+            return json.loads(r.read().decode() or "{}")
+
+    def statistics(self, video_id: str) -> dict[str, Any]:
+        items = self._get("videos", {"part": "statistics,contentDetails,snippet", "id": video_id}).get("items") or []
+        return items[0] if items else {}
+
+    def analytics(self, video_id: str, start: str, end: str, metrics: str) -> dict[str, Any]:
+        """YouTube Analytics API（読み取り）。権限が足りなければ YouTubeError（HTTP 403）。"""
+        url = ANALYTICS + "?" + urllib.parse.urlencode({"ids": "channel==MINE", "startDate": start, "endDate": end,
+                                                        "metrics": metrics, "filters": f"video=={video_id}"})
+        with self._send(urllib.request.Request(url, headers=self._auth())) as r:
+            return json.loads(r.read().decode() or "{}")
+
     # ---- 読み取り（inspect）と再生リスト（playlist）
     def _get(self, path: str, params: dict[str, Any]) -> dict[str, Any]:
         url = f"{API}/{path}?" + urllib.parse.urlencode(params)
@@ -207,11 +234,17 @@ class YouTubeClient:
         return video["id"]
 
 
-def metadata_for(series: Series, n: int) -> dict[str, Any]:
-    """publish/epNNN/youtube.md（# タイトル / # 説明 / # タグ）から、送る内容を作る。常に非公開。"""
+def metadata_for(series: Series, n: int, channel: str = "legacy") -> dict[str, Any]:
+    """publish/epNNN/youtube.md（# タイトル / # 説明 / # タグ）から、送る内容を作る。常に非公開。
+    送信先チャンネルの description_replace（[[元, 新], ...]）があれば、説明の文字列をそのとおりに置き換える
+    （承認済みの投稿パッケージは変えずに、移行先のチャンネルだけ作者リンクを直すため。動画は同じ）。"""
     text = (publish.package_dir(series, n) / "youtube.md").read_text(encoding="utf-8")
     parts = {m.group(1).strip(): m.group(2).strip() for m in re.finditer(r"(?m)^# (.+)\n([\s\S]*?)(?=^# |\Z)", text)}
     title, desc = parts.get("タイトル", ""), parts.get("説明", "")
+    for pair in (channel_cfg(series, channel).get("description_replace") or []):
+        if not (isinstance(pair, list) and len(pair) == 2 and all(isinstance(x, str) and x for x in pair)):
+            raise YouTubeError("description_replace は [[元の文字列, 新しい文字列], ...] の形で書く")
+        desc = desc.replace(pair[0], pair[1])
     tags = [t.strip() for t in parts.get("タグ", "").split(",") if t.strip()]
     if not title or len(title) > TITLE_MAX:
         raise YouTubeError(f"タイトルが空か、{TITLE_MAX} 文字を超えています（{len(title)}）")
@@ -303,7 +336,7 @@ def plan(series: Series, n: int, expected_sha: str, channel: str = "legacy") -> 
     post = man["video"]["post"]
     if len(expected_sha) < 16 or not post["sha256"].startswith(expected_sha):
         raise YouTubeError("指定された sha256（先頭16文字以上）が承認済みの投稿版と一致しません")
-    return {"episode": n, "video_file": post["file"], "video_sha256": post["sha256"], "meta": metadata_for(series, n)}
+    return {"episode": n, "video_file": post["file"], "video_sha256": post["sha256"], "meta": metadata_for(series, n, channel)}
 
 
 def publish_uploaded(series: Series, n: int, *, expected_sha: str, client: YouTubeClient,
@@ -333,7 +366,8 @@ def publish_uploaded(series: Series, n: int, *, expected_sha: str, client: YouTu
         raise YouTubeError(f"公開範囲が public になっていません（現在: {after.get('privacyStatus')}）。作り直しはしていません")
     result = {"episode": n, "mode": "publish", "status": "published", "video_id": up["video_id"],
               "url": f"https://youtube.com/shorts/{up['video_id']}", "video_sha256": up["post_sha256"],
-              "channel": ch.get("handle") or ch.get("title"), "privacy_before": before, "privacy_after": "public",
+              "channel": ch.get("handle") or ch.get("title"), "channel_key": channel, "channel_id": ch.get("id"),
+              "privacy_before": before, "privacy_after": "public",
               "upload_status": after.get("uploadStatus")}
     log(f"公開しました（再アップロードなし）: {result['url']}")
     log(f"{RESULT_PREFIX} {request_id or '-'} {json.dumps(result, ensure_ascii=False, sort_keys=True)}")
@@ -353,7 +387,7 @@ def inspect(series: Series, n: int, *, client: YouTubeClient, request_id: str = 
     if not v:
         raise YouTubeError(f"動画 {up['video_id']} が見つかりません")
     sn, st, cd = v.get("snippet") or {}, v.get("status") or {}, v.get("contentDetails") or {}
-    want = metadata_for(series, n)
+    want = metadata_for(series, n, channel)
     ch = client.channel_full()
     csn, cbr = ch.get("snippet") or {}, (ch.get("brandingSettings") or {})
     pl_title = (cc.get("playlist") or {}).get("title")
@@ -416,7 +450,7 @@ def _add_to_series_playlist(client: YouTubeClient, cfg: dict[str, Any], vid: str
 def find(series: Series, n: int, *, client: YouTubeClient, request_id: str = "",
          log: Callable[[str], None] = print, channel: str = "legacy") -> dict[str, Any]:
     """読み取りだけ。結果が分からなかった送信のあと、チャンネルの最近のアップロードからこの話の動画を題名で探す。"""
-    want = metadata_for(series, n)["snippet"]["title"]
+    want = metadata_for(series, n, channel)["snippet"]["title"]
     match = None
     for vid in client.playlist_video_ids(client.uploads_playlist_id()):
         v = client.video(vid) or {}
@@ -448,7 +482,8 @@ def auto_publish(series: Series, n: int, *, expected_sha: str, client: YouTubeCl
     vid = client.upload_private(local, pl["meta"])
     result: dict[str, Any] = {"episode": n, "mode": "auto", "status": "uploaded_private", "video_id": vid,
                               "url": f"https://youtube.com/shorts/{vid}", "video_sha256": pl["video_sha256"],
-                              "channel": ch.get("handle") or ch.get("title")}
+                              "channel": ch.get("handle") or ch.get("title"), "channel_key": channel,
+                              "channel_id": ch.get("id")}
     try:
         v = client.video(vid)
         if not v:
@@ -490,6 +525,87 @@ def ensure_in_playlist(series: Series, n: int, *, client: YouTubeClient, request
     return result
 
 
+def hide_legacy(series: Series, n: int, *, client: YouTubeClient, request_id: str = "",
+                log: Callable[[str], None] = print, channel: str = "legacy") -> dict[str, Any]:
+    """旧チャンネルの第n話を非公開にする（削除しない）。新チャンネルで同じ話が公開済み（台帳の記録があり、
+    実際に public）であることを確かめてからだけ行う。旧チャンネルの認証で動かす。"""
+    if channel != "legacy":
+        raise YouTubeError("hide-legacy は旧チャンネル（legacy）の認証でだけ動かす")
+    e = publish.load_ledger(series)["episodes"].get(str(n)) or {}
+    old = (e.get("posts") or {}).get("youtube")
+    active = (publish.publish_config(series).get("youtube") or {}).get("active_channel", "legacy")
+    if active == "legacy":
+        raise YouTubeError("送信先が旧チャンネルのまま（非公開にしない）")
+    new = (e.get("posts") or {}).get(channel_cfg(series, active)["ledger_platform"])
+    if not old or not old.get("post_id"):
+        raise YouTubeError(f"第{n}話の旧チャンネルの公開記録がありません（何もしない）")
+    if not new or not new.get("post_id"):
+        raise YouTubeError(f"第{n}話は新チャンネルで公開済みとして記録されていません（旧動画は変更しない）")
+    nv = client.video(new["post_id"])
+    if not nv or (nv.get("status") or {}).get("privacyStatus") != "public":
+        raise YouTubeError(f"新チャンネルの第{n}話 {new['post_id']} が public であることを確認できません（旧動画は変更しない）")
+    ch = client.my_channel()
+    v = client.video(old["post_id"])
+    if not v:
+        raise YouTubeError(f"旧チャンネルの動画 {old['post_id']} が見つかりません（何もしない）")
+    if (v.get("snippet") or {}).get("channelId") != ch.get("id"):
+        raise YouTubeError("旧動画が接続先チャンネルのものではありません（変更しない）")
+    before = (v.get("status") or {}).get("privacyStatus")
+    if before != "private":
+        client.make_private(v)
+    after = ((client.video(old["post_id"]) or {}).get("status") or {}).get("privacyStatus")
+    if after != "private":
+        raise YouTubeError(f"旧動画の公開範囲が private になっていません（現在: {after}）")
+    result = {"episode": n, "mode": "hide-legacy", "status": "hidden", "video_id": old["post_id"],
+              "privacy_before": before, "privacy_after": after, "new_video_id": new["post_id"], "channel_key": channel}
+    log(f"旧チャンネルの第{n}話を非公開にしました（削除なし）: {old['post_id']}")
+    log(f"{RESULT_PREFIX} {request_id or '-'} {json.dumps(result, ensure_ascii=False, sort_keys=True)}")
+    return result
+
+
+def stats(series: Series, n: int, *, client: YouTubeClient, request_id: str = "",
+          log: Callable[[str], None] = print, channel: str = "legacy") -> dict[str, Any]:
+    """公開済みの第n話の指標を読むだけ（書き込みなし）。取れない項目は unavailable に理由を残す（推測で埋めない）。"""
+    import datetime as _d
+    post = ((publish.load_ledger(series)["episodes"].get(str(n)) or {}).get("posts") or {}).get(
+        channel_cfg(series, channel)["ledger_platform"])
+    if not post or not post.get("post_id"):
+        raise YouTubeError(f"第{n}話は {channel} で公開済みとして記録されていません")
+    vid = post["post_id"]
+    at = _d.datetime.fromisoformat(post["at"])
+    now = _d.datetime.now(_d.timezone.utc)
+    out: dict[str, Any] = {"episode": n, "mode": "stats", "status": "ok", "video_id": vid, "channel_key": channel,
+                           "published_at": post["at"], "days_since_publish": round((now - at).total_seconds() / 86400, 2),
+                           "metrics": {}, "unavailable": {}}
+    try:
+        st = client.statistics(vid)
+        s2 = st.get("statistics") or {}
+        out["metrics"].update({k: int(s2[k]) for k in ("viewCount", "likeCount", "commentCount") if k in s2})
+        out["duration"] = (st.get("contentDetails") or {}).get("duration")
+    except YouTubeError as e:
+        out["unavailable"]["data_api"] = str(e)[:200]
+    try:
+        r = client.analytics(vid, at.date().isoformat(), now.date().isoformat(), ANALYTICS_METRICS)
+        cols = [h["name"] for h in r.get("columnHeaders") or []]
+        rows = r.get("rows") or []
+        if rows:
+            out["metrics"].update(dict(zip(cols, rows[0])))
+            out["analytics_state"] = "ok"
+        else:
+            # 行がない理由は分からない（反映の遅れ・視聴が少ない・集計対象外など）。経過日数だけで原因を決めない
+            out["analytics_state"] = "no_rows"
+            out["unavailable"]["analytics"] = (f"行なし・原因未確定（公開から {out['days_since_publish']} 日。"
+                                               f"目安 {ANALYTICS_LAG_DAYS} 日は判断の参考だけ）。0 とは扱わない")
+    except YouTubeError as e:
+        out["analytics_state"] = "unavailable"      # 取得できなかった（エラーの内容を残す）
+        out["unavailable"]["analytics"] = str(e)[:200]
+    views = out["metrics"].get("viewCount", out["metrics"].get("views"))
+    # 目安（運用上の値）: 再生が少ないうちは実測値を残したまま判断を保留する（断定しない）
+    out["judgement"] = ("hold" if views is None or views < SMALL_SAMPLE_VIEWS or out["analytics_state"] != "ok" else "ok")
+    log(f"{RESULT_PREFIX} {request_id or '-'} {json.dumps(out, ensure_ascii=False, sort_keys=True)}")
+    return out
+
+
 def run(series: Series, n: int, *, mode: str, expected_sha: str, client: YouTubeClient, store,
         request_id: str = "", log: Callable[[str], None] = print, channel: str = "legacy") -> dict[str, Any]:
     if mode not in MODES:
@@ -499,6 +615,10 @@ def run(series: Series, n: int, *, mode: str, expected_sha: str, client: YouTube
     kw = dict(client=client, request_id=request_id, log=log, channel=channel)
     if mode == "whoami":
         return whoami(client, channel, request_id=request_id, log=log)
+    if mode == "hide-legacy":
+        return hide_legacy(series, n, **kw)
+    if mode == "stats":
+        return stats(series, n, **kw)
     if mode == "publish":
         return publish_uploaded(series, n, expected_sha=expected_sha, **kw)
     if mode == "inspect":

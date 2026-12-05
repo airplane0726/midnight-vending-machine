@@ -1,0 +1,32 @@
+{
+ "episode": 1,
+ "version": "v2",
+ "status": "review_pending",
+ "note": "2026-12-05 利用者の指示による再編集版（B案「AIの挑戦を見せる」）。旧版 package.json（video.mp4, sha256 6492c980…）とは別。利用者が確認するまで公開に使わない（config.json の hold_episodes）。旧版の承認・品質確認は流用しない",
+ "title": "I gave an AI $1.50 — can it squeeze lightning out of a cloud? #1 #shorts",
+ "description": "A log of letting an AI make a video with only a budget.\nChallenge: can it squeeze a cloud and pull out lightning? Budget: $1.50. Actual cost: $0.77.\n\nIn #1, a human set the topic and the photoreal look. The AI chose the models, kept or rejected each shot, changed the plan, and decided how to composite the ending. The on-screen log was reconstructed afterwards from Git and the generation service's records.\n\nWhat the $0.77 paid for (Runway, 77 credits):\n- 4 still images (gen4_image, 8 credits each): 1 used, 3 rejected — then one reject became the ending's background\n- 1 five-second video (kling3.0_standard, 45 credits), animated from the start frame only\nThe drop, lightning, jar and sound were added by free compositing.\n\nNext time, the AI picks the topic too.\n\nSome footage was made with image/video generation AI (Runway).\n\n— 日本語 —\nAIに予算だけ渡して、動画を作らせる記録です。\nお題「雲を絞って、雷を取り出せるか？」。予算 $1.50、実費 $0.77（123円）。\n第1回は、お題と実写風の見た目を人間が指定しました。AIが選んだのは、使うモデル、採用と不採用、計画の変更、結末の合成の作り方です。画面の記録は、Git と生成サービスの記録から後で再構成したものです。\n内訳: Runway 77クレジット（静止画4枚 各8クレジット＝採用1・不採用3、5秒動画1回 45クレジット）。しずく・雷・瓶・音は無料の合成です。\n次回から、お題もAIが決めます。\n映像の一部は画像・動画生成AI（Runway）で作っています。",
+ "tags": [
+  "AI",
+  "generative AI",
+  "Runway",
+  "shorts",
+  "making-of",
+  "生成AI",
+  "制作記録"
+ ],
+ "category_id": "28",
+ "video": {
+  "file": "episodes/ep001/video_v2.mp4",
+  "sha256": "d34da9da20b459a5be123fa3f173bc882c8a478b640d1e228b763326a3110784",
+  "duration_sec": 33.792,
+  "format": "short",
+  "width": 1080,
+  "height": 1920
+ },
+ "made_for_kids": false,
+ "contains_synthetic_media": true,
+ "cost_jpy": 123,
+ "cost_usd": 0.77,
+ "cost_note": "追加の有料生成なし（2026-12-03 の試作 $0.77 の素材だけ。budget/ledger.json other_spends と photoreal/records.json の 8×4＋45＝77 クレジットに一致）",
+ "source": "PR #29（claude/strange-factory-prototype @0058f04）prototypes/strange-factory/ の photoreal/start.png・start2.png・end.png・end2.png・squeeze.mp4・sound.wav と out/scene3.mp4。編集 works/unscripted-ai/tools/make_ep001_v2.py"
+}

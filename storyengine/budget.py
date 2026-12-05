@@ -74,6 +74,26 @@ def to_jpy(policy: dict[str, Any], usd: float) -> float:
     return usd * float(policy["usd_jpy_rate"])
 
 
+def work_of(policy: dict[str, Any], series_id: str | None) -> str | None:
+    """生成記録・台帳の series 名を、予算を配分する「作品」の名前にそろえる（例: strange-factory → unscripted-ai）。"""
+    if series_id is None:
+        return None
+    return (policy.get("series_aliases") or {}).get(series_id, series_id)
+
+
+def reservations_path(root: Path | None = None) -> Path:
+    return (root or REPO_ROOT) / "budget" / "reservations.json"
+
+
+def load_reservations(root: Path | None = None) -> dict[str, Any]:
+    p = reservations_path(root)
+    return read_json(p) if p.is_file() else {"note": "有料処理の前に予約した最大額（実行中・結果不明のもの）。確定したら settled、使わなければ released。", "items": []}
+
+
+def open_reservations(root: Path | None = None, *, month: str | None = None) -> list[dict[str, Any]]:
+    return [r for r in load_reservations(root)["items"] if r.get("status") == "open" and (month is None or r.get("month") == month)]
+
+
 def summary(root: Path | None = None, *, month: str | None = None, series: str | None = None,
             episode: int | None = None) -> dict[str, Any]:
     policy, ledger = load(root)
@@ -81,7 +101,20 @@ def summary(root: Path | None = None, *, month: str | None = None, series: str |
     rows = spends(root)
     m_usd = sum(r["usd"] for r in rows if r["month"] == month)
     e_usd = sum(r["usd"] for r in rows if series and r.get("series") == series and r.get("episode") == episode)
-    return {"month": month, "month_spent_jpy": to_jpy(policy, m_usd), "month_spent_usd": m_usd,
+    w = work_of(policy, series)
+    by_work: dict[str, float] = {}
+    for r in rows:   # 1件の消費は1つの作品にだけ数える（二重計上しない）
+        if r["month"] == month:
+            k = work_of(policy, r.get("series")) or "（作品なし）"
+            by_work[k] = by_work.get(k, 0.0) + to_jpy(policy, r["usd"])
+    caps = policy.get("series_caps_jpy") or {}
+    res = open_reservations(root, month=month)
+    # 予備から充当した消費（台帳の行に funding="reserve"。利用者が個別に許可したものだけ）。予備の枠で数え、自動で使える枠からは引かない
+    reserve_used = sum(to_jpy(policy, r["usd"]) for r in rows if r["month"] == month and r.get("funding") == "reserve")
+    return {"reserve_used_jpy": reserve_used,"month": month, "month_spent_jpy": to_jpy(policy, m_usd), "month_spent_usd": m_usd,
+            "work": w, "work_spent_jpy": by_work.get(w, 0.0) if w else None, "work_cap_jpy": caps.get(w) if w else None,
+            "by_work_jpy": by_work, "series_caps_jpy": caps, "reserve_jpy": policy.get("reserve_jpy", 0),
+            "reserved_open_jpy": sum(r["jpy"] for r in res),
             "monthly_cap_jpy": policy["monthly_cap_jpy"],
             "month_remaining_jpy": policy["monthly_cap_jpy"] - to_jpy(policy, m_usd),
             "episode_spent_jpy": to_jpy(policy, e_usd), "per_episode_cap_jpy": policy["per_episode_cap_jpy"],
@@ -90,16 +123,66 @@ def summary(root: Path | None = None, *, month: str | None = None, series: str |
 
 
 def check(estimate_usd: float, *, series: str, episode: int, root: Path | None = None,
-          allow_over_episode: bool = False) -> dict[str, Any]:
-    """これから使う見積もり額が上限内か。超えるなら BudgetError（送らない）。"""
+          allow_over_episode: bool = False, exclude_reservation: str | None = None) -> dict[str, Any]:
+    """これから使う見積もり額が上限内か。超えるなら BudgetError（送らない）。
+    見積もりは estimate_margin（為替・入力料金の余裕）を掛けて円にする。予約済み（実行中・結果不明）の額も使用中として数える。
+    月の上限は、全作品の合計（予備 reserve_jpy は自動では使わない）と、作品ごとの上限（series_caps_jpy）の両方で見る。"""
     policy, _ = load(root)
     s = summary(root, series=series, episode=episode)
-    add = to_jpy(policy, estimate_usd)
-    if s["month_spent_jpy"] + add > policy["monthly_cap_jpy"] + 1e-9:
-        raise BudgetError(f"月の上限 {policy['monthly_cap_jpy']}円を超えるため送りません"
-                          f"（今月の消費 {s['month_spent_jpy']:.0f}円＋見積もり {add:.0f}円）")
-    if s["episode_spent_jpy"] + add > policy["per_episode_cap_jpy"] + 1e-9 and not allow_over_episode:
-        raise BudgetError(f"1本の上限 {policy['per_episode_cap_jpy']}円（原則）を超えます"
+    add = to_jpy(policy, estimate_usd) * float(policy.get("estimate_margin", 1.0))
+    held = sum(r["jpy"] for r in open_reservations(root, month=s["month"]) if r.get("id") != exclude_reservation)
+    held_work = sum(r["jpy"] for r in open_reservations(root, month=s["month"])
+                    if r.get("id") != exclude_reservation and work_of(policy, r.get("series")) == s["work"])
+    total_cap = float(policy["monthly_cap_jpy"]) - (0 if policy.get("reserve_auto_use") else float(policy.get("reserve_jpy", 0)))
+    reserve_used = min(float(s.get("reserve_used_jpy") or 0), float(policy.get("reserve_jpy", 0)))
+    auto_spent = s["month_spent_jpy"] - (0 if policy.get("reserve_auto_use") else reserve_used)
+    if auto_spent + held + add > total_cap + 1e-9:
+        raise BudgetError(f"全作品の月の上限（{policy['monthly_cap_jpy']}円、うち予備 {policy.get('reserve_jpy', 0)}円は自動で使わない）を超えるため送りません"
+                          f"（今月の消費 {auto_spent:.0f}円（予備からの充当を除く）＋予約中 {held:.0f}円＋見積もり {add:.0f}円）")
+    caps = policy.get("series_caps_jpy") or {}
+    if caps:
+        if s["work"] not in caps:
+            raise BudgetError(f"作品 {s['work']} の月の上限が決まっていないため送りません（budget/policy.json の series_caps_jpy）")
+        if (s["work_spent_jpy"] or 0) + held_work + add > float(caps[s["work"]]) + 1e-9:
+            raise BudgetError(f"{s['work']} の月の上限 {caps[s['work']]}円を超えるため送りません"
+                              f"（今月の消費 {s['work_spent_jpy']:.0f}円＋予約中 {held_work:.0f}円＋見積もり {add:.0f}円）")
+    ep_cap = float((policy.get("series_episode_caps_jpy") or {}).get(s["work"], policy["per_episode_cap_jpy"]))
+    if s["episode_spent_jpy"] + add > ep_cap + 1e-9 and not allow_over_episode:
+        raise BudgetError(f"1本の上限 {ep_cap:.0f}円（原則）を超えます"
                           f"（この話の消費 {s['episode_spent_jpy']:.0f}円＋見積もり {add:.0f}円）。"
                           "超えて進める場合は利用者の明示の指示が必要です")
-    return {**s, "estimate_jpy": add}
+    return {**s, "estimate_jpy": add, "reserved_other_jpy": held}
+
+
+def reserve(max_usd: float, *, series: str, episode: int, holder: str, root: Path | None = None,
+            now: _dt.datetime | None = None) -> dict[str, Any]:
+    """有料処理の前に、その工程の最大額を予約する（check を通った場合だけ）。予約は消費が記録されるまで使用中として数える。"""
+    import secrets
+    from .storage import atomic_write_json, exclusive_lock
+    policy, _ = load(root)
+    with exclusive_lock((root or REPO_ROOT) / "budget" / ".reservations.lock"):
+        c = check(max_usd, series=series, episode=episode, root=root)
+        item = {"id": secrets.token_hex(8), "month": c["month"], "series": series, "episode": episode,
+                "jpy": round(c["estimate_jpy"], 2), "usd": max_usd, "holder": holder, "status": "open",
+                "at": (now or _dt.datetime.now(_dt.timezone.utc)).replace(microsecond=0).isoformat()}
+        d = load_reservations(root)
+        d["items"].append(item)
+        atomic_write_json(reservations_path(root), d)
+    return item
+
+
+def close_reservation(res_id: str, status: str, *, root: Path | None = None, note: str = "") -> dict[str, Any]:
+    """settled（消費が記録された）か released（使わなかった）にする。結果が分からないときは閉じない（使用中のまま止める）。"""
+    from .storage import atomic_write_json, exclusive_lock
+    if status not in ("settled", "released"):
+        raise BudgetError("status は settled か released")
+    with exclusive_lock((root or REPO_ROOT) / "budget" / ".reservations.lock"):
+        d = load_reservations(root)
+        for r in d["items"]:
+            if r["id"] == res_id:
+                if r["status"] != "open":
+                    raise BudgetError(f"予約 {res_id} はすでに {r['status']}")
+                r.update(status=status, closed_note=note)
+                atomic_write_json(reservations_path(root), d)
+                return r
+    raise BudgetError(f"予約 {res_id} がありません")

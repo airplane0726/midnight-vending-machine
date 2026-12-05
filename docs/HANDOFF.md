@@ -1,14 +1,49 @@
 # 引き継ぎ
 
+**作品別の引き継ぎ（2026-12-05〜）**: 3作品は別々の会話で扱う。最初に `docs/handoff/README.md` と、その作品の文書（`docs/handoff/midnight-vending-machine.md`・`unscripted-ai.md`・`ai-model.md`）を読む。この文書は全作品の自動実行の記録として続ける（場所は変えない）。
+
 主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
 
 ## 現在の状況
 
-- 2026-12-03（方針）: 自販機の新チャンネルは旧ハンドル @moyrr_s の空きを待たず、専用ハンドル（予定 @moyrr_midnight）で進める。
-- 名前・ハンドルの変更は**未実行**: 本人用の @moyrr_s → @s_moyur、新チャンネルの作成とも未実行（新チャンネルは審査待ち）。
-- 確認用の予約2件（12/4「自販機チャンネル作成の再試行」・12/8「YouTubeハンドル入れ替え」）は 2026-12-03 に停止（無効）。ブラウザー操作は利用者の Chrome のサイドパネルで行う。
-- 第3話の台本下書き: series/midnight-vending-machine/plans/ep003.json（validate 成功。未登録・生成なし）。登録・有料生成は移行後、利用者の承認で。
-- UNSCRIPTED AI: 「1本300円以内・月2本・手動開始」を採用（月3,000円は全作品合計）。#1 英語版は PR #29。#2 は企画・見積もりのみ（PR #29）。有料生成・公開は未承認。
+- 2026-12-06 UNSCRIPTED AI 第2回の制作再開（利用者の指示: 第1回の問題解消までの保留を解除し、全自動の方針に戻す。12/12 21:01 以降の公開が目標）→ **停止**: この実行環境から OpenAI（api.openai.com）と Runway（api.dev.runwayml.com）への通信がプロキシで拒否（CONNECT 403）され、有料生成ができない。ロック取得・予算予約・生成・課金はしていない（費用なし）。利用者の選択:「通信を許可して再開」（0円の代替制作はしない）。利用者がすること: クラウド環境のネットワーク設定で2つの API を許可（変更は新しい会話から有効）。許可後、新しい会話か次の定期実行で、ロック → ailab reserve（240円以内）→ 生成 → 品質確認 → 投稿版 → 制作 PR の順に進める。12/12 21:01 までに品質確認に合格した投稿版がなければ、第2回は公開せず停止を通知する（ailab next は qa 不足で blocked）。自販機の予定は変更なし。第1回は再送しない
+
+- 2026-12-05 22:55 UNSCRIPTED AI 第1回 **公開を確認**（利用者の指示で調査）: ailab-publish の find（読み取りだけ）で接続先 UC8WV84HPTfKe48jRAqjCI7A・動画 v9TCOxMt2fE（題名一致、承認版 sha256 d34da9da… をアップロードしたもの）が **public** であることを API で確認し、台帳に found_public として記録。停止の理由: 21:02 の auto はアップロード直後に公開範囲の変更（videos.update）を送り、エラーは返らなかったが、直後の再読込では private だった（処理中の動画に対する反映の遅れと見られる。自販機第2話は処理完了 processed の後に同じ変更をして直後に public を確認できている）。その後に公開へ反映されたのか、利用者が画面で操作したのかは未確認。再アップロード・再送・公開範囲の再変更はしていない。プラットフォーム側の制限（非公開に固定）は見られない。第2回の有料制作は利用者の指示で行っていない（費用発生なし）。ロックは記録の後に解除
+
+- 2026-12-05 21:02 UNSCRIPTED AI 第1回の定期実行（trig_014TMXtBAKWo2jaKRR2SAGSs）: ailab publish で承認済みの再編集版（sha256 d34da9da…）を UNSCRIPTED AI（UC8WV84HPTfKe48jRAqjCI7A）へアップロード（動画 ID v9TCOxMt2fE）。ただし公開範囲が public にならず **private のまま**（Actions の結果: 公開範囲が public にならない（private））。手順どおり再送・作り直しをせず**停止**。台帳には uploaded_private として記録（公開済みにはしていない）。第2回の制作・予算の予約は行っていない（追加費用なし）。ロックは停止の原則に従い保持（holder ailab-session_01Jd9Qi59snT52JsZKvVVCmS）。利用者がすること: YouTube Studio で v9TCOxMt2fE の状態（API 経由のアップロードが非公開に固定されていないか等）を確認し、公開してよいか・どうするかを決める。決まったら会話で指示し、ロックを外す（auto lock-release --holder ailab-session_01Jd9Qi59snT52JsZKvVVCmS）
+
+- 2026-12-05 20:45 利用者の指示: 自販機の暦を第1話12/6・第2話12/9・第3話12/12、以後3日ごと（publish_calendar.json の first_date=2026-12-06。制作開始は公開日の3日前）に変更し、新タスク trig_01RVKQqsevZmmck4m4YfEKBT を有効化。UNSCRIPTED AI は「再開 unscripted-ai」を記録し、案A（第1回を今夜12/5 21:01の定期実行で公開、第2回12/12）で新タスク trig_014TMXtBAKWo2jaKRR2SAGSs を有効化。旧タスクは無効のまま。予算・承認条件は変更なし
+
+- 2026-12-05 20:45 予約タスクを移行（旧タスクは無効のまま残す。削除なし）: 新タスク「午前0時の自販機 自動公開・制作（毎日19:01・新）」trig_01RVKQqsevZmmck4m4YfEKBT と「UNSCRIPTED AI 自動公開・制作（毎週土曜21:01・新）」trig_014TMXtBAKWo2jaKRR2SAGSs。各タスク自身の1回目の実行で接続確認（公開・課金なし）: 取得・API読取（push=true）・ロック読取（なし）・書込（claude/access-check-mvm-202612051140 / claude/access-check-ailab-202612051141 を push）すべて成功、承認待ちなし。その後プロンプトを本番用（旧タスクと同じ内容＋「GitHub に書けなければ停止」「タスク終了と公開先での公開確認を分けて報告」）に差し替え、時刻を設定して**無効のまま**（利用者が公開日程を決めたら有効化）。旧タスク trig_01McxSRHYJ9Hq68zJZr7KnJD・trig_015vk21vHJJ9rgrA7C8F3Hm5・接続確認 trig_01Wrg5Jnm8WqipfArN3J1MqF は無効。UNSCRIPTED AI は作品の停止も継続。確認用ブランチ claude/access-check-* は削除できなかった（この会話から削除すると 403）。不要なら GitHub で削除してよい
+
+- 2026-12-05 20:17 訂正: 「既存の予約タスクを編集すれば Repository を追加できる」は未確認（iPhone のアプリ・Safari の編集画面に Repository の項目はない）。PC で、既存タスクの変更で済むか、リポジトリ付きの Code タスクへの移行が必要かを確認する。二重に動かさない移行手順と接続確認のやり方は docs/handoff/scheduled_tasks_migration.md。UNSCRIPTED AI は停止を維持
+
+- 2026-12-05 20:15 UNSCRIPTED AI を一時保留（利用者の指示）: 21:01 の予約実行環境の GitHub 権限を、公開・課金なしで確認する手段がない（予約タスクのリポジトリ設定はこちらから見えず、本番タスクの手動起動はできない・しない）。自販機の予約実行では gh api 403・push 拒否（許可されたソースにない）が実際に起きており、同じ作り方の UNSCRIPTED AI も同じ可能性が高い。そのため budget/exceptions.json で「停止 unscripted-ai」を記録（ailab next は idle になり、第1回の公開も第2回の有料制作も行わない）。予約タスク（trig_015vk21vHJJ9rgrA7C8F3Hm5）は削除・無効化していない。再開の手順: ① PC の claude.ai/code/routines で両タスクに Repository（airplane0726/midnight-vending-machine）を追加して Save changes、② その予約タスク自身の実行で GitHub 読み書きを確認、③ 利用者が「再開 unscripted-ai」と返信 → auto exception-reply で記録して main にマージ。再開後の暦: 第1回の公開予定時刻（12/5 21:00）は過ぎているので、再開後の最初の土曜 21:01 の実行で第1回を公開し、第2回はその後（遅れた回はまとめて出さない）。第1回を早く出す場合は利用者が日時を決める
+
+- 2026-12-05 20:05 予約実行の権限不足（自販機 第1話が 12/5 19:01 に未公開）: 実行側の会話の報告では gh api が 403、push が「このリポジトリはセッションの許可されたソースに入っていない」で拒否。12/4・12/5 の 19:01 実行とも GitHub に操作の記録なし（ロック取得前に停止）。予約タスクは「成功」で終わったが公開先では未公開。予約タスクのソース（リポジトリ）と書き込み権限は、こちらのツールでは表示も設定もできない（予約タスクの設定画面で利用者が設定）。「自動で承認」は UNSCRIPTED AI＝有効、自販機＝設定なし（利用者が設定画面で確認）。接続確認用の予約タスク「予約実行の接続確認（投稿・課金なし）」（trig_01Wrg5Jnm8WqipfArN3J1MqF、12/5 20:50 に1回）を作成: クローン・API読取・ロック読取・一時ブランチの作成と削除だけを行い、公開・課金・PR・ロック取得はしない。公開予定・予算・認証は変更なし。手動の公開・再実行はしていない。今後の報告は「タスク終了」と「公開先での公開確認」を分ける
+
+- 2026-12-05 05:24 利用者が UNSCRIPTED AI 第1回の再編集版（動画・題・説明）を承認。承認は episodes/ep001/approval.json に video_v2.mp4 の sha256（d34da9da…）と題・説明の sha256 で記録（ailab.qa_passed が一致を確認し、違えば送らない）。package.json / qa.json を v2 に切り替え、旧版は package_v1.json / qa_v1.json として保存（承認は流用しない）。hold_episodes を解除し、利用者の指示で初回を 12/5（土）21:00 以降へ前倒し（calendar.first_date 2026-12-05）。12/5 21:01 の定期実行で第1回を公開し、同じ実行で第2回を制作して 12/12 に公開する予定（以降は毎週土曜、全自動の方針は変更なし）。追加の有料生成なし。自販機の予定・予算は変更なし
+
+- 2026-12-05 UNSCRIPTED AI 第1回を再編集（利用者の指示、B案「AIの挑戦を見せる」、追加の有料生成なし）: works/unscripted-ai/episodes/ep001/video_v2.mp4（33.8秒、sha256 d34da9da…）・package_v2.json（題・説明）・qa_v2.json（確認結果。実際の再生・試聴は未確認）。編集は works/unscripted-ai/tools/make_ep001_v2.py（PR #29 の既存素材だけ）。承認済みの旧版 video.mp4・package.json・qa.json は変更なし。**第1回は利用者の確認まで公開しない**（config.json の hold_episodes。ailab の品質確認で止まり、旧版・新版とも送らない）。利用者が確認したら: package.json を v2 に差し替え・品質確認をやり直し・hold を外し、初回を 12/5（土）21:01 以降へ前倒しする場合は calendar.first_date を 2026-12-05 に（21:01 を過ぎていたら即時公開せず日時を提示）。注意: 第2回の制作は「第1回を公開した定期実行」の中で行う手順のため、第1回を定期実行の外で公開したり、hold のまま 12/12 を迎えると第2回が作られず遅れる。前倒しは 12/5 21:01 の定期実行で公開される形にする（その実行で第2回を作り 12/12 公開）。間に合わなければ first_date は 12/12 のまま（第2回 12/19）
+
+- 2026-12-04 UNSCRIPTED AI の自動化を実装（利用者が承認）: works/unscripted-ai（自販機とは別の台帳 ledger.json・投稿版 package.json・品質確認 qa.json）。第1回は PR #29 の英語版（sha256 6492c980…）と行動記録だけを取り込み、品質確認は合格（再生成なし）。公開は毎週土曜21:00以降・初回 12/12（ailab-publish、チャンネル ID UC8WV84HPTfKe48jRAqjCI7A で固定、同じ題名があれば送らない、結果不明は find で照合し再送しない）。第2回以降は AI が題材・制作方法を選ぶ（prompts/scheduled_ailab.md）。ロックは自販機と共有。例外の承認は番号付き（「許可 A123」「却下 A123」）、停止・再開は「停止 unscripted-ai」「再開 unscripted-ai」（budget/exceptions.json）。通知テスト（2026-12-04）: 予約タスクの完了通知（F330）は利用者の iPhone に**到着を確認済み**。承認の記録（「許可 F330」→承認・二度押しは無視・1回だけ使用）は**確認済み**。返信後の処理の**自動再開は未対応**（返信を受けた会話から自動で続きは動かない）。例外承認の通知には再開の手順を添える: いつもの会話に「許可 A123」と返信 → 記録 → 次回の定期実行で続きから再開（急ぐときは「今すぐ再開 A123」）。例外承認待ちで止まるときはロックを外す（状態が分かっている停止のため。次回の実行が承認を読んで再開できるように）
+
+- 2026-12-04 利用者が予算配分を了承: 全作品 月3,000円＝自販機 1,500円＋UNSCRIPTED AI 1,200円（1企画240円）＋予備300円（自動では使わず申請制）。budget/policy.json に作品別上限・見積もり1.15倍・予約（budget/reservations.json）を実装。今月の197円は自販機74円・UNSCRIPTED AI 123円（strange-factory を UNSCRIPTED AI に集計、二重計上なし）。作品をまたいで同時に動かさない（ほかの作品のロックを確認）。YOUTUBE_AILAB_REFRESH_TOKEN を登録し、保存後の whoami で UNSCRIPTED AI（@moyrr_ailab, UC8WV84HPTfKe48jRAqjCI7A）を確認
+
+- 2026-12-04 UNSCRIPTED AI の自動化の準備（docs/unscripted_ai_automation.md）。投稿用の認証 YOUTUBE_AILAB_REFRESH_TOKEN は未登録（whoami で確認）。youtube-token に target=ailab を追加（UC8WV84HPTfKe48jRAqjCI7A だけ受け付ける）。予算案: 自販機1,500円・UNSCRIPTED AI 1,200円・予備300円、UNSCRIPTED AI は週1回（土21:00）・1回240円上限。有料生成・公開・予約の有効化は利用者の了承後。自販機の公開予定は変更なし
+
+- 2026-12-04 YouTube Analytics API をプロジェクト（midnight-vending-machine）で有効化。既存の認証（旧チャンネル）で読み取りが通った（403 なし。追加の権限・トークンの再発行は不要。投稿用トークンは変更なし・revoke なし）。第1話（旧チャンネル）は公開2日で Analytics の行なし（原因未確定。再生数7は取得できた）。指標は analytics_state（ok／no_rows＝原因未確定／unavailable）と judgement（目安: 3日・100再生。満たさなければ実測値を残して判断保留）で扱い、0 として扱わない。公開は19:01起動のため「19:01以降、処理完了次第」（利用者了承。19:00ちょうどとは記録しない）
+
+- 2026-12-04 公開時刻を日本時間19:00に設定（利用者の指定）。旧チャンネルの各話は、新チャンネルで公開を確認した後にその話だけ非公開（hide-legacy。削除しない）。分析は公開7日後と月末に読み取りだけ（production/analytics.json）。改善は1話に1つ（production/experiments.json）。UNSCRIPTED AI の自動公開は承認に含まない
+- 2026-12-04 誤実行の記録: 検証中に本番設定のまま `images --cuts 1`（第2話）を一度実行した。保存先（Google ドライブ）の空き容量確認で止まり、画像生成 API は呼ばれず費用なし・ファイル変更なし。以後の検証では本番の生成・投稿処理を呼ばず、モック（テスト）か dry-run を使う
+
+- 2026-12-04 利用者が自販機の自動制作・自動公開を承認。公開日（日本時間）: 第1話 12/5・第2話 12/8・第3話 12/11、以後3日ごと（production/publish_calendar.json）。公開時刻は利用者が別途指定（publish_time が null の間は公開しない）。送信先は新チャンネル UCm8qhXwyx3mC4whT5Sk3uDw（active_channel=midnight、ID で固定）。第1・2話は新チャンネルの非公開アップロード（DIKnz_27SOU・pU4mapdGeCA）を再送せず公開、Instagram は再投稿しない。第3話からは公開日の3日前から制作し、公開日時に公開（未完成・不合格なら公開しない、1日1話）。次の話へ進む条件は youtube_midnight＋instagram の公開記録。予算は1話300円・画像$0.70・月3,000円のまま。旧チャンネルの動画は変更しない。予約タスク「午前0時の自販機 自動制作」は公開時刻が決まるまで停止中（決まったら毎日その時刻に起動するよう更新する）
+
+- 2026-12-04 第1・2話を新チャンネル（UCm8qhXwyx3mC4whT5Sk3uDw）へ非公開でアップロード・記録（台帳 youtube_midnight。動画は承認済み投稿版のまま、説明の YouTube リンクはチャンネル ID の URL）。事前に find で既存なしを確認。第1話 https://youtube.com/shorts/DIKnz_27SOU（run 47204524683）、第2話 https://youtube.com/shorts/pU4mapdGeCA（run 47204690599）。次: 利用者が非公開の2本を確認 → 公開（mode=publish）→ 再生リスト → 旧チャンネルの第1・2話を非公開（削除しない）→ 送信先の切り替え → 予約再開。本垢のアイコンは保留
+
+- 2026-12-04 ハンドルの方針（利用者が決定）: 最終形は 本人用（旧チャンネル UCGznhN3RnFBtcNFat21hQNA）= @s_moyur、自販機（新チャンネル UCm8qhXwyx3mC4whT5Sk3uDw）= @moyrr_s。@moyrr_midnight は仮。本人用を @s_moyur に変え、@moyrr_s が新チャンネルで取得できるようになってから移す（YouTube は変更前のハンドルを14日間保持するため、それまでは仮ハンドルを使う）。説明文・brand.json の YouTube リンクは、ハンドルが変わっても切れないチャンネル ID の URL（https://www.youtube.com/channel/UCm8qhXwyx3mC4whT5Sk3uDw）に統一（2026-12-04 利用者が指定。第1・2話のタイトル・説明文は利用者が了承済み）。UNSCRIPTED AI（@moyrr_ailab）は変更しない。新チャンネルの ID を expected_channel_id に登録し、第1・2話の説明は承認済みパッケージを変えずに description_replace で作者リンクだけ置き換える（動画は作り直さない）。旧チャンネルの第1・2話は、新チャンネルでの公開確認後に非公開にする（削除しない）。アップロード・公開は利用者の確認待ち
+
+- 2026-12-04: 新チャンネルのトークン YOUTUBE_MIDNIGHT_REFRESH_TOKEN を登録（youtube-token、PR #42・#44。権限 upload・readonly・force-ssl。旧 YOUTUBE_REFRESH_TOKEN・Drive の認証は変更なし。revoke なし）。whoami（Actions youtube-publish、読み取りだけ、run 47199821694）で 午前0時の自販機 / @moyrr_midnight / UCm8qhXwyx3mC4whT5Sk3uDw を確認。expected_channel_id は未登録（利用者の承認待ち）。アップロード・公開・有料生成・予約再開はしていない。次: 利用者の判断 ①ID 登録 ②作者リンク（説明文の @moyrr_s）をどうするか ③旧動画の扱い → docs/youtube_migration.md の手順 2 以降
 
 - 2026-12-03: チャンネル一覧をブラウザーで確認。moyrr_s（@moyrr_s, UCGznhN3RnFBtcNFat21hQNA）と UNSCRIPTED AI（@moyrr_ailab, UC8WV84HPTfKe48jRAqjCI7A）の2つだけ。自販機用の新チャンネルは未作成（本人確認動画の審査待ちで作成画面に進めない）。YOUTUBE_MIDNIGHT_REFRESH_TOKEN は未登録。審査後に作成 → トークン登録（PR #40 の3スコープ）→ whoami → 移行の提示。予約タスクは停止のまま。
 
@@ -47,6 +82,7 @@
   whoami 以外を拒否、台帳は旧 youtube と新 youtube_midnight を分けて記録。手順と承認事項 docs/youtube_migration.md
 - ブラウザー側（Claude in Chrome サイドパネル）への引き継ぎ: docs/browser_handoff.md（アカウント整理・チャンネル作成・トークン発行は利用者の操作）
 - 旧チャンネルを whoami（読み取りだけ）で確認・登録: moyrr_s / @moyrr_s / UCGznhN3RnFBtcNFat21hQNA（PR #35・#36）
+- **新チャンネル作成（2026-12-04、ブラウザー側）**: 午前0時の自販機 / @moyrr_midnight / UCm8qhXwyx3mC4whT5Sk3uDw（標準機能 有効・中級/上級 利用資格あり）。既存の OAuth クライアントのシークレットは再表示できないため、トークンは youtube-token（暗号化した認可コードを Actions 内で交換し、暗号化して返す）で発行する方式を実装（PR、未実行）。手順と秘密情報の経路は docs/youtube_token_exchange.md。シークレット YOUTUBE_MIDNIGHT_REFRESH_TOKEN は 2026-12-04 に登録済み
 - UNSCRIPTED AI #1 の公開準備（題・説明・キャプション案、未公開）: PR #29 の prototypes/ai-budget-series/publish/ep001.md
 
 **未完了・止まっている理由**

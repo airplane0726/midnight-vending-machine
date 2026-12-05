@@ -146,6 +146,10 @@ class TestPipelineWithOpenAI(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         self.root = self.tmp / "series"
         shutil.copytree(SERIES_SRC, self.root, ignore=shutil.ignore_patterns("drafts", "media", ".lock"))
+        cp = self.root / "publish" / "config.json"   # 実データの関門（新チャンネルの公開待ち）に左右されないようにする
+        cfg = json.loads(cp.read_text(encoding="utf-8"))
+        cfg["next_episode_gate"] = {"required_platforms": ["youtube", "instagram"]}
+        cp.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
         self.series = load_series(self.root)
 
     def tearDown(self):

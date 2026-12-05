@@ -11,17 +11,34 @@
 - 承認ルール・予算・ワークフロー・コード・standing_approval.json・approvals.json は変更しない。
 - 停止したときはロックを外さない（状態を利用者が確かめるまで次の実行を止めるため）。正常終了と「することがない」ときだけ外す。
 
+## 公開日の暦（production/publish_calendar.json）
+- 第n話の公開日 = first_date + (n − first_episode) × interval_days（日本時間。月をまたいでも一定）。公開時刻は `publish_time`（利用者が決める。null の間は公開しない）。予約タスクは19:01起動のため、実際の公開は「19:01以降、処理が終わり次第」。報告・記録には実際の公開時刻（台帳の時刻）を書き、19:00ちょうどとは書かない。
+- 公開は1日1話まで。遅れた回をまとめて出さない（未完成・品質不合格の回は公開せず、次の公開日に回る）。
+- 制作は公開日の `lead_days` 日前から（前の話が新チャンネルで公開済みになってから）。
+- YouTube の送信先は `publish/config.json` の `youtube.active_channel`（チャンネル ID で固定。ハンドル変更後も同じチャンネル）。
+- 非公開アップロード済みの話（第1・2話）は再送せず、公開範囲だけ変える（`approved_existing`）。`skip_platforms` の投稿先（第1・2話の Instagram）は送らない。
+- 旧チャンネルの同じ話は、新チャンネルで公開を確かめた後に、その話だけ非公開にする（`auto publish` が hide-legacy を呼ぶ。削除しない）。失敗しても公開はやり直さず、報告する。
+- 12/8 のように公開と記録が成功したら、同じ実行で `auto next` をもう一度見て、制作の条件を満たせば続けて制作する。
+
+## 分析（読み取りだけ・有料サービスは使わない）
+- 毎回の最後に `auto analytics-due` を見て、あれば話ごとに `auto analytics --episode N --kind <種類>`（公開7日後＝day7、月末＝month_end:YYYY-MM）。結果は production/analytics.json。analytics_state で「取得できなかった（unavailable、エラー内容つき）」と「行なし（no_rows、原因未確定）」を区別する。経過日数だけで反映遅延と決めない。3日・100再生は運用上の目安で、judgement=hold のときは取れた実測値を残したまま判断を保留する。どれも 0 とは扱わない。
+- 比べるときはショート（format=short）と通常動画を分け、公開からの日数をそろえる。視聴数が少ないうちは断定しない。事実（数値）と仮説を分けて書く。
+- 次の話を作るときは、改善点を1つだけ試し、production/experiments.json に「話・変えたこと・仮説・見る指標」を書く。その話の day7 の結果を同じ項目に追記する。人物・世界観・形式は変えない。
+- 予算の配分は変えない（未確定の提案で勝手に変更しない）。UNSCRIPTED AI の自動公開はしない。
+
 ## 手順
 1. `python3 -m storyengine auto next`
+   - `publish` → ロックを取り（手順2）、`auto publish --episode N`（記録済み・除外の投稿先は送らない。結果不明なら再送せず停止）→
+     記録 PR「第N話 公開の記録」（台帳・docs/HANDOFF.md）→ `auto merge` → もう一度 `auto next` を見て、制作があれば手順3以降へ（ロックは持ったまま）。無ければロックを外して報告して終了。
    - `idle` → 1行で報告して終了（ほかのファイルを読まない）。
    - `manual` / `draft_only` → prompts/scheduled_draft.md に従う。
 2. ロック: `python3 -m storyengine auto lock-acquire --holder <このセッションの ID>`。失敗したら停止して報告。
    作業ブランチ: `git fetch origin main && git checkout -B auto/epNNN origin/main`（push が拒否されたら、このセッションに指定されたブランチ）。
 3. `new` のときだけ: `pipeline mark-started` → prompts/daily_episode.md の「状態を確認」「設定と履歴を読む」「台本を書く」に従い
    `plans/epNNN.json` を書く（世界観・人物の外見・品物の性質・形式を変えない）→ `validate` → `auto approve-draft --episode N`。
-4. `python3 -m storyengine pipeline run`（登録）→ `budget` で残りを確認 → `images --episode N --allow-paid`
+4. `python3 -m storyengine pipeline run`（登録）→ `budget` で残りを確認 → `auto reserve --episode N --usd <その工程の最大額> --holder <ID>`（作品別・全体の月上限と予約中の額で確認。通らなければ停止）→ `images --episode N --allow-paid`
    （1話 $0.70・1話300円・月3,000円・試行回数の上限はコードが確認する。エラーなら停止）。
-   画像は `drive-token … --then persist + restore --check` で保存・照合する。
+   画像は `drive-token … --then persist + restore --check` で保存・照合する。終わったら `auto settle --id <予約ID>`（消費が records に入ったとき）。課金結果が分からないときは予約を閉じずに停止する（使用中として残る）。
 5. **画像の品質確認**: 全カットの画像を見て、下の項目を JSON（`[{"item","ok","note"}]`）に書き、
    `auto qa --episode N --stage images --result pass|fail --checks <json>`。不合格なら停止して報告。
    - 台本の各カットで必ず写るもの（人物・品物）があるか、数・向き・位置（画面左／画面右）が台本どおりか
@@ -36,6 +53,15 @@
    → `publish manual --episode N`。
 9. 制作 PR: 変更をコミットし push、PR「第N話 自動制作の記録」を作り、`auto merge --episode N --pr <番号>`
    （指定ファイル以外を含むと拒否される。拒否されたら停止）。
-10. 公開: `auto publish --episode N`（main 上の Actions で YouTube＝非公開→公開→再生リスト、Instagram＝公開。記録済みは送らない）。
-11. 記録 PR: 台帳の変更・`docs/HANDOFF.md`（現在の状況）をコミットし PR「第N話 公開の記録」→ `auto merge`。
-12. `auto lock-release --holder <ID>`。報告は完了時だけ、日本語で短く: 題名・YouTube と Instagram の URL・費用（その話と今月の残り）・PR。
+10. 公開しない（制作はここまで）。公開は暦の公開日時に手順1の `publish` で行う（`auto next` が判断する）。
+11. 記録 PR: 制作の記録・`docs/HANDOFF.md`（現在の状況）をコミットし PR「第N話 制作の記録」→ `auto merge`。
+12. 分析（上の「分析」）→ `auto lock-release --holder <ID>`。報告は日本語で短く: 公開したときは題名・YouTube と Instagram の URL・PR、制作したときは題名・公開予定日時・費用（その話と今月の残り）・PR。
+
+### 例外承認の通知と再開（返信後の自動再開は未対応のため、手順を添える）
+- 例外承認が必要で止まるときは、依頼を記録（`auto exception-request`）し、その依頼の記録 PR をマージしてから**ロックを外す**（状態が分かっている停止なので、次回の実行が承認を読んで再開できるようにする）。
+- 通知（最後の返答）には、依頼の内容に続けて次の手順を必ず書く:
+  1. Claude アプリのいつもの会話（佐々木さんが作業を頼んでいる会話）に「許可 A123」か「却下 A123」とだけ送る（通知を開いた先の会話に返信しても、そこから自動では続きません）
+  2. 返信が記録されたら、次回の定期実行（具体的な日時を書く）で、止まった工程の続きから自動で再開する
+  3. 急ぐときは、いつもの会話に「今すぐ再開 A123」と送る（その会話で実行を起動する）
+  4. 期限（具体的な日時）を過ぎた・却下した場合は、その工程は行わず、通常の範囲の運用だけ続ける
+- 次回の実行は、許可済み（approved）で内容が一致する依頼だけを `exceptions.consume` で1回使って続ける。

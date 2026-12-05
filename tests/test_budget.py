@@ -19,6 +19,13 @@ class BudgetCase(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         shutil.copytree(ROOT / "budget", self.tmp / "budget")
+        # 作品別の上限・予備・見積もりの余裕は tests/test_budget_works.py で確かめる。ここは従来の月・1本の上限だけ
+        pp = self.tmp / "budget" / "policy.json"
+        pol = json.loads(pp.read_text(encoding="utf-8"))
+        for k in ("series_caps_jpy", "series_episode_caps_jpy", "reserve_jpy", "series_aliases", "estimate_margin"):
+            pol.pop(k, None)
+        pp.write_text(json.dumps(pol, ensure_ascii=False), encoding="utf-8")
+        (self.tmp / "budget" / "reservations.json").unlink(missing_ok=True)
         self.rec_dir = self.tmp / "series" / "s1" / "media" / "ep001"
         self.rec_dir.mkdir(parents=True)
 

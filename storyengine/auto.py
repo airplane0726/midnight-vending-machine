@@ -12,6 +12,9 @@ import datetime as _dt
 import fnmatch
 import json
 import subprocess
+import tempfile
+import shutil
+import re
 import time
 from pathlib import Path
 from typing import Any, Callable
@@ -257,14 +260,45 @@ def lock_status(series: Series, *, gh=_gh) -> dict[str, Any] | None:
     return cur if cur.get("holder") else None
 
 
-def _write_lock_and_merge(series: Series, content: dict[str, Any], title: str, branch: str, *, gh, git, wait) -> None:
+def _lock_branch_name(content: dict[str, Any], title: str) -> str:
+    """ロック専用の一時ブランチ名（毎回新しい名前なので強制 push は要らない）。"""
+    who = content.get("holder") or content.get("last_holder") or "holder"
+    slug = re.sub(r"[^A-Za-z0-9._-]+", "-", str(who)).strip("-.")[:40] or "holder"
+    kind = "unlock" if content.get("holder") is None else "lock"
+    stamp = _dt.datetime.now(_dt.timezone.utc).strftime("%Y%m%d%H%M%S%f")
+    return f"lock/{slug}-{kind}-{stamp}"
+
+
+def _write_lock_and_merge(series: Series, content: dict[str, Any], title: str, branch: str | None = None, *,
+                          gh, git, wait) -> str:
+    """lock.json だけを変える PR を作ってマージする。
+
+    呼び出し元の作業ブランチと作業ツリーには一切触れない（2026-12-05、作業ブランチを main に戻して
+    未マージのコミットが外れた事故の再発防止）。origin/main から一時的な作業ディレクトリ（git worktree）を作り、
+    ロック専用の新しいブランチ（lock/<持ち主>-<lock|unlock>-<時刻>）でコミットして push する（強制 push なし）。
+    引数 branch は互換のために残すが使わない。戻り値はロック専用ブランチ名。"""
+    del branch
+    lock_branch = _lock_branch_name(content, title)
+    top = Path(git(["rev-parse", "--show-toplevel"]).strip())
+    rel = lock_file(series).resolve().relative_to(top.resolve())
     git(["fetch", "-q", "origin", "main"])
-    git(["checkout", "-q", "-B", branch, "origin/main"])
-    lock_file(series).write_text(json.dumps(content, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    git(["add", str(lock_file(series))])
-    git(["commit", "-q", "-m", title])
-    git(["push", "-q", "--force-with-lease", "-u", "origin", branch])
-    pr = json.loads(gh(["-X", "POST", "repos/{owner}/{repo}/pulls", "-f", f"title={title}", "-f", f"head={branch}",
+    tmp = Path(tempfile.mkdtemp(prefix="storyengine-lock-"))
+    wt = tmp / "wt"
+    git(["worktree", "add", "-q", "--detach", str(wt), "origin/main"])
+    try:
+        target = wt / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(content, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        git(["-C", str(wt), "add", str(rel)])
+        git(["-C", str(wt), "commit", "-q", "-m", title])
+        git(["-C", str(wt), "push", "-q", "origin", f"HEAD:refs/heads/{lock_branch}"])
+    finally:
+        try:
+            git(["worktree", "remove", "--force", str(wt)])
+        except AutoError:
+            pass
+        shutil.rmtree(tmp, ignore_errors=True)
+    pr = json.loads(gh(["-X", "POST", "repos/{owner}/{repo}/pulls", "-f", f"title={title}", "-f", f"head={lock_branch}",
                         "-f", "base=main", "-f", "body=自動制作のロック（production/lock.json だけ）"]))["number"]
     try:
         merge_record_pr(series, 0, pr, gh=gh, wait=wait)
@@ -274,8 +308,27 @@ def _write_lock_and_merge(series: Series, content: dict[str, Any], title: str, b
         except subprocess.CalledProcessError:
             pass
         raise AutoError(f"ロックの PR をマージできなかった（別の実行が先に取った可能性）: {e}") from None
-    git(["fetch", "-q", "origin", "main"])
-    git(["checkout", "-q", "-B", branch, "origin/main"])
+    return lock_branch
+
+
+def other_locks(series: Series, *, gh=_gh) -> list[str]:
+    """ほかの作品の実行がロックを持っていないか（作品をまたいで同時に動かさない。共有の予算を守るため）。"""
+    root = series.root.parent
+    held = []
+    for d in sorted(root.iterdir()) if root.is_dir() else []:
+        if d.is_dir() and d.resolve() != series.root.resolve() and d.name != series.id and (d / "series.json").exists():
+            path = f"series/{d.name}/production/lock.json"
+            try:
+                raw = json.loads(gh([f"repos/{{owner}}/{{repo}}/contents/{path}?ref=main"]))
+            except subprocess.CalledProcessError as e:
+                if "404" in (e.stderr or "") + (e.stdout or ""):
+                    continue
+                raise AutoError(f"{d.name} のロックの状態を確認できない（停止）") from e
+            import base64
+            cur = json.loads(base64.b64decode(raw["content"]).decode())
+            if cur.get("holder"):
+                held.append(f"{d.name}: {cur['holder']}")
+    return held
 
 
 def lock_acquire(series: Series, holder: str, branch: str, *, gh=_gh, git=_git, wait=time.sleep) -> dict[str, Any]:
@@ -284,10 +337,17 @@ def lock_acquire(series: Series, holder: str, branch: str, *, gh=_gh, git=_git, 
     cur = lock_status(series, gh=gh)
     if cur:
         raise AutoError(f"別の実行がロックを持っている（{cur}）。奪わずに停止")
+    others = other_locks(series, gh=gh)
+    if others:
+        raise AutoError(f"ほかの作品の実行が動いている（{', '.join(others)}）。同時に動かさず停止")
     _write_lock_and_merge(series, {"holder": holder, "at": _now()}, f"auto lock: {holder}", branch, gh=gh, git=git, wait=wait)
     cur = lock_status(series, gh=gh)
     if not cur or cur.get("holder") != holder:
         raise AutoError(f"ロックを取れなかった（現在: {cur}）。停止")
+    others = other_locks(series, gh=gh)   # 同時に取った場合は、こちらが外して止まる（両方止まっても安全側）
+    if others:
+        lock_release(series, holder, branch, gh=gh, git=git, wait=wait)
+        raise AutoError(f"ほかの作品と同時にロックを取った（{', '.join(others)}）。外して停止")
     return cur
 
 
@@ -302,11 +362,135 @@ def lock_release(series: Series, holder: str, branch: str, *, gh=_gh, git=_git, 
     return True
 
 
-# ---------------- 次に何をするか ----------------
-def next_action(series: Series, *, remote_branches=None, open_pr_titles=None) -> dict[str, Any]:
-    """定期実行の入口（読み取りだけ）。制作中の話があれば再開、なければ間隔を満たすときだけ新しい話。"""
-    from . import pipeline
+
+# ---------------- 公開日（暦）: 月をまたいでも一定間隔。時刻は利用者が決める ----------------
+JST = _dt.timezone(_dt.timedelta(hours=9))
+
+
+def calendar_path(series: Series) -> Path:
+    return series.root / "production" / "publish_calendar.json"
+
+
+def load_calendar(series: Series) -> dict[str, Any] | None:
+    p = calendar_path(series)
+    return read_json(p) if p.exists() else None
+
+
+def slot_date(series: Series, n: int) -> _dt.date | None:
+    """第n話の公開日（日本時間の日付）。first_date + (n - first_episode) * interval_days。"""
+    c = load_calendar(series)
+    if not c or not c.get("enabled"):
+        return None
+    first = _dt.date.fromisoformat(c["first_date"])
+    return first + _dt.timedelta(days=int(c.get("interval_days", 3)) * (n - int(c.get("first_episode", 1))))
+
+
+def slot_at(series: Series, n: int) -> _dt.datetime | None:
+    """第n話の公開日時（publish_time が未設定なら None＝まだ公開しない）。"""
+    d, c = slot_date(series, n), load_calendar(series) or {}
+    t = c.get("publish_time")
+    if d is None or not t:
+        return None
+    hh, mm = (int(x) for x in t.split(":"))
+    return _dt.datetime(d.year, d.month, d.day, hh, mm, tzinfo=JST)
+
+
+def publish_targets(series: Series, n: int) -> list[str]:
+    """第n話でまだ記録のない公開先（台帳の名前）。YouTube は送信先チャンネル（チャンネル ID で固定）の台帳名。
+    calendar.skip_platforms（例: 第1・2話の Instagram は投稿済みで再投稿しない）は除く。"""
+    from . import youtube
+    c = load_calendar(series) or {}
+    yt = youtube.channel_cfg(series, active_channel(series))["ledger_platform"]
+    want = [yt if p == "youtube" else p for p in load_standing(series).get("platforms", [])]
+    skip = set((c.get("skip_platforms") or {}).get(str(n), []))
+    posts = ((publish.load_ledger(series)["episodes"].get(str(n)) or {}).get("posts") or {})
+    return [p for p in want if p not in posts and p not in skip]
+
+
+def active_channel(series: Series) -> str:
+    return (publish.publish_config(series).get("youtube") or {}).get("active_channel", "legacy")
+
+
+def publish_allowed(series: Series, n: int) -> tuple[bool, str]:
+    """公開してよいか: 事前承認（第3話から）か、暦で個別に承認された既存アップロード（approved_existing）か。"""
+    ok, why = standing_active(series, n)
+    if ok:
+        return True, ""
+    c = load_calendar(series) or {}
+    if n in [int(x) for x in (c.get("approved_existing") or {}).get("episodes", [])] and \
+            (c.get("approved_existing") or {}).get("approved_by_user_at"):
+        return True, ""
+    return False, why
+
+
+def published_today(series: Series, now: _dt.datetime) -> list[int]:
+    """今日（日本時間）すでに公開を記録した話。1日に2本は出さない（遅れた回をまとめて出さない）。"""
+    today = now.astimezone(JST).date()
+    out = []
+    for k, e in publish.load_ledger(series)["episodes"].items():
+        for pf, post in (e.get("posts") or {}).items():
+            at = post.get("at") or post.get("recorded_at")
+            if at and _dt.datetime.fromisoformat(at).astimezone(JST).date() == today:
+                out.append(int(k))
+    return sorted(set(out))
+
+
+def publish_due(series: Series, now: _dt.datetime | None = None) -> dict[str, Any] | None:
+    """今公開すべき話（なければ None）。公開日時を過ぎ、未公開の先がある一番小さい話を1本だけ。
+    その話が未完成（承認前）なら公開しない（{"blocked": 理由}）。"""
+    now = now or _dt.datetime.now(_dt.timezone.utc)
+    if not load_calendar(series):
+        return None
+    led = publish.load_ledger(series)["episodes"]
     from .state import load_episodes
+    eps = sorted({e["episode_number"] for e in load_episodes(series)} | {int(k) for k in led})
+    for n in eps:
+        at = slot_at(series, n)
+        if at is None:
+            return None if slot_date(series, n) is None else {"episode": n, "blocked": "公開時刻が未設定"}
+        targets = publish_targets(series, n)
+        if not targets:
+            continue
+        if now < at:
+            return None
+        if published_today(series, now):
+            return {"episode": n, "blocked": "今日はすでに1話公開した（遅れた回をまとめて出さない）"}
+        ok, why = publish_allowed(series, n)
+        st = (led.get(str(n)) or {}).get("status")
+        if not ok:
+            return {"episode": n, "blocked": why}
+        if st not in ("approved", "published"):
+            return {"episode": n, "blocked": f"第{n}話は未完成（{st or '未登録'}）。公開しない"}
+        return {"episode": n, "targets": targets, "slot": at.isoformat()}
+    return None
+
+
+def production_due(series: Series, n: int, now: _dt.datetime | None = None) -> tuple[bool, str]:
+    """第n話の制作を始めてよい時期か（暦があるとき）: 公開日の lead_days 日前から。"""
+    c = load_calendar(series)
+    if not c:
+        return True, ""
+    d = slot_date(series, n)
+    if d is None:
+        return False, "公開日の暦が無効"
+    now = (now or _dt.datetime.now(_dt.timezone.utc)).astimezone(JST)
+    start = _dt.datetime(d.year, d.month, d.day, tzinfo=JST) - _dt.timedelta(days=int(c.get("lead_days", 3)))
+    if now < start:
+        return False, f"第{n}話の制作開始は {start.date().isoformat()} 以降（公開日 {d.isoformat()}）"
+    return True, ""
+
+# ---------------- 次に何をするか ----------------
+def next_action(series: Series, *, remote_branches=None, open_pr_titles=None,
+                now: _dt.datetime | None = None) -> dict[str, Any]:
+    """定期実行の入口（読み取りだけ）。制作中の話があれば再開、なければ間隔を満たすときだけ新しい話。"""
+    from . import pipeline, exceptions
+    from .state import load_episodes
+    work = budget.work_of(budget.load()[0], series.id)
+    if exceptions.is_paused(work):
+        return {"action": "idle", "reason": f"{work} は利用者の「停止」で止めている（「再開 {work}」で再開）"}
+    pd = publish_due(series, now)
+    if pd and not pd.get("blocked"):
+        return {"action": "publish", "episode": pd["episode"], "targets": pd["targets"], "slot": pd["slot"]}
     eps = {e["episode_number"] for e in load_episodes(series)}
     latest = max(eps, default=0)
     led = publish.load_ledger(series)["episodes"]
@@ -316,17 +500,24 @@ def next_action(series: Series, *, remote_branches=None, open_pr_titles=None) ->
             continue
         active, why = standing_active(series, n)
         posted = set(((led.get(str(n)) or {}).get("posts") or {}).keys())
+        if load_calendar(series) and (led.get(str(n)) or {}).get("status") in ("approved", "published"):
+            continue   # 制作は終わり、暦の公開日時を待っている（公開は publish_due が扱う）
         in_progress = (n in eps or pipeline.plan_path(series, n).exists()) and not (req and req <= posted)
         if in_progress:
             if not active:
                 return {"action": "manual", "episode": n, "reason": f"第{n}話は制作中。{why}（従来の承認制で進める）"}
             return {"action": "resume", "episode": n, "stage": pipeline.status(series, n)["stopped_at"]}
-    d = pipeline.schedule_due(series)
-    if not d["due"]:
-        return {"action": "idle", "reason": f"次の開始は {d['next_due_at']} 以降" if d["enabled"] else "定期実行は無効"}
+    if load_calendar(series) is None:
+        d = pipeline.schedule_due(series)
+        if not d["due"]:
+            return {"action": "idle", "reason": f"次の開始は {d['next_due_at']} 以降" if d["enabled"] else "定期実行は無効"}
     nd = pipeline.next_draft(series, remote_branches=remote_branches, open_pr_titles=open_pr_titles)
     if nd["action"] != "write_draft":
-        return {"action": "idle", "reason": nd["reason"]}
+        why = nd["reason"] + (f"／公開: {pd['blocked']}" if pd and pd.get("blocked") else "")
+        return {"action": "idle", "reason": why}
+    ok, why = production_due(series, nd["episode"], now)
+    if not ok:
+        return {"action": "idle", "reason": why + (f"／公開: {pd['blocked']}" if pd and pd.get("blocked") else "")}
     active, why = standing_active(series, nd["episode"])
     return {"action": "new" if active else "draft_only", "episode": nd["episode"], "branch": nd["branch"],
             "reason": "" if active else why}
@@ -343,11 +534,13 @@ def merge_allowlist(series: Series, n: int) -> list[str]:
             f"{s}/edits/{p}_roughcut.json", f"{s}/edits/{p}_covers.json", f"{s}/edits/{p}_publish.json",
             f"{s}/media/{p}/records.json", f"{s}/publish/{p}/*", f"{s}/publish/ledger.json",
             f"{s}/production/auto_log.json", f"{s}/production/schedule.json", f"{s}/production/lock.json",
+            f"{s}/production/analytics.json", f"{s}/production/experiments.json",
+            "budget/reservations.json", "budget/exceptions.json",
             "docs/HANDOFF.md"]
 
 
-def check_pr_files(series: Series, n: int, files: list[dict[str, Any]]) -> list[str]:
-    allow = merge_allowlist(series, n)
+def check_pr_files(series: Series, n: int, files: list[dict[str, Any]], allow: list[str] | None = None) -> list[str]:
+    allow = allow if allow is not None else merge_allowlist(series, n)
     bad = []
     for f in files:
         name = f["filename"]
@@ -356,12 +549,13 @@ def check_pr_files(series: Series, n: int, files: list[dict[str, Any]]) -> list[
     return bad
 
 
-def merge_record_pr(series: Series, n: int, pr: int, *, gh=_gh, wait=time.sleep) -> dict[str, Any]:
+def merge_record_pr(series: Series | None, n: int, pr: int, *, gh=_gh, wait=time.sleep,
+                    allow: list[str] | None = None) -> dict[str, Any]:
     info = json.loads(gh([f"repos/{{owner}}/{{repo}}/pulls/{pr}"]))
     if info["base"]["ref"] != "main" or info["state"] != "open":
         raise AutoError("main 向けの開いた PR ではない")
     files = json.loads(gh(["--paginate", f"repos/{{owner}}/{{repo}}/pulls/{pr}/files?per_page=100"]))
-    bad = check_pr_files(series, n, files)
+    bad = check_pr_files(series, n, files, allow)
     if bad or not files:
         raise AutoError("自動マージできないファイルを含む: " + ", ".join(bad[:10]))
     for _ in range(12):
@@ -379,12 +573,16 @@ def merge_record_pr(series: Series, n: int, pr: int, *, gh=_gh, wait=time.sleep)
 
 
 # ---------------- 自動公開（Actions の起動・結果の取得・照合） ----------------
-def dispatch(workflow: str, n: int, sha16: str, mode: str, *, gh=_gh, wait=time.sleep, polls: int = 120) -> dict[str, Any] | None:
-    """main 上のワークフローを起動し、結果行を返す。結果が取れなければ None（＝結果不明。再送しない）。"""
+def dispatch(workflow: str, n: int, sha16: str, mode: str, *, gh=_gh, wait=time.sleep, polls: int = 120,
+             channel: str | None = None) -> dict[str, Any] | None:
+    """main 上のワークフローを起動し、結果行を返す。結果が取れなければ None（＝結果不明。再送しない）。
+    channel は YouTube の送信先（publish/config.json の channels のキー。ID は設定で固定）。"""
     import secrets
     rid = secrets.token_hex(16)
+    extra = ["-f", f"inputs[channel]={channel}"] if channel else []
     gh(["-X", "POST", f"repos/{{owner}}/{{repo}}/actions/workflows/{workflow}.yml/dispatches", "-f", "ref=main",
-        "-f", f"inputs[episode]={n}", "-f", f"inputs[sha]={sha16}", "-f", f"inputs[mode]={mode}", "-f", f"inputs[request_id]={rid}"])
+        "-f", f"inputs[episode]={n}", "-f", f"inputs[sha]={sha16}", "-f", f"inputs[mode]={mode}", "-f", f"inputs[request_id]={rid}"]
+       + extra)
     run = None
     for _ in range(polls):
         runs = json.loads(gh([f"repos/{{owner}}/{{repo}}/actions/workflows/{workflow}.yml/runs?per_page=20"]))["workflow_runs"]
@@ -409,39 +607,116 @@ def dispatch(workflow: str, n: int, sha16: str, mode: str, *, gh=_gh, wait=time.
 
 
 def publish_episode(series: Series, n: int, *, gh=_gh, wait=time.sleep, polls: int = 120) -> dict[str, Any]:
-    """事前承認の範囲で YouTube・Instagram に公開して記録する。記録済みの投稿先は送らない。
+    """事前承認（または暦で個別に承認された既存アップロード）の範囲で、YouTube（送信先チャンネル）・Instagram に
+    公開して記録する。記録済みの投稿先・calendar.skip_platforms は送らない。
+    YouTube は、非公開アップロードの記録があれば再送せずに公開範囲だけ変える（mode=publish）。無ければ auto。
     結果が分からないときは再送せず、find（読み取り）で既存の投稿を照合し、見つかれば記録、無ければ停止。"""
     from . import instagram, youtube
-    ok, why = standing_active(series, n)
+    ok, why = publish_allowed(series, n)
     if not ok:
         raise AutoError(why)
     e = publish.load_ledger(series)["episodes"].get(str(n)) or {}
     if e.get("status") not in ("approved", "published"):
         raise AutoError(f"第{n}話は承認されていない")
     sha = e["approved"]["post_sha256"]
+    ch = active_channel(series)
+    ypf = youtube.channel_cfg(series, ch)["ledger_platform"]
     out: dict[str, Any] = {}
-    targets = [p for p in load_standing(series).get("platforms", []) if p not in (e.get("posts") or {})]
-    for pf in targets:
-        wf = f"{pf}-publish"
-        res = dispatch(wf, n, sha[:16], "auto" if pf == "youtube" else "publish", gh=gh, wait=wait, polls=polls)
-        if res is None or res.get("status") in ("no_result",) or res.get("status") not in ("published", "auto_published"):
-            found = dispatch(wf, n, sha[:16], "find", gh=gh, wait=wait, polls=polls)
+    for pf in publish_targets(series, n):
+        is_yt = pf == ypf
+        wf = "youtube-publish" if is_yt else f"{pf}-publish"
+        has_upload = is_yt and ypf in (e.get("uploads") or {})
+        mode = ("publish" if has_upload else "auto") if is_yt else "publish"
+        kw = {"channel": ch} if is_yt else {}
+        res = dispatch(wf, n, sha[:16], mode, gh=gh, wait=wait, polls=polls, **kw)
+        if res is None or res.get("status") not in ("published", "auto_published"):
+            found = dispatch(wf, n, sha[:16], "find", gh=gh, wait=wait, polls=polls, **kw)
             if not found or not found.get("match"):
                 raise AutoError(f"{pf} の結果が分からず、既存の投稿も見つからない（再送せず停止）: {res and res.get('status')}")
             m = found["match"]
-            if pf == "youtube" and m.get("privacy") != "public":
+            if is_yt and m.get("privacy") != "public":
                 raise AutoError(f"YouTube に非公開の動画 {m.get('video_id')} が見つかった（公開・再送はせず停止）")
             publish.record_post(series, n, pf, url=m["url"], post_id=m["id"], verification=f"found:{found['_request_id']}")
             out[pf] = {"url": m["url"], "verified": "found"}
-            continue
-        tmp = series.root / "production" / f".{pf}-{res['_request_id']}.log"
-        tmp.write_text(res["_log"], encoding="utf-8")
-        try:
-            if pf == "youtube":
-                youtube.record_from_log(series, n, tmp, res["_request_id"])
-            else:
-                instagram.record_from_log(series, n, tmp, res["_request_id"])
-        finally:
-            tmp.unlink(missing_ok=True)
-        out[pf] = {"url": res.get("url") or res.get("permalink"), "verified": "actions_result"}
+        else:
+            tmp = series.root / "production" / f".{pf}-{res['_request_id']}.log"
+            tmp.write_text(res["_log"], encoding="utf-8")
+            try:
+                if is_yt:
+                    youtube.record_from_log(series, n, tmp, res["_request_id"], channel=ch)
+                else:
+                    instagram.record_from_log(series, n, tmp, res["_request_id"])
+            finally:
+                tmp.unlink(missing_ok=True)
+            out[pf] = {"url": res.get("url") or res.get("permalink"), "verified": "actions_result"}
+        if is_yt:   # 再生リスト（失敗しても公開はやり直さない。結果だけ残す）
+            pl = dispatch("youtube-publish", n, sha[:16], "playlist", gh=gh, wait=wait, polls=polls, channel=ch)
+            out[pf]["playlist"] = (pl or {}).get("status", "unknown")
+            # 旧チャンネルの同じ話は、新チャンネルでの公開を確かめてから非公開に（削除しない。旧の記録がある話だけ）
+            if ch != "legacy" and "youtube" in (publish.load_ledger(series)["episodes"][str(n)].get("posts") or {}):
+                hd = dispatch("youtube-publish", n, sha[:16], "hide-legacy", gh=gh, wait=wait, polls=polls, channel="legacy")
+                st = (hd or {}).get("status", "unknown")
+                out[pf]["legacy"] = st
+                if st == "hidden":
+                    publish.record_event(series, n, "legacy_private", platform="youtube", video_id=hd.get("video_id"),
+                                         request_id=hd.get("_request_id"))
     return out
+
+
+# ---------------- 分析（読み取りだけ。公開7日後と月末） ----------------
+def analytics_path(series: Series) -> Path:
+    return series.root / "production" / "analytics.json"
+
+
+def load_analytics(series: Series) -> dict[str, Any]:
+    p = analytics_path(series)
+    return read_json(p) if p.exists() else {"note": "公開7日後と月末の指標（読み取りだけ）。analytics_state: ok／no_rows＝行なし（原因未確定。経過日数で決めない）／unavailable＝取得できなかった（エラー内容を残す）。judgement=hold は判断保留（再生100未満などの目安。実測値は残す）。取れない項目は 0 とは扱わない。", "records": []}
+
+
+def analytics_due(series: Series, now: _dt.datetime | None = None) -> list[dict[str, Any]]:
+    """集計すべき（話, 種類）。day7＝公開から7日以上たった最初の1回、month_end＝月末日（日本時間）に公開済みの全話。"""
+    from . import youtube
+    now = now or _dt.datetime.now(_dt.timezone.utc)
+    pf = youtube.channel_cfg(series, active_channel(series))["ledger_platform"]
+    have = {(r["episode"], r["kind"]) for r in load_analytics(series)["records"]}
+    j = now.astimezone(JST)
+    month_end = (j + _dt.timedelta(days=1)).month != j.month
+    out = []
+    for k, e in sorted(publish.load_ledger(series)["episodes"].items(), key=lambda x: int(x[0])):
+        post = (e.get("posts") or {}).get(pf)
+        if not post:
+            continue
+        n = int(k)
+        if now >= _dt.datetime.fromisoformat(post["at"]) + _dt.timedelta(days=7) and (n, "day7") not in have:
+            out.append({"episode": n, "kind": "day7"})
+        if month_end and (n, f"month_end:{j:%Y-%m}") not in have:
+            out.append({"episode": n, "kind": f"month_end:{j:%Y-%m}"})
+    return out
+
+
+def collect_analytics(series: Series, n: int, kind: str, *, gh=_gh, wait=time.sleep, polls: int = 60) -> dict[str, Any]:
+    """stats（読み取り）を1回だけ動かして記録する。結果が取れなければ記録せず止める（推測で埋めない）。"""
+    e = publish.load_ledger(series)["episodes"].get(str(n)) or {}
+    sha = (e.get("approved") or {}).get("post_sha256") or "0" * 16
+    ch = active_channel(series)
+    res = dispatch("youtube-publish", n, sha[:16], "stats", gh=gh, wait=wait, polls=polls, channel=ch)
+    if not res or res.get("status") != "ok":
+        raise AutoError(f"第{n}話の指標を取得できなかった（{(res or {}).get('status', '結果不明')}）。記録しない")
+    dur = res.get("duration") or ""
+    import re
+    m = re.fullmatch(r"PT(?:(\d+)M)?(?:(\d+)S)?", dur)
+    secs = (int(m.group(1) or 0) * 60 + int(m.group(2) or 0)) if m else None
+    cost = budget.summary(series=series.id, episode=n)["episode_spent_jpy"]
+    rec = {"episode": n, "kind": kind, "collected_at": _now(), "channel_key": ch, "video_id": res.get("video_id"),
+           "format": ("short" if secs is not None and secs <= 180 else "long" if secs else "unknown"),
+           "duration_sec": secs, "days_since_publish": res.get("days_since_publish"),
+           "metrics": res.get("metrics") or {}, "unavailable": res.get("unavailable") or {},
+           "analytics_state": res.get("analytics_state", "unknown"), "judgement": res.get("judgement", "hold"),
+           "cost_jpy": round(cost), "request_id": res.get("_request_id")}
+    with exclusive_lock(series.root / "production" / ".analytics.lock"):
+        d = load_analytics(series)
+        if any(r["episode"] == n and r["kind"] == kind for r in d["records"]):
+            raise AutoError(f"第{n}話の {kind} は記録済み")
+        d["records"].append(rec)
+        atomic_write_json(analytics_path(series), d)
+    return rec

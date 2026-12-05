@@ -1,0 +1,56 @@
+# UNSCRIPTED AI — 引き継ぎ（2026-12-05 時点）
+
+「AIに予算だけ渡して、自由に動画を作らせてみた」。共通ルールは [README.md](README.md)。最新の自動実行の結果は `docs/HANDOFF.md` の「現在の状況」。
+
+## 最初に確認する（読み取りだけ）
+```bash
+python3 -m storyengine ailab next
+python3 -m storyengine budget
+```
+
+## 現状
+- 第1回: 再編集版（B案「AIの挑戦を見せる」、33.8秒、英語基本）を利用者が 2026-12-05 05:24 に承認。
+  承認は `works/unscripted-ai/episodes/ep001/approval.json`（video_v2.mp4 の sha256 d34da9da… と題・説明の sha256）。
+  - 公開予定: 12/5（土）21:01 の定期実行。その実行で第2回を制作し、12/12 に公開する予定。
+  - 公開の記録（`works/unscripted-ai/ledger.json`）は、この文書の作成時点で**空**（未公開。公開されたかは未確認）。
+- 第2回以降: 題材と制作方法は AI が選ぶ（`prompts/scheduled_ailab.md`）。PR #29 の `prototypes/ai-budget-series/ep002_plan.md`（水滴が氷の階段になる案、見積もり上限 約195円）は参考の案で、240円の上限に合わせる必要がある。
+
+## 素材の保存先
+- 正本: `works/unscripted-ai/`（config.json・ledger.json・episodes/epNNN/{video*.mp4, package*.json, qa*.json, approval.json, log.json}・tools/）
+- 最初の素材と試作: PR #29（ブランチ `claude/strange-factory-prototype`、未マージ）の `prototypes/strange-factory/`・`prototypes/ai-budget-series/`
+- 承認済みの版は作り直さない（作り直すと承認が無効）。旧版は *_v1.json として残す。
+
+## 投稿先
+| 投稿先 | 送り方 | 台帳の名前 |
+|---|---|---|
+| YouTube UNSCRIPTED AI（@moyrr_ailab、ID `UC8WV84HPTfKe48jRAqjCI7A`） | `ailab publish`（ID で固定、同じ題名があれば送らない、結果不明は find で照合し再送しない） | youtube_ailab |
+| Instagram | 未実装（アカウントの扱いは未確認） | — |
+| note（記事） | 未実装（案は PR #29 の article_ep001.md） | — |
+
+## 承認範囲
+- 運用: 週1回・土曜 21:00 以降に公開（1回の起動で1本まで、遅れた回をまとめない）。
+- 予算: 作品の月 1,200円・1回 240円。予備 300円は使わない。
+- 事前承認（`works/unscripted-ai/config.json` の standing_approval、2026-12-04 利用者）: 予算と品質確認に合格した回は、企画から公開・記録まで毎回の承認なし。
+  追加費用・運用変更は例外承認（「許可 A123」）。止める・再開するときは「停止 unscripted-ai」「再開 unscripted-ai」。
+- 守ること: 架空の失敗・費用・成果・内部思考を作らない。人間の指示と AI の選択を区別して表示。AI 生成の明示。実在の人物・ブランド・既存作品を再現しない。
+
+## 予約タスク（変更しない）
+- 「UNSCRIPTED AI 自動公開・制作（毎週土曜21:01）」trig_015vk21vHJJ9rgrA7C8F3Hm5: **有効**。手順 `prompts/scheduled_ailab.md`。
+
+## 認証（名前だけ）
+`YOUTUBE_AILAB_REFRESH_TOKEN`（2026-12-04 登録、whoami で UC8WV84HPTfKe48jRAqjCI7A を確認）・`YOUTUBE_CLIENT_ID/SECRET`
+
+## 次の作業
+1. 12/5 21:01 の第1回公開と、第2回の制作結果を確認する（予約の報告、または `docs/HANDOFF.md`）。
+2. PR #29 をマージするか（試作素材の保存）を利用者に確認する。
+3. 公開7日後と月末に分析（読み取りだけ）。改善は1回に1つ。
+4. Instagram・note へ広げるかは、反応を見てから提案する（未承認）。
+
+## 関連
+PR #29、docs/unscripted_ai_automation.md、prompts/scheduled_ailab.md、budget/exceptions.json
+
+## 記録: テストを本番データから分離（2026-12-05）
+- 原因: `tests/test_ailab.py` は `works/unscripted-ai/` を丸ごと写してテストしていたため、第1回の公開記録（`ledger.json`）が入った後は「未公開」を前提にした 5 件が失敗していた。
+- 修正: テストの台帳はテスト専用のデータに置き換える（既定は未公開。公開済み・非公開アップロードのみ・送信結果不明は関数で用意）。動画 ID はテスト専用の架空の値。本番の `ledger.json` は変更せず、テストの前後で sha256 が同じことも確かめる。
+- 状態ごとの確認: 未公開（公開時刻後に公開対象）、公開済み（再送・二重記録しない、同日に2本目を出さない、次は第2回）、非公開アップロードのみ（止まり、再送しない）、送信結果不明（照合で公開を確認→1回だけ記録／非公開→記録して停止／見つからない→記録せず停止）。
+- 全テスト 255 件成功。課金・投稿・予約の変更なし。

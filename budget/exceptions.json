@@ -1,0 +1,10 @@
+{
+  "note": "例外の承認と作品の停止・再開の記録",
+  "requests": [],
+  "paused": {
+    "unscripted-ai": {
+      "paused": false,
+      "at": "2026-12-05T11:44:29+00:00"
+    }
+  }
+}

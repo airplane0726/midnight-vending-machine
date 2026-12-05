@@ -1,0 +1,75 @@
+# UNSCRIPTED AI（works/unscripted-ai）の投稿版を YouTube へ送る（予約タスクが起動する）。
+#
+# - 送信先はチャンネル ID（works/unscripted-ai/config.json の channel_id）で固定。違えば書き込まずに止める。
+# - check＝確認だけ／find＝同じ題名の動画を探すだけ（結果不明時の照合）／auto＝品質確認済み・未記録・未投稿の回だけ、
+#   非公開でアップロード → 公開に変更。失敗しても作り直さない。
+# - 動画はリポジトリの投稿版（sha256 を照合）。認証は YOUTUBE_AILAB_REFRESH_TOKEN だけ（自販機・本人用のトークンは渡さない）。
+name: ailab-publish
+run-name: ailab ${{ inputs.mode }} ep${{ inputs.episode }} ${{ inputs.request_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "回（例: 1）"
+        required: true
+        type: string
+      mode:
+        description: "check／find／auto"
+        required: true
+        type: choice
+        options: [check, find, auto]
+        default: check
+      request_id:
+        description: "依頼 ID（16進32文字）"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: youtube-publish
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Fetch repository (read only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.sha }}
+        run: |
+          set -eu
+          git init -q repo
+          cd repo
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $auth" fetch -q --depth 1 "https://github.com/$REPO" "$REF"
+          git checkout -q FETCH_HEAD
+
+      - name: Check inputs
+        env:
+          EPISODE: ${{ inputs.episode }}
+          REQUEST_ID: ${{ inputs.request_id }}
+        run: |
+          set -eu
+          printf '%s' "$EPISODE" | grep -Eq '^[0-9]{1,4}$' || { echo "invalid episode"; exit 1; }
+          printf '%s' "$REQUEST_ID" | grep -Eq '^[0-9a-f]{32}$' || { echo "invalid request_id"; exit 1; }
+
+      - name: UNSCRIPTED AI (check / find / auto)
+        working-directory: repo
+        env:
+          EPISODE: ${{ inputs.episode }}
+          MODE: ${{ inputs.mode }}
+          REQUEST_ID: ${{ inputs.request_id }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_AILAB_REFRESH_TOKEN: ${{ secrets.YOUTUBE_AILAB_REFRESH_TOKEN }}
+        run: |
+          set -eu
+          python3 -m storyengine ailab run --episode "$EPISODE" --mode "$MODE" --request-id "$REQUEST_ID"

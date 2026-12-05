@@ -1,0 +1,51 @@
+{
+ "episode": 1,
+ "version": "v2",
+ "stage": "review",
+ "result": "pending_user_review",
+ "by": "ai",
+ "at": "2026-12-05",
+ "video_sha256": "d34da9da20b459a5be123fa3f173bc882c8a478b640d1e228b763326a3110784",
+ "checks": [
+  {
+   "item": "尺・形式",
+   "ok": true,
+   "note": "33.8秒（目標35秒前後）。h264 1080x1920 24fps 811コマ / aac 48kHz。映像と音声の長さ一致（33.79秒）"
+  },
+  {
+   "item": "字幕の読みやすさ・文字切れ",
+   "ok": true,
+   "note": "全文字を左右60pxの余白内に収める検査をコードで実施（超えたら書き出さない）。1秒ごとのコマと等倍に近いコマを目視。各表示2.2〜3秒以上、1表示1〜2行"
+  },
+  {
+   "item": "実費と記録の一致",
+   "ok": true,
+   "note": "画面の $0.77 = records.json 77クレジット（8×4＋45）= budget/ledger.json other_spends $0.77。予算 $1.50 は log.json の利用者承認（上限 $1.50）"
+  },
+  {
+   "item": "音量",
+   "ok": true,
+   "note": "積分ラウドネス -18.0 LUFS・トゥルーピーク -1.7 dBTP（ebur128）。音割れなし。雷の山だけ軽く抑えている"
+  },
+  {
+   "item": "映像のつながり",
+   "ok": true,
+   "note": "完成映像（scene3 全4.58秒）は文字なし・通常速度・音付きで途切れなし（元動画との PSNR 平均43.6dB、最小41.9dB＝全コマ対応）。end2→完成映像の最初のコマへ0.6秒でつなぐ"
+  },
+  {
+   "item": "人間の指定と再構成の明示",
+   "ok": true,
+   "note": "HUMAN SET『Topic & photoreal look (#1 only)』76px、『Log reconstructed afterward from Git & generation records』50px を記録の場面で常時表示"
+  },
+  {
+   "item": "架空の失敗・内部思考の演出がない",
+   "ok": true,
+   "note": "不採用3枚・動画化の判断・不採用画像の再利用は log.json の記録に対応"
+  },
+  {
+   "item": "実際の再生・試聴",
+   "ok": false,
+   "note": "未確認: スマホでの再生・耳での試聴はしていない（数値とコマの確認だけ）"
+  }
+ ]
+}
