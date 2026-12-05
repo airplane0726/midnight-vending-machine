@@ -506,7 +506,15 @@ def next_action(series: Series, *, remote_branches=None, open_pr_titles=None,
         if in_progress:
             if not active:
                 return {"action": "manual", "episode": n, "reason": f"第{n}話は制作中。{why}（従来の承認制で進める）"}
-            return {"action": "resume", "episode": n, "stage": pipeline.status(series, n)["stopped_at"]}
+            stage = pipeline.status(series, n)["stopped_at"]
+            if n not in eps and stage == "previous":
+                # 下書き（plans/）だけがあり、前の話の公開を待っている: 制作できることはないので待つ（停止・ロック保持にしない）
+                return {"action": "idle", "episode": n, "reason": f"第{n}話の下書きは前の話の公開待ち"}
+            if n not in eps:
+                ok, why = production_due(series, n, now)
+                if not ok:
+                    return {"action": "idle", "episode": n, "reason": why}
+            return {"action": "resume", "episode": n, "stage": stage}
     if load_calendar(series) is None:
         d = pipeline.schedule_due(series)
         if not d["due"]:
