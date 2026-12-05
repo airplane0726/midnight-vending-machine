@@ -109,7 +109,9 @@ def summary(root: Path | None = None, *, month: str | None = None, series: str |
             by_work[k] = by_work.get(k, 0.0) + to_jpy(policy, r["usd"])
     caps = policy.get("series_caps_jpy") or {}
     res = open_reservations(root, month=month)
-    return {"month": month, "month_spent_jpy": to_jpy(policy, m_usd), "month_spent_usd": m_usd,
+    # 予備から充当した消費（台帳の行に funding="reserve"。利用者が個別に許可したものだけ）。予備の枠で数え、自動で使える枠からは引かない
+    reserve_used = sum(to_jpy(policy, r["usd"]) for r in rows if r["month"] == month and r.get("funding") == "reserve")
+    return {"reserve_used_jpy": reserve_used,"month": month, "month_spent_jpy": to_jpy(policy, m_usd), "month_spent_usd": m_usd,
             "work": w, "work_spent_jpy": by_work.get(w, 0.0) if w else None, "work_cap_jpy": caps.get(w) if w else None,
             "by_work_jpy": by_work, "series_caps_jpy": caps, "reserve_jpy": policy.get("reserve_jpy", 0),
             "reserved_open_jpy": sum(r["jpy"] for r in res),
@@ -132,9 +134,11 @@ def check(estimate_usd: float, *, series: str, episode: int, root: Path | None =
     held_work = sum(r["jpy"] for r in open_reservations(root, month=s["month"])
                     if r.get("id") != exclude_reservation and work_of(policy, r.get("series")) == s["work"])
     total_cap = float(policy["monthly_cap_jpy"]) - (0 if policy.get("reserve_auto_use") else float(policy.get("reserve_jpy", 0)))
-    if s["month_spent_jpy"] + held + add > total_cap + 1e-9:
+    reserve_used = min(float(s.get("reserve_used_jpy") or 0), float(policy.get("reserve_jpy", 0)))
+    auto_spent = s["month_spent_jpy"] - (0 if policy.get("reserve_auto_use") else reserve_used)
+    if auto_spent + held + add > total_cap + 1e-9:
         raise BudgetError(f"全作品の月の上限（{policy['monthly_cap_jpy']}円、うち予備 {policy.get('reserve_jpy', 0)}円は自動で使わない）を超えるため送りません"
-                          f"（今月の消費 {s['month_spent_jpy']:.0f}円＋予約中 {held:.0f}円＋見積もり {add:.0f}円）")
+                          f"（今月の消費 {auto_spent:.0f}円（予備からの充当を除く）＋予約中 {held:.0f}円＋見積もり {add:.0f}円）")
     caps = policy.get("series_caps_jpy") or {}
     if caps:
         if s["work"] not in caps:
