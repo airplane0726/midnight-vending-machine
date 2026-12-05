@@ -1,0 +1,9 @@
+{
+  "task": "unscripted-ai",
+  "at": "2026-12-05T11:41:56Z",
+  "fetch": "○ origin/main = b60e405dc5071d342167503a7290a26155a33b34",
+  "api_read": "○ full_name=airplane0726/midnight-vending-machine, push=true, actions runs total_count=61",
+  "lock_read": "○ auto lock-status --remote: null（ロックなし）",
+  "ailab_next": "idle（unscripted-ai は利用者の「停止」で止めている）",
+  "permission_prompt": "なし"
+}
