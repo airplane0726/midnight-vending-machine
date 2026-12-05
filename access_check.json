@@ -1,0 +1,8 @@
+{
+  "task": "midnight-vending-machine",
+  "at": "2026-12-05T11:40:49Z",
+  "fetch": "○ origin/main = b60e405dc5071d342167503a7290a26155a33b34",
+  "api_read": "○ full_name=airplane0726/midnight-vending-machine, permissions.push=true, actions runs total_count=61",
+  "lock_read": "○ auto lock-status --remote = null（ロックなし）",
+  "permission_prompt": "なし"
+}
