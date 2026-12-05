@@ -1,48 +1,60 @@
 {
-  "_note": "前払いの入金と、生成記録に載らない費用の記録。生成の消費額は series/*/media/*/records.json の cost_usd から集計する。",
-  "deposits": [
-    {
-      "month": "2026-11",
-      "provider": "openai",
-      "amount": 5.0,
-      "currency": "USD",
-      "auto_topup": false,
-      "note": "画像生成用の前払い。正確な日付は未記録（2026-11-19〜20 ごろ）"
+ "_note": "前払いの入金と、生成記録に載らない費用の記録。生成の消費額は series/*/media/*/records.json の cost_usd から集計する。",
+ "deposits": [
+  {
+   "month": "2026-11",
+   "provider": "openai",
+   "amount": 5.0,
+   "currency": "USD",
+   "auto_topup": false,
+   "note": "画像生成用の前払い。正確な日付は未記録（2026-11-19〜20 ごろ）"
+  },
+  {
+   "month": "2026-11",
+   "provider": "runway",
+   "status": "購入済み",
+   "auto_topup": false,
+   "face_value": {
+    "credits": 1000,
+    "usd": 10.0,
+    "note": "額面（1クレジット $0.01）。消費額の計算はこの額面で行う"
+   },
+   "paid": {
+    "shown_on_purchase_screen": {
+     "jpy": 1458,
+     "usd": 8.8
     },
-    {
-      "month": "2026-11",
-      "provider": "runway",
-      "status": "購入済み",
-      "auto_topup": false,
-      "face_value": {
-        "credits": 1000,
-        "usd": 10.0,
-        "note": "額面（1クレジット $0.01）。消費額の計算はこの額面で行う"
-      },
-      "paid": {
-        "shown_on_purchase_screen": {
-          "jpy": 1458,
-          "usd": 8.8
-        },
-        "receipt": null,
-        "status": "領収書で実際の支払額を確認待ち"
-      },
-      "note": "Autobilling: Disabled。API で残高 1000 クレジットを確認済み。クレジットの有効期限は公式資料で未確認"
-    }
-  ],
-  "planned_deposits": [],
-  "other_spends": [
-    {
-      "month": "2026-12",
-      "date": "2026-12-03",
-      "series": "strange-factory",
-      "episode": null,
-      "provider": "runway",
-      "item": "実写風の試作（gen4_image 4枚＋kling3.0_standard 5秒1回）",
-      "credits": 77,
-      "usd": 0.77,
-      "status": "succeeded",
-      "note": "利用者承認（上限 $1.50）。残高の前後差で計測 975→898。記録は claude/strange-factory-prototype の prototypes/strange-factory/photoreal/records.json"
-    }
-  ]
+    "receipt": null,
+    "status": "領収書で実際の支払額を確認待ち"
+   },
+   "note": "Autobilling: Disabled。API で残高 1000 クレジットを確認済み。クレジットの有効期限は公式資料で未確認"
+  }
+ ],
+ "planned_deposits": [],
+ "other_spends": [
+  {
+   "month": "2026-12",
+   "date": "2026-12-03",
+   "series": "strange-factory",
+   "episode": null,
+   "provider": "runway",
+   "item": "実写風の試作（gen4_image 4枚＋kling3.0_standard 5秒1回）",
+   "credits": 77,
+   "usd": 0.77,
+   "status": "succeeded",
+   "note": "利用者承認（上限 $1.50）。残高の前後差で計測 975→898。記録は claude/strange-factory-prototype の prototypes/strange-factory/photoreal/records.json"
+  },
+  {
+   "month": "2026-12",
+   "date": "2026-12-05",
+   "series": "ai-model",
+   "episode": 1,
+   "provider": "runway",
+   "item": "初回の動画（kling3.0_standard 5秒・音なし、開始画像は鏡撮り）",
+   "credits": 45,
+   "usd": 0.45,
+   "status": "succeeded",
+   "note": "利用者承認（上限100円・生成1回）。AIモデルは作品別の配分なし（全作品合計 3,000円に算入）。残高の前後差で計測 898→853。記録 works/ai-model/records.json"
+  }
+ ]
 }
