@@ -1,5 +1,7 @@
 # 引き継ぎ
 
+**作品別の引き継ぎ（2026-12-05〜）**: 3作品は別々の会話で扱う。最初に `docs/handoff/README.md` と、その作品の文書（`docs/handoff/midnight-vending-machine.md`・`unscripted-ai.md`・`ai-model.md`）を読む。この文書は全作品の自動実行の記録として続ける（場所は変えない）。
+
 主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
 
 ## 現在の状況
