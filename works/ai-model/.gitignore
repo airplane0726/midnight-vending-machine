@@ -1,0 +1,4 @@
+# 人物の基準画像・生成素材は公開リポジトリに入れない（公開は未承認）。sha256 は references/manifest.json に記録
+references/*.png
+references/*.jpg
+media/
