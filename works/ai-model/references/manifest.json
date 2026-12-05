@@ -1,0 +1,27 @@
+{
+ "note": "AIモデルの基準画像。画像そのものは公開リポジトリに入れない",
+ "files": [
+  {
+   "file": "references/ref_7view.png",
+   "role": "人物の基準（7面図：全身4面＋顔3面）",
+   "width": 1312,
+   "height": 1199,
+   "bytes": 2561600,
+   "sha256": "bb25c74772ba21ac548ae1b72b5d394b0602d7d69232fa62703716ca77250e80",
+   "source": "利用者の添付（2026-12-05）",
+   "in_git": false,
+   "storage": "この環境のローカルだけ（一時的）。永続保存先は未決定"
+  },
+  {
+   "file": "references/start_mirror_ep001.png",
+   "role": "初回の開始画像（鏡撮り、9:16）",
+   "width": 941,
+   "height": 1672,
+   "bytes": 2083348,
+   "sha256": "9f9dcd53df95dd514a32918e8130ce7799b757082b212a81d68b7dbbaeae2ece",
+   "source": "利用者の添付（2026-12-05）",
+   "in_git": false,
+   "storage": "この環境のローカルだけ（一時的）。永続保存先は未決定"
+  }
+ ]
+}
