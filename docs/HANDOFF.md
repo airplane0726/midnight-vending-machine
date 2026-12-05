@@ -6,6 +6,8 @@
 
 ## 現在の状況
 
+- 2026-12-05 20:45 予約タスクを移行（旧タスクは無効のまま残す。削除なし）: 新タスク「午前0時の自販機 自動公開・制作（毎日19:01・新）」trig_01RVKQqsevZmmck4m4YfEKBT と「UNSCRIPTED AI 自動公開・制作（毎週土曜21:01・新）」trig_014TMXtBAKWo2jaKRR2SAGSs。各タスク自身の1回目の実行で接続確認（公開・課金なし）: 取得・API読取（push=true）・ロック読取（なし）・書込（claude/access-check-mvm-202612051140 / claude/access-check-ailab-202612051141 を push）すべて成功、承認待ちなし。その後プロンプトを本番用（旧タスクと同じ内容＋「GitHub に書けなければ停止」「タスク終了と公開先での公開確認を分けて報告」）に差し替え、時刻を設定して**無効のまま**（利用者が公開日程を決めたら有効化）。旧タスク trig_01McxSRHYJ9Hq68zJZr7KnJD・trig_015vk21vHJJ9rgrA7C8F3Hm5・接続確認 trig_01Wrg5Jnm8WqipfArN3J1MqF は無効。UNSCRIPTED AI は作品の停止も継続。確認用ブランチ claude/access-check-* は削除できなかった（この会話から削除すると 403）。不要なら GitHub で削除してよい
+
 - 2026-12-05 20:17 訂正: 「既存の予約タスクを編集すれば Repository を追加できる」は未確認（iPhone のアプリ・Safari の編集画面に Repository の項目はない）。PC で、既存タスクの変更で済むか、リポジトリ付きの Code タスクへの移行が必要かを確認する。二重に動かさない移行手順と接続確認のやり方は docs/handoff/scheduled_tasks_migration.md。UNSCRIPTED AI は停止を維持
 
 - 2026-12-05 20:15 UNSCRIPTED AI を一時保留（利用者の指示）: 21:01 の予約実行環境の GitHub 権限を、公開・課金なしで確認する手段がない（予約タスクのリポジトリ設定はこちらから見えず、本番タスクの手動起動はできない・しない）。自販機の予約実行では gh api 403・push 拒否（許可されたソースにない）が実際に起きており、同じ作り方の UNSCRIPTED AI も同じ可能性が高い。そのため budget/exceptions.json で「停止 unscripted-ai」を記録（ailab next は idle になり、第1回の公開も第2回の有料制作も行わない）。予約タスク（trig_015vk21vHJJ9rgrA7C8F3Hm5）は削除・無効化していない。再開の手順: ① PC の claude.ai/code/routines で両タスクに Repository（airplane0726/midnight-vending-machine）を追加して Save changes、② その予約タスク自身の実行で GitHub 読み書きを確認、③ 利用者が「再開 unscripted-ai」と返信 → auto exception-reply で記録して main にマージ。再開後の暦: 第1回の公開予定時刻（12/5 21:00）は過ぎているので、再開後の最初の土曜 21:01 の実行で第1回を公開し、第2回はその後（遅れた回はまとめて出さない）。第1回を早く出す場合は利用者が日時を決める
