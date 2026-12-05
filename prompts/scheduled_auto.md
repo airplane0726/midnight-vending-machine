@@ -32,7 +32,12 @@
      記録 PR「第N話 公開の記録」（台帳・docs/HANDOFF.md）→ `auto merge` → もう一度 `auto next` を見て、制作があれば手順3以降へ（ロックは持ったまま）。無ければロックを外して報告して終了。
    - `idle` → 1行で報告して終了（ほかのファイルを読まない）。
    - `manual` / `draft_only` → prompts/scheduled_draft.md に従う。
+   - `resume` → ロックを取り（手順2）、制作の途中から続ける。下書き `plans/epNNN.json` がすでにある話（利用者が採用した下書きを含む）は書き直さず、
+     `validate` → `auto approve-draft --episode N`（前の話の公開と検証をコードが確かめる）→ 手順4以降。
+     下書きだけで前の話の公開待ち・制作開始日前のときは `auto next` が `idle` を返す（停止ではないのでロックは取らない）。
 2. ロック: `python3 -m storyengine auto lock-acquire --holder <このセッションの ID>`。失敗したら停止して報告。
+   有料 API へ送る前に通信・認証が通らないと分かった停止（何も送っていないことが確か）は、状態が分かっている停止なので、
+   理由を docs/HANDOFF.md の記録 PR でマージしてからロックを外す（次の定期実行までロックを持ち続けない）。
    作業ブランチ: `git fetch origin main && git checkout -B auto/epNNN origin/main`（push が拒否されたら、このセッションに指定されたブランチ）。
 3. `new` のときだけ: `pipeline mark-started` → prompts/daily_episode.md の「状態を確認」「設定と履歴を読む」「台本を書く」に従い
    `plans/epNNN.json` を書く（世界観・人物の外見・品物の性質・形式を変えない）→ `validate` → `auto approve-draft --episode N`。

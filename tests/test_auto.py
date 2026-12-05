@@ -357,6 +357,25 @@ class TestCalendar(AutoBase):
         d = auto.publish_due(self.series, self.at("2026-12-05T19:30:00+09:00"))
         self.assertIn("blocked", d)
 
+    def test_plan_waits_for_previous_and_lead_days_without_stopping(self):
+        """下書き（plans/）だけの話は、前の話の公開と制作開始日を待つ間は idle（停止・ロック保持にしない）。"""
+        self.standing(from_episode=2)
+        self.set_gate(["youtube_midnight"])
+        nxt = lambda t: auto.next_action(self.series, remote_branches=lambda: [], open_pr_titles=lambda: [],
+                                         now=self.at(t))
+        r = nxt("2026-12-05T10:00:00+09:00")
+        self.assertEqual((r["action"], r["episode"]), ("idle", 2))
+        self.assertIn("前の話の公開待ち", r["reason"])
+        led = publish.load_ledger(self.series)
+        led["episodes"]["1"]["posts"]["youtube_midnight"] = {"at": "2026-12-05T10:05:00+00:00"}
+        publish.save_ledger(self.series, led)
+        self.write_cal(first_date="2026-12-06")          # 第2話の公開日 12/9 → 制作開始 12/6
+        r = nxt("2026-12-05T23:00:00+09:00")
+        self.assertEqual((r["action"], r["episode"]), ("idle", 2))
+        self.assertIn("制作開始", r["reason"])
+        r = nxt("2026-12-06T20:00:00+09:00")
+        self.assertEqual((r["action"], r["episode"]), ("resume", 2))
+
     def test_production_starts_lead_days_before_slot(self):
         self.assertFalse(auto.production_due(self.series, 3, self.at("2026-12-07T23:59:00+09:00"))[0])
         self.assertTrue(auto.production_due(self.series, 3, self.at("2026-12-08T00:00:00+09:00"))[0])
