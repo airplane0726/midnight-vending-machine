@@ -1,7 +1,11 @@
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
+import tempfile
+import unittest
+from pathlib import Path
 from unittest import mock
 
 from storyengine import auto, budget, instagram, pipeline, publish, youtube
@@ -393,3 +397,88 @@ class TestLegacyHideAndAnalytics(TestCalendar):
         self.assertEqual(auto.analytics_due(self.series, self.at("2026-12-11T12:00:00+09:00")), [])
         self.assertEqual(auto.analytics_due(self.series, self.at("2026-12-12T20:00:00+09:00")), [{"episode": 1, "kind": "day7"}])
         self.assertIn({"episode": 1, "kind": "month_end:2026-12"}, auto.analytics_due(self.series, self.at("2026-12-31T20:00:00+09:00")))
+
+
+class TestLockKeepsWorkBranch(unittest.TestCase):
+    """ロックの取得・解除が、作業ブランチの未マージのコミットと未コミットの変更を消さない（2026-12-05 の事故の再発防止）。
+    本番の GitHub には触れず、手元の一時リポジトリ（bare の origin）だけで確かめる。"""
+
+    def run_git(self, *args, cwd=None):
+        return subprocess.run(["git", *args], cwd=cwd or self.clone, check=True, capture_output=True, text=True).stdout
+
+    def setUp(self):
+        import types
+        self.tmp = Path(tempfile.mkdtemp())
+        self.origin = self.tmp / "origin.git"
+        subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(self.origin)], check=True)
+        seed = self.tmp / "seed"
+        subprocess.run(["git", "init", "-q", "-b", "main", str(seed)], check=True)
+        lf = seed / "series/x/production/lock.json"
+        lf.parent.mkdir(parents=True)
+        lf.write_text('{"holder": null}\n')
+        (seed / "README").write_text("seed\n")
+        for a in (["config", "user.email", "t@example.invalid"], ["config", "user.name", "t"], ["add", "-A"],
+                  ["commit", "-q", "-m", "seed"], ["remote", "add", "origin", str(self.origin)], ["push", "-q", "origin", "main"]):
+            self.run_git(*a, cwd=seed)
+        self.clone = self.tmp / "clone"
+        subprocess.run(["git", "clone", "-q", str(self.origin), str(self.clone)], check=True)
+        for a in (["config", "user.email", "t@example.invalid"], ["config", "user.name", "t"], ["checkout", "-q", "-b", "work"]):
+            self.run_git(*a)
+        (self.clone / "saved.txt").write_text("unmerged commit\n")
+        self.run_git("add", "saved.txt")
+        self.run_git("commit", "-q", "-m", "unmerged work")
+        self.work_head = self.run_git("rev-parse", "HEAD").strip()
+        (self.clone / "README").write_text("uncommitted change\n")      # 未コミットの変更
+        (self.clone / "new_untracked.txt").write_text("untracked\n")   # 未追跡のファイル
+        self.series = types.SimpleNamespace(root=self.clone / "series/x", id="x")
+        self.heads = []
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def gh(self, args, input_text=None):
+        if args[:2] == ["-X", "POST"]:
+            self.heads.append(next(a.split("=", 1)[1] for a in args if a.startswith("head=")))
+            return json.dumps({"number": len(self.heads)})
+        return "{}"
+
+    def fake_merge(self, series, n, pr, *, gh, wait):
+        # PR のマージの代わりに、ロック専用ブランチを origin の main へ早送りで反映する
+        self.run_git("fetch", "-q", "origin", self.heads[pr - 1])
+        self.run_git("push", "-q", "origin", f"FETCH_HEAD:refs/heads/main")
+
+    def git_in_clone(self, args):
+        r = subprocess.run(["git", *args], cwd=self.clone, capture_output=True, text=True)
+        if r.returncode != 0:
+            raise auto.AutoError(r.stderr)
+        return r.stdout
+
+    def test_lock_and_unlock_keep_work_branch(self):
+        with mock.patch.object(auto, "merge_record_pr", side_effect=self.fake_merge):
+            b1 = auto._write_lock_and_merge(self.series, {"holder": "A", "at": "t"}, "auto lock: A", "work",
+                                            gh=self.gh, git=self.git_in_clone, wait=lambda s: None)
+            b2 = auto._write_lock_and_merge(self.series, {"holder": None, "last_holder": "A"}, "auto unlock: A", "work",
+                                            gh=self.gh, git=self.git_in_clone, wait=lambda s: None)
+        # 作業ブランチ・コミット・未コミットの変更・未追跡ファイルはそのまま
+        self.assertEqual(self.run_git("rev-parse", "--abbrev-ref", "HEAD").strip(), "work")
+        self.assertEqual(self.run_git("rev-parse", "HEAD").strip(), self.work_head)
+        self.assertEqual((self.clone / "README").read_text(), "uncommitted change\n")
+        self.assertTrue((self.clone / "new_untracked.txt").exists())
+        self.assertEqual((self.clone / "saved.txt").read_text(), "unmerged commit\n")
+        # ロックはロック専用の別ブランチで、毎回違う名前（強制 push 不要）
+        self.assertTrue(b1.startswith("lock/A-lock-") and b2.startswith("lock/A-unlock-") and b1 != b2)
+        self.assertNotIn("work", (b1, b2))
+        # origin の main には最後の内容（解除）が入り、作業ブランチの内容は入っていない
+        self.run_git("fetch", "-q", "origin", "main")
+        self.assertIn('"last_holder": "A"', self.run_git("show", "origin/main:series/x/production/lock.json"))
+        self.assertNotIn("saved.txt", self.run_git("ls-tree", "--name-only", "origin/main"))
+        # 一時的な作業ディレクトリは残らない
+        self.assertEqual(len(self.run_git("worktree", "list").strip().splitlines()), 1)
+
+    def test_failed_merge_leaves_work_branch(self):
+        with mock.patch.object(auto, "merge_record_pr", side_effect=auto.AutoError("conflict")):
+            with self.assertRaises(auto.AutoError):
+                auto._write_lock_and_merge(self.series, {"holder": "B", "at": "t"}, "auto lock: B", "work",
+                                           gh=self.gh, git=self.git_in_clone, wait=lambda s: None)
+        self.assertEqual(self.run_git("rev-parse", "HEAD").strip(), self.work_head)
+        self.assertEqual((self.clone / "README").read_text(), "uncommitted change\n")

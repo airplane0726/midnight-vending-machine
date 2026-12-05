@@ -12,6 +12,9 @@ import datetime as _dt
 import fnmatch
 import json
 import subprocess
+import tempfile
+import shutil
+import re
 import time
 from pathlib import Path
 from typing import Any, Callable
@@ -257,14 +260,45 @@ def lock_status(series: Series, *, gh=_gh) -> dict[str, Any] | None:
     return cur if cur.get("holder") else None
 
 
-def _write_lock_and_merge(series: Series, content: dict[str, Any], title: str, branch: str, *, gh, git, wait) -> None:
+def _lock_branch_name(content: dict[str, Any], title: str) -> str:
+    """ロック専用の一時ブランチ名（毎回新しい名前なので強制 push は要らない）。"""
+    who = content.get("holder") or content.get("last_holder") or "holder"
+    slug = re.sub(r"[^A-Za-z0-9._-]+", "-", str(who)).strip("-.")[:40] or "holder"
+    kind = "unlock" if content.get("holder") is None else "lock"
+    stamp = _dt.datetime.now(_dt.timezone.utc).strftime("%Y%m%d%H%M%S%f")
+    return f"lock/{slug}-{kind}-{stamp}"
+
+
+def _write_lock_and_merge(series: Series, content: dict[str, Any], title: str, branch: str | None = None, *,
+                          gh, git, wait) -> str:
+    """lock.json だけを変える PR を作ってマージする。
+
+    呼び出し元の作業ブランチと作業ツリーには一切触れない（2026-12-05、作業ブランチを main に戻して
+    未マージのコミットが外れた事故の再発防止）。origin/main から一時的な作業ディレクトリ（git worktree）を作り、
+    ロック専用の新しいブランチ（lock/<持ち主>-<lock|unlock>-<時刻>）でコミットして push する（強制 push なし）。
+    引数 branch は互換のために残すが使わない。戻り値はロック専用ブランチ名。"""
+    del branch
+    lock_branch = _lock_branch_name(content, title)
+    top = Path(git(["rev-parse", "--show-toplevel"]).strip())
+    rel = lock_file(series).resolve().relative_to(top.resolve())
     git(["fetch", "-q", "origin", "main"])
-    git(["checkout", "-q", "-B", branch, "origin/main"])
-    lock_file(series).write_text(json.dumps(content, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    git(["add", str(lock_file(series))])
-    git(["commit", "-q", "-m", title])
-    git(["push", "-q", "--force-with-lease", "-u", "origin", branch])
-    pr = json.loads(gh(["-X", "POST", "repos/{owner}/{repo}/pulls", "-f", f"title={title}", "-f", f"head={branch}",
+    tmp = Path(tempfile.mkdtemp(prefix="storyengine-lock-"))
+    wt = tmp / "wt"
+    git(["worktree", "add", "-q", "--detach", str(wt), "origin/main"])
+    try:
+        target = wt / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(content, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        git(["-C", str(wt), "add", str(rel)])
+        git(["-C", str(wt), "commit", "-q", "-m", title])
+        git(["-C", str(wt), "push", "-q", "origin", f"HEAD:refs/heads/{lock_branch}"])
+    finally:
+        try:
+            git(["worktree", "remove", "--force", str(wt)])
+        except AutoError:
+            pass
+        shutil.rmtree(tmp, ignore_errors=True)
+    pr = json.loads(gh(["-X", "POST", "repos/{owner}/{repo}/pulls", "-f", f"title={title}", "-f", f"head={lock_branch}",
                         "-f", "base=main", "-f", "body=自動制作のロック（production/lock.json だけ）"]))["number"]
     try:
         merge_record_pr(series, 0, pr, gh=gh, wait=wait)
@@ -274,8 +308,7 @@ def _write_lock_and_merge(series: Series, content: dict[str, Any], title: str, b
         except subprocess.CalledProcessError:
             pass
         raise AutoError(f"ロックの PR をマージできなかった（別の実行が先に取った可能性）: {e}") from None
-    git(["fetch", "-q", "origin", "main"])
-    git(["checkout", "-q", "-B", branch, "origin/main"])
+    return lock_branch
 
 
 def other_locks(series: Series, *, gh=_gh) -> list[str]:

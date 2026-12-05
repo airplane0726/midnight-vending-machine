@@ -75,3 +75,36 @@ class TestWorkBudget(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestReserveFunding(TestWorkBudget):
+    """利用者が個別に許可した予備からの充当（funding=reserve）。全体の消費には1回だけ数え、自動で使える枠からは引かない。"""
+
+    def add_ai_model(self, **extra):
+        p = self.root / "budget" / "ledger.json"
+        d = json.loads(p.read_text(encoding="utf-8"))
+        d["other_spends"].append({"month": self.month, "series": "ai-model", "episode": 1, "usd": 0.45, **extra})
+        p.write_text(json.dumps(d), encoding="utf-8")
+        pol = json.loads((self.root / "budget" / "policy.json").read_text(encoding="utf-8"))
+        pol.pop("series_caps_jpy")   # 全体の枠だけを確かめる
+        (self.root / "budget" / "policy.json").write_text(json.dumps(pol), encoding="utf-8")
+
+    def estimate_usd(self, jpy):
+        return jpy / 160 / 1.15
+
+    def test_reserve_funded_spend_counted_once_and_not_against_auto_pool(self):
+        self.add_ai_model(funding="reserve")
+        s = budget.summary(self.root, series="midnight-vending-machine", episode=3)
+        self.assertAlmostEqual(s["reserve_used_jpy"], 72.0, places=6)
+        self.assertAlmostEqual(s["month_spent_jpy"], 73.728 + 123.2 + 72.0, places=2)   # 1回だけ
+        # 自動で使える枠 2,700円 − 196.9円 = 2,503.1円。予備からの72円は引かない → 2,490円の見積もりは通る
+        budget.check(self.estimate_usd(2490), series="midnight-vending-machine", episode=3, root=self.root, allow_over_episode=True)
+        with self.assertRaises(budget.BudgetError):
+            budget.check(self.estimate_usd(2510), series="midnight-vending-machine", episode=3, root=self.root, allow_over_episode=True)
+
+    def test_without_funding_flag_counts_against_auto_pool(self):
+        self.add_ai_model()
+        s = budget.summary(self.root, series="midnight-vending-machine", episode=3)
+        self.assertEqual(s["reserve_used_jpy"], 0)
+        with self.assertRaises(budget.BudgetError):   # 196.9 + 72 + 2,490 > 2,700
+            budget.check(self.estimate_usd(2490), series="midnight-vending-machine", episode=3, root=self.root, allow_over_episode=True)
