@@ -26,6 +26,7 @@ import re
 import urllib.error
 import urllib.parse
 import urllib.request
+import time
 from pathlib import Path
 from typing import Any, Callable
 
@@ -50,6 +51,10 @@ TITLE_MAX, DESCRIPTION_MAX, TAGS_TOTAL_MAX = 100, 5000, 500
 CATEGORY_FILM_ANIMATION = "1"
 MODES = ("check", "upload", "publish", "inspect", "playlist", "auto", "find", "whoami", "hide-legacy", "stats")
 RESULT_PREFIX = "YOUTUBE_RESULT"
+# 書き込みの直後は、読み直しても古い値が返ることがある（2026-12-06 第1話: 旧動画を private にした直後の読み直しが public、
+# 作ったばかりの再生リストへの追加が HTTP 409 The operation was aborted）。読み直しは間を空けて数回だけ（再送はしない）。
+SETTLE_TRIES, SETTLE_WAIT = 6, 10
+_sleep = time.sleep
 
 
 class YouTubeError(RuntimeError):
@@ -187,9 +192,18 @@ class YouTubeClient:
                          ).get("items") or []
 
     def playlist_video_ids(self, playlist_id: str) -> list[str]:
-        items = self._get("playlistItems", {"part": "contentDetails", "playlistId": playlist_id, "maxResults": 50}
-                          ).get("items") or []
-        return [(i.get("contentDetails") or {}).get("videoId") for i in items]
+        out: list[str] = []
+        token = None
+        for _ in range(40):    # 50件ずつ（連載の話数が増えても全件を見る）
+            params = {"part": "contentDetails", "playlistId": playlist_id, "maxResults": 50}
+            if token:
+                params["pageToken"] = token
+            d = self._get("playlistItems", params)
+            out += [(i.get("contentDetails") or {}).get("videoId") for i in d.get("items") or []]
+            token = d.get("nextPageToken")
+            if not token:
+                break
+        return out
 
     def uploads_playlist_id(self) -> str:
         items = self._get("channels", {"part": "contentDetails", "mine": "true"}).get("items") or []
@@ -427,8 +441,25 @@ def inspect(series: Series, n: int, *, client: YouTubeClient, request_id: str = 
     return result
 
 
+def _settled(read: Callable[[], Any], ok: Callable[[Any], bool], tries: int | None = None) -> tuple[bool, Any]:
+    """書き込みの後の状態を、間を空けて読み直す（最大 tries 回）。読めないとき・違うときは待ってもう一度。"""
+    last: Any = None
+    for i in range(tries or SETTLE_TRIES):
+        if i:
+            _sleep(SETTLE_WAIT)
+        try:
+            last = read()
+        except YouTubeError:
+            continue
+        if ok(last):
+            return True, last
+    return False, last
+
+
 def _add_to_series_playlist(client: YouTubeClient, cfg: dict[str, Any], vid: str) -> tuple[str, bool, bool]:
-    """連載の再生リストへ入れる（無ければ作る。入っていれば何もしない）。"""
+    """連載の再生リストへ入れる（無ければ作る。入っていれば何もしない）。
+    追加は1回だけ送る。送信がエラー（HTTP 409 など）でも、読み直して入っていれば追加済みとする。
+    読み直しても確かめられなければ、重ねて追加せずに止める（結果不明）。"""
     title = cfg.get("title")
     pls = client.my_playlists()
     pl = next((p for p in pls if (p.get("snippet") or {}).get("title") == title), None)
@@ -436,15 +467,22 @@ def _add_to_series_playlist(client: YouTubeClient, cfg: dict[str, Any], vid: str
     if pl is None:
         pid = client.create_playlist(title, cfg.get("description", ""), cfg.get("privacy", "public"))
         created = True
+        # 作ったばかりの再生リストは、中身の一覧が読めない（404）・追加が 409 になることがある。読めるまで待ってから入れる
+        _settled(lambda: client.playlist_video_ids(pid), lambda _: True)
+        current: list[str] = []
     else:
         pid = pl["id"]
-    added = False
-    # 作ったばかりの再生リストは、中身の一覧がすぐには読めない（404 になる）ことがある。新規なら空なので読まずに入れる
-    current = [] if created else client.playlist_video_ids(pid)
-    if vid not in current:
+        current = client.playlist_video_ids(pid)
+    if vid in current:
+        return pid, created, False
+    try:
         client.add_to_playlist(pid, vid)
-        added = True
-    return pid, created, added
+    except YouTubeError as e:
+        ok, _ = _settled(lambda: client.playlist_video_ids(pid), lambda ids: vid in ids)
+        if ok:
+            return pid, created, True
+        raise YouTubeError(f"再生リストへの追加を確かめられません（{e}）。重ねて追加はしていません") from None
+    return pid, created, True
 
 
 def find(series: Series, n: int, *, client: YouTubeClient, request_id: str = "",
@@ -552,10 +590,13 @@ def hide_legacy(series: Series, n: int, *, client: YouTubeClient, request_id: st
         raise YouTubeError("旧動画が接続先チャンネルのものではありません（変更しない）")
     before = (v.get("status") or {}).get("privacyStatus")
     if before != "private":
-        client.make_private(v)
-    after = ((client.video(old["post_id"]) or {}).get("status") or {}).get("privacyStatus")
-    if after != "private":
-        raise YouTubeError(f"旧動画の公開範囲が private になっていません（現在: {after}）")
+        client.make_private(v)   # 1回だけ送る（読み直しが古くても送り直さない）
+    ok, latest = _settled(lambda: client.video(old["post_id"]),
+                          lambda x: ((x or {}).get("status") or {}).get("privacyStatus") == "private")
+    after = ((latest or {}).get("status") or {}).get("privacyStatus")
+    if not ok:
+        raise YouTubeError(f"旧動画の公開範囲が private になったことを確かめられません（現在の読み取り: {after}。"
+                           "反映待ちの可能性。送り直しはしていません）")
     result = {"episode": n, "mode": "hide-legacy", "status": "hidden", "video_id": old["post_id"],
               "privacy_before": before, "privacy_after": after, "new_video_id": new["post_id"], "channel_key": channel}
     log(f"旧チャンネルの第{n}話を非公開にしました（削除なし）: {old['post_id']}")

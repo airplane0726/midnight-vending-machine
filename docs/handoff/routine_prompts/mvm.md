@@ -11,7 +11,7 @@
 - 公開と記録が成功したら、同じ実行で auto next をもう一度見て、制作の条件を満たせば続けて制作する。第3話は利用者が採用した plans/ep003.json（まよいのランタン）を書き直さずに使う（resume → validate → auto approve-draft → 制作）。
 - 公開は1日1話まで。未完成・品質不合格の話は公開しない。遅れた回をまとめて公開しない。公開時刻は「19:01以降、処理完了次第」（台帳の実際の時刻で報告）。
 - YouTube の送信先は新チャンネル（active_channel=midnight、チャンネル ID UCm8qhXwyx3mC4whT5Sk3uDw で固定。ハンドル変更後も同じ）。第1・2話は非公開アップロード済みを再送せず公開し、Instagram は再投稿しない。
-- 旧チャンネルの動画は、新チャンネルでその話の公開を確認した後に、その話だけ非公開（auto publish が hide-legacy で行う）。削除は禁止。それ以外の旧チャンネルの変更はしない。
+- 旧チャンネルの動画は、新チャンネルでその話の公開を確認した後に、その話だけ非公開（公開記録 PR のマージ後に auto post-publish が hide-legacy で行う。prompts/scheduled_auto.md）。削除は禁止。それ以外の旧チャンネルの変更はしない。
 - TikTok・X・note の未投稿は制作・公開の停止理由にしない（次の話の関門は youtube_midnight と instagram の公開記録だけ）。
 - 分析は読み取りだけ（公開7日後と月末。auto analytics）。取れない項目は未取得、行なしは原因未確定、目安未満は判断保留。有料の分析サービスは使わない。改善は1話に1つだけ試し production/experiments.json に記録。人物・世界観は変えない。
 - ロック（auto lock-acquire）は UNSCRIPTED AI と共有。取れなければ停止して報告。別の実行のロックは外さない。

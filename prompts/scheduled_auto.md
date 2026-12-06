@@ -17,7 +17,13 @@
 - 制作は公開日の `lead_days` 日前から（前の話が新チャンネルで公開済みになってから）。
 - YouTube の送信先は `publish/config.json` の `youtube.active_channel`（チャンネル ID で固定。ハンドル変更後も同じチャンネル）。
 - 非公開アップロード済みの話（第1・2話）は再送せず、公開範囲だけ変える（`approved_existing`）。`skip_platforms` の投稿先（第1・2話の Instagram）は送らない。
-- 旧チャンネルの同じ話は、新チャンネルで公開を確かめた後に、その話だけ非公開にする（`auto publish` が hide-legacy を呼ぶ。削除しない）。失敗しても公開はやり直さず、報告する。
+- 公開の後処理（再生リストへの追加・旧チャンネルの同じ話の非公開。削除しない）は、`auto publish` では行わない。
+  順序は必ず「公開（`auto publish`。YouTube で public を読み直して確認）→ 記録 PR を `auto merge` で main に入れる →
+  `auto post-publish --episode N`」。Actions は main の台帳を読むため、記録が main に入る前に起動すると断られる（2026-12-06 第1話）。
+  `auto post-publish` は main の記録を確かめてから、再生リスト → hide-legacy（新チャンネルで public を確認してから非公開）の順に、
+  済んでいないものだけを1回ずつ送る。済んだもの（台帳の履歴 playlist_added・legacy_private）は送らない。
+  失敗は公開の失敗ではない（停止にしない）。結果は台帳の履歴（post_publish_failed）に残り、20時間たつまで送り直さない（次の日の定期実行で1回だけ）。
+  結果を記録 PR「第N話 後処理の記録」で `auto merge` し、ロックは通常どおり外す。報告では「公開」と「後処理（再生リスト・旧動画）」を分けて書く。
 - 12/8 のように公開と記録が成功したら、同じ実行で `auto next` をもう一度見て、制作の条件を満たせば続けて制作する。
 
 ## 分析（読み取りだけ・有料サービスは使わない）
@@ -29,7 +35,10 @@
 ## 手順
 1. `python3 -m storyengine auto next`
    - `publish` → ロックを取り（手順2）、`auto publish --episode N`（記録済み・除外の投稿先は送らない。結果不明なら再送せず停止）→
-     記録 PR「第N話 公開の記録」（台帳・docs/HANDOFF.md）→ `auto merge` → もう一度 `auto next` を見て、制作があれば手順3以降へ（ロックは持ったまま）。無ければロックを外して報告して終了。
+     記録 PR「第N話 公開の記録」（台帳・docs/HANDOFF.md）→ `auto merge` → `auto post-publish --episode N`（上の「公開の後処理」。失敗しても停止にしない）
+     → 記録 PR「第N話 後処理の記録」→ `auto merge` → もう一度 `auto next` を見て、制作があれば手順3以降へ（ロックは持ったまま）。無ければロックを外して報告して終了。
+   - `post_publish` → ロックを取り（手順2）、`auto post-publish --episode N`（公開済みの話の残った後処理だけ。済んだものは送らない）
+     → 記録 PR「第N話 後処理の記録」→ `auto merge` → もう一度 `auto next` を見て、制作があれば手順3以降へ。無ければロックを外して報告して終了。
    - `idle` → 1行で報告して終了（ほかのファイルを読まない）。
    - `manual` / `draft_only` → prompts/scheduled_draft.md に従う。
    - `resume` → ロックを取り（手順2）、制作の途中から続ける。下書き `plans/epNNN.json` がすでにある話（利用者が採用した下書きを含む）は書き直さず、

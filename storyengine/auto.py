@@ -491,6 +491,9 @@ def next_action(series: Series, *, remote_branches=None, open_pr_titles=None,
     pd = publish_due(series, now)
     if pd and not pd.get("blocked"):
         return {"action": "publish", "episode": pd["episode"], "targets": pd["targets"], "slot": pd["slot"]}
+    ppd = post_publish_due(series, now)
+    if ppd:   # 公開済みの話の後処理（再生リスト・旧チャンネル）が残っている。済めば次の auto next で制作へ進む
+        return {"action": "post_publish", "episode": ppd[0], "steps": post_publish_state(series, ppd[0], now)}
     eps = {e["episode_number"] for e in load_episodes(series)}
     latest = max(eps, default=0)
     led = publish.load_ledger(series)["episodes"]
@@ -611,7 +614,12 @@ def dispatch(workflow: str, n: int, sha16: str, mode: str, *, gh=_gh, wait=time.
                 res["_request_id"] = rid
                 res["_log"] = log
                 return res
-    return {"status": "no_result", "conclusion": run.get("conclusion"), "_request_id": rid}
+    err = ""
+    for j in jobs:
+        for line in gh([f"repos/{{owner}}/{{repo}}/actions/jobs/{j['id']}/logs"]).splitlines():
+            if "エラー:" in line:
+                err = line[line.find("エラー:"):][:300]
+    return {"status": "no_result", "conclusion": run.get("conclusion"), "_request_id": rid, "error": err}
 
 
 def publish_episode(series: Series, n: int, *, gh=_gh, wait=time.sleep, polls: int = 120) -> dict[str, Any]:
@@ -657,17 +665,114 @@ def publish_episode(series: Series, n: int, *, gh=_gh, wait=time.sleep, polls: i
             finally:
                 tmp.unlink(missing_ok=True)
             out[pf] = {"url": res.get("url") or res.get("permalink"), "verified": "actions_result"}
-        if is_yt:   # 再生リスト（失敗しても公開はやり直さない。結果だけ残す）
-            pl = dispatch("youtube-publish", n, sha[:16], "playlist", gh=gh, wait=wait, polls=polls, channel=ch)
-            out[pf]["playlist"] = (pl or {}).get("status", "unknown")
-            # 旧チャンネルの同じ話は、新チャンネルでの公開を確かめてから非公開に（削除しない。旧の記録がある話だけ）
-            if ch != "legacy" and "youtube" in (publish.load_ledger(series)["episodes"][str(n)].get("posts") or {}):
-                hd = dispatch("youtube-publish", n, sha[:16], "hide-legacy", gh=gh, wait=wait, polls=polls, channel="legacy")
-                st = (hd or {}).get("status", "unknown")
-                out[pf]["legacy"] = st
-                if st == "hidden":
-                    publish.record_event(series, n, "legacy_private", platform="youtube", video_id=hd.get("video_id"),
-                                         request_id=hd.get("_request_id"))
+        if is_yt:
+            # 再生リスト・旧チャンネルの非公開は、ここでは行わない。Actions は main を読むので、この記録が main に
+            # 入る前に起動すると「公開記録なし」で断られる（2026-12-06 第1話）。記録 PR のマージ後に auto post-publish で行う
+            out[pf]["post_publish"] = "pending"
+    return out
+
+
+# ---------------- 公開の後処理（再生リスト・旧チャンネルの非公開）。公開記録が main に入ってから ----------------
+POST_STEPS = ("playlist", "legacy")
+POST_DONE = {"playlist": "playlist_added", "legacy": "legacy_private"}
+POST_RETRY_HOURS = 20     # 失敗した後処理は、次の日の定期実行まで送り直さない（短い間隔で繰り返さない）
+
+
+def remote_post(series: Series, n: int, platform: str, *, gh=_gh) -> dict[str, Any] | None:
+    """main 上の承認台帳にある第n話の公開記録（Actions が読むのと同じもの）。読めなければ止める。"""
+    import base64
+    path = f"series/{series.id}/publish/ledger.json"
+    try:
+        raw = json.loads(gh([f"repos/{{owner}}/{{repo}}/contents/{path}?ref=main"]))
+    except subprocess.CalledProcessError as e:
+        raise AutoError(f"main の承認台帳を読めない（後処理しない）: {(e.stderr or str(e))[:200]}") from e
+    if raw.get("content"):
+        text = base64.b64decode(raw["content"]).decode()
+    else:   # 1MB を超えると contents API は本文を返さない
+        text = gh(["-H", "Accept: application/vnd.github.raw", f"repos/{{owner}}/{{repo}}/contents/{path}?ref=main"])
+    led = json.loads(text)
+    return ((led.get("episodes", {}).get(str(n)) or {}).get("posts") or {}).get(platform)
+
+
+def _post_history(series: Series, n: int) -> list[dict[str, Any]]:
+    return (publish.load_ledger(series)["episodes"].get(str(n)) or {}).get("history") or []
+
+
+def post_publish_state(series: Series, n: int, now: _dt.datetime | None = None) -> dict[str, str]:
+    """後処理ごとの状態: done（済み）／todo（未実施）／wait（失敗後、POST_RETRY_HOURS 以内）／skip（対象外）。"""
+    from . import youtube
+    now = now or _dt.datetime.now(_dt.timezone.utc)
+    e = publish.load_ledger(series)["episodes"].get(str(n)) or {}
+    ch = active_channel(series)
+    ypf = youtube.channel_cfg(series, ch)["ledger_platform"]
+    post = (e.get("posts") or {}).get(ypf)
+    out: dict[str, str] = {}
+    for step in POST_STEPS:
+        if not post or not post.get("post_id"):
+            out[step] = "skip"
+            continue
+        if step == "playlist" and not (youtube.channel_cfg(series, ch).get("playlist") or {}).get("title"):
+            out[step] = "skip"
+            continue
+        if step == "legacy" and (ch == "legacy" or "youtube" not in (e.get("posts") or {})):
+            out[step] = "skip"
+            continue
+        hist = [h for h in _post_history(series, n) if h.get("step") == step or h.get("event") == POST_DONE[step]]
+        if any(h.get("event") == POST_DONE[step] for h in hist):
+            out[step] = "done"
+            continue
+        tries = [h for h in hist if h.get("event") == "post_publish_failed"]
+        if tries and now - _dt.datetime.fromisoformat(tries[-1]["at"]) < _dt.timedelta(hours=POST_RETRY_HOURS):
+            out[step] = "wait"
+        else:
+            out[step] = "todo"
+    return out
+
+
+def post_publish_due(series: Series, now: _dt.datetime | None = None) -> list[int]:
+    """後処理が残っていて、今送ってよい話（定期実行の最後に見る）。"""
+    eps = sorted(int(k) for k in publish.load_ledger(series)["episodes"])
+    return [n for n in eps if "todo" in post_publish_state(series, n, now).values()]
+
+
+def post_publish(series: Series, n: int, *, gh=_gh, wait=time.sleep, polls: int = 120,
+                 now: _dt.datetime | None = None) -> dict[str, Any]:
+    """公開済みの第n話の後処理。順序: 公開記録が main にあること（Actions はそれを読む）→ 再生リスト → 旧チャンネルの非公開。
+    新チャンネルで public であることは、hide-legacy が送る前に YouTube で確かめる。
+    - 済んだもの・失敗から POST_RETRY_HOURS 以内のものは送らない（重複・短い間隔の繰り返しを防ぐ）。
+    - 後処理の失敗は公開の失敗ではない。例外にせず結果を返し、台帳の履歴に残す（ロックは通常どおり外してよい）。"""
+    from . import youtube
+    e = publish.load_ledger(series)["episodes"].get(str(n)) or {}
+    ch = active_channel(series)
+    ypf = youtube.channel_cfg(series, ch)["ledger_platform"]
+    post = (e.get("posts") or {}).get(ypf)
+    if not post or not post.get("post_id"):
+        raise AutoError(f"第{n}話は {ypf} の公開記録がない（後処理しない）")
+    rp = remote_post(series, n, ypf, gh=gh)
+    if not rp or rp.get("post_id") != post["post_id"]:
+        raise AutoError(f"第{n}話の公開記録がまだ main に入っていない（記録 PR をマージしてから後処理する）")
+    sha16 = e["approved"]["post_sha256"][:16]
+    state = post_publish_state(series, n, now)
+    out: dict[str, Any] = {"episode": n, "video_id": post["post_id"], "steps": {}}
+    for step in POST_STEPS:
+        if state[step] != "todo":
+            out["steps"][step] = {"status": state[step]}
+            continue
+        mode, chan = ("playlist", ch) if step == "playlist" else ("hide-legacy", "legacy")
+        res = dispatch("youtube-publish", n, sha16, mode, gh=gh, wait=wait, polls=polls, channel=chan)
+        st = (res or {}).get("status", "unknown")
+        good = {"playlist": "in_playlist", "legacy": "hidden"}[step]
+        rid = (res or {}).get("_request_id")
+        if st == good:
+            kw = {"platform": ypf, "playlist_id": res.get("playlist_id"), "added": res.get("added")} if step == "playlist" \
+                else {"platform": "youtube", "video_id": res.get("video_id")}
+            publish.record_event(series, n, POST_DONE[step], step=step, request_id=rid, **kw)
+            out["steps"][step] = {"status": "done", "request_id": rid}
+        else:
+            err = (res or {}).get("error") or ("結果不明（Actions の結果が取れない）" if res is None else st)
+            publish.record_event(series, n, "post_publish_failed", step=step, request_id=rid, error=str(err)[:300])
+            out["steps"][step] = {"status": "failed", "request_id": rid, "error": str(err)[:300]}
+    out["complete"] = all(v["status"] in ("done", "skip") for v in out["steps"].values())
     return out
 
 

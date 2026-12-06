@@ -98,6 +98,8 @@ class TestYouTube(unittest.TestCase):
 
     def setUp(self):
         ti.TestInstagram.setUp(self)
+        self._sleep, youtube._sleep = youtube._sleep, (lambda s: None)   # 読み直しの待ち時間はテストでは省く
+        self.addCleanup(setattr, youtube, "_sleep", self._sleep)
         # 実際の設定には旧チャンネルの ID が登録されている。テストの偽チャンネル（UC1）に合わせる
         p = self.series.root / "publish" / "config.json"
         if p.exists():
@@ -400,3 +402,81 @@ class TestStatsStates(unittest.TestCase):
         self.assertNotIn("views", r["metrics"])                     # 0 で埋めない
         ok = self.run_stats({"columnHeaders": [{"name": "views"}], "rows": [[5]]}, 10)
         self.assertEqual((ok["analytics_state"], ok["metrics"]["views"], ok["judgement"]), ("ok", 5, "hold"))  # 少ない再生は保留
+
+
+class TestSettleAfterWrite(unittest.TestCase):
+    """書き込み直後の読み直しの遅れ（2026-12-06 第1話の旧動画・再生リスト 409）。送り直さず、間を空けて読み直す。"""
+    def setUp(self):
+        self._sleep, youtube._sleep = youtube._sleep, (lambda s: None)
+        self.addCleanup(setattr, youtube, "_sleep", self._sleep)
+
+    class PL:
+        def __init__(self, items=(), fail_add=None, appear_after=0):
+            self.items, self.fail_add, self.appear_after = list(items), fail_add, appear_after
+            self.adds, self.reads, self.created = 0, 0, []
+
+        def my_playlists(self):
+            return [{"id": "PL", "snippet": {"title": "T"}}]
+
+        def create_playlist(self, *a):
+            self.created.append(a)
+            return "PL"
+
+        def playlist_video_ids(self, pid):
+            self.reads += 1
+            if self.adds and self.reads > self.appear_after and "V" not in self.items and self.fail_add == "lost-ok":
+                self.items.append("V")
+            return list(self.items)
+
+        def add_to_playlist(self, pid, vid):
+            self.adds += 1
+            if self.fail_add:
+                raise youtube.YouTubeError("YouTube API エラー HTTP 409 The operation was aborted.")
+            self.items.append(vid)
+
+    def test_already_in_playlist_sends_nothing(self):
+        c = self.PL(items=["V"])
+        self.assertEqual(youtube._add_to_series_playlist(c, {"title": "T"}, "V"), ("PL", False, False))
+        self.assertEqual(c.adds, 0)
+
+    def test_409_but_actually_added_is_success_without_resend(self):
+        c = self.PL(fail_add="lost-ok", appear_after=3)
+        self.assertEqual(youtube._add_to_series_playlist(c, {"title": "T"}, "V"), ("PL", False, True))
+        self.assertEqual(c.adds, 1)
+
+    def test_409_and_not_found_stops_without_second_add(self):
+        c = self.PL(fail_add="always")
+        with self.assertRaises(youtube.YouTubeError):
+            youtube._add_to_series_playlist(c, {"title": "T"}, "V")
+        self.assertEqual(c.adds, 1)
+
+    def test_hide_legacy_waits_for_private_without_resending(self):
+        root = Path(__file__).resolve().parents[1] / "series" / "midnight-vending-machine"
+        tmp = Path(__import__("tempfile").mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, True)
+        shutil.copytree(root, tmp / "s", ignore=shutil.ignore_patterns("media", "drafts", "references"))
+        from storyengine.series import load_series
+        series = load_series(tmp / "s")
+        led = publish.load_ledger(series)
+        led["episodes"]["1"]["posts"].update({"youtube": {"post_id": "LEG1", "at": "2026-12-02T00:00:00+00:00"},
+                                              "youtube_midnight": {"post_id": "NEW1", "at": "2026-12-06T10:06:35+00:00"}})
+        publish.save_ledger(series, led)
+
+        class C:
+            def __init__(s): s.puts, s.reads = 0, 0
+            def my_channel(s): return {"id": "UCold"}
+            def make_private(s, v): s.puts += 1
+            def video(s, vid):
+                if vid == "NEW1":
+                    return {"status": {"privacyStatus": "public"}}
+                s.reads += 1
+                st = "private" if s.puts and s.reads >= 4 else "public"   # 送った後も、しばらく古い値が返る
+                return {"id": vid, "snippet": {"channelId": "UCold"}, "status": {"privacyStatus": st}}
+        c = C()
+        r = youtube.hide_legacy(series, 1, client=c, log=lambda m: None)
+        self.assertEqual((r["status"], c.puts), ("hidden", 1))
+        c2 = C()
+        c2.reads = -100   # ずっと古い値 → 送り直さずに「確かめられない」で止まる
+        with self.assertRaises(youtube.YouTubeError):
+            youtube.hide_legacy(series, 1, client=c2, log=lambda m: None)
+        self.assertEqual(c2.puts, 1)
