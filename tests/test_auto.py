@@ -238,7 +238,9 @@ class TestPublishFlow(AutoBase):
             e = publish.load_ledger(self.series)["episodes"]["1"]
             self.assertEqual(set(e["posts"]), {"youtube", "instagram"})
             self.assertEqual(auto.publish_episode(self.series, 1), {})  # 記録済みは送らない
-            self.assertEqual([c.args[3] for c in d.call_args_list], ["auto", "playlist", "publish"])  # 再生リストは YouTube の後
+            # 再生リスト・旧チャンネルは公開の中では送らない（記録が main に入ってから auto post-publish）
+            self.assertEqual([c.args[3] for c in d.call_args_list], ["auto", "publish"])
+            self.assertEqual(out["youtube"]["post_publish"], "pending")
 
 
 class TestFind(AutoBase):
@@ -275,6 +277,12 @@ class TestFind(AutoBase):
 class TestNextAction(AutoBase):
     def test_resume_or_manual_for_in_progress(self):
         self.set_gate(["youtube", "instagram"])
+        if auto.post_publish_due(self.series):     # 公開済みの話の後処理が残っていれば、先にそれを返す
+            r = auto.next_action(self.series, remote_branches=lambda: [], open_pr_titles=lambda: [])
+            self.assertEqual(r["action"], "post_publish")
+            for k in auto.post_publish_due(self.series):
+                for step, ev in auto.POST_DONE.items():
+                    publish.record_event(self.series, k, ev, step=step)
         r = auto.next_action(self.series, remote_branches=lambda: [], open_pr_titles=lambda: [])
         self.assertEqual((r["action"], r["episode"]), ("manual", 2))   # 下書きあり・事前承認なし
         self.standing()
@@ -348,7 +356,7 @@ class TestCalendar(AutoBase):
             return dict(res, _request_id=rid, _log=f"t {youtube.RESULT_PREFIX} {rid} {json.dumps(res)}\n")
         with mock.patch.object(auto, "dispatch", side_effect=fake_dispatch):
             out = auto.publish_episode(self.series, 1)
-        self.assertEqual(sent, [("youtube-publish", "publish", "midnight"), ("youtube-publish", "playlist", "midnight")])
+        self.assertEqual(sent, [("youtube-publish", "publish", "midnight")])   # 後処理は main 反映後
         self.assertEqual(set(out), {"youtube_midnight"})
         self.assertIn("youtube_midnight", publish.load_ledger(self.series)["episodes"]["1"]["posts"])
 
@@ -408,6 +416,65 @@ class TestLegacyHideAndAnalytics(TestCalendar):
         c = C("public")
         r = youtube.hide_legacy(self.series, 1, client=c, log=lambda m: None)
         self.assertEqual((r["status"], c.changed), ("hidden", ["LEG1"]))
+
+    def _published_new_and_legacy(self):
+        led = publish.load_ledger(self.series)
+        e = led["episodes"]["1"]
+        e["posts"]["youtube"] = {"at": "2026-12-02T00:00:00+00:00", "post_id": "LEG1"}
+        e["posts"]["youtube_midnight"] = {"at": "2026-12-06T10:06:35+00:00", "post_id": "NEW1"}
+        publish.save_ledger(self.series, led)
+
+    def test_post_publish_waits_for_main_record(self):
+        """公開記録が main に入る前は、再生リスト・旧チャンネルを送らない（2026-12-06 第1話の再発防止）。"""
+        self._published_new_and_legacy()
+        sent = []
+        with mock.patch.object(auto, "remote_post", return_value=None), \
+                mock.patch.object(auto, "dispatch", side_effect=lambda *a, **k: sent.append(a)):
+            with self.assertRaises(auto.AutoError):
+                auto.post_publish(self.series, 1)
+        self.assertEqual(sent, [])
+
+    def test_post_publish_order_records_and_skips_done(self):
+        self._published_new_and_legacy()
+        sent = []
+
+        def fake(wf, n, sha, mode, **kw):
+            sent.append((mode, kw.get("channel")))
+            if mode == "playlist":
+                return {"status": "in_playlist", "playlist_id": "PL", "added": True, "_request_id": "p1"}
+            return {"status": "hidden", "video_id": "LEG1", "_request_id": "h1"}
+        with mock.patch.object(auto, "remote_post", return_value={"post_id": "NEW1"}), \
+                mock.patch.object(auto, "dispatch", side_effect=fake):
+            r = auto.post_publish(self.series, 1)
+            self.assertTrue(r["complete"])
+            self.assertEqual(sent, [("playlist", "midnight"), ("hide-legacy", "legacy")])
+            r2 = auto.post_publish(self.series, 1)          # 再実行しても送らない（重複追加・再送なし）
+        self.assertEqual(len(sent), 2)
+        self.assertEqual({k: v["status"] for k, v in r2["steps"].items()}, {"playlist": "done", "legacy": "done"})
+        self.assertEqual(auto.post_publish_due(self.series), [])
+
+    def test_post_publish_failure_is_not_a_stop_and_waits_a_day(self):
+        """再生リストだけ失敗しても例外にしない（公開は成功のまま・ロックを抱えない）。翌日まで送り直さない。"""
+        self._published_new_and_legacy()
+        sent = []
+
+        def fake(wf, n, sha, mode, **kw):
+            sent.append(mode)
+            if mode == "playlist":
+                return {"status": "no_result", "error": "エラー: YouTube API エラー HTTP 409", "_request_id": "p1"}
+            return {"status": "hidden", "video_id": "LEG1", "_request_id": "h1"}
+        t0 = self.at("2026-12-06T19:20:00+09:00")
+        with mock.patch.object(auto, "remote_post", return_value={"post_id": "NEW1"}), \
+                mock.patch.object(auto, "dispatch", side_effect=fake), \
+                mock.patch.object(publish, "_now", return_value="2026-12-06T10:20:00+00:00"):
+            r = auto.post_publish(self.series, 1, now=t0)
+        self.assertFalse(r["complete"])
+        self.assertEqual((r["steps"]["playlist"]["status"], r["steps"]["legacy"]["status"]), ("failed", "done"))
+        self.assertIn("409", r["steps"]["playlist"]["error"])
+        self.assertEqual(auto.post_publish_state(self.series, 1, self.at("2026-12-06T23:00:00+09:00"))["playlist"], "wait")
+        self.assertEqual(auto.post_publish_due(self.series, self.at("2026-12-06T23:00:00+09:00")), [])
+        self.assertEqual(auto.post_publish_due(self.series, self.at("2026-12-07T19:01:00+09:00")), [1])
+        self.assertEqual(sent, ["playlist", "hide-legacy"])
 
     def test_analytics_due_day7_once(self):
         led = publish.load_ledger(self.series)

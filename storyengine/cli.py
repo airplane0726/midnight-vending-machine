@@ -799,6 +799,9 @@ def cmd_auto(series: Series, args) -> int:
         if a == "lock-status":
             show(auto.lock_status(series))
             return 0
+        if a == "post-publish-due":
+            show(auto.post_publish_due(series))
+            return 0
         n = args.episode
         if not n:
             print("エラー: --episode が必要", file=sys.stderr)
@@ -817,6 +820,8 @@ def cmd_auto(series: Series, args) -> int:
             show({"status": e["status"], "post_sha256": e["approved"]["post_sha256"][:16]})
         elif a == "publish":
             show(auto.publish_episode(series, n))
+        elif a == "post-publish":
+            show(auto.post_publish(series, n))
         elif a == "merge":
             show(auto.merge_record_pr(series, n, args.pr))
         elif a == "reserve":
@@ -1093,7 +1098,8 @@ def main(argv: list[str] | None = None) -> int:
     pp.add_argument("--json", action="store_true", help="status: JSON で出す")
     ap = sub.add_parser("auto", help="事前承認による自動制作・自動公開の関門（production/standing_approval.json。無効なら従来の承認制）")
     ap.add_argument("action", choices=["status", "next", "lock-acquire", "lock-release", "lock-status", "approve-draft",
-                                       "qa", "approve-publish", "publish", "merge", "allowlist", "analytics-due", "analytics",
+                                       "qa", "approve-publish", "publish", "post-publish", "post-publish-due", "merge", "allowlist",
+                                       "analytics-due", "analytics",
                                        "reserve", "settle", "exception-request", "exception-reply"])
     ap.add_argument("--episode", type=int)
     ap.add_argument("--holder", default="", help="lock: 持ち主の名前（セッション ID など）")
