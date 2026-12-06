@@ -35,6 +35,11 @@
           "event": "uploaded",
           "platform": "youtube_midnight",
           "privacy": "private"
+        },
+        {
+          "at": "2026-12-06T10:06:35+00:00",
+          "event": "posted",
+          "platform": "youtube_midnight"
         }
       ],
       "package_sha256": "sha256:11e0a8df1016d218b7d636018041ff37ea8ae2f2ba3614294d45683a94799e2c",
@@ -75,6 +80,13 @@
           "url": "https://www.instagram.com/reel/DgcUWxWzUQ9/",
           "post_id": "18106232528374711",
           "post_sha256": "e267b707af45d97fc794af7f5fb19e5b110eeb312cf7a5526d0237060b4ae5fc"
+        },
+        "youtube_midnight": {
+          "at": "2026-12-06T10:06:35+00:00",
+          "url": "https://youtube.com/shorts/DIKnz_27SOU",
+          "post_id": "DIKnz_27SOU",
+          "post_sha256": "e267b707af45d97fc794af7f5fb19e5b110eeb312cf7a5526d0237060b4ae5fc",
+          "verification": "actions_result:1aa7a9afb359dd5505f89d5195d283d2"
         }
       }
     },
