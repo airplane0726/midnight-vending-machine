@@ -46,7 +46,7 @@ python3 -m storyengine budget
 
 ## 次の作業
 1. 12/9 19:00 以降: Issue #91 に第2話の公開完了が来ること・台帳の posts.youtube_midnight を確認。
-2. 12/9 19:01: 第3話の制作（Claude 定期タスク）。投稿版の承認は事前承認の範囲で自動。
+2. 12/9 19:01: 第3話の制作（Claude 定期タスク）。まだ公開の記録が無ければ `auto next` が sync を返し、`auto sync-tick` で auto-tick を起動して記録を待ってから制作（最大およそ15分）。投稿版の承認は事前承認の範囲で自動。
 3. TikTok・X・note の手動投稿と記録。
 
 ## 関連
