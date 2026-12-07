@@ -36,5 +36,29 @@
   "error": "{\"error\":\"Validation of body failed\",\"issues\":[{\"code\":\"too_big\",\"path\":[\"promptText\"],\"message\":\"Too big: expected string to have <=1000 characters\",\"origin\":\"string\",\"maximum\":1000,\"inclusive\":true}],\"docUrl\":\"https://docs.dev.runwayml.com/api\"}",
   "balance_after": 784,
   "credits": 0
+ },
+ {
+  "name": "still01_swim_send2",
+  "model": "gen4_image",
+  "ratio": "1080:1920",
+  "at": "2026-12-07T22:57:48+00:00",
+  "reference": "references/ref_7view.png",
+  "reference_crop": [
+   0,
+   0,
+   1312,
+   657
+  ],
+  "reference_sent": "1312x657 JPEG",
+  "estimate_credits": 8,
+  "balance_before": 784,
+  "status": "succeeded",
+  "prompt": "Photorealistic swimwear fashion photo, a real smartphone mirror selfie. The same fictional adult woman as @model, clearly in her mid twenties, with the same shoulder width, natural adult body proportions and long straight black hair resting behind her shoulders with natural bangs. She stands relaxed in front of a full-length mirror in a lived-in seaside guest room: rumpled white bed sheets, a straw tote bag and sandals on a wooden floor, sheer curtains and soft natural daylight from a window, the sea visible outside. She wears an opaque dark teal classic bikini with normal full coverage, and an open white linen button-up shirt worn open over it. She holds a pink smartphone in front of her face so her entire face is hidden. Casual, natural, non-sexual pose. Realistic skin texture with fine pores and slight uneven tone, natural linen wrinkles, five natural fingers on each hand, a consistent mirror reflection and frame. No airbrushing, no nudity, no see-through fabric, no text.",
+  "task": "f0ec1dbc-8025-4a79-99f7-2c67665656b7",
+  "task_status": "SUCCEEDED",
+  "balance_after": 776,
+  "credits": 8,
+  "file": "media/stills/still01_swim_send2.png",
+  "sha256": "e6a59168e9b4a5034d36dfbe7344fee8082a5f07eef85294309c9310eb01325b"
  }
 ]

@@ -1,0 +1,44 @@
+{
+ "provider": "google-drive",
+ "folder_name": "AIモデル",
+ "folder_id": "1pGgy78yiegfY_9TSswMx3HTUDdv9TkQR",
+ "visibility": "private（共有・公開リンクなし）",
+ "saved_at": "2026-12-07T22:59:41+00:00",
+ "files": [
+  {
+   "path": "media/stills/still01_swim_send2.png",
+   "bytes": 2305974,
+   "sha256": "e6a59168e9b4a5034d36dfbe7344fee8082a5f07eef85294309c9310eb01325b",
+   "uri": "gdrive://1HjIMIrKSHe-uXauVR3uviJB_vfeaFYX4",
+   "verified": true
+  },
+  {
+   "path": "records.json",
+   "bytes": 5071,
+   "sha256": "01c020ba8eb0e894f7c0b798c88fb861bf96a1601fd30afa89573fc7a9d5c9c0",
+   "uri": "gdrive://18JTg1GUSZHyLKzFtbJnQmievPa07_Wqw",
+   "verified": true
+  },
+  {
+   "path": "spec_still01.json",
+   "bytes": 1104,
+   "sha256": "d13805d97622046ff1d71fe4695867a338a2746f1fd3ea68c9613b280c7d1af7",
+   "uri": "gdrive://14KL6VHXSAg-gGzZ4LLL9REBMnPFmno4h",
+   "verified": true
+  },
+  {
+   "path": "assets.json",
+   "bytes": 2016,
+   "sha256": "d43f6e4ca3dceb3b5049384a8594462bda4fa12a751a635f54ee7d1ecd7c9ce0",
+   "uri": "gdrive://1eAupIQ3JJzLZwIntoQXWghk6-VrYQ1CD",
+   "verified": true
+  },
+  {
+   "path": "tools/runway_still.py",
+   "bytes": 4329,
+   "sha256": "3b517fee824aa06212087cba286cc96b2a71a685d305d0520d54f35e1b90ce0b",
+   "uri": "gdrive://18li2j6Me9g70oGQ54f0i8NCEYjvkoZNG",
+   "verified": true
+  }
+ ]
+}

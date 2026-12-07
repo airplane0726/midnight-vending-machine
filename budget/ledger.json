@@ -69,6 +69,20 @@
    "usd": 0.69,
    "status": "succeeded",
    "note": "事前承認（1回240円・作品の月1,200円）の範囲。予約 eb537271ba4c7386（$1.22）。残高の前後差で計測 853→784。記録 works/unscripted-ai/episodes/ep002/records.json"
+  },
+  {
+   "month": "2026-12",
+   "date": "2026-12-07",
+   "series": "ai-model",
+   "episode": 2,
+   "provider": "runway",
+   "item": "静止画1枚（gen4_image 1080p、水着ファッションの鏡撮り、基準は7面図）",
+   "credits": 8,
+   "usd": 0.08,
+   "status": "succeeded",
+   "note": "利用者承認（gen4_image・1080p・1枚、上限15円、再試行なし）。残高の前後差で計測 784→776。task f0ec1dbc-8025-4a79-99f7-2c67665656b7。記録 works/ai-model/records.json。直前の1回（文字数超過で入力検証により拒否）は課金0のため計上しない",
+   "funding": "reserve",
+   "funding_note": "2026-12-07 利用者が予備からの充当を許可（この1枚・上限15円だけ）"
   }
  ]
 }
