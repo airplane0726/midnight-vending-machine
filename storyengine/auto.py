@@ -426,6 +426,20 @@ def scheduler_enabled(series: Series) -> bool:
     return bool(load_scheduler(series).get("enabled"))
 
 
+def scheduled_unconfirmed(series: Series, n: int, now: _dt.datetime | None = None) -> str | None:
+    """第n話に予約公開（uploads.*.publish_at）があり、その時刻を過ぎたのに公開の記録（posts）がない投稿先。"""
+    if n < 1 or not scheduler_enabled(series):
+        return None
+    now = now or _dt.datetime.now(_dt.timezone.utc)
+    e = publish.load_ledger(series)["episodes"].get(str(n)) or {}
+    for pf, up in (e.get("uploads") or {}).items():
+        at = up.get("publish_at")
+        if at and pf not in (e.get("posts") or {}) and \
+                _dt.datetime.fromisoformat(at.replace("Z", "+00:00")) <= now:
+            return pf
+    return None
+
+
 def active_channel(series: Series) -> str:
     return (publish.publish_config(series).get("youtube") or {}).get("active_channel", "legacy")
 
@@ -510,7 +524,7 @@ def next_action(series: Series, *, remote_branches=None, open_pr_titles=None,
     pd = None if scheduler_enabled(series) else publish_due(series, now)   # 有効なら公開は Actions の tick だけ
     if pd and not pd.get("blocked"):
         return {"action": "publish", "episode": pd["episode"], "targets": pd["targets"], "slot": pd["slot"]}
-    ppd = post_publish_due(series, now)
+    ppd = None if scheduler_enabled(series) else post_publish_due(series, now)   # 有効なら後処理も tick が行い、制作は待たない
     if ppd:   # 公開済みの話の後処理（再生リスト・旧チャンネル）が残っている。済めば次の auto next で制作へ進む
         return {"action": "post_publish", "episode": ppd[0], "steps": post_publish_state(series, ppd[0], now)}
     eps = {e["episode_number"] for e in load_episodes(series)}
@@ -530,6 +544,10 @@ def next_action(series: Series, *, remote_branches=None, open_pr_titles=None,
                 return {"action": "manual", "episode": n, "reason": f"第{n}話は制作中。{why}（従来の承認制で進める）"}
             stage = pipeline.status(series, n)["stopped_at"]
             if n not in eps and stage == "previous":
+                w = scheduled_unconfirmed(series, n - 1, now)
+                if w:   # 前の話は予約公開の時刻を過ぎたが、Actions の確認・記録がまだ main にない
+                    return {"action": "sync", "episode": n - 1, "platform": w,
+                            "reason": f"第{n - 1}話は予約公開の時刻を過ぎたが公開の記録がまだない（auto sync-tick で確認・記録してから制作へ）"}
                 # 下書き（plans/）だけがあり、前の話の公開を待っている: 制作できることはないので待つ（停止・ロック保持にしない）
                 return {"action": "idle", "episode": n, "reason": f"第{n}話の下書きは前の話の公開待ち"}
             if n not in eps:

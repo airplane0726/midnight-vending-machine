@@ -149,13 +149,36 @@ def persist(series: Series | None, message: str, *, git=_git, path: Path | None 
     raise TickError("main への保存（push）が3回失敗した")
 
 
-def notify(kind: str, text: str, *, key: str, gh=_gh) -> None:
+NOTIFY_FAILURES: list[str] = []
+
+
+def notify(kind: str, text: str, *, key: str, gh=_gh) -> bool:
     """Issue「自動公開の通知」にコメントする（無ければ作る）。同じ key のコメントがあれば書かない。
-    通知に失敗しても処理は止めない（内容は標準エラーとジョブログに残し、停止があればジョブ自体が失敗＝GitHub のメール通知）。"""
+    失敗は握りつぶさない: NOTIFY_FAILURES に残し、標準エラー・ジョブの概要（GITHUB_STEP_SUMMARY）に書き、
+    tick の stops に入れてジョブを失敗にする（GitHub の失敗メールと Actions の履歴に残る）。"""
     try:
         _notify(kind, text, key=key, gh=gh)
+        return True
     except Exception as ex:  # noqa: BLE001
-        print(f"通知に失敗: {kind}: {text} ({type(ex).__name__})", file=sys.stderr)
+        msg = f"通知に失敗: [{kind}] {text[:300]} ({type(ex).__name__}: {str(ex)[:200]})"
+        NOTIFY_FAILURES.append(msg)
+        print(msg, file=sys.stderr)
+        import os
+        summ = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summ:
+            try:
+                with open(summ, "a", encoding="utf-8") as f:
+                    f.write(f"- {msg}\n")
+            except OSError:
+                pass
+        return False
+
+
+def notify_test(gh=_gh) -> bool:
+    """投稿・課金なしの通知テスト（Issue にコメントを1件書くだけ）。"""
+    now = _dt.datetime.now(_dt.timezone.utc).astimezone(auto.JST)
+    return notify("通知テスト", f"投稿・課金なしの通知テストです（{now:%Y-%m-%d %H:%M} JST）。iPhone に届いたか確認してください。",
+                  key=f"test-{now:%Y%m%d%H%M%S}", gh=gh)
 
 
 def _notify(kind: str, text: str, *, key: str, gh=_gh) -> None:
@@ -204,6 +227,7 @@ def execute(series: Series, acts: list[dict[str, Any]], *, now: _dt.datetime | N
     from . import youtube
     now = now or _dt.datetime.now(_dt.timezone.utc)
     ch, ypf = _ctx(series)
+    NOTIFY_FAILURES.clear()
     done: list[str] = []
     stops: list[str] = []
     locked = bool(lock)
@@ -296,6 +320,7 @@ def execute(series: Series, acts: list[dict[str, Any]], *, now: _dt.datetime | N
             stop(f"第{n}話 {k}: {ex}", f"err-{k}-{n}-{now.date()}")
         except subprocess.CalledProcessError as ex:
             stop(f"第{n}話 {k}: GitHub の操作に失敗（{(ex.stderr or '')[:200]}）", f"gh-{k}-{n}-{now.date()}")
+    stops.extend(NOTIFY_FAILURES)
     return {"done": done, "stops": stops}
 
 
@@ -457,4 +482,46 @@ def execute_ailab(acts: list[dict[str, Any]], *, now: _dt.datetime, gh=_gh, git=
         except subprocess.CalledProcessError as ex:
             stop(f"UNSCRIPTED AI 第{n}回 {k}: GitHub の操作に失敗（{(ex.stderr or '')[:200]}）", f"ailab-gh-{k}-{n}-{now.date()}")
     return {"done": done, "stops": stops}
+
+
+# ---------------- Claude の定期タスクから: 公開の確認・記録を今すぐ行わせる ----------------
+SYNC_ATTEMPTS = 3
+SYNC_GAP_SECONDS = 180
+
+
+def _remote_posted(series: Series, n: int, platform: str, git=_git) -> bool:
+    import os
+    git(["fetch", "-q", "origin", "main"])
+    top = git(["rev-parse", "--show-toplevel"]).strip()
+    rel = os.path.relpath(publish.ledger_path(series).resolve(), top)
+    led = json.loads(git(["show", f"origin/main:{rel}"]))
+    return platform in (((led.get("episodes") or {}).get(str(n)) or {}).get("posts") or {})
+
+
+def sync_tick(series: Series, n: int, platform: str, *, gh=_gh, git=_git, wait=time.sleep,
+              attempts: int = SYNC_ATTEMPTS, polls: int = 48) -> dict[str, Any]:
+    """auto-tick（送信・記録の本体）を起動して終わるのを待ち、main の台帳に第n話の公開記録が入ったかを見る。
+    tick と同じ処理を Claude 側で二重に行わない（起動するだけ。tick は同時に1本だけ＝concurrency）。
+    最大 attempts 回・間隔 SYNC_GAP_SECONDS 秒（合計およそ 15 分以内）。入らなければ False（制作は次回へ）。"""
+    import secrets
+    tries = []
+    for i in range(attempts):
+        if _remote_posted(series, n, platform, git=git):
+            return {"posted": True, "attempts": tries}
+        rid = secrets.token_hex(8)
+        gh(["-X", "POST", "repos/{owner}/{repo}/actions/workflows/auto-tick.yml/dispatches", "-f", "ref=main",
+            "-f", "inputs[dry_run]=false", "-f", f"inputs[request_id]={rid}"])
+        run = None
+        for _ in range(polls):
+            wait(10)
+            runs = json.loads(gh(["repos/{owner}/{repo}/actions/workflows/auto-tick.yml/runs?per_page=20"]))["workflow_runs"]
+            run = next((r for r in runs if rid in (r.get("display_title") or "")), None)
+            if run and run["status"] == "completed":
+                break
+        tries.append({"request_id": rid, "conclusion": (run or {}).get("conclusion"), "run_id": (run or {}).get("id")})
+        if _remote_posted(series, n, platform, git=git):
+            return {"posted": True, "attempts": tries}
+        if i < attempts - 1:
+            wait(SYNC_GAP_SECONDS)
+    return {"posted": False, "attempts": tries}
 
