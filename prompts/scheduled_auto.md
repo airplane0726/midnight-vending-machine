@@ -37,7 +37,7 @@
    `auto next` は publish を返さない。`auto publish`・`auto post-publish` は実行しない。制作（台本・画像・編集・品質確認・承認）だけを行い、
    承認済みの投稿版ができたら、非公開アップロードと予約公開は auto-tick に任せる。後処理（post_publish）も auto-tick が行い、`auto next` は返さない。
    - `sync` → 前の話の予約公開の時刻を過ぎたが、公開の記録がまだ main にない（auto-tick は毎時 :07・:37）。ロックを取らずに
-     `python3 -m storyengine auto sync-tick`（auto-tick を起動して終わるのを待つ。最大3回・合計およそ15分）。
+     `python3 -m storyengine auto sync-tick`（対象の話・動画 ID を照合し、記録済みなら何もしない。動いている auto-tick があれば待つ。上限: 起動3回・各6分・間隔3分＝最大およそ24分。有料の処理は呼ばない。Claude が動けるときの補助で、利用上限への対策の保証ではない）。
      0 で終われば `git fetch origin main && git reset --hard origin/main` → もう一度 `auto next`（制作へ）。
      3 で終われば（記録が入らない）停止として報告し、制作は次回に回す。auto-tick と同じ処理を自分で行わない・公開や記録を手で書かない。
 1. `python3 -m storyengine auto next`

@@ -484,42 +484,71 @@ def execute_ailab(acts: list[dict[str, Any]], *, now: _dt.datetime, gh=_gh, git=
     return {"done": done, "stops": stops}
 
 
-# ---------------- Claude の定期タスクから: 公開の確認・記録を今すぐ行わせる ----------------
-SYNC_ATTEMPTS = 3
-SYNC_GAP_SECONDS = 180
+# ---------------- Claude の定期タスクから: 公開の確認・記録を今すぐ行わせる（補助） ----------------
+# Claude が動けるときだけの補助。Claude の利用上限への対策の保証ではない。有料の処理は呼ばない（auto-tick を起動するだけ）。
+SYNC_ATTEMPTS = 3          # auto-tick を起動する回数の上限
+SYNC_RUN_POLLS = 36        # 1回の起動で終わるのを待つ確認回数（10秒ごと＝最大6分）
+SYNC_GAP_SECONDS = 180     # 起動と起動の間隔（合計は最大およそ24分）
 
 
-def _remote_posted(series: Series, n: int, platform: str, git=_git) -> bool:
+def _remote_entry(ledger_path: Path, n: int, git=_git) -> dict[str, Any]:
     import os
     git(["fetch", "-q", "origin", "main"])
     top = git(["rev-parse", "--show-toplevel"]).strip()
-    rel = os.path.relpath(publish.ledger_path(series).resolve(), top)
+    rel = os.path.relpath(Path(ledger_path).resolve(), top)
     led = json.loads(git(["show", f"origin/main:{rel}"]))
-    return platform in (((led.get("episodes") or {}).get(str(n)) or {}).get("posts") or {})
+    return ((led.get("episodes") or {}).get(str(n)) or {})
 
 
-def sync_tick(series: Series, n: int, platform: str, *, gh=_gh, git=_git, wait=time.sleep,
-              attempts: int = SYNC_ATTEMPTS, polls: int = 48) -> dict[str, Any]:
-    """auto-tick（送信・記録の本体）を起動して終わるのを待ち、main の台帳に第n話の公開記録が入ったかを見る。
-    tick と同じ処理を Claude 側で二重に行わない（起動するだけ。tick は同時に1本だけ＝concurrency）。
-    最大 attempts 回・間隔 SYNC_GAP_SECONDS 秒（合計およそ 15 分以内）。入らなければ False（制作は次回へ）。"""
+def _remote_posted(series: Series, n: int, platform: str, git=_git, *, ledger_path: Path | None = None,
+                   video_id: str | None = None) -> bool:
+    """main の台帳で第n回の platform が公開記録済みか。video_id があれば、その動画の記録であることも確かめる。"""
+    e = _remote_entry(ledger_path or publish.ledger_path(series), n, git=git)
+    post = (e.get("posts") or {}).get(platform)
+    if not post:
+        return False
+    if video_id:
+        got = post.get("post_id") or post.get("video_id") or ((e.get("uploads") or {}).get(platform) or {}).get("video_id")
+        if got != video_id:
+            raise TickError(f"main の公開記録の動画（{got}）が予約した動画（{video_id}）と違う。停止")
+    return True
+
+
+def _active_tick(gh) -> dict[str, Any] | None:
+    runs = json.loads(gh(["repos/{owner}/{repo}/actions/workflows/auto-tick.yml/runs?per_page=20"]))["workflow_runs"]
+    return next((r for r in runs if r.get("status") in ("queued", "in_progress", "waiting", "pending", "requested")), None)
+
+
+def sync_tick(series: Series | None, n: int, platform: str, *, gh=_gh, git=_git, wait=time.sleep,
+              attempts: int = SYNC_ATTEMPTS, polls: int = SYNC_RUN_POLLS, ledger_path: Path | None = None,
+              video_id: str | None = None) -> dict[str, Any]:
+    """auto-tick（送信・記録の本体）を起動して終わるのを待ち、main の台帳に第n回の公開記録が入ったかを見る。
+    - すでに記録済みなら何もしない。
+    - 動いている・待っている auto-tick があれば新しく起動せず、それが終わるのを待つ（重複起動しない）。
+    - 公開・記録そのものは tick だけが行う（ここでは台帳を書かない・YouTube に送らない）。
+    - 上限: 起動 attempts 回・各 polls×10秒・間隔 SYNC_GAP_SECONDS 秒。記録されなければ posted=False（停止として報告）。"""
     import secrets
-    tries = []
+    chk = lambda: _remote_posted(series, n, platform, git=git, ledger_path=ledger_path, video_id=video_id)
+    tries: list[dict[str, Any]] = []
     for i in range(attempts):
-        if _remote_posted(series, n, platform, git=git):
+        if chk():
             return {"posted": True, "attempts": tries}
-        rid = secrets.token_hex(8)
-        gh(["-X", "POST", "repos/{owner}/{repo}/actions/workflows/auto-tick.yml/dispatches", "-f", "ref=main",
-            "-f", "inputs[dry_run]=false", "-f", f"inputs[request_id]={rid}"])
+        act = _active_tick(gh)
+        rid = None
+        if not act:
+            rid = secrets.token_hex(8)
+            gh(["-X", "POST", "repos/{owner}/{repo}/actions/workflows/auto-tick.yml/dispatches", "-f", "ref=main",
+                "-f", "inputs[dry_run]=false", "-f", f"inputs[request_id]={rid}"])
         run = None
         for _ in range(polls):
             wait(10)
             runs = json.loads(gh(["repos/{owner}/{repo}/actions/workflows/auto-tick.yml/runs?per_page=20"]))["workflow_runs"]
-            run = next((r for r in runs if rid in (r.get("display_title") or "")), None)
+            run = next((r for r in runs if (rid and rid in (r.get("display_title") or "")) or (act and r.get("id") == act.get("id"))), None)
             if run and run["status"] == "completed":
                 break
-        tries.append({"request_id": rid, "conclusion": (run or {}).get("conclusion"), "run_id": (run or {}).get("id")})
-        if _remote_posted(series, n, platform, git=git):
+        tries.append({"request_id": rid, "waited_existing": bool(act), "run_id": (run or {}).get("id"),
+                      "conclusion": (run or {}).get("conclusion")})
+        if chk():
             return {"posted": True, "attempts": tries}
         if i < attempts - 1:
             wait(SYNC_GAP_SECONDS)

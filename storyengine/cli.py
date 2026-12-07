@@ -775,6 +775,11 @@ def cmd_pipeline(series: Series, args) -> int:
     return 2
 
 
+def _tick_error():
+    from .tick import TickError
+    return TickError
+
+
 def cmd_auto(series: Series, args) -> int:
     from . import auto, pipeline
 
@@ -812,7 +817,7 @@ def cmd_auto(series: Series, args) -> int:
             if na.get("action") != "sync":
                 show({"posted": None, "reason": "確認待ちの予約公開はない", "next": na})
                 return 0
-            r = tick.sync_tick(series, na["episode"], na["platform"])
+            r = tick.sync_tick(series, na["episode"], na["platform"], video_id=na.get("video_id"))
             show(r)
             return 0 if r["posted"] else 3
         if a == "selftest":
@@ -877,7 +882,7 @@ def cmd_auto(series: Series, args) -> int:
         elif a == "allowlist":
             show(auto.merge_allowlist(series, n))
         return 0
-    except (auto.AutoError, subprocess.CalledProcessError) + publish_errors() as e:
+    except (auto.AutoError, subprocess.CalledProcessError, _tick_error()) + publish_errors() as e:
         print(f"停止: {e}", file=sys.stderr)
         return 3
 
@@ -1037,7 +1042,7 @@ def cmd_video_trial(series: Series, args) -> int:
 
 def cmd_ailab(args) -> int:
     """UNSCRIPTED AI。費用のかかる生成はここでは行わない（予約だけ）。送信は Actions の ailab-publish で行う。"""
-    from . import ailab, auto, budget, youtube
+    from . import ailab, auto, budget, tick, youtube
 
     def show(x):
         print(json.dumps(x, ensure_ascii=False, indent=1))
@@ -1045,6 +1050,16 @@ def cmd_ailab(args) -> int:
         a = args.action
         if a == "next":
             show(ailab.next_action())
+        elif a == "sync-tick":   # 予約時刻を過ぎて公開の記録がない回だけ。auto-tick を起動して記録を待つ（補助）
+            from . import tick
+            na = ailab.next_action()
+            if na.get("action") != "sync":
+                show({"posted": None, "reason": "確認待ちの予約公開はない（何もしない）", "next": na})
+                return 0
+            r = tick.sync_tick(None, na["episode"], na["platform"], ledger_path=ailab.WORK_DIR / "ledger.json",
+                               video_id=na.get("video_id"))
+            show({"work": ailab.config()["work"], "episode": na["episode"], "video_id": na.get("video_id"), **r})
+            return 0 if r["posted"] else 3
         elif a == "publish":
             show(ailab.publish_episode(args.episode))
         elif a == "run":   # Actions の中だけ（チャンネル ID で固定。トークンは YOUTUBE_AILAB_REFRESH_TOKEN だけ）
@@ -1058,7 +1073,8 @@ def cmd_ailab(args) -> int:
         elif a == "merge":
             show(ailab.merge_record_pr(args.episode, args.pr))
         return 0
-    except (ailab.AilabError, auto.AutoError, budget.BudgetError, youtube.YouTubeError, subprocess.CalledProcessError) as e:
+    except (ailab.AilabError, auto.AutoError, budget.BudgetError, youtube.YouTubeError, tick.TickError,
+            subprocess.CalledProcessError) as e:
         print(f"停止: {e}", file=sys.stderr)
         return 3
 
@@ -1189,7 +1205,7 @@ def main(argv: list[str] | None = None) -> int:
     im.add_argument("--allow-over-episode-cap", action="store_true", help="1本の上限（原則）を超えることを利用者が明示的に認めた場合だけ")
     sub.add_parser("status")
     al = sub.add_parser("ailab", help="UNSCRIPTED AI（works/unscripted-ai）の公開・記録（自販機とは別の台帳）")
-    al.add_argument("action", choices=["next", "publish", "run", "reserve", "settle", "merge"])
+    al.add_argument("action", choices=["next", "sync-tick", "publish", "run", "reserve", "settle", "merge"])
     al.add_argument("--pr", type=int)
     al.add_argument("--episode", type=int)
     al.add_argument("--mode", choices=["check", "find", "auto", "schedule"], default="check")

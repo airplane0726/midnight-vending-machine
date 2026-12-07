@@ -546,7 +546,8 @@ def next_action(series: Series, *, remote_branches=None, open_pr_titles=None,
             if n not in eps and stage == "previous":
                 w = scheduled_unconfirmed(series, n - 1, now)
                 if w:   # 前の話は予約公開の時刻を過ぎたが、Actions の確認・記録がまだ main にない
-                    return {"action": "sync", "episode": n - 1, "platform": w,
+                    vid = (((led.get(str(n - 1)) or {}).get("uploads") or {}).get(w) or {}).get("video_id")
+                    return {"action": "sync", "episode": n - 1, "platform": w, "video_id": vid,
                             "reason": f"第{n - 1}話は予約公開の時刻を過ぎたが公開の記録がまだない（auto sync-tick で確認・記録してから制作へ）"}
                 # 下書き（plans/）だけがあり、前の話の公開を待っている: 制作できることはないので待つ（停止・ロック保持にしない）
                 return {"action": "idle", "episode": n, "reason": f"第{n}話の下書きは前の話の公開待ち"}
