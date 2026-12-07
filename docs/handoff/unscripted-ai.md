@@ -9,7 +9,7 @@ python3 -m storyengine budget
 ```
 
 ## 現状
-- 2026-12-07: 第2回は未着手（episodes/ep002 なし・費用なし）。12/12 21:01 の定期タスク「UNSCRIPTED AI（Code）」で制作（240円以内）。自販機の Actions 自動公開（auto tick）はこの作品には使っていない（公開は従来どおり定期タスクの中）。
+- 2026-12-07: 第2回「Ice that climbs」を事前制作（実費 $0.69・110円、品質確認合格、PR #97）し、Actions の auto tick で 2026-12-12 21:00 JST へ予約公開済み（oEk53-ldS-8・private＋publishAt、PR #99）。公開後は tick が public を確認して記録し Issue #91 に通知。`config.json` の scheduler が有効の間、公開・予約は tick だけ（`ailab publish` は拒否）、制作は公開枠の7日前から（`ailab next` が produce）。第3回は 12/12 21:01 の定期タスクで制作（12/19 枠）。
 - 第1回: 再編集版（B案「AIの挑戦を見せる」、33.8秒、英語基本）を利用者が 2026-12-05 05:24 に承認。
   承認は `works/unscripted-ai/episodes/ep001/approval.json`（video_v2.mp4 の sha256 d34da9da… と題・説明の sha256）。
   - 公開予定: 12/5（土）21:01 の定期実行。その実行で第2回を制作し、12/12 に公開する予定。
@@ -24,7 +24,7 @@ python3 -m storyengine budget
 ## 投稿先
 | 投稿先 | 送り方 | 台帳の名前 |
 |---|---|---|
-| YouTube UNSCRIPTED AI（@moyrr_ailab、ID `UC8WV84HPTfKe48jRAqjCI7A`） | `ailab publish`（ID で固定、同じ題名があれば送らない、結果不明は find で照合し再送しない） | youtube_ailab |
+| YouTube UNSCRIPTED AI（@moyrr_ailab、ID `UC8WV84HPTfKe48jRAqjCI7A`） | Actions auto tick → ailab-publish schedule（ID で固定、暦の枠へ publishAt で予約、同じ題名があれば送らない、結果不明は find で照合し再送しない） | youtube_ailab |
 | Instagram | 未実装（アカウントの扱いは未確認） | — |
 | note（記事） | 未実装（案は PR #29 の article_ep001.md） | — |
 
