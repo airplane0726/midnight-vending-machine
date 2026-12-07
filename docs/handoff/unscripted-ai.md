@@ -9,6 +9,7 @@ python3 -m storyengine budget
 ```
 
 ## 現状
+- 2026-12-07: 第2回は未着手（episodes/ep002 なし・費用なし）。12/12 21:01 の定期タスク「UNSCRIPTED AI（Code）」で制作（240円以内）。自販機の Actions 自動公開（auto tick）はこの作品には使っていない（公開は従来どおり定期タスクの中）。
 - 第1回: 再編集版（B案「AIの挑戦を見せる」、33.8秒、英語基本）を利用者が 2026-12-05 05:24 に承認。
   承認は `works/unscripted-ai/episodes/ep001/approval.json`（video_v2.mp4 の sha256 d34da9da… と題・説明の sha256）。
   - 公開予定: 12/5（土）21:01 の定期実行。その実行で第2回を制作し、12/12 に公開する予定。
