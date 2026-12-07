@@ -603,6 +603,19 @@ def merge_record_pr(series: Series | None, n: int, pr: int, *, gh=_gh, wait=time
 
 
 # ---------------- 自動公開（Actions の起動・結果の取得・照合） ----------------
+def _job_log(gh, job_id: int, wait, tries: int = 8) -> str:
+    """ジョブログを取る。完了直後はログがまだ用意されていないことがあるので、間を置いて取り直す。"""
+    import subprocess
+    for i in range(tries):
+        try:
+            return gh([f"repos/{{owner}}/{{repo}}/actions/jobs/{job_id}/logs"])
+        except subprocess.CalledProcessError:
+            if i == tries - 1:
+                raise
+            wait(15)
+    return ""
+
+
 def dispatch(workflow: str, n: int, sha16: str, mode: str, *, gh=_gh, wait=time.sleep, polls: int = 120,
              channel: str | None = None) -> dict[str, Any] | None:
     """main 上のワークフローを起動し、結果行を返す。結果が取れなければ None（＝結果不明。再送しない）。
@@ -624,8 +637,9 @@ def dispatch(workflow: str, n: int, sha16: str, mode: str, *, gh=_gh, wait=time.
         return None
     jobs = json.loads(gh([f"repos/{{owner}}/{{repo}}/actions/runs/{run['id']}/jobs"]))["jobs"]
     prefix = "YOUTUBE_RESULT" if workflow.startswith("youtube") else "INSTAGRAM_RESULT"
+    logs = {j["id"]: _job_log(gh, j["id"], wait) for j in jobs}
     for j in jobs:
-        log = gh([f"repos/{{owner}}/{{repo}}/actions/jobs/{j['id']}/logs"])
+        log = logs[j["id"]]
         for line in log.splitlines():
             i = line.find(f"{prefix} {rid} ")
             if i != -1:
@@ -635,7 +649,7 @@ def dispatch(workflow: str, n: int, sha16: str, mode: str, *, gh=_gh, wait=time.
                 return res
     err = ""
     for j in jobs:
-        for line in gh([f"repos/{{owner}}/{{repo}}/actions/jobs/{j['id']}/logs"]).splitlines():
+        for line in logs[j["id"]].splitlines():
             if "エラー:" in line:
                 err = line[line.find("エラー:"):][:300]
     return {"status": "no_result", "conclusion": run.get("conclusion"), "_request_id": rid, "error": err}

@@ -21,6 +21,7 @@ from __future__ import annotations
 import datetime as _dt
 import json
 import subprocess
+import sys
 import time
 from pathlib import Path
 from typing import Any, Callable
@@ -149,16 +150,22 @@ def persist(series: Series, message: str, *, git=_git) -> bool:
 
 
 def notify(kind: str, text: str, *, key: str, gh=_gh) -> None:
-    """Issue「自動公開の通知」にコメントする（無ければ作る）。同じ key のコメントがあれば書かない。"""
+    """Issue「自動公開の通知」にコメントする（無ければ作る）。同じ key のコメントがあれば書かない。
+    通知に失敗しても処理は止めない（内容は標準エラーとジョブログに残し、停止があればジョブ自体が失敗＝GitHub のメール通知）。"""
+    try:
+        _notify(kind, text, key=key, gh=gh)
+    except Exception as ex:  # noqa: BLE001
+        print(f"通知に失敗: {kind}: {text} ({type(ex).__name__})", file=sys.stderr)
+
+
+def _notify(kind: str, text: str, *, key: str, gh=_gh) -> None:
     issues = json.loads(gh(["repos/{owner}/{repo}/issues?state=open&per_page=50"]))
     issue = next((i for i in issues if i.get("title") == ISSUE_TITLE and not i.get("pull_request")), None)
     mark = f"<!-- tick:{key} -->"
     body = f"**{kind}**: {text}\n\n{mark}"
     if not issue:
-        gh(["-X", "POST", "repos/{owner}/{repo}/issues", "-f", f"title={ISSUE_TITLE}", "-f",
-            "body=Actions の定期処理（auto tick）からの通知（公開完了・停止）。この Issue は閉じないでください。"])
-        issues = json.loads(gh(["repos/{owner}/{repo}/issues?state=open&per_page=50"]))
-        issue = next(i for i in issues if i.get("title") == ISSUE_TITLE)
+        issue = json.loads(gh(["-X", "POST", "repos/{owner}/{repo}/issues", "-f", f"title={ISSUE_TITLE}", "-f",
+                               "body=Actions の定期処理（auto tick）からの通知（公開完了・停止）。この Issue は閉じないでください。"]))
     comments = json.loads(gh([f"repos/{{owner}}/{{repo}}/issues/{issue['number']}/comments?per_page=100"]))
     if any(mark in (c.get("body") or "") for c in comments):
         return

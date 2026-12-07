@@ -231,3 +231,59 @@ class TestWorkflowStatic(TickBase):
         self.assertIn("cron:", y)
         self.assertIn("auto tick", y)
         self.assertIn("group: auto-tick", y)            # 同時に2本走らせない
+
+
+class TestDispatchAndNotify(TickBase):
+    def test_job_log_is_retried_until_ready(self):
+        import subprocess
+        tries = {"n": 0}
+
+        def gh(args, input_text=None):
+            p = args[-1] if args else ""
+            if "dispatches" in " ".join(args):
+                return ""
+            if p.endswith("/runs?per_page=20"):
+                rid = gh.rid
+                return json.dumps({"workflow_runs": [{"id": 9, "status": "completed", "conclusion": "success",
+                                                      "display_title": f"youtube schedule x {rid}"}]})
+            if p.endswith("/jobs"):
+                return json.dumps({"jobs": [{"id": 5}]})
+            if p.endswith("/logs"):
+                tries["n"] += 1
+                if tries["n"] < 3:
+                    raise subprocess.CalledProcessError(1, "gh", stderr="not ready")
+                return f'YOUTUBE_RESULT {gh.rid} {{"status": "scheduled"}}'
+            raise AssertionError(args)
+
+        import secrets
+        with mock.patch.object(secrets, "token_hex", return_value="r" * 32):
+            gh.rid = "r" * 32
+            r = auto.dispatch("youtube-publish", 2, "a" * 16, "schedule", gh=gh, wait=lambda s: None, channel="midnight")
+        self.assertEqual(r["status"], "scheduled")
+        self.assertEqual(tries["n"], 3)
+
+    def test_notify_uses_created_issue_and_dedups(self):
+        posted = []
+
+        def gh(args, input_text=None):
+            s = " ".join(args)
+            if s.startswith("repos/{owner}/{repo}/issues?state=open"):
+                return "[]"                                   # 一覧への反映が遅れても作った Issue を使う
+            if s.startswith("-X POST repos/{owner}/{repo}/issues -f"):
+                return json.dumps({"number": 91, "title": tick.ISSUE_TITLE})
+            if "/issues/91/comments?" in s:
+                return json.dumps([{"body": c} for c in posted])
+            if s.startswith("-X POST repos/{owner}/{repo}/issues/91/comments"):
+                posted.append(args[-1])
+                return "{}"
+            raise AssertionError(args)
+
+        tick.notify("停止", "テスト", key="k1", gh=gh)
+        tick.notify("停止", "テスト", key="k1", gh=gh)
+        self.assertEqual(len(posted), 1)
+        self.assertIn("<!-- tick:k1 -->", posted[0])
+
+    def test_notify_failure_does_not_raise(self):
+        def gh(args, input_text=None):
+            raise RuntimeError("down")
+        tick.notify("停止", "テスト", key="k2", gh=gh)   # 例外を外に出さない
