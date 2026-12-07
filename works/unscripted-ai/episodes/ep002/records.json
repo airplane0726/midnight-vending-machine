@@ -1,0 +1,62 @@
+[
+ {
+  "kind": "image",
+  "name": "start",
+  "model": "gen4_image",
+  "spec": "spec_start.json",
+  "at": "2026-12-07T13:38:35.120514+00:00",
+  "balance_before": 853,
+  "estimate": 8,
+  "status": "succeeded",
+  "task": "f860ee5d-f629-43ec-9e20-5b6fc881945e",
+  "task_status": "SUCCEEDED",
+  "balance_after": 845,
+  "credits": 8,
+  "file": "src/start.png"
+ },
+ {
+  "kind": "image",
+  "name": "end",
+  "model": "gen4_image",
+  "spec": "spec_end.json",
+  "at": "2026-12-07T13:39:04.764849+00:00",
+  "balance_before": 845,
+  "estimate": 8,
+  "status": "succeeded",
+  "task": "15aef20d-77d3-4cd5-8fb8-0a6d4a94d819",
+  "task_status": "SUCCEEDED",
+  "balance_after": 837,
+  "credits": 8,
+  "file": "src/end.png"
+ },
+ {
+  "kind": "image",
+  "name": "start2",
+  "model": "gen4_image",
+  "spec": "spec_start2.json",
+  "at": "2026-12-07T13:40:03.529987+00:00",
+  "balance_before": 837,
+  "estimate": 8,
+  "status": "succeeded",
+  "task": "3a9a5456-8111-4693-831d-ad4c2746e16a",
+  "task_status": "SUCCEEDED",
+  "balance_after": 829,
+  "credits": 8,
+  "file": "src/start2.png"
+ },
+ {
+  "kind": "video",
+  "name": "climb",
+  "model": "kling3.0_standard",
+  "spec": "spec_video.json",
+  "at": "2026-12-07T13:40:45.719059+00:00",
+  "balance_before": 829,
+  "estimate": 45,
+  "status": "succeeded",
+  "task": "93a365d0-c0d2-456f-ba85-b8b1fc8d7b8d",
+  "task_status": "SUCCEEDED",
+  "balance_after": 784,
+  "credits": 45,
+  "file": "src/climb.mp4"
+ }
+]

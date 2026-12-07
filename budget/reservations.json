@@ -1,0 +1,17 @@
+{
+  "note": "有料処理の前に予約した最大額（実行中・結果不明のもの）。確定したら settled、使わなければ released。",
+  "items": [
+    {
+      "id": "eb537271ba4c7386",
+      "month": "2026-12",
+      "series": "unscripted-ai",
+      "episode": 2,
+      "jpy": 224.48,
+      "usd": 1.22,
+      "holder": "ailab-session_01Jd9Qi751eo3t8AEfwAq1Fb",
+      "status": "settled",
+      "at": "2026-12-07T13:37:52+00:00",
+      "closed_note": ""
+    }
+  ]
+}
