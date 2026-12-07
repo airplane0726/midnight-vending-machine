@@ -91,9 +91,14 @@ class TestNextActionScheduled(Base):
         self.assertEqual(self.nxt("2026-12-12T21:01:00+09:00")["action"], "blocked")       # 予約できず枠を過ぎた: 即時公開しない
         ailab.record(1, {"episode": 1, "channel_id": CH, "status": "scheduled", "video_id": "V1",
                          "url": "https://youtube.com/shorts/V1", "publish_at": SLOT1}, verification="t", root=self.root)
-        r = self.nxt("2026-12-12T21:01:00+09:00")                                           # 予約済み → 次の回の制作
+        self.assertEqual(self.nxt("2026-12-12T20:59:00+09:00")["action"], "idle")           # 予約済み・時刻前
+        r = self.nxt("2026-12-12T21:01:00+09:00")                                           # 時刻を過ぎて未記録 → sync だけ
+        self.assertEqual((r["action"], r["episode"], r["video_id"]), ("sync", 1, "V1"))
+        led = json.loads((self.root / "ledger.json").read_text(encoding="utf-8"))
+        led["episodes"]["1"]["posts"] = {PF: {"at": "2026-12-12T12:05:00+00:00", "post_id": "V1"}}
+        (self.root / "ledger.json").write_text(json.dumps(led), encoding="utf-8")
+        r = self.nxt("2026-12-12T21:10:00+09:00")                                           # 確認済み → 同じ実行で次の回の制作
         self.assertEqual((r["action"], r["episode"]), ("produce", 2))
-        self.assertEqual(self.nxt("2026-12-12T20:59:00+09:00")["action"], "idle")           # 第2回の制作は枠の7日前から
         self.assertEqual(ailab.next_action  # publish_episode も next_action を通るので送らない
                          .__name__, "next_action")
 

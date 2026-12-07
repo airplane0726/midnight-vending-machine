@@ -105,8 +105,9 @@ def next_action(root: Path | None = None, now: _dt.datetime | None = None) -> di
     led = ledger(root)["episodes"]
     pf = cfg["ledger_platform"]
     today = now.astimezone(JST).date()
-    if any(_dt.datetime.fromisoformat(p["at"]).astimezone(JST).date() == today
-           for e in led.values() for p in (e.get("posts") or {}).values()):
+    # 予約公開（tick）のときは、公開は暦の枠で1本ずつに限られるので、同じ日の制作を止めない
+    if not scheduler_enabled(root) and any(_dt.datetime.fromisoformat(p["at"]).astimezone(JST).date() == today
+                                           for e in led.values() for p in (e.get("posts") or {}).values()):
         return {"action": "idle", "reason": "今日はすでに1本公開した（遅れた回をまとめて出さない）"}
     n = 1
     while pf in ((led.get(str(n)) or {}).get("posts") or {}):
@@ -133,6 +134,12 @@ def _next_scheduled(n: int, now: _dt.datetime, root: Path | None = None) -> dict
     - 予約済みの回は公開確認を tick に任せ、次の回の制作へ進む"""
     led = ledger(root)["episodes"]
     pf = config(root)["ledger_platform"]
+    up0 = ((led.get(str(n)) or {}).get("uploads") or {}).get(pf) or {}
+    if up0.get("publish_at") and now >= _dt.datetime.fromisoformat(up0["publish_at"].replace("Z", "+00:00")):
+        # 予約時刻を過ぎたが公開の記録がない: Claude が動けるときの補助として ailab sync-tick（tick の起動だけ）
+        return {"action": "sync", "episode": n, "platform": pf, "video_id": up0.get("video_id"),
+                "publish_at": up0["publish_at"],
+                "reason": f"第{n}回は予約時刻 {up0['publish_at']} を過ぎたが公開の記録がない（ailab sync-tick で確認・記録を待ってから制作へ）"}
     for m in (n, n + 1):
         at = slot_at(m, root)
         up = ((led.get(str(m)) or {}).get("uploads") or {}).get(pf)

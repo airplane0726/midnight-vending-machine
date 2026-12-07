@@ -331,6 +331,8 @@ class TestSyncAndGuards(TickBase):
                 state["dispatched"] += 1
                 rids.append(args[-1].split("=", 1)[1])
                 return ""
+            if not rids:
+                return json.dumps({"workflow_runs": []})
             return json.dumps({"workflow_runs": [{"id": 1, "status": "completed", "conclusion": "success",
                                                   "display_title": f"auto tick workflow_dispatch {rids[-1]}"}]})
         r = tick.sync_tick(self.series, 1, "youtube_midnight", gh=gh, git=git, wait=lambda s: None)
@@ -374,3 +376,50 @@ class TestJobLogEscape(TickBase):
             return "\x1b[36mlog\x1b[0m"
         self.assertIn("log", auto._job_log(gh, 5, lambda s: None))
         self.assertEqual(len(calls), 2)
+
+
+class TestSyncGuards(TickBase):
+    def _git(self, entry):
+        def git(args):
+            if args[0] == "show":
+                return json.dumps({"episodes": {"1": entry}})
+            if args[0] == "rev-parse":
+                return str(self.root) + "\n"
+            return ""
+        return git
+
+    def test_waits_for_running_tick_instead_of_dispatching(self):
+        state = {"checks": 0, "dispatched": 0}
+        entry = {"uploads": {"youtube_midnight": {"video_id": "NEW1"}}}
+
+        def git(args):
+            if args[0] == "show":
+                state["checks"] += 1
+                e = dict(entry)
+                if state["checks"] >= 2:
+                    e["posts"] = {"youtube_midnight": {"post_id": "NEW1"}}
+                return json.dumps({"episodes": {"1": e}})
+            return str(self.root) + "\n" if args[0] == "rev-parse" else ""
+
+        calls = {"n": 0}
+
+        def gh2(args, input_text=None):
+            if "dispatches" in " ".join(args):
+                state["dispatched"] += 1
+                return ""
+            calls["n"] += 1
+            st = "in_progress" if calls["n"] == 1 else "completed"
+            return json.dumps({"workflow_runs": [{"id": 77, "status": st, "display_title": "auto tick schedule"}]})
+        r = tick.sync_tick(self.series, 1, "youtube_midnight", gh=gh2, git=git, wait=lambda s: None, video_id="NEW1")
+        self.assertTrue(r["posted"])
+        self.assertEqual(state["dispatched"], 0)          # 動いている tick を待ち、新しく起動しない
+        self.assertTrue(r["attempts"][0]["waited_existing"])
+
+    def test_already_posted_does_nothing_and_video_mismatch_stops(self):
+        def gh(args, input_text=None):
+            raise AssertionError("起動しない")
+        ok = {"posts": {"youtube_midnight": {"post_id": "NEW1"}}}
+        r = tick.sync_tick(self.series, 1, "youtube_midnight", gh=gh, git=self._git(ok), wait=lambda s: None, video_id="NEW1")
+        self.assertEqual(r, {"posted": True, "attempts": []})
+        with self.assertRaises(tick.TickError):
+            tick.sync_tick(self.series, 1, "youtube_midnight", gh=gh, git=self._git(ok), wait=lambda s: None, video_id="OTHER")
