@@ -32,6 +32,13 @@
    "role": "比較用 3秒（試作の先頭3秒を等速で切り出し。補間・逆再生・引き伸ばしなし。無料）",
    "storage": "storage_manifest_2.json",
    "sha256": "1ed06a0d665284d8e91161e3ce371f223bcbe7c35125ec295040d941cb31225e"
+  },
+  {
+   "path": "media/stills/still01_swim_send2.png",
+   "status": "trial_unadopted",
+   "role": "静止画の試作1枚（gen4_image 1080p、水着ファッションの鏡撮り。基準は7面図。8クレジット＝約13円・予備から）",
+   "sha256": "e6a59168e9b4a5034d36dfbe7344fee8082a5f07eef85294309c9310eb01325b",
+   "storage": "storage_manifest_3.json"
   }
  ]
 }
