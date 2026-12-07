@@ -1,0 +1,32 @@
+{
+ "episode": 2,
+ "version": "v1",
+ "status": "qa_passed",
+ "note": "事前承認の範囲で AI が制作（2026-12-07）。公開は Actions の auto tick が 2026-12-12 21:00 JST の公開枠へ予約（status.publishAt）",
+ "title": "I gave an AI $1.50 and let it pick the topic: ice that climbs #2 #shorts",
+ "description": "A log of letting an AI make a video with only a budget.\nThis time the AI picked the topic: a water drop that climbs a wall of ice and freezes into stairs. Budget: $1.50. Actual cost: $0.69.\n\nThe human set only the budget. The AI chose the topic, the models, which images to keep or reject, and how to make the video (first + last frame into one 5-second clip). The on-screen log comes from the log and generation records written during production.\n\nWhat the $0.69 paid for (Runway, 69 credits):\n- 3 still images (gen4_image, 8 credits each): 1 rejected (the drop hung in the air instead of sitting on the wall), 1 kept even though the stairs came out much bigger than asked, 1 remade start frame to match the wall\n- 1 five-second video (kling3.0_standard, 45 credits) from the first and last frames, used as generated\nText, labels and sound (wind and small crystal tones) were added by free local editing.\n\nSome footage was made with image/video generation AI (Runway).\n\n— 日本語 —\nAIに予算だけ渡して、動画を作らせる記録です。\n今回はお題もAIが選びました。「氷の壁を這い上がり、凍って階段になる水滴」。予算 $1.50（240円）、実費 $0.69（110円）。\n人間が決めたのは予算だけです。お題、使うモデル、画像の採用と不採用、動画の作り方（最初と最後の2枚を指定して5秒の動画を1本）をAIが選びました。画面の記録は、制作中に書いた記録と生成サービスの記録に基づいています。\n内訳: Runway 69クレジット（静止画3枚 各8クレジット＝不採用1・採用2、5秒動画1回 45クレジット）。文字・札・音（風と小さな結晶の音）は無料の編集です。\n映像の一部は画像・動画生成AI（Runway）で作っています。",
+ "tags": [
+  "AI",
+  "generative AI",
+  "Runway",
+  "shorts",
+  "making-of",
+  "生成AI",
+  "制作記録"
+ ],
+ "category_id": "28",
+ "video": {
+  "file": "episodes/ep002/video.mp4",
+  "sha256": "7d64ae4ee558bb8b39b8c6dc84c426f063129982b342c0c1360d61484630e262",
+  "duration_sec": 27.958,
+  "format": "short",
+  "width": 1080,
+  "height": 1920
+ },
+ "made_for_kids": false,
+ "contains_synthetic_media": true,
+ "cost_jpy": 110,
+ "cost_usd": 0.69,
+ "cost_note": "Runway 69クレジット（8×3＋45）。残高 853→784。budget/ledger.json other_spends と records.json に一致",
+ "source": "episodes/ep002/src（Runway 生成物）。編集 works/unscripted-ai/tools/make_ep002.py"
+}

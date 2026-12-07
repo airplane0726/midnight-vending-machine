@@ -57,6 +57,18 @@
    "note": "利用者承認（上限100円・生成1回）。AIモデルは作品別の配分なし（全作品合計 3,000円に算入）。残高の前後差で計測 898→853。記録 works/ai-model/records.json",
    "funding": "reserve",
    "funding_note": "2026-12-05 利用者が予備300円からの充当を許可（この1件・約72円だけ。継続予算は未承認）"
+  },
+  {
+   "month": "2026-12",
+   "date": "2026-12-07",
+   "series": "unscripted-ai",
+   "episode": 2,
+   "provider": "runway",
+   "item": "第2回 Ice that climbs（gen4_image 3枚＋kling3.0_standard 5秒1回）",
+   "credits": 69,
+   "usd": 0.69,
+   "status": "succeeded",
+   "note": "事前承認（1回240円・作品の月1,200円）の範囲。予約 eb537271ba4c7386（$1.22）。残高の前後差で計測 853→784。記録 works/unscripted-ai/episodes/ep002/records.json"
   }
  ]
 }

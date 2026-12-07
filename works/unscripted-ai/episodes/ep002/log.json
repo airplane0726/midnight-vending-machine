@@ -1,0 +1,133 @@
+{
+ "_note": "第2回の行動記録。生成のたびにその場で書く（reconstructed=false）。actor: human=利用者の指示 / ai=Claude の選択 / system=外部サービスの結果。reason は選んだ理由を短く書いたもの（内部の思考ではない）。",
+ "reconstructed": false,
+ "entries": [
+  {
+   "at": "2026-12-04",
+   "actor": "human",
+   "type": "approval",
+   "what": "事前承認: 予算（1回240円・作品の月1,200円）と品質確認に合格した回は、企画・生成・編集・品質確認・公開・記録を毎回の許可なしで進める。第2回から題材と制作方法は AI が選ぶ",
+   "evidence": "works/unscripted-ai/config.json standing_approval"
+  },
+  {
+   "at": "2026-12-07T13:20Z",
+   "actor": "human",
+   "type": "instruction",
+   "what": "12/12 の公開枠に間に合うよう、承認済みの範囲（1企画240円・月予算以内）で事前制作し、品質確認に合格した版だけを予約する。間に合わなければ即時公開・日程変更はしない",
+   "evidence": "会話（利用者の指示）"
+  },
+  {
+   "at": "2026-12-07T13:40Z",
+   "actor": "ai",
+   "type": "choice",
+   "what": "お題: \"Ice that climbs\" — ガラスの壁を這い上がり、小さな階段の形に凍っていく水滴",
+   "reason": "#1 で通用したのは接写の実写風の質感。重力に逆らう動きは最初の1秒で見て分かり、ことばに頼らない。動画生成が逆向きの物理を描けるかは分からず、その結果をそのまま見せられる",
+   "evidence": "prototypes/ai-budget-series/ep002_plan.md（PR #29 ブランチ、2026-12-03 に AI が出した案）"
+  },
+  {
+   "at": "2026-12-07T13:40Z",
+   "actor": "ai",
+   "type": "choice",
+   "what": "方法: 始まり（ガラスの水滴）と終わり（氷の階段）の静止画を gen4_image で1枚ずつ作り、kling3.0_standard の5秒動画で始まり→終わりをつなぐ（最初と最後の2画像を指定）。作り直しは静止画2枚・動画1回まで。字幕・記録の札・音は無料の合成",
+   "reason": "#1 は始まりの1枚だけから動画にして、結末を合成で作った。今回は終わりの形も指定して、動画生成だけで変化を描けるかを試す",
+   "evidence": "works/unscripted-ai/tools/runway_call.py"
+  },
+  {
+   "at": "2026-12-07T13:37:52Z",
+   "actor": "system",
+   "type": "budget",
+   "what": "予算の予約 $1.22（122クレジット、見積もり1.15倍で224円）。1回240円・作品の月1,200円・全体の上限内",
+   "evidence": "budget/reservations.json eb537271ba4c7386"
+  },
+  {
+   "at": "2026-12-07T13:38:35Z",
+   "actor": "system",
+   "type": "generation",
+   "what": "静止画 start（gen4_image）",
+   "result": "成功（課金8クレジット）",
+   "evidence": "records.json task f860ee5d",
+   "cost_usd": 0.08
+  },
+  {
+   "at": "2026-12-07T13:39:04Z",
+   "actor": "system",
+   "type": "generation",
+   "what": "静止画 end（gen4_image）",
+   "result": "成功（課金8クレジット）",
+   "evidence": "records.json task 15aef20d",
+   "cost_usd": 0.08
+  },
+  {
+   "at": "2026-12-07T13:41Z",
+   "actor": "ai",
+   "type": "reject",
+   "what": "start を不採用",
+   "reason": "水滴がガラスに付かず空中にぶら下がっている。『ガラスを這い上がる』の始まりにならず、end の場面ともつながらない",
+   "evidence": "src/start.png"
+  },
+  {
+   "at": "2026-12-07T13:41Z",
+   "actor": "ai",
+   "type": "keep",
+   "what": "end を採用（ただし大きさは指示と違う）",
+   "reason": "『数ミリの小さな階段』ではなく大きな氷のブロックの階段になった。氷の階段であることは一目で分かるので使う。大きさが違ったことは画面で示す",
+   "evidence": "src/end.png"
+  },
+  {
+   "at": "2026-12-07T13:41Z",
+   "actor": "ai",
+   "type": "choice",
+   "what": "start を作り直す（1回目）: end を参照画像にして、同じ氷の壁の根元に水滴が1つだけある場面にする",
+   "reason": "始まりと終わりの場面をそろえないと、5秒動画で変化がつながらない"
+  },
+  {
+   "at": "2026-12-07T13:40:03Z",
+   "actor": "system",
+   "type": "generation",
+   "what": "静止画 start2（gen4_image、end を参照画像に指定）",
+   "result": "成功（課金8クレジット）",
+   "evidence": "records.json task 3a9a5456",
+   "cost_usd": 0.08
+  },
+  {
+   "at": "2026-12-07T13:42Z",
+   "actor": "ai",
+   "type": "keep",
+   "what": "start2 を採用",
+   "reason": "end と同じ氷の壁・同じ光で、壁の根元に水滴が1つある。始まりと終わりがつながる",
+   "evidence": "src/start2.png"
+  },
+  {
+   "at": "2026-12-07T13:42Z",
+   "actor": "ai",
+   "type": "choice",
+   "what": "5秒動画（kling3.0_standard、最初＝start2・最後＝end）を1回作る",
+   "reason": "水滴が壁を登りながら凍って階段になる変化を、合成ではなく動画生成だけで描けるかを見る"
+  },
+  {
+   "at": "2026-12-07T13:40:45Z",
+   "actor": "system",
+   "type": "generation",
+   "what": "5秒動画 climb（kling3.0_standard、最初＝start2・最後＝end）",
+   "result": "成功（課金45クレジット）",
+   "evidence": "records.json task 93a365d0",
+   "cost_usd": 0.45
+  },
+  {
+   "at": "2026-12-07T13:50Z",
+   "actor": "ai",
+   "type": "keep",
+   "what": "climb を採用。作り直しはしない",
+   "reason": "1秒ごとのコマで、水滴が壁を登り、その下に氷の段が1段ずつできて end の階段に着く。指示した変化が描けている",
+   "evidence": "src/climb.mp4"
+  },
+  {
+   "at": "2026-12-07T13:50Z",
+   "actor": "ai",
+   "type": "choice",
+   "what": "編集: 見せ場→お題と人間が決めたこと（予算だけ）→静止画3枚の採否→動画化の方法→完成映像（文字なし）→実費。音は無料の合成（風・結晶音）",
+   "reason": "第1回と同じ『挑戦の記録』の形で、今回の違い（お題を AI が選んだ・最後の形も指定した）を見せる",
+   "evidence": "works/unscripted-ai/tools/make_ep002.py"
+  }
+ ]
+}
