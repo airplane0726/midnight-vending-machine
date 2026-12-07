@@ -311,6 +311,9 @@ class TestCalendar(AutoBase):
         e["posts"] = {"instagram": {"at": "2026-12-02T00:00:00+00:00"}}
         e["uploads"] = {"youtube_midnight": {"video_id": "OLDUP", "url": "https://youtube.com/shorts/OLDUP",
                                              "privacy": "private", "post_sha256": APPROVED_SHA}}
+        # 本番の後処理の記録（第1話の再生リスト・旧動画の非公開）は写さない（未実施の状態から試す）
+        e["history"] = [h for h in e.get("history", [])
+                        if h.get("event") not in ("playlist_added", "legacy_private", "post_publish_failed")]
         publish.save_ledger(self.series, led)
 
     def write_cal(self, **kw):

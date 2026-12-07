@@ -33,6 +33,9 @@
 - 予算の配分は変えない（未確定の提案で勝手に変更しない）。UNSCRIPTED AI の自動公開はしない。
 
 ## 手順
+0. `production/scheduler.json` の `enabled` が true の間は、**公開・予約・公開の記録・再生リスト・旧動画の非公開は GitHub Actions の auto-tick が行う**（Claude は行わない）。
+   `auto next` は publish を返さない。`auto publish`・`auto post-publish` は実行しない。制作（台本・画像・編集・品質確認・承認）だけを行い、
+   承認済みの投稿版ができたら、非公開アップロードと予約公開は auto-tick に任せる。
 1. `python3 -m storyengine auto next`
    - `publish` → ロックを取り（手順2）、`auto publish --episode N`（記録済み・除外の投稿先は送らない。結果不明なら再送せず停止）→
      記録 PR「第N話 公開の記録」（台帳・docs/HANDOFF.md）→ `auto merge` → `auto post-publish --episode N`（上の「公開の後処理」。失敗しても停止にしない）

@@ -1,0 +1,233 @@
+"""Actions の定期処理（auto tick）と YouTube の予約公開（publishAt）。外部への送信はすべて偽物。"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+from unittest import mock
+
+from storyengine import auto, publish, tick, youtube
+from tests.test_auto import AutoBase
+from tests.test_pipeline import APPROVED_SHA
+
+UTC = dt.timezone.utc
+SLOT1 = dt.datetime(2026, 12, 6, 10, 0, tzinfo=UTC)   # 第1話 12/6 19:00 JST
+SLOT1_S = "2026-12-06T10:00:00Z"
+
+
+def at(s: str) -> dt.datetime:
+    return dt.datetime.fromisoformat(s)
+
+
+class TickBase(AutoBase):
+    """第1話: 承認済み・新チャンネルへ非公開アップロード済み・未公開（暦で個別承認された既存アップロード）。"""
+    def setUp(self):
+        super().setUp()
+        self.standing(from_episode=3)
+        cp = self.root / "publish" / "config.json"
+        cfg = json.loads(cp.read_text(encoding="utf-8"))
+        cfg["youtube"]["active_channel"] = "midnight"
+        cp.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
+        self.set_gate(["youtube_midnight", "instagram"])
+        cal = {"enabled": True, "first_episode": 1, "first_date": "2026-12-06", "interval_days": 3,
+               "publish_time": "19:00", "lead_days": 3, "skip_platforms": {"1": ["instagram"]},
+               "approved_existing": {"episodes": [1], "approved_by_user_at": "2026-12-04T00:00:00+00:00"}}
+        auto.calendar_path(self.series).write_text(json.dumps(cal), encoding="utf-8")
+        led = publish.load_ledger(self.series)
+        e = led["episodes"]["1"]
+        e["status"] = "approved"
+        e["posts"] = {"instagram": {"at": "2026-12-02T00:00:00+00:00"}, "youtube": {"at": "2026-12-02T00:00:00+00:00",
+                                                                                    "post_id": "OLD"}}
+        e["uploads"] = {"youtube_midnight": {"video_id": "NEW1", "url": "https://youtube.com/shorts/NEW1",
+                                             "privacy": "private", "post_sha256": APPROVED_SHA}}
+        e["history"] = [h for h in e.get("history", []) if h.get("event") in ("approved", "review_requested")]
+        publish.save_ledger(self.series, led)
+        self.enable(True)
+        self.notes: list[tuple[str, str]] = []
+        self.sent: list[str] = []
+
+    def enable(self, on: bool):
+        auto.scheduler_path(self.series).write_text(json.dumps({"enabled": on}), encoding="utf-8")
+
+    def fake_notify(self, kind, text, *, key, gh=None):
+        self.notes.append((kind, key))
+
+    def git(self, args):
+        return ""   # 変更なしとして扱う（main への保存はしない）
+
+    def run_tick(self, now, results, lock=None):
+        """results: mode -> 結果（関数可）。送ったモードは self.sent に残る。"""
+        def fake_dispatch(wf, n, sha16, mode, **kw):
+            self.sent.append(mode)
+            r = results.get(mode)
+            r = r() if callable(r) else r
+            return None if r is None else dict(r, _request_id="ab" * 16, _log="")
+        with mock.patch.object(auto, "dispatch", side_effect=fake_dispatch), \
+                mock.patch.object(tick, "notify", side_effect=self.fake_notify):
+            acts = tick.plan(self.series, now, lock)
+            return tick.execute(self.series, acts, now=now, git=self.git, wait=lambda s: None, lock=lock)
+
+
+class TestPlan(TickBase):
+    def test_disabled_is_idle_and_old_path_unchanged(self):
+        self.enable(False)
+        self.assertEqual(tick.plan(self.series, at("2026-12-05T00:00:00+00:00"))[0]["kind"], "idle")
+        d = auto.publish_due(self.series, at("2026-12-06T10:30:00+00:00"))
+        self.assertEqual(d["targets"], ["youtube_midnight"])   # 従来の公開経路はそのまま
+
+    def test_schedule_before_slot_and_not_too_close(self):
+        p = tick.plan(self.series, at("2026-12-05T00:00:00+00:00"))
+        self.assertEqual([a["kind"] for a in p], ["schedule"])
+        p = tick.plan(self.series, SLOT1 - dt.timedelta(minutes=10))   # 直前は予約しない（即時公開を防ぐ）
+        self.assertNotIn("schedule", [a["kind"] for a in p])
+
+    def test_claude_path_never_publishes_when_enabled(self):
+        r = auto.next_action(self.series, remote_branches=lambda: [], open_pr_titles=lambda: [],
+                             now=at("2026-12-06T10:30:00+00:00"))
+        self.assertNotEqual(r["action"], "publish")
+
+
+class TestSchedule(TickBase):
+    def test_schedule_records_and_removes_from_publish_targets(self):
+        out = self.run_tick(at("2026-12-05T00:00:00+00:00"),
+                            {"schedule": {"status": "scheduled", "publish_at": SLOT1_S}})
+        self.assertEqual(self.sent, ["schedule"])
+        up = publish.load_ledger(self.series)["episodes"]["1"]["uploads"]["youtube_midnight"]
+        self.assertEqual(up["publish_at"], SLOT1_S)
+        self.assertNotIn("youtube_midnight", auto.publish_targets(self.series, 1))   # 二重公開しない
+        self.assertNotIn("youtube_midnight", (publish.load_ledger(self.series)["episodes"]["1"].get("posts") or {}))
+        self.assertFalse(out["stops"])
+        # 次の実行は何もしない（予約時刻まで）
+        self.sent.clear()
+        self.run_tick(at("2026-12-05T01:00:00+00:00"), {})
+        self.assertEqual(self.sent, [])
+
+    def test_unknown_schedule_result_is_reconciled_not_resent(self):
+        self.run_tick(at("2026-12-05T00:00:00+00:00"),
+                      {"schedule": None, "status": {"status": "read", "privacy": "private", "publish_at": SLOT1_S}})
+        self.assertEqual(self.sent, ["schedule", "status"])
+        up = publish.load_ledger(self.series)["episodes"]["1"]["uploads"]["youtube_midnight"]
+        self.assertEqual(up["publish_at"], SLOT1_S)
+
+    def test_unknown_and_not_scheduled_stops(self):
+        out = self.run_tick(at("2026-12-05T00:00:00+00:00"),
+                            {"schedule": {"status": "no_result", "error": "x"},
+                             "status": {"status": "read", "privacy": "private", "publish_at": None}})
+        self.assertEqual(self.sent.count("schedule"), 1)
+        self.assertTrue(out["stops"])
+        self.assertEqual(self.notes[-1][0], "停止")
+
+    def test_lock_held_skips_sending(self):
+        lock = {"holder": "someone", "at": "2026-12-05T00:00:00+00:00"}
+        self.run_tick(at("2026-12-05T00:30:00+00:00"), {}, lock=lock)
+        self.assertEqual(self.sent, [])
+
+
+class TestConfirm(TickBase):
+    def scheduled(self):
+        tick.record_schedule(self.series, 1, "youtube_midnight", publish_at=SLOT1_S, verification="test")
+
+    def test_public_after_slot_is_recorded_once_and_post_steps_follow(self):
+        self.scheduled()
+        pub = {"status": "read", "privacy": "public", "video_id": "NEW1", "url": "https://youtube.com/shorts/NEW1"}
+        self.run_tick(SLOT1 + dt.timedelta(minutes=7), {"status": pub})
+        e = publish.load_ledger(self.series)["episodes"]["1"]
+        self.assertEqual(e["posts"]["youtube_midnight"]["post_id"], "NEW1")
+        self.assertIn(("公開完了", "published-1-youtube_midnight"), self.notes)
+        self.assertEqual([h["event"] for h in e["history"]].count("scheduled"), 1)
+        # 次の実行: 公開は記録済み。後処理だけが予定に入る（main 上の記録を読んでから送る）
+        p = tick.plan(self.series, SLOT1 + dt.timedelta(minutes=37))
+        self.assertEqual([a["kind"] for a in p], ["post"])
+
+    def test_still_private_within_grace_waits_then_stops_without_resend(self):
+        self.scheduled()
+        priv = {"status": "read", "privacy": "private", "publish_at": SLOT1_S, "video_id": "NEW1"}
+        out = self.run_tick(SLOT1 + dt.timedelta(minutes=10), {"status": priv})
+        self.assertFalse(out["stops"])
+        out = self.run_tick(SLOT1 + dt.timedelta(hours=1), {"status": priv})
+        self.assertTrue(out["stops"])
+        self.assertNotIn("publish", self.sent)        # 公開範囲を変えて送り直さない
+        self.assertNotIn("youtube_midnight", publish.load_ledger(self.series)["episodes"]["1"].get("posts") or {})
+
+    def test_status_unreadable_is_retried_limited(self):
+        self.scheduled()
+        self.run_tick(SLOT1 + dt.timedelta(minutes=10), {"status": None})
+        self.assertEqual(self.sent.count("status"), tick.READ_RETRIES + 1)
+
+
+class TestSameDayOtherPlatform(TickBase):
+    def test_other_platform_of_same_episode_not_blocked_by_daily_limit(self):
+        led = publish.load_ledger(self.series)
+        e = led["episodes"]["1"]
+        e["posts"].pop("instagram")
+        e["posts"]["youtube_midnight"] = {"at": "2026-12-06T10:05:00+00:00", "post_id": "NEW1"}
+        publish.save_ledger(self.series, led)
+        cal = json.loads(auto.calendar_path(self.series).read_text())
+        cal["skip_platforms"] = {}
+        auto.calendar_path(self.series).write_text(json.dumps(cal))
+        d = auto.publish_due(self.series, at("2026-12-06T10:40:00+00:00"))
+        self.assertEqual(d.get("targets"), ["instagram"])
+
+
+class FakeClient:
+    def __init__(self, privacy="private", publish_at=None, channel="UCm8qhXwyx3mC4whT5Sk3uDw"):
+        self.st = {"privacyStatus": privacy, "embeddable": True}
+        if publish_at:
+            self.st["publishAt"] = publish_at
+        self.channel, self.calls = channel, []
+
+    def my_channel(self):
+        return {"id": self.channel, "title": "t"}
+
+    def video(self, vid):
+        return {"id": vid, "snippet": {"channelId": self.channel}, "status": dict(self.st)}
+
+    def set_publish_at(self, v, s):
+        self.calls.append(s)
+        self.st["publishAt"] = s.replace("Z", ".000Z")
+
+
+class TestYouTubeSchedule(TickBase):
+    def go(self, client, now):
+        with mock.patch.object(youtube, "_sleep", lambda s: None):
+            return youtube.schedule_publish(self.series, 1, expected_sha=APPROVED_SHA[:16], client=client,
+                                            log=lambda s: None, channel="midnight", now=now)
+
+    def test_sets_and_reads_back(self):
+        c = FakeClient()
+        r = self.go(c, at("2026-12-05T00:00:00+00:00"))
+        self.assertEqual((r["status"], r["publish_at"], c.calls), ("scheduled", SLOT1_S, [SLOT1_S]))
+        r = self.go(c, at("2026-12-05T01:00:00+00:00"))   # 同じ予約は送り直さない
+        self.assertEqual((r["already"], len(c.calls)), (True, 1))
+
+    def test_refuses_past_or_near_slot(self):
+        for now in (SLOT1 - dt.timedelta(minutes=5), SLOT1 + dt.timedelta(hours=1)):
+            c = FakeClient()
+            with self.assertRaises(youtube.YouTubeError):
+                self.go(c, now)
+            self.assertEqual(c.calls, [])
+
+    def test_refuses_public_other_schedule_or_wrong_sha(self):
+        for c in (FakeClient(privacy="public"), FakeClient(publish_at="2026-12-07T10:00:00Z")):
+            with self.assertRaises(youtube.YouTubeError):
+                self.go(c, at("2026-12-05T00:00:00+00:00"))
+            self.assertEqual(c.calls, [])
+        with self.assertRaises(youtube.YouTubeError):
+            youtube.schedule_publish(self.series, 1, expected_sha="0" * 16, client=FakeClient(), log=lambda s: None,
+                                     channel="midnight", now=at("2026-12-05T00:00:00+00:00"))
+
+    def test_publish_mode_refuses_scheduled_video(self):
+        c = FakeClient(publish_at=SLOT1_S)
+        c.make_public = lambda v: self.fail("公開に変えてはいけない")
+        with self.assertRaises(youtube.YouTubeError):
+            youtube.publish_uploaded(self.series, 1, expected_sha=APPROVED_SHA[:16], client=c, log=lambda s: None,
+                                     channel="midnight")
+
+
+class TestWorkflowStatic(TickBase):
+    def test_tick_workflow_has_no_secrets_and_is_scheduled(self):
+        from pathlib import Path
+        y = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "auto-tick.yml").read_text(encoding="utf-8")
+        self.assertNotIn("secrets.", y)                 # 認証情報は youtube-publish / instagram-publish にだけ渡る
+        self.assertIn("cron:", y)
+        self.assertIn("auto tick", y)
+        self.assertIn("group: auto-tick", y)            # 同時に2本走らせない

@@ -1,0 +1,66 @@
+# 自販機の定型処理（Claude を起動しない）。production/scheduler.json が enabled のときだけ働く。
+#
+# - 30分ごとに storyengine auto tick を実行する: 予約公開（YouTube status.publishAt）の設定・公開の確認と記録・
+#   非公開アップロード・Instagram など予約できない投稿先の公開・再生リスト・旧動画の非公開。
+# - YouTube の公開そのものは予約公開で YouTube が行うため、この実行の遅れ・取りこぼしで公開時刻は遅れない。
+# - 送信は既存の youtube-publish / instagram-publish を起動して行う（認証情報はそれらのワークフローにだけ渡る）。
+# - 記録は承認台帳（publish/ledger.json）だけを main に保存する。有料の処理はしない。共有ロックは取らない。
+# - 「公開完了」「停止」は Issue「自動公開の通知（auto tick）」に書く（GitHub の通知で届く）。停止時はこのジョブも失敗にする。
+name: auto-tick
+run-name: auto tick ${{ github.event_name }}${{ inputs.dry_run && ' (dry-run)' || '' }}
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "予定だけ表示（送信・記録しない）"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: auto-tick
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    permissions:
+      contents: write   # 承認台帳を main に保存
+      actions: write    # youtube-publish / instagram-publish の起動と結果の読み取り
+      issues: write     # 通知
+    steps:
+      - name: Fetch repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          git init -q repo
+          cd repo
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $auth"
+          git remote add origin "https://github.com/$REPO"
+          git fetch -q origin main
+          git checkout -q -B main origin/main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Tick
+        working-directory: repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+        run: |
+          set -eu
+          if [ -n "$DRY_RUN" ]; then
+            python3 -m storyengine auto tick --dry-run
+          else
+            python3 -m storyengine auto tick
+          fi

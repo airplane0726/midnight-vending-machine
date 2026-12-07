@@ -20,6 +20,7 @@
 """
 from __future__ import annotations
 
+import datetime as _dt
 import json
 import os
 import re
@@ -49,7 +50,11 @@ STATUS_KEEP = ("embeddable", "license", "publicStatsViewable", "selfDeclaredMade
 REDIRECT_URI = "https://developers.google.com/oauthplayground"
 TITLE_MAX, DESCRIPTION_MAX, TAGS_TOTAL_MAX = 100, 5000, 500
 CATEGORY_FILM_ANIMATION = "1"
-MODES = ("check", "upload", "publish", "inspect", "playlist", "auto", "find", "whoami", "hide-legacy", "stats")
+MODES = ("check", "upload", "publish", "inspect", "playlist", "auto", "find", "whoami", "hide-legacy", "stats",
+         "schedule", "status")
+# 予約公開（status.publishAt）: 公開日時がこれより近いときは設定しない（過去・直前の日時で即時公開になるのを防ぐ）
+SCHEDULE_MIN_LEAD = 15 * 60
+SCHEDULE_MAX_AHEAD_DAYS = 14
 RESULT_PREFIX = "YOUTUBE_RESULT"
 # 書き込みの直後は、読み直しても古い値が返ることがある（2026-12-06 第1話: 旧動画を private にした直後の読み直しが public、
 # 作ったばかりの再生リストへの追加が HTTP 409 The operation was aborted）。読み直しは間を空けて数回だけ（再送はしない）。
@@ -136,6 +141,20 @@ class YouTubeClient:
                 raise YouTubeError(f"{e} — 公開範囲の変更には追加の権限 youtube.force-ssl が必要です"
                                    "（docs/youtube_setup.md の手順でリフレッシュトークンを発行し直す）") from None
             raise
+
+    def set_publish_at(self, video: dict[str, Any], publish_at: str) -> dict[str, Any]:
+        """非公開の動画に予約公開の日時（status.publishAt、RFC3339）を設定する。公開範囲は private のまま。
+        他の status の値は写して保つ。再アップロードしない。"""
+        cur = video.get("status") or {}
+        status = {k: cur[k] for k in STATUS_KEEP if k in cur}
+        status["privacyStatus"] = "private"
+        status["publishAt"] = publish_at
+        body = json.dumps({"id": video["id"], "status": status}).encode()
+        url = f"{API}/videos?" + urllib.parse.urlencode({"part": "status"})
+        req = urllib.request.Request(url, data=body, method="PUT",
+                                     headers=self._auth({"Content-Type": "application/json; charset=UTF-8"}))
+        with self._send(req) as r:
+            return json.loads(r.read().decode() or "{}")
 
     def make_private(self, video: dict[str, Any]) -> dict[str, Any]:
         """既存の動画の公開範囲だけを private にする（削除しない）。他の status の値は写して保つ。"""
@@ -384,6 +403,90 @@ def publish_uploaded(series: Series, n: int, *, expected_sha: str, client: YouTu
               "privacy_before": before, "privacy_after": "public",
               "upload_status": after.get("uploadStatus")}
     log(f"公開しました（再アップロードなし）: {result['url']}")
+    log(f"{RESULT_PREFIX} {request_id or '-'} {json.dumps(result, ensure_ascii=False, sort_keys=True)}")
+    return result
+
+
+def _parse_time(v: str | None) -> _dt.datetime | None:
+    if not v:
+        return None
+    return _dt.datetime.fromisoformat(v.replace("Z", "+00:00"))
+
+
+def schedule_publish(series: Series, n: int, *, expected_sha: str, client: YouTubeClient, request_id: str = "",
+                     log: Callable[[str], None] = print, channel: str = "legacy",
+                     now: _dt.datetime | None = None) -> dict[str, Any]:
+    """アップロード済み（非公開・台帳に記録済み）の動画に、暦の公開日時で予約公開を設定する。再アップロードしない。
+    条件: 承認済み・事前承認か暦の個別承認・sha256 一致・未公開の記録・チャンネル一致・動画が private・
+    公開日時が SCHEDULE_MIN_LEAD 秒以上先かつ SCHEDULE_MAX_AHEAD_DAYS 日以内。設定後に読み直して確かめる。"""
+    from . import auto
+    pf = channel_cfg(series, channel)["ledger_platform"]
+    try:
+        up = publish.assert_can_publish_upload(series, n, pf)
+    except publish.PublishError as e:
+        raise YouTubeError(str(e)) from None
+    if len(expected_sha) < 16 or not up["post_sha256"].startswith(expected_sha):
+        raise YouTubeError("指定された sha256（先頭16文字以上）が、アップロード済みの承認版と一致しません")
+    ok, why = auto.publish_allowed(series, n)
+    if not ok:
+        raise YouTubeError(f"第{n}話は公開の承認がありません（予約しない）: {why}")
+    slot = auto.slot_at(series, n)
+    if slot is None:
+        raise YouTubeError(f"第{n}話の公開日時が暦にありません（予約しない）")
+    now = now or _dt.datetime.now(_dt.timezone.utc)
+    lead = (slot - now).total_seconds()
+    if lead < SCHEDULE_MIN_LEAD:
+        raise YouTubeError(f"公開日時 {slot.isoformat()} まで {int(lead)} 秒しかない（過去・直前の予約は即時公開になり得るので設定しない）")
+    if lead > SCHEDULE_MAX_AHEAD_DAYS * 86400:
+        raise YouTubeError(f"公開日時 {slot.isoformat()} が先すぎる（{SCHEDULE_MAX_AHEAD_DAYS} 日以内だけ予約する）")
+    want = slot.astimezone(_dt.timezone.utc).replace(microsecond=0)
+    want_s = want.strftime("%Y-%m-%dT%H:%M:%SZ")
+    ch = client.my_channel()
+    v = client.video(up["video_id"])
+    if not v:
+        raise YouTubeError(f"動画 {up['video_id']} が見つかりません（新しいアップロードはしません）")
+    if (v.get("snippet") or {}).get("channelId") != ch.get("id"):
+        raise YouTubeError("動画が接続先チャンネルのものではありません（予約しません）")
+    st = v.get("status") or {}
+    if st.get("privacyStatus") != "private":
+        raise YouTubeError(f"動画が private ではありません（現在: {st.get('privacyStatus')}）。予約しません")
+    have = _parse_time(st.get("publishAt"))
+    if have and have != want:
+        raise YouTubeError(f"別の予約日時 {st.get('publishAt')} が設定済みです（変更しません）")
+    if not have:
+        log(f"予約: 第{n}話 動画 {up['video_id']} / チャンネル {ch.get('title')} / 公開日時 {want_s}（{slot.isoformat()}）")
+        client.set_publish_at(v, want_s)
+    ok2, after = _settled(lambda: (client.video(up["video_id"]) or {}).get("status") or {},
+                          lambda s2: s2.get("privacyStatus") == "private" and _parse_time(s2.get("publishAt")) == want)
+    if not ok2:
+        raise YouTubeError(f"予約の読み直しが一致しません（公開範囲 {after.get('privacyStatus')}, publishAt {after.get('publishAt')}）")
+    result = {"episode": n, "mode": "schedule", "status": "scheduled", "video_id": up["video_id"],
+              "url": f"https://youtube.com/shorts/{up['video_id']}", "publish_at": want_s,
+              "already": bool(have), "channel_key": channel, "channel_id": ch.get("id"), "video_sha256": up["post_sha256"]}
+    log(f"{RESULT_PREFIX} {request_id or '-'} {json.dumps(result, ensure_ascii=False, sort_keys=True)}")
+    return result
+
+
+def video_status(series: Series, n: int, *, client: YouTubeClient, request_id: str = "",
+                 log: Callable[[str], None] = print, channel: str = "legacy") -> dict[str, Any]:
+    """読み取りだけ。台帳に記録した第n話の動画の公開範囲・予約日時・処理状態（変更しない）。"""
+    pf = channel_cfg(series, channel)["ledger_platform"]
+    e = publish.load_ledger(series)["episodes"].get(str(n)) or {}
+    up = (e.get("uploads") or {}).get(pf) or (e.get("posts") or {}).get(pf)
+    vid = (up or {}).get("video_id") or (up or {}).get("post_id")
+    if not vid:
+        raise YouTubeError(f"第{n}話の {pf} の動画記録がありません")
+    ch = client.my_channel()
+    v = client.video(vid)
+    if not v:
+        result = {"episode": n, "mode": "status", "status": "missing", "video_id": vid, "channel_id": ch.get("id")}
+    else:
+        st = v.get("status") or {}
+        if (v.get("snippet") or {}).get("channelId") != ch.get("id"):
+            raise YouTubeError("動画が接続先チャンネルのものではありません")
+        result = {"episode": n, "mode": "status", "status": "read", "video_id": vid, "channel_id": ch.get("id"),
+                  "privacy": st.get("privacyStatus"), "publish_at": st.get("publishAt"),
+                  "upload_status": st.get("uploadStatus"), "url": f"https://youtube.com/shorts/{vid}"}
     log(f"{RESULT_PREFIX} {request_id or '-'} {json.dumps(result, ensure_ascii=False, sort_keys=True)}")
     return result
 
@@ -664,6 +767,10 @@ def run(series: Series, n: int, *, mode: str, expected_sha: str, client: YouTube
         return publish_uploaded(series, n, expected_sha=expected_sha, **kw)
     if mode == "inspect":
         return inspect(series, n, **kw)
+    if mode == "schedule":
+        return schedule_publish(series, n, expected_sha=expected_sha, **kw)
+    if mode == "status":
+        return video_status(series, n, **kw)
     if mode == "playlist":
         return ensure_in_playlist(series, n, **kw)
     if mode == "find":
