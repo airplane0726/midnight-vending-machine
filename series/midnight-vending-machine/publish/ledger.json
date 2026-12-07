@@ -40,6 +40,55 @@
           "at": "2026-12-06T10:06:35+00:00",
           "event": "posted",
           "platform": "youtube_midnight"
+        },
+        {
+          "at": "2026-12-07T12:58:36+00:00",
+          "event": "post_publish_failed",
+          "step": "playlist",
+          "request_id": "fd32c1ae101d770cb61cb632f6c1a362",
+          "error": "公開記録が main に入る前に起動し、ワークフローが拒否（変更なし）"
+        },
+        {
+          "at": "2026-12-07T12:58:36+00:00",
+          "event": "post_publish_failed",
+          "step": "legacy",
+          "request_id": "c6967ff16729db417a51d0c287d668b4",
+          "error": "公開記録が main に入る前に起動し、ワークフローが拒否（変更なし）"
+        },
+        {
+          "at": "2026-12-07T12:58:36+00:00",
+          "event": "post_publish_failed",
+          "step": "playlist",
+          "request_id": "4ce4934a9ee201f947939e4dfdbd7c0a",
+          "error": "YouTube API HTTP 409 The operation was aborted（後で照合: 追加済み）"
+        },
+        {
+          "at": "2026-12-07T12:58:36+00:00",
+          "event": "post_publish_failed",
+          "step": "legacy",
+          "request_id": "6b57731124929dc8061e8e2a9733517d",
+          "error": "非公開化の直後の読み直しが public（反映遅れ）"
+        },
+        {
+          "at": "2026-12-07T12:58:36+00:00",
+          "event": "playlist_added",
+          "step": "playlist",
+          "request_id": "d8c2886a65cc0148fef16e5724c43094",
+          "platform": "youtube_midnight",
+          "playlist_id": "PLVK70r-WHOhQ",
+          "added": true,
+          "verification": "actions_result:d8c2886a65cc0148fef16e5724c43094（2026-12-06T10:34Z の実行ログから記録）"
+        },
+        {
+          "at": "2026-12-07T12:58:36+00:00",
+          "event": "legacy_private",
+          "step": "legacy",
+          "request_id": "b6f00795afb9cd766c77e43dea31144b",
+          "platform": "youtube",
+          "video_id": "hzKXg3_BOXo",
+          "privacy_before": "public",
+          "privacy_after": "private",
+          "verification": "actions_result:b6f00795afb9cd766c77e43dea31144b（2026-12-06T10:37Z の実行ログから記録）"
         }
       ],
       "package_sha256": "sha256:11e0a8df1016d218b7d636018041ff37ea8ae2f2ba3614294d45683a94799e2c",
