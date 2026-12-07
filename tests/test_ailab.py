@@ -84,6 +84,7 @@ class TestAilab(unittest.TestCase):
         shutil.copytree(SRC, self.root)
         cfg = json.loads((self.root / "config.json").read_text(encoding="utf-8"))
         cfg.pop("hold_episodes", None)   # 本番の一時保留は外して、仕組みだけを確かめる
+        cfg.pop("scheduler", None)       # 予約公開（auto tick）は test_ailab_schedule で有効にして確かめる
         cfg["calendar"]["first_date"] = "2026-12-12"   # 暦の計算は固定の日付で確かめる
         (self.root / "config.json").write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
         # 本番の公開記録（第1回は公開済み）に左右されないよう、台帳はテスト用に置き換える。既定は「未公開」

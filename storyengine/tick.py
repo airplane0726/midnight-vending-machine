@@ -128,9 +128,9 @@ def _git(args: list[str]) -> str:
     return subprocess.run(["git", *args], capture_output=True, text=True, check=True, timeout=120).stdout
 
 
-def persist(series: Series, message: str, *, git=_git) -> bool:
+def persist(series: Series | None, message: str, *, git=_git, path: Path | None = None) -> bool:
     """台帳の変更を main に保存する（直接 push。押し負けたら取り直して載せ直す。最大3回）。"""
-    rel = str(publish.ledger_path(series))
+    rel = str(path or publish.ledger_path(series))
     if not git(["status", "--porcelain", "--", rel]).strip():
         return False
     git(["add", "--", rel])
@@ -325,7 +325,8 @@ def execute(series: Series, acts: list[dict[str, Any]], *, now: _dt.datetime | N
 
 
 def run(series: Series, *, dry_run: bool = False, now: _dt.datetime | None = None, gh=_gh, git=_git,
-        wait=time.sleep) -> dict[str, Any]:
+        wait=time.sleep, ailab_root: Path | None | bool = None) -> dict[str, Any]:
+    """ailab_root=False で UNSCRIPTED AI を扱わない（テスト用）。"""
     now = now or _dt.datetime.now(_dt.timezone.utc)
     try:
         lock = auto.lock_status(series, gh=gh)
@@ -333,10 +334,154 @@ def run(series: Series, *, dry_run: bool = False, now: _dt.datetime | None = Non
         lock = {"holder": f"（ロックを読めない: {str(ex)[:120]}）"}
     acts = plan(series, now, lock)
     if dry_run:
-        return {"dry_run": True, "now": now.isoformat(), "lock": lock, "plan": acts}
+        out = {"dry_run": True, "now": now.isoformat(), "lock": lock, "plan": acts}
+        if ailab_root is not False:
+            out["ailab_plan"] = plan_ailab(now, lock, root=ailab_root)
+        return out
     res = execute(series, acts, now=now, gh=gh, git=git, wait=wait, lock=lock)
     res["plan"] = acts
+    if ailab_root is not False:
+        aacts = plan_ailab(now, lock, root=ailab_root)
+        ares = execute_ailab(aacts, now=now, gh=gh, git=git, wait=wait, lock=lock, root=ailab_root)
+        res["ailab_plan"] = aacts
+        res["done"] += ares["done"]
+        res["stops"] += ares["stops"]
+        res["stops"] += [f for f in NOTIFY_FAILURES if f not in res["stops"]]
     return res
+
+
+# ---------------- UNSCRIPTED AI（works/unscripted-ai）: 予約公開と公開の確認 ----------------
+def plan_ailab(now: _dt.datetime, lock: dict[str, Any] | None = None, *, root: Path | None = None) -> list[dict[str, Any]]:
+    from . import ailab, exceptions
+    try:
+        cfg = ailab.config(root)
+    except FileNotFoundError:
+        return []
+    if not ailab.scheduler_enabled(root):
+        return []
+    if exceptions.is_paused(cfg["work"]):
+        return [{"kind": "idle", "reason": f"{cfg['work']} は利用者の「停止」中"}]
+    pf = cfg["ledger_platform"]
+    led = ailab.ledger(root)["episodes"]
+    acts: list[dict[str, Any]] = []
+    n = 1
+    while pf in ((led.get(str(n)) or {}).get("posts") or {}):
+        n += 1
+    for m in (n, n + 1):
+        e = led.get(str(m)) or {}
+        up = (e.get("uploads") or {}).get(pf)
+        slot = ailab.slot_at(m, root)
+        if up and up.get("publish_at"):
+            if now >= _parse(up["publish_at"]):
+                acts.append({"kind": "ailab_confirm", "episode": m})
+            continue
+        if up:
+            break   # 予約なしの非公開アップロード（利用者の確認待ち）
+        if m > n and not (((led.get(str(n)) or {}).get("uploads") or {}).get(pf) or {}).get("publish_at"):
+            break
+        if ailab.schedule_unknown(m, root):
+            acts.append({"kind": "ailab_reconcile", "episode": m})
+            break
+        why = ailab.schedule_check(m, now, root)
+        if not why:
+            acts.append({"kind": "ailab_schedule", "episode": m, "slot": slot.isoformat()})
+        elif now < slot and slot - now <= ALERT_AHEAD:
+            acts.append({"kind": "alert", "key": f"ailab-unfinished-{m}-{now.astimezone(auto.JST).date()}",
+                         "text": f"UNSCRIPTED AI 第{m}回は公開枠 {slot.isoformat()} の24時間前を過ぎても予約できていない（{why}）。"
+                                 "即時公開・日程変更はしない"})
+        break
+    return acts
+
+
+def execute_ailab(acts: list[dict[str, Any]], *, now: _dt.datetime, gh=_gh, git=_git, wait=time.sleep,
+                  lock: dict[str, Any] | None = None, root: Path | None = None, polls: int = 120) -> dict[str, Any]:
+    from . import ailab
+    done: list[str] = []
+    stops: list[str] = []
+    lpath = (root or ailab.WORK_DIR) / "ledger.json"
+
+    def stop(text: str, key: str) -> None:
+        stops.append(text)
+        notify("停止", text, key=key, gh=gh)
+
+    for a in acts:
+        k, n = a["kind"], a.get("episode")
+        try:
+            if k == "idle":
+                done.append(a["reason"])
+                continue
+            if k == "alert":
+                stop(a["text"], a["key"])
+                continue
+            pf = ailab.config(root)["ledger_platform"]
+            if k == "ailab_confirm":
+                up = ailab.ledger(root)["episodes"][str(n)]["uploads"][pf]
+                found, rid = ailab.dispatch(n, "find", gh=gh, wait=wait, polls=polls)
+                m = (found or {}).get("match")
+                if m and m.get("video_id") == up["video_id"] and m.get("privacy") == "public":
+                    ailab.record(n, {"episode": n, "channel_id": found["channel_id"], "status": "found_public",
+                                     "video_id": m["video_id"], "url": m["url"]},
+                                 verification=f"scheduled_publish:{rid}", root=root)
+                    persist(None, f"tick: UNSCRIPTED AI 第{n}回 予約公開を確認・記録", git=git, path=lpath)
+                    done.append(f"UNSCRIPTED AI 第{n}回 公開を確認 {m['url']}")
+                    notify("公開完了", f"UNSCRIPTED AI 第{n}回 {m['url']}（予約 {up['publish_at']}、YouTube で public を確認）",
+                           key=f"ailab-published-{n}", gh=gh)
+                elif now > _parse(up["publish_at"]) + CONFIRM_GRACE:
+                    stop(f"UNSCRIPTED AI 第{n}回は予約時刻 {up['publish_at']} を過ぎても public を確認できない"
+                         f"（{(m or {}).get('privacy') or '読めない'}）。再送・変更はしていない", f"ailab-notpublic-{n}-{now.date()}")
+                continue
+            if k == "ailab_reconcile":   # 読み取りだけ（送らない）
+                found, frid = ailab.dispatch(n, "find", gh=gh, wait=wait, polls=polls)
+                m = (found or {}).get("match")
+                if m and m.get("privacy") == "private" and ailab._same_time(m.get("publish_at"), ailab.slot_utc(n, root)):
+                    ailab.record(n, {"episode": n, "channel_id": found["channel_id"], "status": "scheduled",
+                                     "video_id": m["video_id"], "url": m["url"], "publish_at": ailab.slot_utc(n, root)},
+                                 verification=f"found:{frid}", root=root)
+                    persist(None, f"tick: UNSCRIPTED AI 第{n}回 予約を照合して記録", git=git, path=lpath)
+                    done.append(f"UNSCRIPTED AI 第{n}回 予約を照合 {m['url']}")
+                elif m:
+                    ailab.record(n, {"episode": n, "channel_id": found["channel_id"], "status": "found_" + str(m.get("privacy")),
+                                     "video_id": m["video_id"], "url": m["url"]}, verification=f"found:{frid}", root=root)
+                    persist(None, f"tick: UNSCRIPTED AI 第{n}回 アップロードを照合して記録", git=git, path=lpath)
+                    stop(f"UNSCRIPTED AI 第{n}回: 予約と違う状態の動画 {m['video_id']}（{m.get('privacy')}・{m.get('publish_at')}）が"
+                         "見つかった。再送・変更はしていない", f"ailab-mismatch-{n}")
+                else:
+                    stop(f"UNSCRIPTED AI 第{n}回: 予約の送信結果が分からず、チャンネルにも見つからない。再送はしない"
+                         "（利用者が YouTube Studio で確認するまで止める）", f"ailab-unknown-{n}-{now.date()}")
+                continue
+            if lock:
+                done.append(f"UNSCRIPTED AI 第{n}回 {k}: 共有ロックが {lock.get('holder')} に保持中のため見送り")
+                continue
+            if k == "ailab_schedule":
+                res, rid = ailab.dispatch(n, "schedule", gh=gh, wait=wait, polls=polls)
+                if not (res and res.get("status") == "scheduled"):
+                    # 結果不明・エラー: 送り直さず、チャンネルを読んで照合する（同じ題名・同じ予約なら記録）
+                    found, frid = ailab.dispatch(n, "find", gh=gh, wait=wait, polls=polls)
+                    m = (found or {}).get("match")
+                    if m and m.get("privacy") == "private" and ailab._same_time(m.get("publish_at"), ailab.slot_utc(n, root)):
+                        res, rid = {"episode": n, "channel_id": found["channel_id"], "status": "scheduled",
+                                    "video_id": m["video_id"], "url": m["url"], "publish_at": ailab.slot_utc(n, root)}, frid
+                    else:
+                        if not (m or (res and res.get("video_id"))):   # 見つからない: 以後は送らず照合だけ
+                            ailab.mark_unknown(n, request_id=rid, root=root)
+                            persist(None, f"tick: UNSCRIPTED AI 第{n}回 予約の結果不明を記録", git=git, path=lpath)
+                        if m or (res and res.get("video_id")):   # 何かが上がっている: 記録だけして止める（再送しない）
+                            r2 = res if (res and res.get("video_id")) else {"episode": n, "channel_id": found["channel_id"],
+                                                                            "status": "found_private", "video_id": m["video_id"],
+                                                                            "url": m["url"]}
+                            ailab.record(n, r2, verification=f"actions_result:{rid}", root=root)
+                            persist(None, f"tick: UNSCRIPTED AI 第{n}回 アップロード（予約未確認）を記録", git=git, path=lpath)
+                        stop(f"UNSCRIPTED AI 第{n}回の予約公開を確認できない（{(res or {}).get('error') or (res or {}).get('status') or '結果不明'}）。"
+                             "再送していない", f"ailab-schedule-{n}-{now.date()}")
+                        continue
+                ailab.record(n, res, verification=f"actions_result:{rid}", root=root)
+                persist(None, f"tick: UNSCRIPTED AI 第{n}回 予約公開 {res['publish_at']} を記録", git=git, path=lpath)
+                done.append(f"UNSCRIPTED AI 第{n}回 予約 {res['publish_at']} {res.get('url')}")
+        except (ailab.AilabError, TickError) as ex:
+            stop(f"UNSCRIPTED AI 第{n}回 {k}: {ex}", f"ailab-err-{k}-{n}-{now.date()}")
+        except subprocess.CalledProcessError as ex:
+            stop(f"UNSCRIPTED AI 第{n}回 {k}: GitHub の操作に失敗（{(ex.stderr or '')[:200]}）", f"ailab-gh-{k}-{n}-{now.date()}")
+    return {"done": done, "stops": stops}
 
 
 # ---------------- Claude の定期タスクから: 公開の確認・記録を今すぐ行わせる ----------------

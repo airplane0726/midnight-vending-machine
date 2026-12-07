@@ -10,8 +10,17 @@
 - 停止したときはロックを外さない。正常終了と「することがない」ときだけ外す。
 - ただし、有料 API へ送る前に通信・認証が通らないと分かった停止（何も送っていないことが確か）は状態が分かっている停止なので、理由を記録 PR でマージしてからロックを外す（次の定期実行までロックを持ち続けない）。
 
+## 予約公開（config.json の scheduler.enabled が true の間）
+- 公開・予約・公開の確認と記録は **GitHub Actions の auto-tick だけ**が行う（品質確認に合格した回を、暦の公開枠の15分〜14日前に
+  status.publishAt つきの非公開でアップロードし、枠の時刻を過ぎたら public を確かめて台帳に記録、Issue #91 に通知）。
+  Claude は `ailab publish` を使わない（コードも拒否する）。
+- 制作は公開枠の7日前から（前の回の公開枠の時刻＝前の回の定期実行で、次の回を作る）。`ailab next` が `produce`（未着手）か
+  `resume`（途中）を返したら手順4の制作を行い、品質確認・投稿版・制作 PR のマージまでで終える（予約は tick が次の :07／:37 に行う）。
+- 公開枠を過ぎても予約できなかった回は `blocked`（即時公開・日程変更はしない）。停止として報告する。
+
 ## 手順
 1. `python3 -m storyengine ailab next`。idle なら1行で報告して終了。blocked なら公開せず理由を報告（遅れた回はまとめて出さない）。
+   `produce`／`resume` なら手順2（ロック）→ 手順4（制作）→ 手順6。
 2. ロック: 自販機と共有のロック `python3 -m storyengine auto lock-acquire --holder ailab-<セッションID>`（自販機と同時に動かさない）。取れなければ停止。
 3. `publish` のとき: `ailab publish --episode N`（チャンネル ID・品質確認・投稿版の sha256・未記録・同じ題名なしを確かめて1回だけ送る）。
    記録 PR「UNSCRIPTED AI 第N回 公開の記録」（works/unscripted-ai/ledger.json・docs/HANDOFF.md）→ `ailab merge --episode N --pr <番号>`。
