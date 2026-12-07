@@ -622,12 +622,18 @@ def merge_record_pr(series: Series | None, n: int, pr: int, *, gh=_gh, wait=time
 
 # ---------------- 自動公開（Actions の起動・結果の取得・照合） ----------------
 def _job_log(gh, job_id: int, wait, tries: int = 8) -> str:
-    """ジョブログを取る。完了直後はログがまだ用意されていないことがあるので、間を置いて取り直す。"""
+    """ジョブログを取る。新しい gh は色の制御文字を含む応答を出力しない（--allow-escape-sequences が必要）ので、
+    そう言われたら付けて取り直す。完了直後はログがまだ用意されていないことがあるので、間を置いて取り直す。"""
     import subprocess
+    path = f"repos/{{owner}}/{{repo}}/actions/jobs/{job_id}/logs"
+    extra: list[str] = []
     for i in range(tries):
         try:
-            return gh([f"repos/{{owner}}/{{repo}}/actions/jobs/{job_id}/logs"])
-        except subprocess.CalledProcessError:
+            return gh(extra + [path])
+        except subprocess.CalledProcessError as ex:
+            if "allow-escape-sequences" in str(ex.stderr or "") and not extra:
+                extra = ["--allow-escape-sequences"]
+                continue
             if i == tries - 1:
                 raise
             wait(15)
