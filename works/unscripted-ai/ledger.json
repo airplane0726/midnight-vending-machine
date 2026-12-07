@@ -31,6 +31,24 @@
           "verification": "found:50df037912023f139b89c200c8289d33"
         }
       }
+    },
+    "2": {
+      "history": [
+        {
+          "at": "2026-12-07T13:54:06+00:00",
+          "event": "scheduled",
+          "verification": "actions_result:830b2f9701d064ea89c4b500128d22b3（Actions 47835119496。tick はジョブログを読めず停止したため、結果行を手で照合して記録）"
+        }
+      ],
+      "uploads": {
+        "youtube_ailab": {
+          "at": "2026-12-07T13:54:06+00:00",
+          "video_id": "oEk53-ldS-8",
+          "url": "https://youtube.com/shorts/oEk53-ldS-8",
+          "video_sha256": "7d64ae4ee558bb8b39b8c6dc84c426f063129982b342c0c1360d61484630e262",
+          "publish_at": "2026-12-12T12:00:00Z"
+        }
+      }
     }
   }
 }
