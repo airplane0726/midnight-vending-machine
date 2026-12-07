@@ -173,6 +173,13 @@
           "event": "uploaded",
           "platform": "youtube_midnight",
           "privacy": "private"
+        },
+        {
+          "at": "2026-12-07T13:15:58+00:00",
+          "event": "scheduled",
+          "platform": "youtube_midnight",
+          "publish_at": "2026-12-09T10:00:00Z",
+          "verification": "schedule:9b9ba491c9da71d256a64b80e4cafd7b（Actions 47827826803 の結果行。channel UCm8qhXwyx3mC4whT5Sk3uDw・private・already=false）"
         }
       ],
       "package_sha256": "sha256:1fb0030b57a33a18a6a2e768726d293bf5a58edc456997a5b683be5fafc78627",
@@ -198,7 +205,9 @@
           "url": "https://youtube.com/shorts/pU4mapdGeCA",
           "privacy": "private",
           "post_sha256": "977ad1f451273f2949d171ba2143528c02345fe4b4f031daeae05fb4361a77cd",
-          "request_id": "6f4c2e56ff5d653a5c3ebd993681ba56"
+          "request_id": "6f4c2e56ff5d653a5c3ebd993681ba56",
+          "publish_at": "2026-12-09T10:00:00Z",
+          "scheduled_verification": "schedule:9b9ba491c9da71d256a64b80e4cafd7b（Actions 47827826803 の結果行。channel UCm8qhXwyx3mC4whT5Sk3uDw・private・already=false）"
         }
       },
       "posts": {
