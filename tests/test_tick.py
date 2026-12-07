@@ -359,3 +359,18 @@ class TestSyncAndGuards(TickBase):
             res = tick.execute(self.series, [{"kind": "alert", "key": "x", "text": "テスト"}],
                                now=SLOT1, git=self.git, wait=lambda s: None, lock=None)
         self.assertTrue(any("通知に失敗" in s for s in res["stops"]))
+
+
+class TestJobLogEscape(TickBase):
+    def test_retries_with_allow_escape_sequences(self):
+        import subprocess
+        calls = []
+
+        def gh(args, input_text=None):
+            calls.append(list(args))
+            if "--allow-escape-sequences" not in args:
+                raise subprocess.CalledProcessError(1, "gh", stderr="the response contains terminal escape sequences; "
+                                                                   "pass --allow-escape-sequences to output it anyway")
+            return "\x1b[36mlog\x1b[0m"
+        self.assertIn("log", auto._job_log(gh, 5, lambda s: None))
+        self.assertEqual(len(calls), 2)

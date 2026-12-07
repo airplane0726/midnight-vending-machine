@@ -81,7 +81,13 @@ class TestAilab(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.root = self.tmp / "w"
-        shutil.copytree(SRC, self.root)
+        shutil.copytree(SRC, self.root, ignore=shutil.ignore_patterns("*.mp4", "*.png", "*.jpg"))
+        for d in (self.root / "episodes").glob("ep[0-9][0-9][0-9]"):   # 本番で増えた回に左右されない（第1回だけで確かめる）
+            if d.name != "ep001":
+                shutil.rmtree(d)
+        for f in ("video.mp4", "video_v2.mp4"):   # 動画は sha256 の照合に必要なものだけ写す
+            if (SRC / "episodes/ep001" / f).exists():
+                shutil.copy2(SRC / "episodes/ep001" / f, self.root / "episodes/ep001" / f)
         cfg = json.loads((self.root / "config.json").read_text(encoding="utf-8"))
         cfg.pop("hold_episodes", None)   # 本番の一時保留は外して、仕組みだけを確かめる
         cfg.pop("scheduler", None)       # 予約公開（auto tick）は test_ailab_schedule で有効にして確かめる
