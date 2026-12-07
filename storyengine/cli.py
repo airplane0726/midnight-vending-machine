@@ -1166,7 +1166,7 @@ def main(argv: list[str] | None = None) -> int:
     al.add_argument("action", choices=["next", "publish", "run", "reserve", "settle", "merge"])
     al.add_argument("--pr", type=int)
     al.add_argument("--episode", type=int)
-    al.add_argument("--mode", choices=["check", "find", "auto"], default="check")
+    al.add_argument("--mode", choices=["check", "find", "auto", "schedule"], default="check")
     al.add_argument("--request-id", dest="request_id", default="")
     al.add_argument("--usd", type=float, help="reserve: この工程の最大額（ドル）")
     al.add_argument("--holder", default="")

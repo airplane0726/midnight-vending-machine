@@ -112,6 +112,8 @@ def next_action(root: Path | None = None, now: _dt.datetime | None = None) -> di
     while pf in ((led.get(str(n)) or {}).get("posts") or {}):
         n += 1
     at = slot_at(n, root)
+    if scheduler_enabled(root):
+        return _next_scheduled(n, now, root)
     if now < at:
         return {"action": "idle", "reason": f"第{n}回の公開は {at.isoformat()} 以降", "episode": n, "slot": at.isoformat()}
     ok, why = qa_passed(n, root)
@@ -120,6 +122,40 @@ def next_action(root: Path | None = None, now: _dt.datetime | None = None) -> di
     if pf in ((led.get(str(n)) or {}).get("uploads") or {}):
         return {"action": "blocked", "episode": n, "reason": "非公開のアップロードが記録されている（状態を利用者が確かめるまで送らない）"}
     return {"action": "publish", "episode": n, "slot": at.isoformat()}
+
+
+PRODUCE_AHEAD_DAYS = 7   # 公開枠の7日前から制作する（前の回の公開枠の時刻から）
+
+
+def _next_scheduled(n: int, now: _dt.datetime, root: Path | None = None) -> dict[str, Any]:
+    """予約公開（Actions の auto tick）を使うときの次の作業。公開・予約は tick だけが行い、ここでは返さない。
+    - 制作: その回の episodes/epNNN が無く、公開枠の7日前を過ぎていれば produce（未完成の途中なら resume）
+    - 予約済みの回は公開確認を tick に任せ、次の回の制作へ進む"""
+    led = ledger(root)["episodes"]
+    pf = config(root)["ledger_platform"]
+    for m in (n, n + 1):
+        at = slot_at(m, root)
+        up = ((led.get(str(m)) or {}).get("uploads") or {}).get(pf)
+        if up and up.get("publish_at"):
+            continue   # 予約済み（公開の確認と記録は tick）
+        if up:
+            return {"action": "blocked", "episode": m, "reason": "予約なしの非公開アップロードが記録されている（利用者が確かめるまで送らない）"}
+        if m > n and not (((led.get(str(n)) or {}).get("uploads") or {}).get(pf) or {}).get("publish_at"):
+            break
+        if now >= at:
+            return {"action": "blocked", "episode": m, "slot": at.isoformat(),
+                    "reason": f"第{m}回は公開枠 {at.isoformat()} までに予約できなかった（即時公開・日程変更はしない）"}
+        if not ep_dir(m, root).exists() or not package(m, root):
+            start = at - _dt.timedelta(days=PRODUCE_AHEAD_DAYS)
+            if now < start:
+                return {"action": "idle", "episode": m, "reason": f"第{m}回の制作は {start.isoformat()} 以降"}
+            return {"action": "produce" if not ep_dir(m, root).exists() else "resume", "episode": m,
+                    "slot": at.isoformat(), "reason": f"第{m}回を制作し、品質確認に合格したら tick が {at.isoformat()} に予約する"}
+        ok, why = qa_passed(m, root)
+        if not ok:
+            return {"action": "resume", "episode": m, "slot": at.isoformat(), "reason": f"第{m}回は制作途中: {why}"}
+        return {"action": "idle", "episode": m, "slot": at.isoformat(), "reason": f"第{m}回は完成。予約は Actions の auto tick が行う"}
+    return {"action": "idle", "episode": n, "reason": f"第{n}回は予約済み（公開の確認・記録は Actions の auto tick）"}
 
 
 # ---------------- Actions の中で動く部分（チャンネル固定・照合つき） ----------------
@@ -158,7 +194,8 @@ def find(n: int, client, root: Path | None = None) -> dict[str, Any] | None:
         v = client.video(vid) or {}
         if (v.get("snippet") or {}).get("title") == want:
             return {"id": vid, "video_id": vid, "url": f"https://youtube.com/shorts/{vid}",
-                    "privacy": (v.get("status") or {}).get("privacyStatus")}
+                    "privacy": (v.get("status") or {}).get("privacyStatus"),
+                    "publish_at": (v.get("status") or {}).get("publishAt")}
     return None
 
 
@@ -196,10 +233,95 @@ def remote_run(n: int, mode: str, client, *, request_id: str, root: Path | None 
                 res["error"] = f"公開範囲が public にならない（{after}）"
         except Exception as e:   # 公開に失敗しても作り直さない（非公開アップロードまでを記録して止める）
             res["error"] = str(e)[:200]
+    elif mode == "schedule":
+        res.update(schedule_upload(n, client, root=root))
     else:
-        raise AilabError("mode は check / find / auto")
+        raise AilabError("mode は check / find / auto / schedule")
     log(f"{RESULT_PREFIX} {request_id} {json.dumps(res, ensure_ascii=False, sort_keys=True)}")
     return res
+
+
+# ---------------- 予約公開（status.publishAt） ----------------
+SCHEDULE_MIN_LEAD = 15 * 60          # これより近い日時には予約しない（過去・直前の日時は即時公開になるため）
+SCHEDULE_MAX_AHEAD_DAYS = 14
+
+
+def scheduler_enabled(root: Path | None = None) -> bool:
+    return bool((config(root).get("scheduler") or {}).get("enabled"))
+
+
+def slot_utc(n: int, root: Path | None = None) -> str:
+    return slot_at(n, root).astimezone(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _same_time(a: str | None, b: str | None) -> bool:
+    if not a or not b:
+        return False
+    f = lambda t: _dt.datetime.fromisoformat(t.replace("Z", "+00:00"))
+    return f(a) == f(b)
+
+
+def schedule_check(n: int, now: _dt.datetime | None = None, root: Path | None = None) -> str:
+    """予約してよいか（空文字なら可）。暦の公開枠だけ・15分〜14日先だけ・品質確認済み・未記録。"""
+    now = now or _dt.datetime.now(_dt.timezone.utc)
+    cfg = config(root)
+    e = ledger(root)["episodes"].get(str(n)) or {}
+    pf = cfg["ledger_platform"]
+    if pf in (e.get("posts") or {}) or pf in (e.get("uploads") or {}):
+        return "記録済み（送らない）"
+    if any(h.get("event") == "schedule_unknown" for h in e.get("history") or []):
+        return "前回の予約の結果が分からない（送らず、読んで照合するだけ）"
+    ok, why = qa_passed(n, root)
+    if not ok:
+        return why
+    lead = (slot_at(n, root) - now).total_seconds()
+    if lead < SCHEDULE_MIN_LEAD:
+        return f"公開枠 {slot_at(n, root).isoformat()} まで15分未満か過ぎている（即時公開になるため予約しない）"
+    if lead > SCHEDULE_MAX_AHEAD_DAYS * 86400:
+        return "公開枠が14日より先（まだ予約しない）"
+    return ""
+
+
+def schedule_upload(n: int, client, *, root: Path | None = None, now: _dt.datetime | None = None) -> dict[str, Any]:
+    """非公開でアップロードし、status.publishAt に暦の公開枠を入れる（1回だけ）。読み直して確かめる。
+    同じ題名の動画がすでにあれば、同じ予約なら記録用に返し（再送しない）、違えば止める。"""
+    want = slot_utc(n, root)
+    m = find(n, client, root)
+    if m:
+        if m.get("privacy") == "private" and _same_time(m.get("publish_at"), want):
+            return {"status": "scheduled", "already": True, "video_id": m["video_id"], "url": m["url"],
+                    "publish_at": want, "video_sha256": None}
+        raise AilabError(f"同じ題名の動画がチャンネルにすでにある（{m['video_id']}・{m.get('privacy')}）。送らない")
+    why = schedule_check(n, now, root)
+    if why:
+        raise AilabError(why)
+    path = _verified_video(n, root)
+    meta = metadata(n, root)
+    meta["status"]["publishAt"] = want
+    vid = client.upload_private(path, meta)
+    out = {"status": "uploaded_private", "video_id": vid, "url": f"https://youtube.com/shorts/{vid}",
+           "video_sha256": package(n, root)["video"]["sha256"], "publish_at": want, "already": False}
+    st = ((client.video(vid) or {}).get("status") or {})
+    if st.get("privacyStatus") == "private" and _same_time(st.get("publishAt"), want):
+        out["status"] = "scheduled"
+    else:
+        out["error"] = f"読み直しで予約が確認できない（{st.get('privacyStatus')}・{st.get('publishAt')}）"
+    return out
+
+
+def mark_unknown(n: int, *, request_id: str, root: Path | None = None) -> None:
+    """予約の送信結果が分からず、チャンネルにもまだ見つからない。以後は送らず、読んで照合するだけにする。"""
+    with exclusive_lock((root or WORK_DIR) / ".ledger.lock"):
+        d = ledger(root)
+        e = d["episodes"].setdefault(str(n), {"history": []})
+        e.setdefault("history", []).append({"at": _now(), "event": "schedule_unknown", "request_id": request_id})
+        _save_ledger(d, root)
+
+
+def schedule_unknown(n: int, root: Path | None = None) -> bool:
+    e = ledger(root)["episodes"].get(str(n)) or {}
+    return any(h.get("event") == "schedule_unknown" for h in e.get("history") or []) and \
+        not (e.get("uploads") or {}).get(config(root)["ledger_platform"])
 
 
 # ---------------- 記録（台帳）と、予約タスクからの実行 ----------------
@@ -221,9 +343,14 @@ def record(n: int, res: dict[str, Any], *, verification: str, root: Path | None 
         e = d["episodes"].setdefault(str(n), {"history": []})
         if pf in (e.get("posts") or {}):
             raise AilabError("公開済みとして記録済み（二重に記録しない）")
-        if res.get("video_id"):
+        cur = (e.get("uploads") or {}).get(pf)
+        if res.get("video_id") and not (cur and cur.get("video_id") == res["video_id"]):
+            if cur:
+                raise AilabError("別の動画のアップロードが記録されている（記録しない）")
             e.setdefault("uploads", {})[pf] = {"at": _now(), "video_id": res["video_id"], "url": res["url"],
                                                "video_sha256": res.get("video_sha256")}
+        if res.get("status") == "scheduled" and res.get("publish_at"):
+            e["uploads"][pf]["publish_at"] = res["publish_at"]
         if res.get("status") in ("published", "found_public"):
             e.setdefault("posts", {})[pf] = {"at": _now(), "post_id": res["video_id"], "url": res["url"],
                                              "verification": verification}
@@ -250,7 +377,8 @@ def dispatch(n: int, mode: str, *, gh=_gh, wait=time.sleep, polls: int = 120) ->
     if not run or run["status"] != "completed":
         return None, rid
     for j in json.loads(gh([f"repos/{{owner}}/{{repo}}/actions/runs/{run['id']}/jobs"]))["jobs"]:
-        res = parse_result(gh([f"repos/{{owner}}/{{repo}}/actions/jobs/{j['id']}/logs"]), rid)
+        from .auto import _job_log
+        res = parse_result(_job_log(gh, j["id"], wait), rid)
         if res:
             return res, rid
     return None, rid

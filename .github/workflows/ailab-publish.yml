@@ -2,7 +2,8 @@
 #
 # - 送信先はチャンネル ID（works/unscripted-ai/config.json の channel_id）で固定。違えば書き込まずに止める。
 # - check＝確認だけ／find＝同じ題名の動画を探すだけ（結果不明時の照合）／auto＝品質確認済み・未記録・未投稿の回だけ、
-#   非公開でアップロード → 公開に変更。失敗しても作り直さない。
+#   非公開でアップロード → 公開に変更／schedule＝品質確認済み・未記録の回を、暦の公開枠（15分〜14日先だけ）を
+#   status.publishAt に入れて非公開でアップロードし、読み直して確かめる（auto tick が起動）。失敗しても作り直さない。
 # - 動画はリポジトリの投稿版（sha256 を照合）。認証は YOUTUBE_AILAB_REFRESH_TOKEN だけ（自販機・本人用のトークンは渡さない）。
 name: ailab-publish
 run-name: ailab ${{ inputs.mode }} ep${{ inputs.episode }} ${{ inputs.request_id }}
@@ -15,10 +16,10 @@ on:
         required: true
         type: string
       mode:
-        description: "check／find／auto"
+        description: "check／find／auto／schedule"
         required: true
         type: choice
-        options: [check, find, auto]
+        options: [check, find, auto, schedule]
         default: check
       request_id:
         description: "依頼 ID（16進32文字）"
@@ -61,7 +62,7 @@ jobs:
           printf '%s' "$EPISODE" | grep -Eq '^[0-9]{1,4}$' || { echo "invalid episode"; exit 1; }
           printf '%s' "$REQUEST_ID" | grep -Eq '^[0-9a-f]{32}$' || { echo "invalid request_id"; exit 1; }
 
-      - name: UNSCRIPTED AI (check / find / auto)
+      - name: UNSCRIPTED AI (check / find / auto / schedule)
         working-directory: repo
         env:
           EPISODE: ${{ inputs.episode }}
