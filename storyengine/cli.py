@@ -815,6 +815,11 @@ def cmd_auto(series: Series, args) -> int:
             r = tick.sync_tick(series, na["episode"], na["platform"])
             show(r)
             return 0 if r["posted"] else 3
+        if a == "selftest":
+            from . import tick
+            r = tick.selftest(series)
+            show(r)
+            return 0 if r["ok"] else 3
         if a == "notify-test":
             from . import tick
             ok = tick.notify_test()
@@ -1124,7 +1129,7 @@ def main(argv: list[str] | None = None) -> int:
     pp.add_argument("--json", action="store_true", help="status: JSON で出す")
     ap = sub.add_parser("auto", help="事前承認による自動制作・自動公開の関門（production/standing_approval.json。無効なら従来の承認制）")
     ap.add_argument("action", choices=["status", "next", "lock-acquire", "lock-release", "lock-status", "approve-draft",
-                                       "qa", "approve-publish", "publish", "post-publish", "post-publish-due", "tick", "sync-tick", "notify-test", "merge", "allowlist",
+                                       "qa", "approve-publish", "publish", "post-publish", "post-publish-due", "tick", "sync-tick", "notify-test", "selftest", "merge", "allowlist",
                                        "analytics-due", "analytics",
                                        "reserve", "settle", "exception-request", "exception-reply"])
     ap.add_argument("--episode", type=int)

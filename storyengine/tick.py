@@ -525,3 +525,22 @@ def sync_tick(series: Series, n: int, platform: str, *, gh=_gh, git=_git, wait=t
             wait(SYNC_GAP_SECONDS)
     return {"posted": False, "attempts": tries}
 
+
+def selftest(series: Series, *, gh=_gh, wait=time.sleep) -> dict[str, Any]:
+    """読み取りだけの自己確認（投稿・課金なし）: Actions から youtube-publish の status と ailab-publish の find を起動し、
+    結果行をジョブログから読めるかを確かめる。台帳は変えない。"""
+    from . import ailab
+    out: dict[str, Any] = {}
+    ch, ypf = _ctx(series)
+    led = publish.load_ledger(series)["episodes"]
+    n = max((int(k) for k, e in led.items() if (e.get("uploads") or {}).get(ypf) and e.get("approved")), default=0)
+    if n:
+        r = auto.dispatch("youtube-publish", n, led[str(n)]["approved"]["post_sha256"][:16], "status", gh=gh, wait=wait, channel=ch)
+        out["youtube_status"] = {k: (r or {}).get(k) for k in ("status", "privacy", "publish_at", "video_id")} if r else None
+    an = max((int(k) for k, e in ailab.ledger()["episodes"].items() if e.get("uploads")), default=0)
+    if an:
+        r, _ = ailab.dispatch(an, "find", gh=gh, wait=wait)
+        out["ailab_find"] = {"episode": an, **{k: ((r or {}).get("match") or {}).get(k) for k in ("video_id", "privacy", "publish_at")}} if r else None
+    out["ok"] = all(v is not None for v in out.values())
+    return out
+
