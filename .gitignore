@@ -26,3 +26,7 @@ series/*/media/**/.tmp-*
 brand/out/
 site_draft/
 series/*/publish/.ledger.lock
+
+# 排他用のロックファイル（処理中だけ使う。記録ではない）
+budget/.reservations.lock
+works/*/.ledger.lock
