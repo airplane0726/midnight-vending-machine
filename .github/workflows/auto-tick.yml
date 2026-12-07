@@ -7,7 +7,7 @@
 # - 記録は承認台帳（publish/ledger.json）だけを main に保存する。有料の処理はしない。共有ロックは取らない。
 # - 「公開完了」「停止」は Issue「自動公開の通知（auto tick）」に書く（GitHub の通知で届く）。停止時はこのジョブも失敗にする。
 name: auto-tick
-run-name: auto tick ${{ github.event_name }}${{ inputs.dry_run && ' (dry-run)' || '' }}
+run-name: auto tick ${{ github.event_name }}${{ inputs.dry_run && ' (dry-run)' || '' }}${{ inputs.notify_test && ' notify-test' || '' }} ${{ inputs.request_id }}
 
 on:
   schedule:
@@ -18,6 +18,14 @@ on:
         description: "予定だけ表示（送信・記録しない）"
         type: boolean
         default: true
+      notify_test:
+        description: "通知テストだけ（Issue にコメントを1件書く。投稿・課金なし。他の処理はしない）"
+        type: boolean
+        default: false
+      request_id:
+        description: "起動した側が自分の実行を見分けるための ID（auto sync-tick が付ける）"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -57,9 +65,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          NOTIFY_TEST: ${{ inputs.notify_test && '1' || '' }}
         run: |
           set -eu
-          if [ -n "$DRY_RUN" ]; then
+          if [ -n "$NOTIFY_TEST" ]; then
+            python3 -m storyengine auto notify-test
+          elif [ -n "$DRY_RUN" ]; then
             python3 -m storyengine auto tick --dry-run
           else
             python3 -m storyengine auto tick

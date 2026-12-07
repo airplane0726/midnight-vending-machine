@@ -35,7 +35,11 @@
 ## 手順
 0. `production/scheduler.json` の `enabled` が true の間は、**公開・予約・公開の記録・再生リスト・旧動画の非公開は GitHub Actions の auto-tick が行う**（Claude は行わない）。
    `auto next` は publish を返さない。`auto publish`・`auto post-publish` は実行しない。制作（台本・画像・編集・品質確認・承認）だけを行い、
-   承認済みの投稿版ができたら、非公開アップロードと予約公開は auto-tick に任せる。
+   承認済みの投稿版ができたら、非公開アップロードと予約公開は auto-tick に任せる。後処理（post_publish）も auto-tick が行い、`auto next` は返さない。
+   - `sync` → 前の話の予約公開の時刻を過ぎたが、公開の記録がまだ main にない（auto-tick は毎時 :07・:37）。ロックを取らずに
+     `python3 -m storyengine auto sync-tick`（auto-tick を起動して終わるのを待つ。最大3回・合計およそ15分）。
+     0 で終われば `git fetch origin main && git reset --hard origin/main` → もう一度 `auto next`（制作へ）。
+     3 で終われば（記録が入らない）停止として報告し、制作は次回に回す。auto-tick と同じ処理を自分で行わない・公開や記録を手で書かない。
 1. `python3 -m storyengine auto next`
    - `publish` → ロックを取り（手順2）、`auto publish --episode N`（記録済み・除外の投稿先は送らない。結果不明なら再送せず停止）→
      記録 PR「第N話 公開の記録」（台帳・docs/HANDOFF.md）→ `auto merge` → `auto post-publish --episode N`（上の「公開の後処理」。失敗しても停止にしない）

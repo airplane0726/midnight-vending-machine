@@ -287,3 +287,75 @@ class TestDispatchAndNotify(TickBase):
         def gh(args, input_text=None):
             raise RuntimeError("down")
         tick.notify("停止", "テスト", key="k2", gh=gh)   # 例外を外に出さない
+
+
+class TestSyncAndGuards(TickBase):
+    def set_scheduled(self, posted=False):
+        led = publish.load_ledger(self.series)
+        e = led["episodes"]["1"]
+        e["uploads"]["youtube_midnight"]["publish_at"] = SLOT1_S
+        if posted:
+            e["posts"]["youtube_midnight"] = {"at": SLOT1_S}
+        publish.save_ledger(self.series, led)
+        return led
+
+    def test_scheduled_unconfirmed_only_after_time_and_until_posted(self):
+        self.set_scheduled()
+        self.assertIsNone(auto.scheduled_unconfirmed(self.series, 1, SLOT1 - dt.timedelta(minutes=1)))
+        self.assertEqual(auto.scheduled_unconfirmed(self.series, 1, SLOT1 + dt.timedelta(minutes=1)), "youtube_midnight")
+        self.set_scheduled(posted=True)
+        self.assertIsNone(auto.scheduled_unconfirmed(self.series, 1, SLOT1 + dt.timedelta(minutes=1)))
+        self.enable(False)
+        self.assertIsNone(auto.scheduled_unconfirmed(self.series, 1, SLOT1 + dt.timedelta(minutes=1)))
+
+    def _sync(self, posted_after: int):
+        """posted_after 回目の確認で main に記録が入る。起動した tick の数を返す。"""
+        led = json.loads(json.dumps(publish.load_ledger(self.series)))
+        state = {"checks": 0, "dispatched": 0}
+
+        def git(args):
+            if args[0] == "show":
+                state["checks"] += 1
+                d = json.loads(json.dumps(led))
+                if state["checks"] >= posted_after:
+                    d["episodes"]["1"].setdefault("posts", {})["youtube_midnight"] = {"at": SLOT1_S}
+                return json.dumps(d)
+            if args[0] == "rev-parse":
+                return str(self.root) + "\n"
+            return ""
+
+        rids = []
+
+        def gh(args, input_text=None):
+            if "dispatches" in " ".join(args):
+                state["dispatched"] += 1
+                rids.append(args[-1].split("=", 1)[1])
+                return ""
+            return json.dumps({"workflow_runs": [{"id": 1, "status": "completed", "conclusion": "success",
+                                                  "display_title": f"auto tick workflow_dispatch {rids[-1]}"}]})
+        r = tick.sync_tick(self.series, 1, "youtube_midnight", gh=gh, git=git, wait=lambda s: None)
+        return r, state["dispatched"]
+
+    def test_sync_tick_stops_when_recorded_and_is_bounded(self):
+        r, d = self._sync(posted_after=1)          # すでに記録済みなら起動しない
+        self.assertTrue(r["posted"]); self.assertEqual(d, 0)
+        r, d = self._sync(posted_after=2)          # 1回起動して記録を確認
+        self.assertTrue(r["posted"]); self.assertEqual(d, 1)
+        r, d = self._sync(posted_after=99)         # 記録されなければ上限回数で止める
+        self.assertFalse(r["posted"]); self.assertEqual(d, tick.SYNC_ATTEMPTS)
+
+    def test_cli_refuses_publish_and_post_publish_while_scheduler_enabled(self):
+        from storyengine import cli
+        for a in ("publish", "post-publish"):
+            with mock.patch.object(auto, "publish_episode", side_effect=AssertionError), \
+                    mock.patch.object(auto, "post_publish", side_effect=AssertionError):
+                rc = cli.main(["--series", str(self.root), "auto", a, "--episode", "1"])
+            self.assertEqual(rc, 2)
+
+    def test_notify_failure_becomes_a_stop(self):
+        self.set_scheduled(posted=False)
+        tick.NOTIFY_FAILURES.clear()
+        with mock.patch.object(tick, "_notify", side_effect=RuntimeError("down")):
+            res = tick.execute(self.series, [{"kind": "alert", "key": "x", "text": "テスト"}],
+                               now=SLOT1, git=self.git, wait=lambda s: None, lock=None)
+        self.assertTrue(any("通知に失敗" in s for s in res["stops"]))

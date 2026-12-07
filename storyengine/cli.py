@@ -272,7 +272,9 @@ def cmd_budget(series: Series, args) -> int:
         return 2
     print(f"{s['month']} の制作費（1ドル={s['rate']}円で換算）")
     print(f"  消費: {s['month_spent_jpy']:.0f}円（${s['month_spent_usd']:.4f}）/ 月の上限 {s['monthly_cap_jpy']}円"
-          f" / 残り {s['month_remaining_jpy']:.0f}円（うち予備 {s['reserve_jpy']}円は自動で使わない）")
+          f" / 残り {s['month_remaining_jpy']:.0f}円")
+    _rleft = max(0.0, s['reserve_jpy'] - min(s.get('reserve_used_jpy') or 0, s['reserve_jpy']))
+    print(f"  うち予備の残り {_rleft:.0f}円（自動では使わない）／自動の制作に使える残り {s['month_remaining_jpy'] - _rleft:.0f}円")
     if s.get("reserve_used_jpy"):
         print(f"  予備からの充当（利用者が個別に許可）: {s['reserve_used_jpy']:.0f}円 / 予備 {s['reserve_jpy']}円"
               f" / 予備の残り {s['reserve_jpy'] - s['reserve_used_jpy']:.0f}円")
@@ -804,6 +806,20 @@ def cmd_auto(series: Series, args) -> int:
             r = tick.run(series, dry_run=args.dry_run)
             show(r)
             return 3 if r.get("stops") else 0
+        if a == "sync-tick":
+            from . import tick
+            na = auto.next_action(series)
+            if na.get("action") != "sync":
+                show({"posted": None, "reason": "確認待ちの予約公開はない", "next": na})
+                return 0
+            r = tick.sync_tick(series, na["episode"], na["platform"])
+            show(r)
+            return 0 if r["posted"] else 3
+        if a == "notify-test":
+            from . import tick
+            ok = tick.notify_test()
+            print("通知テスト: " + ("Issue に書いた" if ok else "失敗"))
+            return 0 if ok else 3
         if a == "post-publish-due":
             show(auto.post_publish_due(series))
             return 0
@@ -823,6 +839,11 @@ def cmd_auto(series: Series, args) -> int:
         elif a == "approve-publish":
             e = auto.approve_publish(series, n)
             show({"status": e["status"], "post_sha256": e["approved"]["post_sha256"][:16]})
+        elif a in ("publish", "post-publish") and auto.scheduler_enabled(series):
+            # 公開・後処理は Actions の auto tick だけが行う（Claude の定期タスクや手作業から二重に送らない）
+            print("エラー: production/scheduler.json が有効。公開・後処理は Actions の auto tick が行う（auto sync-tick で起動できる）",
+                  file=sys.stderr)
+            return 2
         elif a == "publish":
             show(auto.publish_episode(series, n))
         elif a == "post-publish":
@@ -1103,7 +1124,7 @@ def main(argv: list[str] | None = None) -> int:
     pp.add_argument("--json", action="store_true", help="status: JSON で出す")
     ap = sub.add_parser("auto", help="事前承認による自動制作・自動公開の関門（production/standing_approval.json。無効なら従来の承認制）")
     ap.add_argument("action", choices=["status", "next", "lock-acquire", "lock-release", "lock-status", "approve-draft",
-                                       "qa", "approve-publish", "publish", "post-publish", "post-publish-due", "tick", "merge", "allowlist",
+                                       "qa", "approve-publish", "publish", "post-publish", "post-publish-due", "tick", "sync-tick", "notify-test", "merge", "allowlist",
                                        "analytics-due", "analytics",
                                        "reserve", "settle", "exception-request", "exception-reply"])
     ap.add_argument("--episode", type=int)
