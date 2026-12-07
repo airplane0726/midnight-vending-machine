@@ -403,8 +403,27 @@ def publish_targets(series: Series, n: int) -> list[str]:
     yt = youtube.channel_cfg(series, active_channel(series))["ledger_platform"]
     want = [yt if p == "youtube" else p for p in load_standing(series).get("platforms", [])]
     skip = set((c.get("skip_platforms") or {}).get(str(n), []))
-    posts = ((publish.load_ledger(series)["episodes"].get(str(n)) or {}).get("posts") or {})
+    e = publish.load_ledger(series)["episodes"].get(str(n)) or {}
+    posts = e.get("posts") or {}
+    # YouTube の予約公開（publishAt）を設定済みの話は、YouTube 側が公開する。ここでは送らない（auto tick が公開を確かめて記録する）
+    if ((e.get("uploads") or {}).get(yt) or {}).get("publish_at"):
+        skip.add(yt)
     return [p for p in want if p not in posts and p not in skip]
+
+
+def scheduler_path(series: Series) -> Path:
+    return series.root / "production" / "scheduler.json"
+
+
+def load_scheduler(series: Series) -> dict[str, Any]:
+    """Actions の定期処理（auto tick）の設定。enabled=true の間、公開・予約・記録・後処理は tick だけが行い、
+    Claude の定期実行（auto next）は公開を返さない（二重公開を防ぐ）。無い・false なら従来どおり。"""
+    p = scheduler_path(series)
+    return read_json(p) if p.exists() else {"enabled": False}
+
+
+def scheduler_enabled(series: Series) -> bool:
+    return bool(load_scheduler(series).get("enabled"))
 
 
 def active_channel(series: Series) -> str:
@@ -453,7 +472,7 @@ def publish_due(series: Series, now: _dt.datetime | None = None) -> dict[str, An
             continue
         if now < at:
             return None
-        if published_today(series, now):
+        if [m for m in published_today(series, now) if m != n]:   # 同じ話の別の投稿先（予約公開の後の Instagram など）は続けてよい
             return {"episode": n, "blocked": "今日はすでに1話公開した（遅れた回をまとめて出さない）"}
         ok, why = publish_allowed(series, n)
         st = (led.get(str(n)) or {}).get("status")
@@ -488,7 +507,7 @@ def next_action(series: Series, *, remote_branches=None, open_pr_titles=None,
     work = budget.work_of(budget.load()[0], series.id)
     if exceptions.is_paused(work):
         return {"action": "idle", "reason": f"{work} は利用者の「停止」で止めている（「再開 {work}」で再開）"}
-    pd = publish_due(series, now)
+    pd = None if scheduler_enabled(series) else publish_due(series, now)   # 有効なら公開は Actions の tick だけ
     if pd and not pd.get("blocked"):
         return {"action": "publish", "episode": pd["episode"], "targets": pd["targets"], "slot": pd["slot"]}
     ppd = post_publish_due(series, now)
@@ -622,7 +641,8 @@ def dispatch(workflow: str, n: int, sha16: str, mode: str, *, gh=_gh, wait=time.
     return {"status": "no_result", "conclusion": run.get("conclusion"), "_request_id": rid, "error": err}
 
 
-def publish_episode(series: Series, n: int, *, gh=_gh, wait=time.sleep, polls: int = 120) -> dict[str, Any]:
+def publish_episode(series: Series, n: int, *, gh=_gh, wait=time.sleep, polls: int = 120,
+                    targets: list[str] | None = None) -> dict[str, Any]:
     """事前承認（または暦で個別に承認された既存アップロード）の範囲で、YouTube（送信先チャンネル）・Instagram に
     公開して記録する。記録済みの投稿先・calendar.skip_platforms は送らない。
     YouTube は、非公開アップロードの記録があれば再送せずに公開範囲だけ変える（mode=publish）。無ければ auto。
@@ -639,6 +659,8 @@ def publish_episode(series: Series, n: int, *, gh=_gh, wait=time.sleep, polls: i
     ypf = youtube.channel_cfg(series, ch)["ledger_platform"]
     out: dict[str, Any] = {}
     for pf in publish_targets(series, n):
+        if targets is not None and pf not in targets:
+            continue
         is_yt = pf == ypf
         wf = "youtube-publish" if is_yt else f"{pf}-publish"
         has_upload = is_yt and ypf in (e.get("uploads") or {})

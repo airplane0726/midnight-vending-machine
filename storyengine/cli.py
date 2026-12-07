@@ -799,6 +799,11 @@ def cmd_auto(series: Series, args) -> int:
         if a == "lock-status":
             show(auto.lock_status(series))
             return 0
+        if a == "tick":
+            from . import tick
+            r = tick.run(series, dry_run=args.dry_run)
+            show(r)
+            return 3 if r.get("stops") else 0
         if a == "post-publish-due":
             show(auto.post_publish_due(series))
             return 0
@@ -1086,7 +1091,7 @@ def main(argv: list[str] | None = None) -> int:
     yt.add_argument("--log", help="record: Actions のジョブログを保存したファイル")
     yt.add_argument("--episode", type=int)
     yt.add_argument("--sha", help="承認済み投稿版の sha256 の先頭16文字以上")
-    yt.add_argument("--mode", choices=["check", "upload", "publish", "inspect", "playlist", "auto", "find", "whoami", "hide-legacy", "stats"], default="check")
+    yt.add_argument("--mode", choices=["check", "upload", "publish", "inspect", "playlist", "auto", "find", "whoami", "hide-legacy", "stats", "schedule", "status"], default="check")
     yt.add_argument("--channel", choices=["legacy", "midnight", "ailab"], default="legacy",
                     help="送信先チャンネル（legacy=旧チャンネル。台帳の投稿先名とトークンを分ける）")
     yt.add_argument("--request-id", help="依頼 ID（結果の行と対応付ける）")
@@ -1098,10 +1103,11 @@ def main(argv: list[str] | None = None) -> int:
     pp.add_argument("--json", action="store_true", help="status: JSON で出す")
     ap = sub.add_parser("auto", help="事前承認による自動制作・自動公開の関門（production/standing_approval.json。無効なら従来の承認制）")
     ap.add_argument("action", choices=["status", "next", "lock-acquire", "lock-release", "lock-status", "approve-draft",
-                                       "qa", "approve-publish", "publish", "post-publish", "post-publish-due", "merge", "allowlist",
+                                       "qa", "approve-publish", "publish", "post-publish", "post-publish-due", "tick", "merge", "allowlist",
                                        "analytics-due", "analytics",
                                        "reserve", "settle", "exception-request", "exception-reply"])
     ap.add_argument("--episode", type=int)
+    ap.add_argument("--dry-run", dest="dry_run", action="store_true", help="tick: 予定だけ表示（送信・記録しない）")
     ap.add_argument("--holder", default="", help="lock: 持ち主の名前（セッション ID など）")
     ap.add_argument("--stage", choices=["images", "video"])
     ap.add_argument("--result", choices=["pass", "fail"])
