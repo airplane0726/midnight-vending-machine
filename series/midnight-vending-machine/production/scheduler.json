@@ -1,4 +1,6 @@
 {
- "enabled": false,
- "note": "Actions の定期処理（.github/workflows/auto-tick.yml → auto tick）。enabled=true の間は、YouTube の予約公開（publishAt）の設定・公開の確認と記録・非公開アップロード・Instagram の公開・再生リスト・旧動画の非公開を tick が行い、Claude の定期実行は公開しない（auto next が publish を返さない）。false なら従来どおり Claude の定期実行が公開する。切り替えは投稿・課金なしの確認（dry-run と status の読み取り）の後に行う"
+ "enabled": true,
+ "note": "Actions の定期処理（.github/workflows/auto-tick.yml → auto tick）。enabled=true の間は、YouTube の予約公開（publishAt）の設定・公開の確認と記録・非公開アップロード・Instagram の公開・再生リスト・旧動画の非公開を tick が行い、Claude の定期実行は公開しない（auto next が publish を返さない）。false なら従来どおり Claude の定期実行が公開する。切り替えは投稿・課金なしの確認（dry-run と status の読み取り）の後に行う",
+ "enabled_at": "2026-12-07T13:15:00+00:00",
+ "enabled_note": "利用者の指示（2026-12-07: 定型処理を Claude の利用枠から分離）。投稿・課金なしの確認（Actions の dry-run、status の読み取り、テスト）の後に有効化"
 }
