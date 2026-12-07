@@ -15,5 +15,26 @@
   "credits": 45,
   "file": "media/ep001/ep001_try1.mp4",
   "sha256": "18ffae7c90e1b574a092c25436863cefe4b32962f1ee59ab71bfe45f88cdc65d"
+ },
+ {
+  "name": "still01_swim",
+  "model": "gen4_image",
+  "ratio": "1080:1920",
+  "at": "2026-12-07T22:50:00+00:00",
+  "reference": "references/ref_7view.png",
+  "reference_crop": [
+   0,
+   0,
+   1312,
+   657
+  ],
+  "reference_sent": "1312x657 JPEG",
+  "estimate_credits": 8,
+  "balance_before": 784,
+  "status": "failed_no_charge",
+  "prompt": "Photorealistic swimwear fashion photo, a real smartphone mirror selfie. The same fictional adult woman as @model, clearly in her mid twenties, with the same shoulder width, natural adult body proportions and long straight black hair resting behind her shoulders with natural bangs. She stands relaxed in front of a full-length mirror in a lived-in seaside guest room: rumpled white bed sheets, a straw tote bag and sandals on a wooden floor, a towel on a chair, sheer curtains and soft natural daylight from a window, the sea visible outside. She wears an opaque dark teal classic bikini with normal full coverage, and an open white linen button-up shirt worn open over it. She holds a pink smartphone in front of her face so her entire face is hidden. Casual, neutral standing pose. Realistic skin texture with fine pores and slight uneven tone, natural linen wrinkles, five natural fingers on each hand, a consistent mirror reflection and frame. No airbrushing, no nudity, no see-through fabric, no text.",
+  "error": "{\"error\":\"Validation of body failed\",\"issues\":[{\"code\":\"too_big\",\"path\":[\"promptText\"],\"message\":\"Too big: expected string to have <=1000 characters\",\"origin\":\"string\",\"maximum\":1000,\"inclusive\":true}],\"docUrl\":\"https://docs.dev.runwayml.com/api\"}",
+  "balance_after": 784,
+  "credits": 0
  }
 ]

@@ -12,6 +12,20 @@
       "status": "settled",
       "at": "2026-12-07T13:37:52+00:00",
       "closed_note": ""
+    },
+    {
+      "id": "a6d6ebaaf139a5fe",
+      "month": "2026-12",
+      "series": "ai-model",
+      "episode": 2,
+      "jpy": 14.72,
+      "usd": 0.08,
+      "holder": "ai-model-session_01Jd9Qi751eo3t8AEfwAq1Fb",
+      "status": "released",
+      "at": "2026-12-07T22:49:38+00:00",
+      "funding": "reserve",
+      "closed_note": "送信が入力検証で拒否（依頼文が1000文字を6文字超過）。生成なし・課金0（784→784）。再試行しない",
+      "note": "静止画1枚（gen4_image 1080p）。予備から今回のみ上限15円（2026-12-07 利用者承認）。ai-model は作品別の配分がないため budget.reserve() は使えず、同じ確認（全作品合計・予備の残り・利用者の上限）を手で行って予約"
     }
   ]
 }
