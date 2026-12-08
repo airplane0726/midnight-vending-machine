@@ -5,6 +5,7 @@
 主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
 
 ## 現在の状況
+- 2026-12-08 照合（利用者の指示・課金なし・変更なし）: 2026-12-06 の「UNSCRIPTED AI 第2回 停止（未制作・通信不可）」の記録は、旧タスク trig_014TMXtBAKWo2jaKRR2SAGSs の会話（組み込みの既定環境）での当時の事実で、**現在は古い**。その後、midnight-vending-machine 環境の Code タスク（trig_0142zN5SVVAVcfuZLL2cnnDy）で OpenAI 200・Runway 200 を確認（12/6）、第2回「ice that climbs」を制作（110円、qa pass、video sha256 7d64ae4e…）し、oEk53-ldS-8 を 2026-12-12 21:00 JST に予約（台帳 scheduled、利用者が YouTube Studio で予約を確認）。この会話の環境からは今も api.openai.com・api.dev.runwayml.com とも CONNECT 拒否（制作には使わない環境）。GitHub 書込・ロック読取（null）は可。第2回の再生成・再送・予約変更はしない。注意: 有効なタスク UNSCRIPTED AI（Code）の指示文（docs/handoff/routine_prompts/ailab.md と同じ）は「第2回の制作」「公開は ailab publish」が残る古い記述だが、ep002 があるので第2回の制作は起きず、公開はコード側で auto tick の予約公開に移っている。指示文の更新は利用者の判断待ち
 - 2026-12-08 19:45 JST 照合（読み取りのみ・費用なし・公開/再送/再生成なし、利用者の指示）: UNSCRIPTED AI は 12/5 20:41 頃の会話での「停止維持」の指示より後の **PR #71（12/5 20:44:49、budget/exceptions.json paused=false）を正**とし、再停止しない。第2回 oEk53-ldS-8 の予約（publishAt 2026-12-12T12:00Z）を維持。12/12 21:01 の「UNSCRIPTED AI（Code）」は ailab next が sync（記録待ち）を返し、再送しないことを現 main で確認。有効な制作タスクは「午前0時の自販機（Code）」trig_01FprX5AVtJWfunGTNEjUEBQ と「UNSCRIPTED AI（Code）」trig_0142zN5SVVAVcfuZLL2cnnDy の2件だけ（他はすべて無効）。注意: 12/8 19:32 JST に旧タスク trig_01RVKQqsevZmmck4m4YfEKBT（無効のまま）の指示文と cron（毎日19:01）を別の会話が更新した（12/5 の依頼の遅延実行）。有効化すると自販機が二重に動くため、無効のまま維持する。自販機: 第1話は youtube_midnight 公開記録あり（12/6 19:06）・旧チャンネル hzKXg3_BOXo 非公開の記録あり、第2話は 12/9 19:00 予約・公開待ち（承認不足ではない）。
 
 - 2026-12-07 23:05 JST 自動化の最終確認と UNSCRIPTED AI 第2回の事前制作（PR #94〜#101）:
