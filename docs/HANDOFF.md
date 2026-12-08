@@ -5,6 +5,8 @@
 主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
 
 ## 現在の状況
+- 2026-12-08 19:45 JST 照合（読み取りのみ・費用なし・公開/再送/再生成なし、利用者の指示）: UNSCRIPTED AI は 12/5 20:41 頃の会話での「停止維持」の指示より後の **PR #71（12/5 20:44:49、budget/exceptions.json paused=false）を正**とし、再停止しない。第2回 oEk53-ldS-8 の予約（publishAt 2026-12-12T12:00Z）を維持。12/12 21:01 の「UNSCRIPTED AI（Code）」は ailab next が sync（記録待ち）を返し、再送しないことを現 main で確認。有効な制作タスクは「午前0時の自販機（Code）」trig_01FprX5AVtJWfunGTNEjUEBQ と「UNSCRIPTED AI（Code）」trig_0142zN5SVVAVcfuZLL2cnnDy の2件だけ（他はすべて無効）。注意: 12/8 19:32 JST に旧タスク trig_01RVKQqsevZmmck4m4YfEKBT（無効のまま）の指示文と cron（毎日19:01）を別の会話が更新した（12/5 の依頼の遅延実行）。有効化すると自販機が二重に動くため、無効のまま維持する。自販機: 第1話は youtube_midnight 公開記録あり（12/6 19:06）・旧チャンネル hzKXg3_BOXo 非公開の記録あり、第2話は 12/9 19:00 予約・公開待ち（承認不足ではない）。
+
 - 2026-12-07 23:05 JST 自動化の最終確認と UNSCRIPTED AI 第2回の事前制作（PR #94〜#101）:
   - **成功の区別**: 「送信対象なしの tick 成功」（run 47828770957 など。何も送っていない）と「予約→公開確認→後処理までの成功」は別。後者は**まだ一度も通しで起きていない**。最初は 12/9 19:00 の自販機第2話（予約済み・公開待ち）。予約の設定と読み直しまでは本番で成功（自販機第2話 pU4mapdGeCA・UNSCRIPTED AI 第2回 oEk53-ldS-8。Actions の読み取り自己確認 run 47836453157 で両方 private＋正しい publishAt）。
   - **自販機: 公開確認→制作の連携**: 12/9 は 19:00 公開・19:01 Claude・19:07 以降 tick。Claude が先に起動すると記録がまだ無く、第3話の制作が翌日に回るおそれがあった。→ `auto next` が前の話の予約時刻経過・未記録なら `sync` を返し、`auto sync-tick` が auto-tick を起動して main の記録を待つ（最大3回・およそ15分、同時実行は concurrency で1本）。入らなければ停止として報告し制作は次回。scheduler 有効中は `auto publish`／`post-publish` をコードで拒否し、後処理待ちで制作を止めない。
