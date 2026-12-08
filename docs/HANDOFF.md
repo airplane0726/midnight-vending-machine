@@ -5,6 +5,7 @@
 主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
 
 ## 現在の状況
+- 2026-12-08 照合（利用者の指示・課金なし・変更なし）: 2026-12-06 の「UNSCRIPTED AI 第2回 停止（未制作・通信不可）」の記録は、旧タスク trig_014TMXtBAKWo2jaKRR2SAGSs の会話（組み込みの既定環境）での当時の事実で、**現在は古い**。その後、midnight-vending-machine 環境の Code タスク（trig_0142zN5SVVAVcfuZLL2cnnDy）で OpenAI 200・Runway 200 を確認（12/6）、第2回「ice that climbs」を制作（110円、qa pass、video sha256 7d64ae4e…）し、oEk53-ldS-8 を 2026-12-12 21:00 JST に予約（台帳 scheduled、利用者が YouTube Studio で予約を確認）。この会話の環境からは今も api.openai.com・api.dev.runwayml.com とも CONNECT 拒否（制作には使わない環境）。GitHub 書込・ロック読取（null）は可。第2回の再生成・再送・予約変更はしない。注意: 有効なタスク UNSCRIPTED AI（Code）の指示文（docs/handoff/routine_prompts/ailab.md と同じ）は「第2回の制作」「公開は ailab publish」が残る古い記述だが、ep002 があるので第2回の制作は起きず、公開はコード側で auto tick の予約公開に移っている。指示文の更新は利用者の判断待ち
 - 2026-12-07 23:05 JST 自動化の最終確認と UNSCRIPTED AI 第2回の事前制作（PR #94〜#101）:
   - **成功の区別**: 「送信対象なしの tick 成功」（run 47828770957 など。何も送っていない）と「予約→公開確認→後処理までの成功」は別。後者は**まだ一度も通しで起きていない**。最初は 12/9 19:00 の自販機第2話（予約済み・公開待ち）。予約の設定と読み直しまでは本番で成功（自販機第2話 pU4mapdGeCA・UNSCRIPTED AI 第2回 oEk53-ldS-8。Actions の読み取り自己確認 run 47836453157 で両方 private＋正しい publishAt）。
   - **自販機: 公開確認→制作の連携**: 12/9 は 19:00 公開・19:01 Claude・19:07 以降 tick。Claude が先に起動すると記録がまだ無く、第3話の制作が翌日に回るおそれがあった。→ `auto next` が前の話の予約時刻経過・未記録なら `sync` を返し、`auto sync-tick` が auto-tick を起動して main の記録を待つ（最大3回・およそ15分、同時実行は concurrency で1本）。入らなければ停止として報告し制作は次回。scheduler 有効中は `auto publish`／`post-publish` をコードで拒否し、後処理待ちで制作を止めない。
