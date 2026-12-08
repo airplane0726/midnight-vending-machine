@@ -1,1 +1,8 @@
-{"at": "2026-12-05T11:29:39Z", "add_repo": "× add_repo ツールがこのセッションに無い（ToolSearchで見つからず）。既存クローンで続行", "fetch": "○ origin/main b60e405dc5071d342167503a7290a26155a33b34", "api_read": "○ full_name=airplane0726/midnight-vending-machine, push=true, actions runs total_count=61", "lock_read": "○ lock-status --remote = null（ロックなし）", "approval_wait": "あり（第1・2話 youtube_midnight 未記録で previous 待ち、ep003 台本未作成）"}
+{
+  "at": "2026-12-05T11:29:39Z",
+  "add_repo": "× add_repo ツールがこのセッションに無い（ToolSearchで見つからず）。既存クローンで続行",
+  "fetch": "○ origin/main b60e405dc5071d342167503a7290a26155a33b34",
+  "api_read": "○ full_name=airplane0726/midnight-vending-machine, push=true, actions runs total_count=61",
+  "lock_read": "○ lock-status --remote = null（ロックなし）",
+  "approval_wait": "なし（訂正 2026-12-08: 当初「あり」と書いたのは第1・2話の youtube_midnight の公開待ち（暦の公開日時前）で、利用者の承認不足ではない。この実行で権限の承認待ちも出ていない）"
+}
