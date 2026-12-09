@@ -5,6 +5,9 @@
 主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
 
 ## 現在の状況
+- 2026-12-10 03:10 JST Instagram の状態確認（2作品、利用者の依頼。読み取りだけ・投稿/再投稿/設定変更なし）:
+  - 自販機 @moyrr_s: 台帳では第1話 https://www.instagram.com/reel/DgcUWxWzUQ9/（12/2 10:18Z、post_id 18106232528374711）・第2話 https://www.instagram.com/reel/Dgc2GD3BGkL/（12/2 15:12Z、post_id 18511728133103050）が posted。既存の認証で inspect（run 48369845313）・find 第1話（48369945600）・find 第2話（48370014219）を実行したが、3件とも最初の読み取り（アカウント情報）で HTTP 400 OAuthException code=200 sub=5258005「API access blocked」。12/9 の inspect（run 48272082794）から続いている。投稿の送信・失敗の記録はない（第3話以降はまだ送る時刻前）。プロフィール上のリールは API でもこの環境の Web（instagram.com に接続不可）でも**未確認**。判別: 投稿権限ではなく、アプリ（moyrr_s Auto Publisher）またはその管理側（Facebook アカウント・ビジネスポートフォリオ Moyrrs）で API 全体が止められている可能性が高い（読み取り1回目から拒否されるため）。Instagram アカウント自体の制限かは API からは判別できない。管理者の Facebook アカウントはロック中（本人確認不成立）。
+  - UNSCRIPTED AI @moyrr_ailab: 台帳 works/unscripted-ai/ledger.json に第1回の Instagram 記録なし（YouTube v9TCOxMt2fE だけ）。ailab-instagram inspect（run 48370095155）・find 第1回（48370163256）とも「INSTAGRAM_AILAB_ACCESS_TOKEN／INSTAGRAM_AILAB_USER_ID が未登録」で通信前に停止。認証先のユーザー名は未確認、config の verified_username は null のため**自動投稿は無効**。自販機の認証は使っていない。プロフィール上の投稿の有無は未確認（手動で上げたものがあれば、認証登録後の find で照合できる）。
 - 2026-12-10 03:15 JST 自販機 第3話の修正生成（利用者承認: カット2・3・4＋ランタンの1枚、自販機の12月予算から合計60円以内・各1回・最大4枚）:
   - 送信前に見込み（1枚 $0.0899 で上限側）を確認し、4枚とも1回ずつ送信。全て成功・失敗なし・再試行なし。実費 $0.3338（約53.4円）、予約 6d958c0bcd417df3 は settle。承認額は pipeline approve-paid で第3話 $0.79（既存 $0.4121＋今回の上限）として記録。
   - 生成: カット5の画像を配置の参照にして同じ画角でそろえた。fix_cut02（左列の真下で腕を真上、腕先は下段まで）・fix_cut03（腕先が中段・画面左端の光るボタンに触れる瞬間）・fix_cut04（着地、足元に2つ目の虹、第1話の虹と同じ質感）・fix_lantern（持ち手と左へ傾く火が見える大きさ、ボタン消灯）。夜空の虹なし。
