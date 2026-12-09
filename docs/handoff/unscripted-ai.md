@@ -25,7 +25,7 @@ python3 -m storyengine budget
 | 投稿先 | 送り方 | 台帳の名前 |
 |---|---|---|
 | YouTube UNSCRIPTED AI（@moyrr_ailab、ID `UC8WV84HPTfKe48jRAqjCI7A`） | Actions auto tick → ailab-publish schedule（ID で固定、暦の枠へ publishAt で予約、同じ題名があれば送らない、結果不明は find で照合し再送しない） | youtube_ailab |
-| Instagram | 未実装（アカウントの扱いは未確認） | — |
+| Instagram @moyrr_ailab | Actions ailab-instagram（専用の INSTAGRAM_AILAB_*。YouTube 公開の記録後に auto tick が1回だけ。docs/instagram_ailab_setup.md） | instagram_ailab |
 | note（記事） | 未実装（案は PR #29 の article_ep001.md） | — |
 
 ## 承認範囲
@@ -45,7 +45,7 @@ python3 -m storyengine budget
 1. 12/5 21:01 の第1回公開と、第2回の制作結果を確認する（予約の報告、または `docs/HANDOFF.md`）。
 2. PR #29 をマージするか（試作素材の保存）を利用者に確認する。
 3. 公開7日後と月末に分析（読み取りだけ）。改善は1回に1つ。
-4. Instagram・note へ広げるかは、反応を見てから提案する（未承認）。
+4. note へ広げるかは、反応を見てから提案する（未承認）。Instagram は 2026-12-09 に利用者が第1回からの投稿と自動投稿を許可（docs/instagram_ailab_setup.md）。
 
 ## 関連
 PR #29、docs/unscripted_ai_automation.md、prompts/scheduled_ailab.md、budget/exceptions.json

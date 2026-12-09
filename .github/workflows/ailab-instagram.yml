@@ -1,0 +1,93 @@
+# UNSCRIPTED AI の Instagram リール投稿（作品専用 @moyrr_ailab だけ）。auto tick か利用者・Claude が起動する。
+#
+# - 認証は INSTAGRAM_AILAB_ACCESS_TOKEN／INSTAGRAM_AILAB_USER_ID だけ。自販機の INSTAGRAM_ACCESS_TOKEN／INSTAGRAM_USER_ID は渡さない。
+# - どのモードも、最初に読み取りでユーザー名が moyrr_ailab（config.json の instagram.username）であることを確かめ、違えば何も送らない。
+# - inspect＝接続だけ／check＝送る前の確認（送信なし）／find＝投稿一覧の照合（読み取り）／publish＝1回だけ公開（同じ回があれば送らない）。
+# - 動画はリポジトリの承認済み投稿版（sha256 全文一致）を非公開の Google ドライブに置き、取り込みの間だけ公開リンクを付けて外す（publish だけ）。
+# - 結果は「AILAB_IG_RESULT <依頼ID> <JSON>」の1行。トークンは表示しない。失敗しても作り直さない。
+name: ailab-instagram
+run-name: ailab-ig ${{ inputs.mode }} ep${{ inputs.episode }} ${{ inputs.request_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "回（例: 1。inspect は空欄）"
+        required: false
+        type: string
+      mode:
+        description: "inspect／check／find／publish"
+        required: true
+        type: choice
+        options: [inspect, check, find, publish]
+        default: inspect
+      request_id:
+        description: "依頼 ID（16進32文字）"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ailab-instagram
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - name: Fetch repository (read only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.sha }}
+        run: |
+          set -eu
+          git init -q repo
+          cd repo
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $auth" fetch -q --depth 1 "https://github.com/$REPO" "$REF"
+          git checkout -q FETCH_HEAD
+
+      - name: Check inputs
+        env:
+          EPISODE: ${{ inputs.episode }}
+          MODE: ${{ inputs.mode }}
+          REQUEST_ID: ${{ inputs.request_id }}
+        run: |
+          set -eu
+          case "$MODE" in inspect|check|find|publish) ;; *) echo "invalid mode"; exit 1;; esac
+          if [ "$MODE" != inspect ]; then printf '%s' "$EPISODE" | grep -Eq '^[0-9]{1,4}$' || { echo "invalid episode"; exit 1; }; fi
+          printf '%s' "$REQUEST_ID" | grep -Eq '^[0-9a-f]{32}$' || { echo "invalid request_id"; exit 1; }
+
+      - name: Instagram (inspect / check / find)
+        if: inputs.mode != 'publish'
+        working-directory: repo
+        env:
+          EPISODE: ${{ inputs.episode }}
+          MODE: ${{ inputs.mode }}
+          REQUEST_ID: ${{ inputs.request_id }}
+          INSTAGRAM_AILAB_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_AILAB_ACCESS_TOKEN }}
+          INSTAGRAM_AILAB_USER_ID: ${{ secrets.INSTAGRAM_AILAB_USER_ID }}
+        run: |
+          set -eu
+          python3 -m storyengine ailab ig-run --episode "${EPISODE:-0}" --mode "$MODE" --request-id "$REQUEST_ID"
+
+      - name: Instagram (publish)
+        if: inputs.mode == 'publish'
+        working-directory: repo
+        env:
+          EPISODE: ${{ inputs.episode }}
+          REQUEST_ID: ${{ inputs.request_id }}
+          INSTAGRAM_AILAB_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_AILAB_ACCESS_TOKEN }}
+          INSTAGRAM_AILAB_USER_ID: ${{ secrets.INSTAGRAM_AILAB_USER_ID }}
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
+        run: |
+          set -eu
+          python3 -m storyengine ailab ig-run --episode "$EPISODE" --mode publish --request-id "$REQUEST_ID"

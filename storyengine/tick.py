@@ -390,6 +390,11 @@ def plan_ailab(now: _dt.datetime, lock: dict[str, Any] | None = None, *, root: P
                          "text": f"UNSCRIPTED AI 第{m}回は公開枠 {slot.isoformat()} の24時間前を過ぎても予約できていない（{why}）。"
                                  "即時公開・日程変更はしない"})
         break
+    # Instagram（@moyrr_ailab）: YouTube の公開を記録した回だけ、同じ承認済み動画を1回。初回連携で確認するまでは無効
+    from . import ailab_instagram
+    ig = ailab_instagram.next_episode(root)
+    if ig:
+        acts.append(ig)
     return acts
 
 
@@ -412,6 +417,9 @@ def execute_ailab(acts: list[dict[str, Any]], *, now: _dt.datetime, gh=_gh, git=
                 continue
             if k == "alert":
                 stop(a["text"], a["key"])
+                continue
+            if k.startswith("ailab_ig_"):   # Instagram の失敗は YouTube・自販機を止めない（stops に入れない）
+                done.append(_ailab_instagram(a, now=now, gh=gh, git=git, wait=wait, lock=lock, root=root, polls=polls))
                 continue
             pf = ailab.config(root)["ledger_platform"]
             if k == "ailab_confirm":
@@ -482,6 +490,41 @@ def execute_ailab(acts: list[dict[str, Any]], *, now: _dt.datetime, gh=_gh, git=
         except subprocess.CalledProcessError as ex:
             stop(f"UNSCRIPTED AI 第{n}回 {k}: GitHub の操作に失敗（{(ex.stderr or '')[:200]}）", f"ailab-gh-{k}-{n}-{now.date()}")
     return {"done": done, "stops": stops}
+
+
+def _ailab_instagram(a: dict[str, Any], *, now, gh, git, wait, lock, root, polls) -> str:
+    """UNSCRIPTED AI の Instagram 投稿（1回だけ・結果不明は照合だけ・エラーは作り直さない）。例外を外へ出さない。"""
+    from . import ailab, ailab_instagram as ig
+    k, n = a["kind"], a["episode"]
+    lpath = (root or ailab.WORK_DIR) / "ledger.json"
+    try:
+        if k == "ailab_ig_blocked":
+            return f"UNSCRIPTED AI 第{n}回 Instagram: 前回の送信がエラー。自動では作り直さない（利用者の判断待ち）"
+        if k == "ailab_ig_reconcile":
+            e = ig.reconcile(n, gh=gh, wait=wait, polls=polls, root=root)
+            if not e:
+                notify("停止", f"UNSCRIPTED AI 第{n}回 Instagram: 送信結果が分からず、投稿一覧にも見つからない。再送しない"
+                       "（YouTube・自販機の運用は続ける）", key=f"ailab-ig-unknown-{n}-{now.date()}", gh=gh)
+                return f"UNSCRIPTED AI 第{n}回 Instagram: 照合で見つからない（再送しない）"
+            persist(None, f"tick: UNSCRIPTED AI 第{n}回 Instagram を照合して記録", git=git, path=lpath)
+            url = e["posts"][ig.cfg(root)["ledger_platform"]]["url"]
+            notify("公開完了", f"UNSCRIPTED AI 第{n}回 Instagram {url}（照合で確認）", key=f"ailab-ig-published-{n}", gh=gh)
+            return f"UNSCRIPTED AI 第{n}回 Instagram 照合・記録 {url}"
+        if lock:
+            return f"UNSCRIPTED AI 第{n}回 Instagram: 共有ロックが {lock.get('holder')} に保持中のため見送り"
+        r = ig.post_episode(n, gh=gh, wait=wait, polls=polls, root=root)
+        persist(None, f"tick: UNSCRIPTED AI 第{n}回 Instagram 投稿を記録", git=git, path=lpath)
+        url = r["entry"]["posts"][ig.cfg(root)["ledger_platform"]]["url"]
+        notify("公開完了", f"UNSCRIPTED AI 第{n}回 Instagram {url}", key=f"ailab-ig-published-{n}", gh=gh)
+        return f"UNSCRIPTED AI 第{n}回 Instagram 投稿・記録 {url}"
+    except Exception as ex:  # noqa: BLE001
+        try:
+            persist(None, f"tick: UNSCRIPTED AI 第{n}回 Instagram の停止を記録", git=git, path=lpath)
+        except Exception:  # noqa: BLE001
+            pass
+        notify("停止", f"UNSCRIPTED AI 第{n}回 Instagram: {str(ex)[:300]}（再送しない。YouTube・自販機の運用は続ける）",
+               key=f"ailab-ig-err-{n}-{now.date()}", gh=gh)
+        return f"UNSCRIPTED AI 第{n}回 Instagram 停止: {str(ex)[:200]}"
 
 
 # ---------------- Claude の定期タスクから: 公開の確認・記録を今すぐ行わせる（補助） ----------------

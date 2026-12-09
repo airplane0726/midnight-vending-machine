@@ -1066,6 +1066,25 @@ def cmd_ailab(args) -> int:
             cfg = ailab.config()
             client = youtube.from_env(token_env=cfg["token_env"])
             ailab.remote_run(args.episode, args.mode, client, request_id=args.request_id)
+        elif a.startswith("ig-"):   # Instagram（@moyrr_ailab）。ig-run は Actions の中だけ
+            from . import ailab_instagram as ig
+            if a == "ig-plan":
+                show({"plan": ig.plan(args.episode), "caption": ig.caption(args.episode), "auto_enabled": ig.enabled()})
+            elif a == "ig-run":
+                store = None
+                if args.mode == "publish":
+                    from .google_drive import GoogleDriveStore
+                    store = GoogleDriveStore({"params": {"folder_name": ig.cfg()["drive_folder"]}})
+                r = ig.remote_run(args.episode or None, args.mode, ig.client_from_env(), store, request_id=args.request_id)
+                return 0 if r.get("status") not in ("error",) else 3
+            elif a in ("ig-inspect", "ig-find", "ig-check"):   # 読み取りだけ（送信なし）を Actions で
+                res, rid = ig.dispatch(args.episode, a[3:])
+                show({"request_id": rid, "result": res})
+                return 0 if res and res.get("status") != "error" else 3
+            elif a == "ig-post":   # 1回だけ送って記録（結果不明は照合だけ）
+                show(ig.post_episode(args.episode))
+            elif a == "ig-reconcile":
+                show(ig.reconcile(args.episode))
         elif a == "reserve":
             show(budget.reserve(args.usd, series=ailab.config()["work"], episode=args.episode, holder=args.holder))
         elif a == "settle":
@@ -1075,6 +1094,9 @@ def cmd_ailab(args) -> int:
         return 0
     except (ailab.AilabError, auto.AutoError, budget.BudgetError, youtube.YouTubeError, tick.TickError,
             subprocess.CalledProcessError) as e:
+        print(f"停止: {e}", file=sys.stderr)
+        return 3
+    except RuntimeError as e:   # ailab_instagram.AilabInstagramError など
         print(f"停止: {e}", file=sys.stderr)
         return 3
 
@@ -1205,10 +1227,11 @@ def main(argv: list[str] | None = None) -> int:
     im.add_argument("--allow-over-episode-cap", action="store_true", help="1本の上限（原則）を超えることを利用者が明示的に認めた場合だけ")
     sub.add_parser("status")
     al = sub.add_parser("ailab", help="UNSCRIPTED AI（works/unscripted-ai）の公開・記録（自販機とは別の台帳）")
-    al.add_argument("action", choices=["next", "sync-tick", "publish", "run", "reserve", "settle", "merge"])
+    al.add_argument("action", choices=["next", "sync-tick", "publish", "run", "reserve", "settle", "merge",
+                                       "ig-plan", "ig-run", "ig-inspect", "ig-check", "ig-find", "ig-post", "ig-reconcile"])
     al.add_argument("--pr", type=int)
     al.add_argument("--episode", type=int)
-    al.add_argument("--mode", choices=["check", "find", "auto", "schedule"], default="check")
+    al.add_argument("--mode", choices=["check", "find", "auto", "schedule", "inspect", "publish"], default="check")
     al.add_argument("--request-id", dest="request_id", default="")
     al.add_argument("--usd", type=float, help="reserve: この工程の最大額（ドル）")
     al.add_argument("--holder", default="")
