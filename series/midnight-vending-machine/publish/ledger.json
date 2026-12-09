@@ -180,6 +180,18 @@
           "platform": "youtube_midnight",
           "publish_at": "2026-12-09T10:00:00Z",
           "verification": "schedule:9b9ba491c9da71d256a64b80e4cafd7b（Actions 47827826803 の結果行。channel UCm8qhXwyx3mC4whT5Sk3uDw・private・already=false）"
+        },
+        {
+          "at": "2026-12-09T10:02:30+00:00",
+          "event": "posted",
+          "platform": "youtube_midnight"
+        },
+        {
+          "at": "2026-12-09T10:02:30+00:00",
+          "event": "published_by_schedule",
+          "platform": "youtube_midnight",
+          "publish_at": "2026-12-09T10:00:00Z",
+          "request_id": "c5e0ea8895c2f6104b39e662fea3a3af"
         }
       ],
       "package_sha256": "sha256:1fb0030b57a33a18a6a2e768726d293bf5a58edc456997a5b683be5fafc78627",
@@ -224,6 +236,13 @@
           "post_id": "18511728133103050",
           "post_sha256": "977ad1f451273f2949d171ba2143528c02345fe4b4f031daeae05fb4361a77cd",
           "verification": "actions_result:de438c362a086270263693f33f9fc48b"
+        },
+        "youtube_midnight": {
+          "at": "2026-12-09T10:02:30+00:00",
+          "url": "https://youtube.com/shorts/pU4mapdGeCA",
+          "post_id": "pU4mapdGeCA",
+          "post_sha256": "977ad1f451273f2949d171ba2143528c02345fe4b4f031daeae05fb4361a77cd",
+          "verification": "scheduled_publish:c5e0ea8895c2f6104b39e662fea3a3af"
         }
       }
     }
