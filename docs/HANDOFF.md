@@ -5,6 +5,12 @@
 主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
 
 ## 現在の状況
+- 2026-12-09 19:24 JST 定期タスク（自販機）: **停止（第3話 画像の品質確認が不合格）**。
+  - 第2話: auto sync-tick で auto-tick（run 48276865581）を起動し、YouTube 新チャンネル pU4mapdGeCA の公開（台帳 2026-12-09T10:02:30Z、published_by_schedule）が main に記録された（commit 429098a）。再生リスト追加・旧チャンネル第2話（NSBSIQM1miA）の非公開は auto-tick の後処理待ち（この実行では未確認）。
+  - 第3話「まよいのランタン」: 利用者採用の plans/ep003.json を書き直さず validate → auto approve-draft → 登録。予約 1cf0d49eadfebbe9（$0.70 上限）→ 画像5枚を生成（$0.4121＝約66円、settle 済み）。Drive への保存は images 内で persisted（restore --check は、persist が ep001/ep002 の表紙のローカル欠如で exit 1 になったため未実行）。
+  - 画像の品質確認（auto qa images fail）: カット2〜4でポコの位置が台本（ボタン盤の左列の真下）と違う（カット2は自販機の画面左端、カット3は画面右の外、カット4は画面左の端で3→4の左右が逆）。第1話の虹がカット2〜4で消え、カット5は夜空に台本にない虹。人物の外見・9:16・文字なしは合格。
+  - 自動の作り直しはしない。次の操作は利用者の判断: (a) 該当カットの作り直し（追加費用。例外承認が必要）、(b) このまま採用（品質確認の判断を利用者が変える）、(c) 第3話の公開（12/12 19:00）を見送る。12/11 19:00 までに投稿版がなければ tick が通知し、その回は公開しない。
+  - ロックは停止のため保持（holder session_01Jd9Qi4y2vFfzRThfpN6rJW）。費用: 今回 約66円。12月 全体 消費458円・残り2,542円（自動で使える残り2,327円）、自販機 消費140円・残り1,360円。
 - 2026-12-09 自販機の Instagram 接続確認（読み取りだけ）が「API access blocked」（HTTP 400 code=200 sub=5258005、run 48272082794）で失敗。詳細と影響は docs/handoff/midnight-vending-machine.md。
 - 2026-12-09 15:05 JST UNSCRIPTED AI の Instagram（@moyrr_ailab）投稿を実装（PR #117・#118、費用 0円・投稿なし）: 利用者が第1回の投稿と、以後の承認済み各回の自動投稿を許可。専用の Actions `ailab-instagram`（INSTAGRAM_AILAB_* だけ。自販機の INSTAGRAM_* は渡さない）、ユーザー名 moyrr_ailab の確認（違えば送らない）、承認済み動画の sha256 全文照合、#shorts だけ外した承認済み投稿文、送る前と結果不明時の投稿一覧の照合、台帳 posts.instagram_ailab。auto tick は YouTube の公開記録後に1回だけ送り、失敗は tick の停止にしない（docs/instagram_ailab_setup.md）。**専用の認証が未登録**（inspect run 48240013474 で確認、送信なし）。**第1回は未投稿、自動投稿は無効**（config の instagram.verified_username が null）。次: 利用者が初回連携でシークレット2つを登録 → inspect でユーザー名確認 → verified_username を入れる → 第1回を check → 1回だけ publish → リール確認・記録。
 - 2026-12-09 09:23 JST 引き継ぎの整理（利用者の報告を反映。課金・投稿・予約・認証・ネットワークの変更なし）: 本人用 YouTube（UCGznhN3RnFBtcNFat21hQNA）は表示名 moyu・@s_moyur などに変更済み（利用者が ChatGPT 側で確認。Claude は未確認）。12/22 のハンドル移行の通知・試行は ChatGPT 側で予約済みで、Claude 側には作らない（Claude 側のハンドル関連の有効な予約はないことを読み取りで確認）。利用者が YouTube Studio で自販機第2話 pU4mapdGeCA（12/9 19:00）と UNSCRIPTED AI 第2回 oEk53-ldS-8（12/12）の公開予約を確認済み。詳細は docs/handoff/midnight-vending-machine.md「本人用チャンネルとハンドル移行」・unscripted-ai.md。

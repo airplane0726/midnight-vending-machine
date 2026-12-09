@@ -1,0 +1,520 @@
+{
+  "_note": "自動生成ファイル。episode.json を編集して python -m storyengine render で作り直してください。",
+  "schema_version": 2,
+  "paths_relative_to": "series_dir",
+  "series_id": "midnight-vending-machine",
+  "episode_number": 3,
+  "title": "まよいのランタン",
+  "format": {
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920",
+    "total_seconds": 20,
+    "cut_durations": [
+      3,
+      4,
+      4,
+      5,
+      4
+    ]
+  },
+  "cuts": [
+    {
+      "cut_number": 1,
+      "start_sec": 0.0,
+      "duration_sec": 3,
+      "image": {
+        "slot": "cut01_start",
+        "prompt": "Handmade miniature diorama, stop-motion style 3D animation still, felt, clay and hand-painted wood textures, tiny real-world scale, tilt-shift shallow depth of field, vertical 9:16 composition. Deep blue night with warm amber practical lights, soft glow, cute and slightly uncanny mood. Poco crouches low in front of the screen-left part of the old vending machine, beside a small rainbow on the cobblestones and an upright transparent rain cube standing screen-left of the rainbow. Mochi peeks with the upper half of its face from the retrieval flap screen-right. Only the middle-row screen-left button glows amber; the other eleven are dark. Setting: a narrow cobblestone alley corner in a tiny miniature town at night. An old small vending machine made of faded pale-blue painted metal with rust on its edges and rivets at the corners stands against a plaster wall; a large glass display window on the left side of its front with three empty wooden shelves and a warm old fluorescent tube inside at the top; a panel of round cream buttons in 3 rows by 4 columns to the right of the display window; a wide retrieval slot across the bottom with a yellowed translucent flap. On the wall above the machine hangs a round clock with a wooden rim and no numbers. Ivy on the wall, a warmly lit window and a flower pot to the right of the machine, a warm street lamp and steps in the left background, small glowing house windows far away, deep blue shadows and starry sky. Poco: a small handmade delivery robot with a cream-colored felt bean-shaped body (a tall rounded capsule; head and body are one piece), two short horizontal black eyes with rounded ends, no mouth, smooth light-wood arms without fingers, short light-wood cylinder legs with round wooden disc feet, a red felt messenger bag with a round wooden button on its flap, the strap worn diagonally from Poco's own right shoulder to its own left hip, bag flap closed; Poco's height is about 0.6 times the height of the vending machine. Mochi: a soft felt creature in ivory white (it looks pale cream under warm light), shaped like a rounded square mochi cube, two small black dot eyes, no mouth, about one third of Poco's height, only partially peeking out from the vending machine's retrieval slot by pushing the flap up from inside. Reference images are attached for the exact design of the characters and the location; match their shapes, materials, colors and proportions. Where the written description and a reference image differ in appearance, follow the reference image. The Poco reference image is a character turnaround sheet: it shows ONE single Poco from three angles (front, side, back) for appearance only. It is not a group of three robots. The Mochi reference image is a character turnaround sheet: it shows ONE single Mochi from three angles (front, three-quarter, side) for appearance only. It is not a group of three creatures. The vending corner reference image shows the location from the front at night with no characters: match the old pale-blue vending machine, its glass display, button panel, wide retrieval flap, the round wall clock above it, the street lamp and the cobblestone alley. Show exactly one Poco and exactly one Mochi in the image; never duplicate, clone or repeat any character, and do not reproduce the multi-angle layout of a reference sheet. Consistent character design, clean silhouette, no text anywhere.",
+        "negative_prompt": "text, letters, numbers, subtitles, captions, watermark, logo, readable signage, humans, realistic photograph, mouth on Poco, extra limbs, extra eyes, different bag color, harsh neon, horror, gore, motion blur on faces",
+        "aspect_ratio": "9:16",
+        "resolution": "1080x1920",
+        "references": [
+          {
+            "subject": "poco",
+            "kind": "character",
+            "path": "references/characters/poco/poco_reference.png",
+            "view": "turnaround: front / side / back",
+            "prompt_note": "The Poco reference image is a character turnaround sheet: it shows ONE single Poco from three angles (front, side, back) for appearance only. It is not a group of three robots"
+          },
+          {
+            "subject": "mochi",
+            "kind": "character",
+            "path": "references/characters/mochi/mochi_reference.png",
+            "view": "turnaround: front / three-quarter / side",
+            "prompt_note": "The Mochi reference image is a character turnaround sheet: it shows ONE single Mochi from three angles (front, three-quarter, side) for appearance only. It is not a group of three creatures"
+          },
+          {
+            "subject": "vending-corner",
+            "kind": "location",
+            "path": "references/locations/vending-corner/vending_corner_reference.png",
+            "view": "front, night",
+            "prompt_note": "The vending corner reference image shows the location from the front at night with no characters: match the old pale-blue vending machine, its glass display, button panel, wide retrieval flap, the round wall clock above it, the street lamp and the cobblestone alley"
+          }
+        ],
+        "output_dir": "media/ep003/images"
+      },
+      "video": {
+        "slot": "cut01",
+        "prompt": "Poco looks up at the glowing middle-row button, then stands up without moving its feet and lifts the upright rain cube with both arms to its chest. The rain inside keeps falling downward. Mochi stays inside the flap. Do not move the rainbow, add buttons, or make anyone jump. Reference images are attached for the exact design of the characters and the location; match their shapes, materials, colors and proportions. Where the written description and a reference image differ in appearance, follow the reference image. The Poco reference image is a character turnaround sheet: it shows ONE single Poco from three angles (front, side, back) for appearance only. It is not a group of three robots. The Mochi reference image is a character turnaround sheet: it shows ONE single Mochi from three angles (front, three-quarter, side) for appearance only. It is not a group of three creatures. The vending corner reference image shows the location from the front at night with no characters: match the old pale-blue vending machine, its glass display, button panel, wide retrieval flap, the round wall clock above it, the street lamp and the cobblestone alley. Show exactly one Poco and exactly one Mochi at all times in the shot; never duplicate, clone or repeat any character, and do not reproduce the multi-angle layout of a reference sheet. Camera: Static low front medium shot; Poco screen-left, the retrieval flap with Mochi and the lit middle-row button visible screen-right. Duration: 3 seconds. Gentle handmade stop-motion-like miniature animation, slightly stepped motion, consistent character design and colors throughout, no text, no subtitles. Characters' feet stay planted on the ground unless floating is explicitly described.",
+        "negative_prompt": "text, letters, numbers, subtitles, captions, watermark, logo, readable signage, humans, realistic photograph, mouth on Poco, extra limbs, extra eyes, different bag color, harsh neon, horror, gore, motion blur on faces",
+        "init_image_slot": "cut01_start",
+        "references": [
+          {
+            "subject": "poco",
+            "kind": "character",
+            "path": "references/characters/poco/poco_reference.png",
+            "view": "turnaround: front / side / back",
+            "prompt_note": "The Poco reference image is a character turnaround sheet: it shows ONE single Poco from three angles (front, side, back) for appearance only. It is not a group of three robots"
+          },
+          {
+            "subject": "mochi",
+            "kind": "character",
+            "path": "references/characters/mochi/mochi_reference.png",
+            "view": "turnaround: front / three-quarter / side",
+            "prompt_note": "The Mochi reference image is a character turnaround sheet: it shows ONE single Mochi from three angles (front, three-quarter, side) for appearance only. It is not a group of three creatures"
+          },
+          {
+            "subject": "vending-corner",
+            "kind": "location",
+            "path": "references/locations/vending-corner/vending_corner_reference.png",
+            "view": "front, night",
+            "prompt_note": "The vending corner reference image shows the location from the front at night with no characters: match the old pale-blue vending machine, its glass display, button panel, wide retrieval flap, the round wall clock above it, the street lamp and the cobblestone alley"
+          }
+        ],
+        "duration_sec": 3,
+        "aspect_ratio": "9:16",
+        "output_dir": "media/ep003/videos"
+      },
+      "sound": {
+        "ambience": "低い自販機の作動音と、立方体の微かな雨音。",
+        "sfx": [
+          {
+            "at_sec": 0.4,
+            "sound": "ジ…",
+            "description": "光るボタンの小さなうなり"
+          }
+        ],
+        "music": "オルゴールの問いかけるような2音。"
+      }
+    },
+    {
+      "cut_number": 2,
+      "start_sec": 3.0,
+      "duration_sec": 4,
+      "image": {
+        "slot": "cut02_start",
+        "prompt": "Handmade miniature diorama, stop-motion style 3D animation still, felt, clay and hand-painted wood textures, tiny real-world scale, tilt-shift shallow depth of field, vertical 9:16 composition. Deep blue night with warm amber practical lights, soft glow, cute and slightly uncanny mood. Poco stands directly below the screen-left column of the three-by-four button grid, holding the upright rain cube against its chest with Poco's own left arm. The middle-row screen-left button glows amber above Poco's reach. Mochi watches from the retrieval flap. Setting: a narrow cobblestone alley corner in a tiny miniature town at night. An old small vending machine made of faded pale-blue painted metal with rust on its edges and rivets at the corners stands against a plaster wall; a large glass display window on the left side of its front with three empty wooden shelves and a warm old fluorescent tube inside at the top; a panel of round cream buttons in 3 rows by 4 columns to the right of the display window; a wide retrieval slot across the bottom with a yellowed translucent flap. On the wall above the machine hangs a round clock with a wooden rim and no numbers. Ivy on the wall, a warmly lit window and a flower pot to the right of the machine, a warm street lamp and steps in the left background, small glowing house windows far away, deep blue shadows and starry sky. Poco: a small handmade delivery robot with a cream-colored felt bean-shaped body (a tall rounded capsule; head and body are one piece), two short horizontal black eyes with rounded ends, no mouth, smooth light-wood arms without fingers, short light-wood cylinder legs with round wooden disc feet, a red felt messenger bag with a round wooden button on its flap, the strap worn diagonally from Poco's own right shoulder to its own left hip, bag flap closed; Poco's height is about 0.6 times the height of the vending machine. Mochi: a soft felt creature in ivory white (it looks pale cream under warm light), shaped like a rounded square mochi cube, two small black dot eyes, no mouth, about one third of Poco's height, only partially peeking out from the vending machine's retrieval slot by pushing the flap up from inside. Reference images are attached for the exact design of the characters and the location; match their shapes, materials, colors and proportions. Where the written description and a reference image differ in appearance, follow the reference image. The Poco reference image is a character turnaround sheet: it shows ONE single Poco from three angles (front, side, back) for appearance only. It is not a group of three robots. The Mochi reference image is a character turnaround sheet: it shows ONE single Mochi from three angles (front, three-quarter, side) for appearance only. It is not a group of three creatures. The vending corner reference image shows the location from the front at night with no characters: match the old pale-blue vending machine, its glass display, button panel, wide retrieval flap, the round wall clock above it, the street lamp and the cobblestone alley. Show exactly one Poco and exactly one Mochi in the image; never duplicate, clone or repeat any character, and do not reproduce the multi-angle layout of a reference sheet. Consistent character design, clean silhouette, no text anywhere.",
+        "negative_prompt": "text, letters, numbers, subtitles, captions, watermark, logo, readable signage, humans, realistic photograph, mouth on Poco, extra limbs, extra eyes, different bag color, harsh neon, horror, gore, motion blur on faces",
+        "aspect_ratio": "9:16",
+        "resolution": "1080x1920",
+        "references": [
+          {
+            "subject": "poco",
+            "kind": "character",
+            "path": "references/characters/poco/poco_reference.png",
+            "view": "turnaround: front / side / back",
+            "prompt_note": "The Poco reference image is a character turnaround sheet: it shows ONE single Poco from three angles (front, side, back) for appearance only. It is not a group of three robots"
+          },
+          {
+            "subject": "mochi",
+            "kind": "character",
+            "path": "references/characters/mochi/mochi_reference.png",
+            "view": "turnaround: front / three-quarter / side",
+            "prompt_note": "The Mochi reference image is a character turnaround sheet: it shows ONE single Mochi from three angles (front, three-quarter, side) for appearance only. It is not a group of three creatures"
+          },
+          {
+            "subject": "vending-corner",
+            "kind": "location",
+            "path": "references/locations/vending-corner/vending_corner_reference.png",
+            "view": "front, night",
+            "prompt_note": "The vending corner reference image shows the location from the front at night with no characters: match the old pale-blue vending machine, its glass display, button panel, wide retrieval flap, the round wall clock above it, the street lamp and the cobblestone alley"
+          }
+        ],
+        "output_dir": "media/ep003/images"
+      },
+      "video": {
+        "slot": "cut02",
+        "prompt": "Poco walks two steps screen-right, then stretches Poco's own right arm straight up on tiptoe. The arm tip reaches only the height of the bottom row and stops short of the glowing middle-row button. Poco lowers its heels and looks down at the cube. Do not let Poco jump or float in this cut. Reference images are attached for the exact design of the characters and the location; match their shapes, materials, colors and proportions. Where the written description and a reference image differ in appearance, follow the reference image. The Poco reference image is a character turnaround sheet: it shows ONE single Poco from three angles (front, side, back) for appearance only. It is not a group of three robots. The Mochi reference image is a character turnaround sheet: it shows ONE single Mochi from three angles (front, three-quarter, side) for appearance only. It is not a group of three creatures. The vending corner reference image shows the location from the front at night with no characters: match the old pale-blue vending machine, its glass display, button panel, wide retrieval flap, the round wall clock above it, the street lamp and the cobblestone alley. Show exactly one Poco and exactly one Mochi at all times in the shot; never duplicate, clone or repeat any character, and do not reproduce the multi-angle layout of a reference sheet. Camera: Static low front view framing the full three-row button grid above Poco's whole body. Duration: 4 seconds. Gentle handmade stop-motion-like miniature animation, slightly stepped motion, consistent character design and colors throughout, no text, no subtitles. Characters' feet stay planted on the ground unless floating is explicitly described.",
+        "negative_prompt": "text, letters, numbers, subtitles, captions, watermark, logo, readable signage, humans, realistic photograph, mouth on Poco, extra limbs, extra eyes, different bag color, harsh neon, horror, gore, motion blur on faces",
+        "init_image_slot": "cut02_start",
+        "references": [
+          {
+            "subject": "poco",
+            "kind": "character",
+            "path": "references/characters/poco/poco_reference.png",
+            "view": "turnaround: front / side / back",
+            "prompt_note": "The Poco reference image is a character turnaround sheet: it shows ONE single Poco from three angles (front, side, back) for appearance only. It is not a group of three robots"
+          },
+          {
+            "subject": "mochi",
+            "kind": "character",
+            "path": "references/characters/mochi/mochi_reference.png",
+            "view": "turnaround: front / three-quarter / side",
+            "prompt_note": "The Mochi reference image is a character turnaround sheet: it shows ONE single Mochi from three angles (front, three-quarter, side) for appearance only. It is not a group of three creatures"
+          },
+          {
+            "subject": "vending-corner",
+            "kind": "location",
+            "path": "references/locations/vending-corner/vending_corner_reference.png",
+            "view": "front, night",
+            "prompt_note": "The vending corner reference image shows the location from the front at night with no characters: match the old pale-blue vending machine, its glass display, button panel, wide retrieval flap, the round wall clock above it, the street lamp and the cobblestone alley"
+          }
+        ],
+        "duration_sec": 4,
+        "aspect_ratio": "9:16",
+        "output_dir": "media/ep003/videos"
+      },
+      "sound": {
+        "ambience": "作動音。足音2つ。",
+        "sfx": [
+          {
+            "at_sec": 0.5,
+            "sound": "トコ",
+            "description": "木の足の小さな足音"
+          },
+          {
+            "at_sec": 2.2,
+            "sound": "…",
+            "description": "腕を伸ばす間の短い無音"
+          }
+        ],
+        "music": "上がろうとして届かない、半音ずつ上がる3音。"
+      }
+    },
+    {
+      "cut_number": 3,
+      "start_sec": 7.0,
+      "duration_sec": 4,
+      "image": {
+        "slot": "cut03_start",
+        "prompt": "Handmade miniature diorama, stop-motion style 3D animation still, felt, clay and hand-painted wood textures, tiny real-world scale, tilt-shift shallow depth of field, vertical 9:16 composition. Deep blue night with warm amber practical lights, soft glow, cute and slightly uncanny mood. Poco holds the rain cube upside down against its chest with Poco's own left arm; the rain inside rises upward. Poco floats slightly above the cobblestones directly below the screen-left column of buttons, the glowing middle-row button just above. Mochi looks up from the retrieval flap. Setting: a narrow cobblestone alley corner in a tiny miniature town at night. An old small vending machine made of faded pale-blue painted metal with rust on its edges and rivets at the corners stands against a plaster wall; a large glass display window on the left side of its front with three empty wooden shelves and a warm old fluorescent tube inside at the top; a panel of round cream buttons in 3 rows by 4 columns to the right of the display window; a wide retrieval slot across the bottom with a yellowed translucent flap. On the wall above the machine hangs a round clock with a wooden rim and no numbers. Ivy on the wall, a warmly lit window and a flower pot to the right of the machine, a warm street lamp and steps in the left background, small glowing house windows far away, deep blue shadows and starry sky. Poco: a small handmade delivery robot with a cream-colored felt bean-shaped body (a tall rounded capsule; head and body are one piece), two short horizontal black eyes with rounded ends, no mouth, smooth light-wood arms without fingers, short light-wood cylinder legs with round wooden disc feet, a red felt messenger bag with a round wooden button on its flap, the strap worn diagonally from Poco's own right shoulder to its own left hip, bag flap closed; Poco's height is about 0.6 times the height of the vending machine. Mochi: a soft felt creature in ivory white (it looks pale cream under warm light), shaped like a rounded square mochi cube, two small black dot eyes, no mouth, about one third of Poco's height, only partially peeking out from the vending machine's retrieval slot by pushing the flap up from inside. Reference images are attached for the exact design of the characters and the location; match their shapes, materials, colors and proportions. Where the written description and a reference image differ in appearance, follow the reference image. The Poco reference image is a character turnaround sheet: it shows ONE single Poco from three angles (front, side, back) for appearance only. It is not a group of three robots. The Mochi reference image is a character turnaround sheet: it shows ONE single Mochi from three angles (front, three-quarter, side) for appearance only. It is not a group of three creatures. The vending corner reference image shows the location from the front at night with no characters: match the old pale-blue vending machine, its glass display, button panel, wide retrieval flap, the round wall clock above it, the street lamp and the cobblestone alley. Show exactly one Poco and exactly one Mochi in the image; never duplicate, clone or repeat any character, and do not reproduce the multi-angle layout of a reference sheet. Consistent character design, clean silhouette, no text anywhere.",
+        "negative_prompt": "text, letters, numbers, subtitles, captions, watermark, logo, readable signage, humans, realistic photograph, mouth on Poco, extra limbs, extra eyes, different bag color, harsh neon, horror, gore, motion blur on faces",
+        "aspect_ratio": "9:16",
+        "resolution": "1080x1920",
+        "references": [
+          {
+            "subject": "poco",
+            "kind": "character",
+            "path": "references/characters/poco/poco_reference.png",
+            "view": "turnaround: front / side / back",
+            "prompt_note": "The Poco reference image is a character turnaround sheet: it shows ONE single Poco from three angles (front, side, back) for appearance only. It is not a group of three robots"
+          },
+          {
+            "subject": "mochi",
+            "kind": "character",
+            "path": "references/characters/mochi/mochi_reference.png",
+            "view": "turnaround: front / three-quarter / side",
+            "prompt_note": "The Mochi reference image is a character turnaround sheet: it shows ONE single Mochi from three angles (front, three-quarter, side) for appearance only. It is not a group of three creatures"
+          },
+          {
+            "subject": "vending-corner",
+            "kind": "location",
+            "path": "references/locations/vending-corner/vending_corner_reference.png",
+            "view": "front, night",
+            "prompt_note": "The vending corner reference image shows the location from the front at night with no characters: match the old pale-blue vending machine, its glass display, button panel, wide retrieval flap, the round wall clock above it, the street lamp and the cobblestone alley"
+          }
+        ],
+        "output_dir": "media/ep003/images"
+      },
+      "video": {
+        "slot": "cut03",
+        "prompt": "Poco slowly turns the cube upside down; the rain inside reverses and rises. Poco's body floats straight up, slowly, until level with the middle row, then presses the glowing middle-row screen-left button with Poco's own right rounded arm tip. No flying away, no spinning, no new limbs. Reference images are attached for the exact design of the characters and the location; match their shapes, materials, colors and proportions. Where the written description and a reference image differ in appearance, follow the reference image. The Poco reference image is a character turnaround sheet: it shows ONE single Poco from three angles (front, side, back) for appearance only. It is not a group of three robots. The Mochi reference image is a character turnaround sheet: it shows ONE single Mochi from three angles (front, three-quarter, side) for appearance only. It is not a group of three creatures. The vending corner reference image shows the location from the front at night with no characters: match the old pale-blue vending machine, its glass display, button panel, wide retrieval flap, the round wall clock above it, the street lamp and the cobblestone alley. Show exactly one Poco and exactly one Mochi at all times in the shot; never duplicate, clone or repeat any character, and do not reproduce the multi-angle layout of a reference sheet. Camera: Static low front view tilted slightly upward, keeping the middle row of buttons and the rising Poco in frame. Duration: 4 seconds. Gentle handmade stop-motion-like miniature animation, slightly stepped motion, consistent character design and colors throughout, no text, no subtitles. Characters' feet stay planted on the ground unless floating is explicitly described.",
+        "negative_prompt": "text, letters, numbers, subtitles, captions, watermark, logo, readable signage, humans, realistic photograph, mouth on Poco, extra limbs, extra eyes, different bag color, harsh neon, horror, gore, motion blur on faces",
+        "init_image_slot": "cut03_start",
+        "references": [
+          {
+            "subject": "poco",
+            "kind": "character",
+            "path": "references/characters/poco/poco_reference.png",
+            "view": "turnaround: front / side / back",
+            "prompt_note": "The Poco reference image is a character turnaround sheet: it shows ONE single Poco from three angles (front, side, back) for appearance only. It is not a group of three robots"
+          },
+          {
+            "subject": "mochi",
+            "kind": "character",
+            "path": "references/characters/mochi/mochi_reference.png",
+            "view": "turnaround: front / three-quarter / side",
+            "prompt_note": "The Mochi reference image is a character turnaround sheet: it shows ONE single Mochi from three angles (front, three-quarter, side) for appearance only. It is not a group of three creatures"
+          },
+          {
+            "subject": "vending-corner",
+            "kind": "location",
+            "path": "references/locations/vending-corner/vending_corner_reference.png",
+            "view": "front, night",
+            "prompt_note": "The vending corner reference image shows the location from the front at night with no characters: match the old pale-blue vending machine, its glass display, button panel, wide retrieval flap, the round wall clock above it, the street lamp and the cobblestone alley"
+          }
+        ],
+        "duration_sec": 4,
+        "aspect_ratio": "9:16",
+        "output_dir": "media/ep003/videos"
+      },
+      "sound": {
+        "ambience": "作動音。逆さの雨が上へ昇る細い音。",
+        "sfx": [
+          {
+            "at_sec": 1,
+            "sound": "シャラ",
+            "description": "雨が上へ向きを変える音"
+          },
+          {
+            "at_sec": 3.3,
+            "sound": "カチ",
+            "description": "ボタンを押す音"
+          }
+        ],
+        "music": "浮くのに合わせて上がるオルゴールの旋律。"
+      }
+    },
+    {
+      "cut_number": 4,
+      "start_sec": 11.0,
+      "duration_sec": 5,
+      "image": {
+        "slot": "cut04_start",
+        "prompt": "Handmade miniature diorama, stop-motion style 3D animation still, felt, clay and hand-painted wood textures, tiny real-world scale, tilt-shift shallow depth of field, vertical 9:16 composition. Deep blue night with warm amber practical lights, soft glow, cute and slightly uncanny mood. Poco floats slightly above the cobblestones below the screen-left column of buttons, holding the upside-down rain cube against its chest with Poco's own left arm; the rain inside rises. The middle-row screen-left button glows amber. Mochi watches from the retrieval flap. Setting: a narrow cobblestone alley corner in a tiny miniature town at night. An old small vending machine made of faded pale-blue painted metal with rust on its edges and rivets at the corners stands against a plaster wall; a large glass display window on the left side of its front with three empty wooden shelves and a warm old fluorescent tube inside at the top; a panel of round cream buttons in 3 rows by 4 columns to the right of the display window; a wide retrieval slot across the bottom with a yellowed translucent flap. On the wall above the machine hangs a round clock with a wooden rim and no numbers. Ivy on the wall, a warmly lit window and a flower pot to the right of the machine, a warm street lamp and steps in the left background, small glowing house windows far away, deep blue shadows and starry sky. Poco: a small handmade delivery robot with a cream-colored felt bean-shaped body (a tall rounded capsule; head and body are one piece), two short horizontal black eyes with rounded ends, no mouth, smooth light-wood arms without fingers, short light-wood cylinder legs with round wooden disc feet, a red felt messenger bag with a round wooden button on its flap, the strap worn diagonally from Poco's own right shoulder to its own left hip, bag flap closed; Poco's height is about 0.6 times the height of the vending machine. Mochi: a soft felt creature in ivory white (it looks pale cream under warm light), shaped like a rounded square mochi cube, two small black dot eyes, no mouth, about one third of Poco's height, only partially peeking out from the vending machine's retrieval slot by pushing the flap up from inside. Reference images are attached for the exact design of the characters and the location; match their shapes, materials, colors and proportions. Where the written description and a reference image differ in appearance, follow the reference image. The Poco reference image is a character turnaround sheet: it shows ONE single Poco from three angles (front, side, back) for appearance only. It is not a group of three robots. The Mochi reference image is a character turnaround sheet: it shows ONE single Mochi from three angles (front, three-quarter, side) for appearance only. It is not a group of three creatures. The vending corner reference image shows the location from the front at night with no characters: match the old pale-blue vending machine, its glass display, button panel, wide retrieval flap, the round wall clock above it, the street lamp and the cobblestone alley. Show exactly one Poco and exactly one Mochi in the image; never duplicate, clone or repeat any character, and do not reproduce the multi-angle layout of a reference sheet. Consistent character design, clean silhouette, no text anywhere.",
+        "negative_prompt": "text, letters, numbers, subtitles, captions, watermark, logo, readable signage, humans, realistic photograph, mouth on Poco, extra limbs, extra eyes, different bag color, harsh neon, horror, gore, motion blur on faces",
+        "aspect_ratio": "9:16",
+        "resolution": "1080x1920",
+        "references": [
+          {
+            "subject": "poco",
+            "kind": "character",
+            "path": "references/characters/poco/poco_reference.png",
+            "view": "turnaround: front / side / back",
+            "prompt_note": "The Poco reference image is a character turnaround sheet: it shows ONE single Poco from three angles (front, side, back) for appearance only. It is not a group of three robots"
+          },
+          {
+            "subject": "mochi",
+            "kind": "character",
+            "path": "references/characters/mochi/mochi_reference.png",
+            "view": "turnaround: front / three-quarter / side",
+            "prompt_note": "The Mochi reference image is a character turnaround sheet: it shows ONE single Mochi from three angles (front, three-quarter, side) for appearance only. It is not a group of three creatures"
+          },
+          {
+            "subject": "vending-corner",
+            "kind": "location",
+            "path": "references/locations/vending-corner/vending_corner_reference.png",
+            "view": "front, night",
+            "prompt_note": "The vending corner reference image shows the location from the front at night with no characters: match the old pale-blue vending machine, its glass display, button panel, wide retrieval flap, the round wall clock above it, the street lamp and the cobblestone alley"
+          }
+        ],
+        "output_dir": "media/ep003/images"
+      },
+      "video": {
+        "slot": "cut04",
+        "prompt": "Poco turns the cube upright; the rain falls downward again and Poco descends slowly and lands. A small rainbow appears on the cobblestones at its feet. Then something small drops into the retrieval slot and the yellowed flap sways slightly and stops. Poco only looks down. Nothing comes out of the slot in this cut. Reference images are attached for the exact design of the characters and the location; match their shapes, materials, colors and proportions. Where the written description and a reference image differ in appearance, follow the reference image. The Poco reference image is a character turnaround sheet: it shows ONE single Poco from three angles (front, side, back) for appearance only. It is not a group of three robots. The Mochi reference image is a character turnaround sheet: it shows ONE single Mochi from three angles (front, three-quarter, side) for appearance only. It is not a group of three creatures. The vending corner reference image shows the location from the front at night with no characters: match the old pale-blue vending machine, its glass display, button panel, wide retrieval flap, the round wall clock above it, the street lamp and the cobblestone alley. Show exactly one Poco and exactly one Mochi at all times in the shot; never duplicate, clone or repeat any character, and do not reproduce the multi-angle layout of a reference sheet. Camera: Static low front medium shot including Poco's landing spot and the retrieval flap. Duration: 5 seconds. Gentle handmade stop-motion-like miniature animation, slightly stepped motion, consistent character design and colors throughout, no text, no subtitles. Characters' feet stay planted on the ground unless floating is explicitly described.",
+        "negative_prompt": "text, letters, numbers, subtitles, captions, watermark, logo, readable signage, humans, realistic photograph, mouth on Poco, extra limbs, extra eyes, different bag color, harsh neon, horror, gore, motion blur on faces",
+        "init_image_slot": "cut04_start",
+        "references": [
+          {
+            "subject": "poco",
+            "kind": "character",
+            "path": "references/characters/poco/poco_reference.png",
+            "view": "turnaround: front / side / back",
+            "prompt_note": "The Poco reference image is a character turnaround sheet: it shows ONE single Poco from three angles (front, side, back) for appearance only. It is not a group of three robots"
+          },
+          {
+            "subject": "mochi",
+            "kind": "character",
+            "path": "references/characters/mochi/mochi_reference.png",
+            "view": "turnaround: front / three-quarter / side",
+            "prompt_note": "The Mochi reference image is a character turnaround sheet: it shows ONE single Mochi from three angles (front, three-quarter, side) for appearance only. It is not a group of three creatures"
+          },
+          {
+            "subject": "vending-corner",
+            "kind": "location",
+            "path": "references/locations/vending-corner/vending_corner_reference.png",
+            "view": "front, night",
+            "prompt_note": "The vending corner reference image shows the location from the front at night with no characters: match the old pale-blue vending machine, its glass display, button panel, wide retrieval flap, the round wall clock above it, the street lamp and the cobblestone alley"
+          }
+        ],
+        "duration_sec": 5,
+        "aspect_ratio": "9:16",
+        "output_dir": "media/ep003/videos"
+      },
+      "sound": {
+        "ambience": "作動音。着地の小さな音。",
+        "sfx": [
+          {
+            "at_sec": 2.3,
+            "sound": "ポン",
+            "description": "着地"
+          },
+          {
+            "at_sec": 2.8,
+            "sound": "コトン",
+            "description": "取り出し口に品物が落ちる音"
+          }
+        ],
+        "music": "着地で和音、品物の音のあとに一拍の休み。"
+      }
+    },
+    {
+      "cut_number": 5,
+      "start_sec": 16.0,
+      "duration_sec": 4,
+      "image": {
+        "slot": "cut05_start",
+        "prompt": "Handmade miniature diorama, stop-motion style 3D animation still, felt, clay and hand-painted wood textures, tiny real-world scale, tilt-shift shallow depth of field, vertical 9:16 composition. Deep blue night with warm amber practical lights, soft glow, cute and slightly uncanny mood. Poco stands on the cobblestones holding the upright rain cube against its chest with Poco's own left arm, a second small rainbow at its feet and the first rainbow screen-left. Behind the yellowed translucent retrieval flap a small round shadow is visible. Mochi's eyes peek over the flap edge. The middle-row screen-left button still glows amber. Setting: a narrow cobblestone alley corner in a tiny miniature town at night. An old small vending machine made of faded pale-blue painted metal with rust on its edges and rivets at the corners stands against a plaster wall; a large glass display window on the left side of its front with three empty wooden shelves and a warm old fluorescent tube inside at the top; a panel of round cream buttons in 3 rows by 4 columns to the right of the display window; a wide retrieval slot across the bottom with a yellowed translucent flap. On the wall above the machine hangs a round clock with a wooden rim and no numbers. Ivy on the wall, a warmly lit window and a flower pot to the right of the machine, a warm street lamp and steps in the left background, small glowing house windows far away, deep blue shadows and starry sky. Poco: a small handmade delivery robot with a cream-colored felt bean-shaped body (a tall rounded capsule; head and body are one piece), two short horizontal black eyes with rounded ends, no mouth, smooth light-wood arms without fingers, short light-wood cylinder legs with round wooden disc feet, a red felt messenger bag with a round wooden button on its flap, the strap worn diagonally from Poco's own right shoulder to its own left hip, bag flap closed; Poco's height is about 0.6 times the height of the vending machine. Mochi: a soft felt creature in ivory white (it looks pale cream under warm light), shaped like a rounded square mochi cube, two small black dot eyes, no mouth, about one third of Poco's height, only partially peeking out from the vending machine's retrieval slot by pushing the flap up from inside. Reference images are attached for the exact design of the characters and the location; match their shapes, materials, colors and proportions. Where the written description and a reference image differ in appearance, follow the reference image. The Poco reference image is a character turnaround sheet: it shows ONE single Poco from three angles (front, side, back) for appearance only. It is not a group of three robots. The Mochi reference image is a character turnaround sheet: it shows ONE single Mochi from three angles (front, three-quarter, side) for appearance only. It is not a group of three creatures. The vending corner reference image shows the location from the front at night with no characters: match the old pale-blue vending machine, its glass display, button panel, wide retrieval flap, the round wall clock above it, the street lamp and the cobblestone alley. Show exactly one Poco and exactly one Mochi in the image; never duplicate, clone or repeat any character, and do not reproduce the multi-angle layout of a reference sheet. Consistent character design, clean silhouette, no text anywhere.",
+        "negative_prompt": "text, letters, numbers, subtitles, captions, watermark, logo, readable signage, humans, realistic photograph, mouth on Poco, extra limbs, extra eyes, different bag color, harsh neon, horror, gore, motion blur on faces",
+        "aspect_ratio": "9:16",
+        "resolution": "1080x1920",
+        "references": [
+          {
+            "subject": "poco",
+            "kind": "character",
+            "path": "references/characters/poco/poco_reference.png",
+            "view": "turnaround: front / side / back",
+            "prompt_note": "The Poco reference image is a character turnaround sheet: it shows ONE single Poco from three angles (front, side, back) for appearance only. It is not a group of three robots"
+          },
+          {
+            "subject": "mochi",
+            "kind": "character",
+            "path": "references/characters/mochi/mochi_reference.png",
+            "view": "turnaround: front / three-quarter / side",
+            "prompt_note": "The Mochi reference image is a character turnaround sheet: it shows ONE single Mochi from three angles (front, three-quarter, side) for appearance only. It is not a group of three creatures"
+          },
+          {
+            "subject": "vending-corner",
+            "kind": "location",
+            "path": "references/locations/vending-corner/vending_corner_reference.png",
+            "view": "front, night",
+            "prompt_note": "The vending corner reference image shows the location from the front at night with no characters: match the old pale-blue vending machine, its glass display, button panel, wide retrieval flap, the round wall clock above it, the street lamp and the cobblestone alley"
+          }
+        ],
+        "output_dir": "media/ep003/images"
+      },
+      "video": {
+        "slot": "cut05",
+        "prompt": "Mochi lifts the flap from inside and nudges a small round paper lantern out with its forehead, keeping its body inside. Poco picks up the lantern by its thin wooden handle with Poco's own right arm tip while still holding the cube; the glowing button goes dark. The tiny flame leans toward the stairs in the screen-left background and keeps pointing there as Poco turns slightly. Both look toward the stairs. The flame is not hot; the paper does not burn. Do not reveal anyone on the stairs. Reference images are attached for the exact design of the characters and the location; match their shapes, materials, colors and proportions. Where the written description and a reference image differ in appearance, follow the reference image. The Poco reference image is a character turnaround sheet: it shows ONE single Poco from three angles (front, side, back) for appearance only. It is not a group of three robots. The Mochi reference image is a character turnaround sheet: it shows ONE single Mochi from three angles (front, three-quarter, side) for appearance only. It is not a group of three creatures. The vending corner reference image shows the location from the front at night with no characters: match the old pale-blue vending machine, its glass display, button panel, wide retrieval flap, the round wall clock above it, the street lamp and the cobblestone alley. Show exactly one Poco and exactly one Mochi at all times in the shot; never duplicate, clone or repeat any character, and do not reproduce the multi-angle layout of a reference sheet. Camera: Static slightly wider low front view including Poco, the lantern, Mochi at the flap, and the stairs in the screen-left background. Duration: 4 seconds. Gentle handmade stop-motion-like miniature animation, slightly stepped motion, consistent character design and colors throughout, no text, no subtitles. Characters' feet stay planted on the ground unless floating is explicitly described.",
+        "negative_prompt": "text, letters, numbers, subtitles, captions, watermark, logo, readable signage, humans, realistic photograph, mouth on Poco, extra limbs, extra eyes, different bag color, harsh neon, horror, gore, motion blur on faces",
+        "init_image_slot": "cut05_start",
+        "references": [
+          {
+            "subject": "poco",
+            "kind": "character",
+            "path": "references/characters/poco/poco_reference.png",
+            "view": "turnaround: front / side / back",
+            "prompt_note": "The Poco reference image is a character turnaround sheet: it shows ONE single Poco from three angles (front, side, back) for appearance only. It is not a group of three robots"
+          },
+          {
+            "subject": "mochi",
+            "kind": "character",
+            "path": "references/characters/mochi/mochi_reference.png",
+            "view": "turnaround: front / three-quarter / side",
+            "prompt_note": "The Mochi reference image is a character turnaround sheet: it shows ONE single Mochi from three angles (front, three-quarter, side) for appearance only. It is not a group of three creatures"
+          },
+          {
+            "subject": "vending-corner",
+            "kind": "location",
+            "path": "references/locations/vending-corner/vending_corner_reference.png",
+            "view": "front, night",
+            "prompt_note": "The vending corner reference image shows the location from the front at night with no characters: match the old pale-blue vending machine, its glass display, button panel, wide retrieval flap, the round wall clock above it, the street lamp and the cobblestone alley"
+          }
+        ],
+        "duration_sec": 4,
+        "aspect_ratio": "9:16",
+        "output_dir": "media/ep003/videos"
+      },
+      "sound": {
+        "ambience": "作動音が少し静まる。遠くの夜の気配。",
+        "sfx": [
+          {
+            "at_sec": 1.6,
+            "sound": "フッ",
+            "description": "ボタンの灯りが消える音"
+          },
+          {
+            "at_sec": 2.3,
+            "sound": "チリ",
+            "description": "小さな火が揺れる音"
+          }
+        ],
+        "music": "問いかけで終わる単音。"
+      }
+    }
+  ],
+  "audio": {
+    "music": {
+      "overall": "オルゴールと雨音。届かない→浮く→見つける、の3段の上昇。",
+      "bpm": 76,
+      "instrumentation": "オルゴール、柔らかな木琴、薄い低音。声なし。",
+      "structure": "0〜7秒は届かない3音、7〜11秒は浮く上昇、11〜16秒は着地の和音と品物の音、16〜20秒は問いかけの単音。"
+    },
+    "sfx_timeline": [
+      {
+        "time_sec": 0.4,
+        "cut": 1,
+        "sound": "ジ…",
+        "description": "光るボタンの小さなうなり"
+      },
+      {
+        "time_sec": 3.5,
+        "cut": 2,
+        "sound": "トコ",
+        "description": "木の足の小さな足音"
+      },
+      {
+        "time_sec": 5.2,
+        "cut": 2,
+        "sound": "…",
+        "description": "腕を伸ばす間の短い無音"
+      },
+      {
+        "time_sec": 8.0,
+        "cut": 3,
+        "sound": "シャラ",
+        "description": "雨が上へ向きを変える音"
+      },
+      {
+        "time_sec": 10.3,
+        "cut": 3,
+        "sound": "カチ",
+        "description": "ボタンを押す音"
+      },
+      {
+        "time_sec": 13.3,
+        "cut": 4,
+        "sound": "ポン",
+        "description": "着地"
+      },
+      {
+        "time_sec": 13.8,
+        "cut": 4,
+        "sound": "コトン",
+        "description": "取り出し口に品物が落ちる音"
+      },
+      {
+        "time_sec": 17.6,
+        "cut": 5,
+        "sound": "フッ",
+        "description": "ボタンの灯りが消える音"
+      },
+      {
+        "time_sec": 18.3,
+        "cut": 5,
+        "sound": "チリ",
+        "description": "小さな火が揺れる音"
+      }
+    ]
+  },
+  "publish": {
+    "instagram": {
+      "caption": "Too high to reach — unless the rain goes upside down.\nEpisode 3 — The Wandering Lantern\n🔊 Sound on.\n\nとどかないボタン。雨をさかさにすれば。\n第3話「まよいのランタン」\n🔊 音ありでどうぞ\n\n#午前0時の自販機 #ポコ #モチ #ショートアニメ #ミニチュア #shortanimation"
+    },
+    "youtube": {
+      "title": "The Wandering Lantern｜まよいのランタン｜The Midnight Vending Machine Ep. 3 #shorts",
+      "description": "Too high to reach — unless the rain goes upside down.\nThe Midnight Vending Machine — Episode 3: The Wandering Lantern\nA wordless 20-second short. Sound on.\n\nとどかないボタン。雨をさかさにすれば。\n第3話「まよいのランタン」\n音ありでお楽しみください。\n\n#午前0時の自販機 #ショートアニメ #ミニチュア\n\nMade from AI-generated images, then edited and composited.\nこの作品は、画像生成AIで作った絵をもとに、編集・合成で制作しています。",
+      "tags": [
+        "午前0時の自販機",
+        "ポコ",
+        "モチ",
+        "ミニチュア",
+        "shortanimation",
+        "shorts"
+      ],
+      "made_for_kids": false
+    },
+    "ai_disclosure": "この作品は、画像生成AIで作った絵をもとに、編集・合成で制作しています。"
+  }
+}
