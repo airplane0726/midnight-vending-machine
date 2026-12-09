@@ -10,10 +10,10 @@ python3 -m storyengine budget
 
 ## 現状
 - 2026-12-07: 第2回「Ice that climbs」を事前制作（実費 $0.69・110円、品質確認合格、PR #97）し、Actions の auto tick で 2026-12-12 21:00 JST へ予約公開済み（oEk53-ldS-8・private＋publishAt、PR #99）。公開後は tick が public を確認して記録し Issue #91 に通知。`config.json` の scheduler が有効の間、公開・予約は tick だけ（`ailab publish` は拒否）、制作は公開枠の7日前から（`ailab next` が produce）。第3回は 12/12 21:01 の定期タスクで制作（12/19 枠）。
+- 2026-12-09: 利用者が YouTube Studio で oEk53-ldS-8 の 12/12 の公開予約を確認済み（台帳 works/unscripted-ai/ledger.json の第2回は scheduled）。**再生成・再アップロード・予約解除はしない**。以前の「第2回は未制作」（12/6 の旧タスクの報告、docs/HANDOFF.md 12/6 05:30 の項）は古く、最新の台帳と照合して訂正済み（docs/HANDOFF.md の 2026-12-08 照合の項）。公開の確認・記録はまだ（12/12 21:00 以降に auto tick）。
 - 第1回: 再編集版（B案「AIの挑戦を見せる」、33.8秒、英語基本）を利用者が 2026-12-05 05:24 に承認。
   承認は `works/unscripted-ai/episodes/ep001/approval.json`（video_v2.mp4 の sha256 d34da9da… と題・説明の sha256）。
-  - 公開予定: 12/5（土）21:01 の定期実行。その実行で第2回を制作し、12/12 に公開する予定。
-  - 公開の記録（`works/unscripted-ai/ledger.json`）は、この文書の作成時点で**空**（未公開。公開されたかは未確認）。
+  - 公開済み: v9TCOxMt2fE（2026-12-05、台帳 found_public）。上の「12/5 に第2回を制作」という当初の予定は実行されず、第2回は 12/7 に事前制作した（上）。
 - 第2回以降: 題材と制作方法は AI が選ぶ（`prompts/scheduled_ailab.md`）。PR #29 の `prototypes/ai-budget-series/ep002_plan.md`（水滴が氷の階段になる案、見積もり上限 約195円）は参考の案で、240円の上限に合わせる必要がある。
 
 ## 素材の保存先
