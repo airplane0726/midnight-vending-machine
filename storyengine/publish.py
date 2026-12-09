@@ -419,6 +419,26 @@ def assert_can_post(series: Series, n: int, platform: str, *, verified_sha: str 
     return man
 
 
+def manual_pending(series: Series, n: int) -> set[str]:
+    """自動送信をやめて手動投稿に切り替えた投稿先（台帳の history の manual_pending。投稿を記録したら対象外）。"""
+    e = load_ledger(series)["episodes"].get(str(n)) or {}
+    posts = e.get("posts") or {}
+    return {h["platform"] for h in e.get("history") or []
+            if h.get("event") == "manual_pending" and h.get("platform") and h["platform"] not in posts}
+
+
+def mark_manual_pending(series: Series, n: int, platform: str, reason: str) -> dict[str, Any]:
+    """自動送信が失敗した投稿先を「手動投稿待ち」にする（以後、自動では送らない）。二重には書かない。"""
+    with exclusive_lock(series.root / "publish" / ".ledger.lock"):
+        led = load_ledger(series)
+        e = _entry(led, n)
+        if any(h.get("event") == "manual_pending" and h.get("platform") == platform for h in e["history"]):
+            return e
+        _log(e, "manual_pending", platform=platform, reason=reason[:300])
+        save_ledger(series, led)
+        return e
+
+
 def record_post(series: Series, n: int, platform: str, *, url: str | None = None, post_id: str | None = None,
                 done: bool = False, verified_sha: str | None = None, verification: str = "") -> dict[str, Any]:
     """利用者が投稿したことを記録する（手動投稿・API 投稿のどちらも）。同じ投稿先への二重記録は拒否。

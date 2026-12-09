@@ -403,6 +403,7 @@ def publish_targets(series: Series, n: int) -> list[str]:
     yt = youtube.channel_cfg(series, active_channel(series))["ledger_platform"]
     want = [yt if p == "youtube" else p for p in load_standing(series).get("platforms", [])]
     skip = set((c.get("skip_platforms") or {}).get(str(n), []))
+    skip |= publish.manual_pending(series, n)   # 手動投稿に切り替えた投稿先は自動で送らない
     e = publish.load_ledger(series)["episodes"].get(str(n)) or {}
     posts = e.get("posts") or {}
     # YouTube の予約公開（publishAt）を設定済みの話は、YouTube 側が公開する。ここでは送らない（auto tick が公開を確かめて記録する）
@@ -680,6 +681,11 @@ def dispatch(workflow: str, n: int, sha16: str, mode: str, *, gh=_gh, wait=time.
     return {"status": "no_result", "conclusion": run.get("conclusion"), "_request_id": rid, "error": err}
 
 
+def manual_fallback(series: Series, n: int) -> list[str]:
+    """暦の manual_fallback: 自動送信に失敗したら手動投稿へ切り替える投稿先（利用者がその回だけ決める）。"""
+    return list(((load_calendar(series) or {}).get("manual_fallback") or {}).get(str(n), []))
+
+
 def publish_episode(series: Series, n: int, *, gh=_gh, wait=time.sleep, polls: int = 120,
                     targets: list[str] | None = None) -> dict[str, Any]:
     """事前承認（または暦で個別に承認された既存アップロード）の範囲で、YouTube（送信先チャンネル）・Instagram に
@@ -709,6 +715,12 @@ def publish_episode(series: Series, n: int, *, gh=_gh, wait=time.sleep, polls: i
         if res is None or res.get("status") not in ("published", "auto_published"):
             found = dispatch(wf, n, sha[:16], "find", gh=gh, wait=wait, polls=polls, **kw)
             if not found or not found.get("match"):
+                if not is_yt and pf in manual_fallback(series, n):
+                    # 利用者が決めた手動投稿への切り替え（自動は1回だけ。以後は送らない。投稿は利用者が確認してから）
+                    why = (res or {}).get("error") or (res or {}).get("status") or "結果なし"
+                    publish.mark_manual_pending(series, n, pf, f"自動送信が失敗: {why}")
+                    out[pf] = {"url": None, "manual": "pending", "error": str(why)[:200]}
+                    continue
                 raise AutoError(f"{pf} の結果が分からず、既存の投稿も見つからない（再送せず停止）: {res and res.get('status')}")
             m = found["match"]
             if is_yt and m.get("privacy") != "public":

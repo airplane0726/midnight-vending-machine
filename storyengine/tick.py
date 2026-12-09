@@ -306,8 +306,16 @@ def execute(series: Series, acts: list[dict[str, Any]], *, now: _dt.datetime | N
                 out = auto.publish_episode(series, n, gh=gh, wait=wait, polls=polls, targets=a["targets"])
                 persist(series, f"tick: 第{n}話 公開の記録（{', '.join(out)}）", git=git)
                 done.append(f"第{n}話 公開 {out}")
-                notify("公開完了", f"第{n}話 " + " / ".join(f"{p}: {v.get('url')}" for p, v in out.items()),
-                       key=f"published-{n}-{'-'.join(sorted(out))}", gh=gh)
+                ok = {p: v for p, v in out.items() if not v.get("manual")}
+                if ok:
+                    notify("公開完了", f"第{n}話 " + " / ".join(f"{p}: {v.get('url')}" for p, v in ok.items()),
+                           key=f"published-{n}-{'-'.join(sorted(ok))}", gh=gh)
+                for p, v in out.items():
+                    if v.get("manual"):
+                        notify("手動投稿へ切替", f"第{n}話 {p} の自動投稿は失敗（{v.get('error')}）。自動の再送は止めた。"
+                               f"プロフィールで未投稿を確かめてから手動で投稿し、リール URL を Claude に送ってください"
+                               f"（publish/ep{n:03d}/instagram.md の投稿文と承認済みの投稿版を使う）",
+                               key=f"manual-{n}-{p}", gh=gh)
             elif k == "post":
                 out = auto.post_publish(series, n, gh=gh, wait=wait, polls=polls, now=now)
                 persist(series, f"tick: 第{n}話 公開の後処理の記録", git=git)
