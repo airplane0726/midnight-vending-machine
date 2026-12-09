@@ -208,6 +208,17 @@
           "step": "legacy",
           "request_id": "8363c7c058b69a4a6f892c500830908d",
           "error": "エラー: YouTube API エラー HTTP 400（リフレッシュトークンが無効・期限切れの可能性） invalid_grant: Token has been expired or revoked."
+        },
+        {
+          "at": "2026-12-09T18:42:38+00:00",
+          "event": "legacy_private",
+          "step": "legacy",
+          "platform": "youtube",
+          "video_id": "NSBSIQM1miA",
+          "privacy_before": "public",
+          "privacy_after": "private",
+          "by": "studio_manual",
+          "verification": "studio_screen: 利用者の指示で Claude in Chrome から YouTube Studio（旧チャンネル UCGznhN3RnFBtcNFat21hQNA）で非公開に変更・保存し、コンテンツ一覧を再読み込みして NSBSIQM1miA=非公開、新チャンネル UCm8qhXwyx3mC4whT5Sk3uDw の pU4mapdGeCA=公開 を確認（API の結果ではない）"
         }
       ],
       "package_sha256": "sha256:1fb0030b57a33a18a6a2e768726d293bf5a58edc456997a5b683be5fafc78627",
