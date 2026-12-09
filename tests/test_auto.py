@@ -243,6 +243,48 @@ class TestPublishFlow(AutoBase):
             self.assertEqual(out["youtube"]["post_publish"], "pending")
 
 
+    def test_manual_fallback_stops_resend_for_that_platform_only(self):
+        auto.calendar_path(self.series).write_text(json.dumps({"manual_fallback": {"1": ["instagram"]}}), encoding="utf-8")
+        sent = []
+
+        def fake_dispatch(wf, n, sha, mode, **kw):
+            sent.append((wf, mode))
+            rid = "ef" * 16
+            if wf.startswith("youtube"):
+                res = {"episode": 1, "mode": "auto", "status": "auto_published", "video_id": "V1",
+                       "url": "https://youtube.com/shorts/V1", "video_sha256": APPROVED_SHA}
+                return dict(res, _request_id=rid, _log=f"t {youtube.RESULT_PREFIX} {rid} {json.dumps(res)}\n")
+            if mode == "find":
+                return {"status": "not_found", "match": None, "_request_id": rid}
+            return {"status": "error", "error": "API access blocked", "_request_id": rid}
+        with mock.patch.object(auto, "dispatch", side_effect=fake_dispatch):
+            out = auto.publish_episode(self.series, 1)
+            self.assertEqual(out["instagram"]["manual"], "pending")
+            self.assertEqual(publish.manual_pending(self.series, 1), {"instagram"})
+            self.assertNotIn("instagram", auto.publish_targets(self.series, 1))
+            sent.clear()
+            self.assertEqual(auto.publish_episode(self.series, 1), {})   # 自動では再送しない
+            self.assertEqual(sent, [])
+        e = publish.load_ledger(self.series)["episodes"]["1"]
+        self.assertNotIn("instagram", e["posts"])
+        # 利用者が返した URL を記録すれば、手動待ちは解ける
+        publish.record_post(self.series, 1, "instagram", url="https://www.instagram.com/reel/M/", verification="test",
+                           verified_sha=APPROVED_SHA)
+        self.assertEqual(publish.manual_pending(self.series, 1), set())
+
+    def test_without_manual_fallback_unknown_instagram_still_stops(self):
+        def fake_dispatch(wf, n, sha, mode, **kw):
+            if wf.startswith("youtube"):
+                rid = "ef" * 16
+                res = {"episode": 1, "mode": "auto", "status": "auto_published", "video_id": "V1",
+                       "url": "https://youtube.com/shorts/V1", "video_sha256": APPROVED_SHA}
+                return dict(res, _request_id=rid, _log=f"t {youtube.RESULT_PREFIX} {rid} {json.dumps(res)}\n")
+            return {"status": "not_found" if mode == "find" else "error", "match": None, "_request_id": "r"}
+        with mock.patch.object(auto, "dispatch", side_effect=fake_dispatch):
+            with self.assertRaises(auto.AutoError):
+                auto.publish_episode(self.series, 1)
+        self.assertEqual(publish.manual_pending(self.series, 1), set())
+
 class TestFind(AutoBase):
     def test_youtube_auto_refused_without_standing(self):
         auto.standing_path(self.series).unlink(missing_ok=True)
