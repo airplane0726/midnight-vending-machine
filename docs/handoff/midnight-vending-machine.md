@@ -17,7 +17,7 @@ python3 -m storyengine budget
 - 公開の暦: 19:00 JST・3日ごと（first_date 2026-12-06）。
 - 公開・予約・後処理は Actions の auto tick（毎時 :07・:37、`production/scheduler.json` enabled）。通知は Issue #91。詳細は docs/HANDOFF.md の 2026-12-07 の項。
 - Instagram の接続確認（2026-12-09、利用者の依頼、投稿・動画送信なし）: Actions instagram-publish inspect（run 48272082794、依頼 ID e3e5ca7a1d28e062a32bb7d9109aaf67）が **HTTP 400 OAuthException code=200 sub=5258005「API access blocked」** で失敗。認証（INSTAGRAM_ACCESS_TOKEN）は読めているが、Meta 側でアプリの API アクセスが止められている。原因は未確定（同じ日に利用者の Facebook ログインで本人確認の画面が出ており、関係するかは未確認）。このままだと 12/12 第3話の Instagram 自動投稿は失敗し、関門（youtube_midnight＋instagram）により第4話の制作が止まる。YouTube の予約公開には影響しない。関門・設定は変えていない（利用者の判断待ち）。
-  - 2026-12-09 18:41 JST 利用者の報告: Instagram **@moyrr_s のアカウントが「不正アクセスの可能性」でロック**され、回復方法はセルフィー動画だけ。セルフィーの本人確認は「完了できませんでした」。API access blocked はこのロックによるものとみられる（未確定）。連絡先は変更していない。回復するまで自販機の Instagram 投稿はできない。
+  - 2026-12-09 18:41 JST 利用者の報告: **Facebook のアカウント**（@moyrr_s の投稿に使う Meta のアプリ・ビジネスポートフォリオにつながるもの）が「不正アクセスの可能性」でロックされ、回復方法はセルフィー動画だけ。セルフィーの本人確認は「完了できませんでした」（Instagram @moyrr_s 自体のロックではない、と利用者が訂正）。API access blocked がこのロックによるかは未確定。連絡先は変更していない。
 - TikTok・X・note: 未記録（手動投稿。URL を受け取ったら `publish record`）。
 
 ## 素材の保存先
