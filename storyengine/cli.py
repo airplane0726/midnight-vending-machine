@@ -1075,7 +1075,14 @@ def cmd_ailab(args) -> int:
                 if args.mode == "publish":
                     from .google_drive import GoogleDriveStore
                     store = GoogleDriveStore({"params": {"folder_name": ig.cfg()["drive_folder"]}})
-                r = ig.remote_run(args.episode or None, args.mode, ig.client_from_env(), store, request_id=args.request_id)
+                try:
+                    client = ig.client_from_env()
+                except ig.AilabInstagramError as e:   # 未登録でも結果行を出す（呼び出し側が理由を読めるように）
+                    print(f"{ig.RESULT_PREFIX} {args.request_id} " + json.dumps(
+                        {"episode": args.episode or None, "mode": args.mode, "status": "error", "error": str(e)},
+                        ensure_ascii=False, sort_keys=True))
+                    return 3
+                r = ig.remote_run(args.episode or None, args.mode, client, store, request_id=args.request_id)
                 return 0 if r.get("status") not in ("error",) else 3
             elif a in ("ig-inspect", "ig-find", "ig-check"):   # 読み取りだけ（送信なし）を Actions で
                 res, rid = ig.dispatch(args.episode, a[3:])
