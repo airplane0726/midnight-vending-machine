@@ -34,5 +34,15 @@
   "enabled": true,
   "enabled_at": "2026-12-07T13:45:00+00:00",
   "note": "利用者の指示（2026-12-07）: 公開は Actions の auto tick が status.publishAt で暦の公開枠に予約し、公開を確かめて記録する。制作は公開枠の7日前から。false で従来の公開経路（定期タスクの ailab publish）に戻る"
+ },
+ "instagram": {
+  "username": "moyrr_ailab",
+  "ledger_platform": "instagram_ailab",
+  "drive_folder": "UNSCRIPTED AI",
+  "token_env": "INSTAGRAM_AILAB_ACCESS_TOKEN",
+  "user_id_env": "INSTAGRAM_AILAB_USER_ID",
+  "auto_after_youtube": true,
+  "verified_username": null,
+  "note": "利用者の指示（2026-12-09）: 第1回から Instagram @moyrr_ailab にも投稿。各回は YouTube の公開を確認した後、同じ承認済み動画を1回だけ（#shorts だけ外した承認済みの題・説明文）。自販機の INSTAGRAM_* には切り替えない。verified_username は初回連携の inspect でユーザー名を確かめてから入れる（null の間は自動投稿しない）"
  }
 }
