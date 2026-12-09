@@ -40,6 +40,18 @@
       "funding": "reserve",
       "closed_note": "実費 8クレジット＝$0.08（784→776）。ledger other_spends に1件記録",
       "note": "静止画1枚の再送（短縮版989文字、gen4_image 1080p）。予備から上限15円（2026-12-07 利用者承認、送信後は再試行なし）。手で同じ確認をして予約"
+    },
+    {
+      "id": "1cf0d49eadfebbe9",
+      "month": "2026-12",
+      "series": "midnight-vending-machine",
+      "episode": 3,
+      "jpy": 128.8,
+      "usd": 0.7,
+      "holder": "session_01Jd9Qi4y2vFfzRThfpN6rJW",
+      "status": "settled",
+      "at": "2026-12-09T10:03:38+00:00",
+      "closed_note": ""
     }
   ]
 }
