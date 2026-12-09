@@ -192,6 +192,22 @@
           "platform": "youtube_midnight",
           "publish_at": "2026-12-09T10:00:00Z",
           "request_id": "c5e0ea8895c2f6104b39e662fea3a3af"
+        },
+        {
+          "at": "2026-12-09T16:58:33+00:00",
+          "event": "playlist_added",
+          "step": "playlist",
+          "request_id": "fa8a42e58c858ed31a63a2288b2c3980",
+          "platform": "youtube_midnight",
+          "playlist_id": "PLVK70r-WHOhQ",
+          "added": true
+        },
+        {
+          "at": "2026-12-09T16:59:00+00:00",
+          "event": "post_publish_failed",
+          "step": "legacy",
+          "request_id": "8363c7c058b69a4a6f892c500830908d",
+          "error": "エラー: YouTube API エラー HTTP 400（リフレッシュトークンが無効・期限切れの可能性） invalid_grant: Token has been expired or revoked."
         }
       ],
       "package_sha256": "sha256:1fb0030b57a33a18a6a2e768726d293bf5a58edc456997a5b683be5fafc78627",
