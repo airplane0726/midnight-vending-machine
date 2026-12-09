@@ -5,6 +5,10 @@
 主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
 
 ## 現在の状況
+- 2026-12-10 04:50 JST 画面との照合の依頼（Claude in Chrome、読み取りだけ）: この会話（クラウド）からは利用者の Chrome・PC に接続できず（Claude in Chrome のツールなし、接続できる PC なし）、Instagram・Facebook/Meta・YouTube Studio の**画面は未確認**。代わりに API で読み取り:
+  - 自販機 新チャンネル（UCm8qhXwyx3mC4whT5Sk3uDw・@moyrr_midnight）: 第1話 DIKnz_27SOU public（run 48378953004）、第2話 pU4mapdGeCA public（run 48378825201）・再生リスト「The Midnight Vending Machine｜午前0時の自販機」（公開・2本）に入っている（inspect run 48379025010）。第3話は**未アップロード・未予約**（PR #137 のマージ待ち。マージ後に tick が非公開アップロードと 12/12 19:00 の予約を行う）。
+  - 旧チャンネル NSBSIQM1miA: 旧チャンネル用トークン失効のため API で読めない。台帳は 12/9 Studio で非公開（PR #135、画面で確認した記録）。
+  - UNSCRIPTED AI（UC8WV84HPTfKe48jRAqjCI7A）: 第1回 v9TCOxMt2fE public、第2回 oEk53-ldS-8 private・publishAt 2026-12-12T12:00:00Z（= 12/12 21:00 JST）（ailab find run 48378825001・48379124664）。
 - 2026-12-10 04:20 JST 自販機 第3話の仕上げと Instagram の切り替え準備（利用者の指示。追加の有料生成なし）:
   - **第3話「まよいのランタン」20秒版を完成・承認**: 通常速度で、生成画像と合成の切り替え（0.35〜0.45秒のクロスフェード）でポコが二重に見えたため、切り替えをすべて1コマ（0.04秒）に変更（edits/ep003_roughcut.json）。final ep003-final-9f3a6530d0ed605a.mp4（自動確認すべて合格。旧版 e8ab77b2・eda5ec02 も保存）。表紙 A-lantern（日）・EN-A-lantern（英）、投稿版 ep003-post-27126e5cb9443146.mp4（sha256 3ff01bff0745…）、publish/ep003/ の各投稿先の文章。Drive に保存し restore --check で照合。動画QA pass → request-review → 事前承認で approved。費用 0円。
   - **制作の記録は PR #137（利用者のマージ待ち）**: `auto merge` は edits/ep003_covers_en.json が許可外のため停止し、通常のマージはこの環境では拒否された。PR #137 には共有ロックの解除（production/lock.json）も含む。**マージされるまで、ロックが残るため定期タスク・auto tick は第3話を進めない。12/12 19:00 公開には 12/12 の公開前（できれば 12/11 中）のマージが必要**。マージ後、tick が YouTube へ非公開でアップロード → 12/12 19:00 の予約公開。
