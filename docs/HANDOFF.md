@@ -5,6 +5,11 @@
 主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
 
 ## 現在の状況
+- 2026-12-09 20:20 JST 自販機第2話の公開後の確認（利用者の依頼、読み取りだけ。再送・変更・課金なし）:
+  - 確認済み: 新チャンネル pU4mapdGeCA は予約どおり公開（tick が YouTube で public を確認、台帳 posts.youtube_midnight 2026-12-09T10:02:30Z・published_by_schedule、commit 429098a）。Issue #91 に「公開完了」通知（10:02:32Z）。起動は 19:01 の Claude 定期タスクの auto sync-tick による auto-tick（run 48276865581、workflow_dispatch）で、schedule 起動による記録ではない。
+  - **未完了: 再生リスト追加・旧チャンネル第2話 NSBSIQM1miA の非公開化**。19:51 の schedule tick（run 48285479349）は「共有ロックが session_01Jd9Qi4y2vFfzRThfpN6rJW に保持中のため見送り」。ロックは第3話の画像の品質確認不合格で停止した定期タスクが保持したまま（PR #124）。ロックが外れるまで後処理は進まない。旧動画は削除されていない（変更なし）。
+  - 共有ロック: null ではない（上の保持中）。この確認では外していない（別の実行のロック）。
+  - 第3話: 19:01 の定期タスクで制作を開始し、画像5枚（約66円）を生成したが品質確認で不合格・停止（12/12 公開に向けて利用者の判断待ち）。
 - 2026-12-09 19:24 JST 定期タスク（自販機）: **停止（第3話 画像の品質確認が不合格）**。
   - 第2話: auto sync-tick で auto-tick（run 48276865581）を起動し、YouTube 新チャンネル pU4mapdGeCA の公開（台帳 2026-12-09T10:02:30Z、published_by_schedule）が main に記録された（commit 429098a）。再生リスト追加・旧チャンネル第2話（NSBSIQM1miA）の非公開は auto-tick の後処理待ち（この実行では未確認）。
   - 第3話「まよいのランタン」: 利用者採用の plans/ep003.json を書き直さず validate → auto approve-draft → 登録。予約 1cf0d49eadfebbe9（$0.70 上限）→ 画像5枚を生成（$0.4121＝約66円、settle 済み）。Drive への保存は images 内で persisted（restore --check は、persist が ep001/ep002 の表紙のローカル欠如で exit 1 になったため未実行）。
