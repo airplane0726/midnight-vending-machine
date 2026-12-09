@@ -17,7 +17,7 @@
 - **認証は作品ごとに分け、混同しない**（値は GitHub Actions のシークレットだけ。表示・記録・移動をしない）:
   - Google ドライブ: `GOOGLE_*`（保存・照合）
   - YouTube 共通のクライアント: `YOUTUBE_CLIENT_ID`／`YOUTUBE_CLIENT_SECRET`
-  - YouTube 旧チャンネル（本人用 moyrr_s）: `YOUTUBE_REFRESH_TOKEN`／自販機の新チャンネル: `YOUTUBE_MIDNIGHT_REFRESH_TOKEN`／UNSCRIPTED AI: `YOUTUBE_AILAB_REFRESH_TOKEN`
+  - YouTube 旧チャンネル（本人用。2026-12-09 時点の表示名 moyu・@s_moyur、ID UCGznhN3RnFBtcNFat21hQNA）: `YOUTUBE_REFRESH_TOKEN`／自販機の新チャンネル: `YOUTUBE_MIDNIGHT_REFRESH_TOKEN`／UNSCRIPTED AI: `YOUTUBE_AILAB_REFRESH_TOKEN`
   - Instagram（自販機 @moyrr_s）: `INSTAGRAM_*`
 - **自動実行の記録**は従来どおり `docs/HANDOFF.md` の「現在の状況」に追記される（予約タスクの手順と自動マージの許可範囲がこのファイル名に依存しているため、場所は変えない）。
   作品別の文書を読んだあと、`docs/HANDOFF.md` の「現在の状況」で**その作品の最新の行**も確認する。
