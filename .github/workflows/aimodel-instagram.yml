@@ -1,20 +1,25 @@
-# AIモデルの Instagram（作品専用アカウントだけ）。読み取りだけ（inspect＝接続先のユーザー名・ID／list＝投稿一覧）。
+# AIモデルの Instagram（作品専用アカウントだけ）。inspect＝接続先のユーザー名・ID／list＝投稿一覧／find＝同じ投稿の照合（読み取り）／
+# publish＝posts/<post>.json の1本を1回だけ（同じ投稿が一覧にあれば送らない。動画・表紙は非公開の Drive「AIモデル」から取り出して照合）。
 #
 # - 認証は INSTAGRAM_AIMODEL_ACCESS_TOKEN／INSTAGRAM_AIMODEL_USER_ID だけ。自販機・UNSCRIPTED AI の INSTAGRAM_* は渡さない。
 # - ユーザー名が works/ai-model/config.json の instagram.username（未確定なら username_candidates）と違えば何もしない。
-# - 結果は「AIMODEL_IG_RESULT <依頼ID> <JSON>」の1行。トークンは表示しない。投稿はしない。
+# - 結果は「AIMODEL_IG_RESULT <依頼ID> <JSON>」の1行。トークンは表示しない。失敗しても作り直さない。
 name: aimodel-instagram
-run-name: aimodel-ig ${{ inputs.mode }} ${{ inputs.request_id }}
+run-name: aimodel-ig ${{ inputs.mode }} ${{ inputs.post }} ${{ inputs.request_id }}
 
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "inspect／list（どちらも読み取りだけ）"
+        description: "inspect／list／find（読み取りだけ）／publish"
         required: true
         type: choice
-        options: [inspect, list]
+        options: [inspect, list, find, publish]
         default: inspect
+      post:
+        description: "投稿の ID（find・publish。例: look01）"
+        required: false
+        type: string
       request_id:
         description: "依頼 ID（16進32文字）"
         required: true
@@ -30,7 +35,7 @@ concurrency:
 jobs:
   read:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 25
     permissions:
       contents: read
     steps:
@@ -50,19 +55,38 @@ jobs:
       - name: Check inputs
         env:
           MODE: ${{ inputs.mode }}
+          POST: ${{ inputs.post }}
           REQUEST_ID: ${{ inputs.request_id }}
         run: |
           set -eu
-          case "$MODE" in inspect|list) ;; *) echo "invalid mode"; exit 1;; esac
+          case "$MODE" in inspect|list|find|publish) ;; *) echo "invalid mode"; exit 1;; esac
+          case "$MODE" in find|publish) printf '%s' "$POST" | grep -Eq '^[a-z0-9_-]{1,32}$' || { echo "invalid post"; exit 1; };; esac
           printf '%s' "$REQUEST_ID" | grep -Eq '^[0-9a-f]{32}$' || { echo "invalid request_id"; exit 1; }
 
       - name: Instagram (read only)
+        if: inputs.mode != 'publish'
         working-directory: repo
         env:
           MODE: ${{ inputs.mode }}
+          POST: ${{ inputs.post }}
           REQUEST_ID: ${{ inputs.request_id }}
           INSTAGRAM_AIMODEL_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_AIMODEL_ACCESS_TOKEN }}
           INSTAGRAM_AIMODEL_USER_ID: ${{ secrets.INSTAGRAM_AIMODEL_USER_ID }}
         run: |
           set -eu
-          python3 -m storyengine aimodel ig-run --mode "$MODE" --request-id "$REQUEST_ID"
+          python3 -m storyengine aimodel ig-run --mode "$MODE" --post "$POST" --request-id "$REQUEST_ID"
+
+      - name: Instagram (publish)
+        if: inputs.mode == 'publish'
+        working-directory: repo
+        env:
+          POST: ${{ inputs.post }}
+          REQUEST_ID: ${{ inputs.request_id }}
+          INSTAGRAM_AIMODEL_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_AIMODEL_ACCESS_TOKEN }}
+          INSTAGRAM_AIMODEL_USER_ID: ${{ secrets.INSTAGRAM_AIMODEL_USER_ID }}
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
+        run: |
+          set -eu
+          python3 -m storyengine aimodel ig-run --mode publish --post "$POST" --request-id "$REQUEST_ID"
