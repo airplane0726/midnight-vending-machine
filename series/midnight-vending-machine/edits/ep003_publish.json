@@ -1,0 +1,21 @@
+{
+ "episode": 3,
+ "note": "第3話の投稿パッケージの指示。表紙は edits/ep003_covers.json から選ぶ。カット2〜4とランタンは利用者承認の修正生成4枚を決めの絵として使い、歩く・浮く・降りる動きは合成。AI 利用の表示は episode.json の ai_disclosure。",
+ "cover": "A-lantern",
+ "stills": [
+  1.0,
+  5.6,
+  9.0,
+  10.4,
+  13.8,
+  18.9
+ ],
+ "hashtags_remove": [],
+ "en": {
+  "title": "The Wandering Lantern",
+  "caption": "Midnight, the same night. The middle button is still lit — too high for Poco. Turn the rain upside down, float up, press. What drops out is a tiny paper lantern whose flame keeps pointing the same way.",
+  "short": "Too high to reach — unless the rain goes upside down.",
+  "youtube_title": "The Wandering Lantern｜まよいのランタン｜The Midnight Vending Machine Ep. 3 #shorts",
+  "ai_disclosure": "Made from AI-generated images, then edited and composited."
+ }
+}

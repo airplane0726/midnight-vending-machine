@@ -1,0 +1,50 @@
+{
+ "episode": 3,
+ "purpose": "新チャンネル（youtube_midnight）向けの英語の表紙。承認済みの投稿パッケージには含めない",
+ "source_slot": "final",
+ "font": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf",
+ "covers": [
+  {
+   "name": "EN-A-lantern",
+   "label": "英語 A-lantern",
+   "time": 18.9,
+   "shade": {
+    "y": 0,
+    "top": 0.6,
+    "height": 0.42
+   },
+   "lines": [
+    {
+     "text": "THE MIDNIGHT VENDING MACHINE",
+     "size": 44,
+     "y": 296,
+     "color": "0xFFE7B8",
+     "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+    },
+    {
+     "text": "Ep. 3",
+     "size": 54,
+     "y": 364,
+     "color": "white",
+     "border": 4,
+     "font": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
+    },
+    {
+     "text": "The Wandering Lantern",
+     "size": 74,
+     "y": 432,
+     "color": "white",
+     "border": 5,
+     "font": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
+    },
+    {
+     "text": "Too high to reach — unless the rain goes upside down.",
+     "size": 38,
+     "y": 542,
+     "color": "0xFFE7B8",
+     "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+    }
+   ]
+  }
+ ]
+}

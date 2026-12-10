@@ -272,6 +272,29 @@
           "verification": "scheduled_publish:c5e0ea8895c2f6104b39e662fea3a3af"
         }
       }
+    },
+    "3": {
+      "status": "approved",
+      "history": [
+        {
+          "at": "2026-12-09T18:44:10+00:00",
+          "event": "review_requested",
+          "package_sha256": "sha256:4fff0ba4056358a2954e772c4144ac26ce486cbce69b320d32b5065ad3950505"
+        },
+        {
+          "at": "2026-12-09T18:44:10+00:00",
+          "event": "approved",
+          "post_sha256": "3ff01bff0745a3019ae6740b7e0c23eb7b50eacda539c42a64357bf54fb2a48a"
+        }
+      ],
+      "package_sha256": "sha256:4fff0ba4056358a2954e772c4144ac26ce486cbce69b320d32b5065ad3950505",
+      "post_sha256": "3ff01bff0745a3019ae6740b7e0c23eb7b50eacda539c42a64357bf54fb2a48a",
+      "approved": {
+        "post_sha256": "3ff01bff0745a3019ae6740b7e0c23eb7b50eacda539c42a64357bf54fb2a48a",
+        "package_sha256": "sha256:4fff0ba4056358a2954e772c4144ac26ce486cbce69b320d32b5065ad3950505",
+        "at": "2026-12-09T18:44:10+00:00",
+        "note": "standing_approval 712a1e4d95a4（品質確認 合格）"
+      }
     }
   }
 }
