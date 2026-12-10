@@ -57,9 +57,20 @@
  },
  "next_episode_gate": {
   "required_platforms": [
-   "youtube_midnight",
-   "instagram"
+   "youtube_midnight"
   ],
-  "decided": "2026-12-02 利用者が A を選択（YouTube・Instagram の公開記録で次の話へ進む）。TikTok・X・note は未投稿のまま台帳で管理し、投稿したら publish record で記録する。2026-12-04 YouTube は新チャンネル（youtube_midnight）の公開記録で判定するよう利用者の指示で変更"
+  "decided": "2026-12-02 利用者が A を選択（YouTube・Instagram の公開記録で次の話へ進む）。TikTok・X・note は未投稿のまま台帳で管理し、投稿したら publish record で記録する。2026-12-04 YouTube は新チャンネル（youtube_midnight）の公開記録で判定するよう利用者の指示で変更 / 2026-12-11 利用者の指示で YouTube（youtube_midnight）の公開記録だけで次の話へ進む（Instagram はロック中のため、確認できたら古い順に掲載。instagram_backlog）"
+ },
+ "instagram_backlog": {
+  "enabled": true,
+  "username": "moyrr_s",
+  "check_hours_jst": [
+   8,
+   12,
+   16,
+   20,
+   23
+  ],
+  "note": "2026-12-11 利用者の指示: YouTube は継続。Instagram は毎回接続を確認し、使えるようになったら通知して、未投稿の話を第3話から古い順に1本ずつ掲載する。確認は GET だけ（指定の時刻の最初の30分の tick）"
  }
 }

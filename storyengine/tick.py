@@ -101,6 +101,14 @@ def plan(series: Series, now: _dt.datetime | None = None, lock: dict[str, Any] |
         acts.append({"kind": "publish", "episode": pd["episode"], "targets": pd["targets"]})
     for n in auto.post_publish_due(series, now):
         acts.append({"kind": "post", "episode": n})
+    # Instagram の未投稿分（YouTube 公開済み）: 決めた時刻にだけ接続を読み（GET）、使えれば古い順に1本送る
+    if auto.ig_backlog_enabled(series):
+        cfg = auto.ig_backlog_cfg(series)
+        jst = now.astimezone(auto.JST)
+        hours = cfg.get("check_hours_jst") or [8, 12, 16, 20, 23]
+        backlog = auto.ig_backlog(series)
+        if backlog and jst.hour in hours and jst.minute < 30:
+            acts.append({"kind": "ig_check", "episode": backlog[0], "backlog": backlog})
     return acts
 
 
@@ -316,6 +324,9 @@ def execute(series: Series, acts: list[dict[str, Any]], *, now: _dt.datetime | N
                                f"プロフィールで未投稿を確かめてから手動で投稿し、リール URL を Claude に送ってください"
                                f"（publish/ep{n:03d}/instagram.md の投稿文と承認済みの投稿版を使う）",
                                key=f"manual-{n}-{p}", gh=gh)
+            elif k == "ig_check":
+                done.append(ig_check(series, n, sha16, a.get("backlog") or [n], now=now, gh=gh, git=git, wait=wait,
+                                     polls=polls, stop=stop))
             elif k == "post":
                 out = auto.post_publish(series, n, gh=gh, wait=wait, polls=polls, now=now)
                 persist(series, f"tick: 第{n}話 公開の後処理の記録", git=git)
@@ -330,6 +341,28 @@ def execute(series: Series, acts: list[dict[str, Any]], *, now: _dt.datetime | N
             stop(f"第{n}話 {k}: GitHub の操作に失敗（{(ex.stderr or '')[:200]}）", f"gh-{k}-{n}-{now.date()}")
     stops.extend(NOTIFY_FAILURES)
     return {"done": done, "stops": stops}
+
+
+def ig_check(series: Series, n: int, sha16: str, backlog: list[int], *, now, gh, git, wait, polls, stop) -> str:
+    """Instagram の接続を GET で読み、使えれば（ユーザー名一致）復旧を知らせて、未投稿の一番古い話を1本だけ送る。
+    使えなければ何も送らない（通知もしない。次の確認時刻にまた読む）。"""
+    want = auto.ig_backlog_cfg(series).get("username")
+    r = auto.dispatch("instagram-publish", n, sha16, "inspect", gh=gh, wait=wait, polls=polls)
+    if not r or r.get("status") != "inspected":
+        return f"Instagram はまだ使えない（{((r or {}).get('error') or '結果なし')[:160]}）。未投稿 {backlog}"
+    if want and r.get("username") != want:
+        stop(f"Instagram の接続先が @{r.get('username')}（期待 @{want}）。送らない", f"ig-user-{now.date()}")
+        return "Instagram の接続先が違うため送らない"
+    notify("Instagram復旧", f"自販機の Instagram @{r.get('username')} が API で使える状態に戻った。未投稿 {backlog} を古い順に1本ずつ送る"
+           "（ログインできるかはアプリで確かめてください）", key=f"ig-recovered-{now.astimezone(auto.JST).date()}", gh=gh)
+    out = auto.publish_episode(series, n, gh=gh, wait=wait, polls=polls, targets=["instagram"])
+    persist(series, f"tick: 第{n}話 Instagram（未投稿分）を記録", git=git)
+    v = out.get("instagram") or {}
+    if v.get("manual"):
+        notify("手動投稿へ切替", f"第{n}話 Instagram の自動投稿は失敗（{v.get('error')}）。自動の再送は止めた", key=f"manual-{n}-instagram", gh=gh)
+    elif v.get("url"):
+        notify("公開完了", f"第{n}話 instagram: {v['url']}（未投稿分の送信）", key=f"published-{n}-instagram", gh=gh)
+    return f"第{n}話 Instagram {v}"
 
 
 def run(series: Series, *, dry_run: bool = False, now: _dt.datetime | None = None, gh=_gh, git=_git,
