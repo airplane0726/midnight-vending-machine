@@ -137,3 +137,18 @@
   - **投稿（publish）の処理はまだない**（初回の動画と投稿文を確認してから作る）。
 - **初回候補の動画 ai-model-look01-preview.mp4（1080×1920・5秒）はこの環境・リポジトリ・記録にない**。利用者に依頼。既存の ep001_try1.mp4（720×1280）は別物なので代用しない。新しい有料生成はしない。
 - 次: (1) 利用者が開設 → (2) Meta の開発者画面で専用アカウントを接続し、2つのシークレットを Actions に登録 → (3) Claude が aimodel-instagram inspect で名前と ID を照合して config に記録 → (4) 動画を受け取り確認、サムネ・投稿文を整えて利用者の確認 → (5) list で同じリールがないことを確認して1本だけ投稿、プロフィールから開ける URL を台帳に記録（結果不明なら再送せず list で照合）。
+
+## 初回リール LOOK 01 の投稿準備（2026-12-10 利用者の指示。再生成なし）
+- 受け取り: 利用者の添付 .mov 2件（1080×1920・24fps・5.0秒・120フレーム・H.264 High・音声なし）。2件は映像のフレームが同一（framemd5 d2897f88…）で、作成日時のメタデータ6バイトだけ違う。
+  **利用者が示した sha256 01c606af… とは2件とも一致しない**（端末で QuickTime の入れ物に作り直されたため。元の mp4 は手元にない）。利用者の確認待ち（元ファイルを Drive 経由で渡してもらえば照合できる）。
+- 投稿版: `media/look01/look01_post.mp4`（再エンコードなし・入れ物だけ MP4 faststart。sha256 fc2ca591114c8c16…、フレームは添付と同一）。
+- 表紙: `media/look01/look01_cover.jpg`（0.0秒のフレーム、下部に「LOOK 01 / white linen × teal / 架空のAIモデル ｜ AI-generated」。スマホは隠さない。プロフィールの 3:4 でも文字が入る。sha256 35d73339…）。
+- 投稿文・設定: `works/ai-model/posts/look01.json`（1行目「LOOK 01｜白シャツ羽織りのティール水着」、AI の架空の人物である旨を日英で明記、263文字・ハッシュタグ8個）。
+- 保存: Drive「AIモデル」（非公開）に投稿版・表紙・受け取った .mov の3件を保存し、取り出して全件一致（`storage_manifest_look01.json`）。動画・表紙は公開リポジトリに入れない。
+- 二重投稿の防止（`storyengine/aimodel_instagram.py`、Actions `aimodel-instagram` の publish）:
+  - 送る前: 専用アカウントのユーザー名・ID の照合記録（config の username・verified_username・verified_user_id）がなければ送らない。台帳 `works/ai-model/ledger.json` に記録済み・前回結果不明・前回エラー・起動だけ記録されて確定がない（途中で止まった）なら送らない。
+  - Actions 内: 接続先のユーザー名と ID（Instagram Login では /me の user_id とシークレットの ID）を照合 → 投稿一覧に投稿文の1行目が同じものがあれば送らない → Drive から取り出して sha256 照合 → 取り込みの間だけ公開リンク → 公開 → 投稿のユーザー名を確認 → 公開リンクを外す。
+  - 結果が分からなければ再送せず find（投稿一覧）で照合し、見つかればその URL を記録、なければ instagram_unknown（以後は照合だけ）。エラーは instagram_error（自動で作り直さない）。
+- 認証方式: config の `login_mode` = instagram（Instagram Login、graph.instagram.com、権限 instagram_business_basic・instagram_business_content_publish。利用者の指定どおり。Meta の公式資料はこの環境から開けず、照合は未実施）。Facebook ページ経由の統合ログインにするなら unified。
+- 未確認・利用者の判断: ショーツの股の部分に布のしわが出るフレームがある（2026-12-07 の静止画でも同じ指摘）。Instagram の「AI 情報」ラベルは API で付けられないため、投稿文で明記している。
+- 次: アカウント開設 → シークレット登録 → `aimodel ig-inspect` で名前・ID を照合し config に記録（main に入れる）→ `aimodel ig-post --post look01`（1回だけ）→ プロフィールから開ける URL を台帳に記録。

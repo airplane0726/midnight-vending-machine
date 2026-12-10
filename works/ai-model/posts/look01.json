@@ -1,0 +1,31 @@
+{
+ "post": "look01",
+ "title": "LOOK 01",
+ "note": "AIモデルの初回リール。動画・表紙は公開リポジトリに入れない（Drive「AIモデル」に非公開で保存し、投稿の取り込みの間だけ公開リンク）",
+ "source": {
+  "received": "利用者の添付（2026-12-10、iPhone 経由の .mov 2件。映像のフレームは2件で同一）",
+  "user_stated_sha256": "01c606af6543f5dd47463b61b1c595aa5618ee22c7b06eccb46f89b4b7c261ce",
+  "received_sha256": "6d7bb1c1c7da25bc4d056ec4dbeab599094a05525995bbb861abd9cea3b9af8a",
+  "sha256_note": "添付は端末で入れ物（QuickTime）を作り直されたため、利用者が示した sha256 と一致しない。映像のフレーム（framemd5 d2897f88…）は2件の添付で一致",
+  "frames_md5": "d2897f888bd4c8c32008e7838cd48e9a",
+  "drive_uri": "gdrive://1L51nQ5fhrUc2zP1x-AgnLqC_flf1_LSy"
+ },
+ "video": {
+  "file": "media/look01/look01_post.mp4",
+  "sha256": "fc2ca591114c8c16d6fe0b0cf08385a813168099d3324cadbfb65175a3cf66ae",
+  "spec": "H.264 High 1080×1920 24fps 5.0秒 120フレーム 音声なし 約2.3Mbps（再エンコードなし・入れ物だけ MP4 faststart）",
+  "drive_uri": "gdrive://1dS_-0FtD7IhL3bAjKTcGB7NtC32lrzxX"
+ },
+ "cover": {
+  "file": "media/look01/look01_cover.jpg",
+  "sha256": "35d733399830dc27b526b826f9732e1efc8330652316297b791d4aab4fc44a77",
+  "from": "0.0秒のフレーム＋下部に「LOOK 01 / white linen × teal / 架空のAIモデル ｜ AI-generated」（スマホを隠さない。プロフィールの3:4でも文字が入る）",
+  "drive_uri": "gdrive://1xZpGmmEWZJCNwMhfTwX3e_sFIB5JN5ON"
+ },
+ "caption": "LOOK 01｜白シャツ羽織りのティール水着\n海の見える部屋で、出かける前のミラーチェック。\n\n・白のリネンシャツ（羽織り）\n・ティールのトップス＋ショーツ\n・かごバッグとタオル\n\n※この人物は実在しません。画像・動画生成AIで作った架空のAIモデルによるコーデ日記です。\n※Fictional AI model. Made with AI image and video generation.\n\n#AIモデル #AIコーデ #コーデ日記 #ミラーコーデ #夏コーデ #水着コーデ #aimodel #aigenerated",
+ "caption_first_line": "LOOK 01｜白シャツ羽織りのティール水着",
+ "checks": {
+  "caption_chars": 263,
+  "hashtags": 8
+ }
+}

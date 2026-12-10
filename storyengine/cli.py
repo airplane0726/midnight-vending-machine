@@ -1245,13 +1245,31 @@ def main(argv: list[str] | None = None) -> int:
     al.add_argument("--id", help="settle: 予約 ID")
     al.add_argument("--close", choices=["settled", "released"])
     am = sub.add_parser("aimodel", help="AIモデル（works/ai-model）の Instagram（読み取りだけ）")
-    am.add_argument("action", choices=["ig-run"])
-    am.add_argument("--mode", choices=["inspect", "list"], default="inspect")
+    am.add_argument("action", choices=["ig-run", "ig-plan", "ig-inspect", "ig-list", "ig-find", "ig-post", "ig-reconcile"])
+    am.add_argument("--mode", choices=["inspect", "list", "find", "publish"], default="inspect")
+    am.add_argument("--post", default="", help="投稿の ID（works/ai-model/posts/<ID>.json。例: look01）")
     am.add_argument("--request-id", dest="request_id", default="")
     args = p.parse_args(argv)
     if args.cmd == "aimodel":
         from . import aimodel_instagram as amig
-        return amig.run_cli(args.mode, args.request_id)
+        out = lambda o: print(json.dumps(o, ensure_ascii=False, indent=1))  # noqa: E731
+        try:
+            if args.action == "ig-run":       # Actions の中だけ
+                return amig.run_cli(args.mode, args.request_id, args.post)
+            if args.action == "ig-plan":      # 通信なし
+                out({"plan": amig.plan(args.post), "state": amig.state(args.post)})
+            elif args.action in ("ig-inspect", "ig-list", "ig-find"):   # 読み取りだけを Actions で
+                res, rid = amig.dispatch(args.action[3:], args.post)
+                out({"request_id": rid, "result": res})
+                return 0 if res and res.get("status") != "error" else 3
+            elif args.action == "ig-post":    # 1回だけ送って記録（結果不明は照合だけ）
+                out(amig.post_once(args.post))
+            elif args.action == "ig-reconcile":
+                out({"recorded": amig.reconcile(args.post)})
+        except amig.AimodelInstagramError as e:
+            print(f"停止: {e}", file=sys.stderr)
+            return 3
+        return 0
     if args.cmd == "ailab":
         return cmd_ailab(args)
 
