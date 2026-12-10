@@ -141,12 +141,18 @@ class TestAimodelPublish(unittest.TestCase):
         (self.root / "posts").mkdir()
         (self.root / "config.json").write_text(json.dumps({"instagram": {
             "username_candidates": ["moyur.looks", "moyur.lookbook"], "username": "moyur.looks",
-            "verified_username": "moyur.looks", "verified_user_id": "111", "login_mode": "instagram"}}), encoding="utf-8")
-        cap = "LOOK 01｜テスト\n本文\n#AIモデル"
-        (self.root / "posts" / "look01.json").write_text(json.dumps({
-            "post": "look01", "caption": cap, "caption_first_line": "LOOK 01｜テスト",
-            "video": {"sha256": sha(VIDEO), "drive_uri": "gdrive://v"},
-            "cover": {"sha256": sha(COVER), "drive_uri": "gdrive://c"}}), encoding="utf-8")
+            "verified_username": "moyur.looks", "verified_user_id": "111", "login_mode": "instagram",
+            "auto_post": True}}), encoding="utf-8")
+        self.write_post("look01")
+
+    def write_post(self, post, publish_at=None, approve=True, first="LOOK 01｜テスト"):
+        cap = f"{first}\n本文\n#AIモデル"
+        sp = {"post": post, "caption": cap, "caption_first_line": first, "publish_at": publish_at,
+              "video": {"sha256": sha(VIDEO), "drive_uri": "gdrive://v"},
+              "cover": {"sha256": sha(COVER), "drive_uri": "gdrive://c"}}
+        if approve:
+            sp["approval"] = {"video_sha256": sha(VIDEO), "cover_sha256": sha(COVER), "caption_sha256": sha(cap.encode())}
+        (self.root / "posts" / f"{post}.json").write_text(json.dumps(sp), encoding="utf-8")
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -235,6 +241,71 @@ class TestAimodelPublish(unittest.TestCase):
     def test_interrupted_after_dispatch_counts_as_unknown(self):
         amig.mark("look01", "instagram_dispatch", request_id="-", root=self.root)
         self.assertEqual(amig.state("look01", self.root), "unknown")
+
+
+    # ---- 定期処理 ----
+    def now(self, t="2026-12-20T12:00:00+00:00"):
+        import datetime as dt
+        return dt.datetime.fromisoformat(t)
+
+    def test_schedule_ignores_post_without_publish_at(self):
+        self.assertIsNone(amig.next_action(self.now(), self.root))      # LOOK 01 相当（publish_at なし）
+
+    def test_schedule_only_approved_and_due(self):
+        self.write_post("look02", publish_at="2026-12-21T12:00:00+00:00", first="LOOK 02｜a")
+        self.assertIsNone(amig.next_action(self.now(), self.root))      # 時刻前
+        self.assertEqual(amig.next_action(self.now("2026-12-21T12:00:00+00:00"), self.root),
+                         {"kind": "aimodel_ig_post", "post": "look02"})
+        self.write_post("look02", publish_at="2026-12-21T12:00:00+00:00", approve=False, first="LOOK 02｜a")
+        self.assertIsNone(amig.next_action(self.now("2026-12-22T00:00:00+00:00"), self.root))   # 未承認
+        with self.assertRaises(amig.AimodelInstagramError):
+            amig.plan("look02", self.root)
+
+    def test_schedule_off_or_unverified_does_nothing(self):
+        self.write_post("look02", publish_at="2026-12-01T00:00:00+00:00", first="LOOK 02｜a")
+        cfgp = self.root / "config.json"
+        c = json.loads(cfgp.read_text())
+        c["instagram"]["auto_post"] = True
+        cfgp.write_text(json.dumps(c))
+        self.assertEqual(amig.next_action(self.now(), self.root)["post"], "look02")
+        c["instagram"]["auto_post"] = False
+        cfgp.write_text(json.dumps(c))
+        self.assertIsNone(amig.next_action(self.now(), self.root))
+        c["instagram"].update(auto_post=True, verified_user_id=None)
+        cfgp.write_text(json.dumps(c))
+        self.assertIsNone(amig.next_action(self.now(), self.root))
+
+    def test_schedule_unknown_reconciles_and_error_blocks(self):
+        self.write_post("look02", publish_at="2026-12-01T00:00:00+00:00", first="LOOK 02｜a")
+        amig.mark("look02", "instagram_dispatch", request_id="-", root=self.root)
+        self.assertEqual(amig.next_action(self.now(), self.root)["kind"], "aimodel_ig_reconcile")
+        amig.mark("look02", "instagram_error", request_id="-", root=self.root)
+        self.assertEqual(amig.next_action(self.now(), self.root)["kind"], "aimodel_ig_blocked")
+
+    def test_tick_posts_once_and_records(self):
+        from storyengine import tick
+        self.write_post("look02", publish_at="2026-12-01T00:00:00+00:00", first="LOOK 02｜a")
+        pub = {"status": "published", "post": "look02", "username": "moyur.looks", "user_id": "111",
+               "media_id": "M2", "url": "https://www.instagram.com/reel/R2/", "timestamp": "t", "video_sha256": sha(VIDEO)}
+        calls, fake = self.gh_with([pub])
+        notes = []
+        with mock.patch.object(amig, "dispatch", side_effect=fake), \
+             mock.patch.object(tick, "persist", return_value=True), \
+             mock.patch.object(tick, "notify", side_effect=lambda *a, **k: notes.append(a[0])):
+            a = tick.plan_aimodel(self.now(), root=self.root)
+            out = tick.execute_aimodel(a, now=self.now(), root=self.root)
+            self.assertIn("投稿・記録", out)
+            self.assertIsNone(tick.plan_aimodel(self.now(), root=self.root))   # 次の実行では何もしない
+        self.assertEqual(calls, ["publish"])
+        self.assertEqual(notes, ["公開完了"])
+
+    def test_tick_skips_while_lock_held(self):
+        from storyengine import tick
+        self.write_post("look02", publish_at="2026-12-01T00:00:00+00:00", first="LOOK 02｜a")
+        a = tick.plan_aimodel(self.now(), root=self.root)
+        with mock.patch.object(amig, "dispatch", side_effect=AssertionError("送ってはいけない")):
+            out = tick.execute_aimodel(a, now=self.now(), root=self.root, lock={"holder": "x"})
+        self.assertIn("見送り", out)
 
 
 if __name__ == "__main__":

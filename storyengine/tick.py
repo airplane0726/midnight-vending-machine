@@ -345,6 +345,7 @@ def run(series: Series, *, dry_run: bool = False, now: _dt.datetime | None = Non
         out = {"dry_run": True, "now": now.isoformat(), "lock": lock, "plan": acts}
         if ailab_root is not False:
             out["ailab_plan"] = plan_ailab(now, lock, root=ailab_root)
+            out["aimodel_plan"] = plan_aimodel(now)
         return out
     res = execute(series, acts, now=now, gh=gh, git=git, wait=wait, lock=lock)
     res["plan"] = acts
@@ -354,8 +355,55 @@ def run(series: Series, *, dry_run: bool = False, now: _dt.datetime | None = Non
         res["ailab_plan"] = aacts
         res["done"] += ares["done"]
         res["stops"] += ares["stops"]
+        # AIモデルの Instagram（承認と公開日時がそろった投稿だけ1回。対象がなければ何もしない）
+        am = plan_aimodel(now)
+        res["aimodel_plan"] = am
+        if am:
+            res["done"].append(execute_aimodel(am, now=now, gh=gh, git=git, wait=wait, lock=lock))
         res["stops"] += [f for f in NOTIFY_FAILURES if f not in res["stops"]]
     return res
+
+
+# ---------------- AIモデル（works/ai-model）: Instagram の定期投稿 ----------------
+def plan_aimodel(now: _dt.datetime, *, root: Path | None = None) -> dict[str, Any] | None:
+    from . import aimodel_instagram
+    return aimodel_instagram.next_action(now, root)
+
+
+def execute_aimodel(a: dict[str, Any], *, now: _dt.datetime, gh=_gh, git=_git, wait=time.sleep,
+                    lock: dict[str, Any] | None = None, root: Path | None = None, polls: int = 120) -> str:
+    """1回だけ送る・結果不明は照合だけ・エラーは作り直さない。例外を外へ出さない（ほかの作品の運用を止めない）。"""
+    from . import aimodel_instagram as ig
+    k, post = a["kind"], a["post"]
+    lpath = (root or ig.WORK_DIR) / "ledger.json"
+    try:
+        if k == "aimodel_ig_blocked":
+            notify("停止", f"AIモデル {post} Instagram: 送れない状態（{a.get('why') or '前回の送信がエラー'}）。自動では作り直さない",
+                   key=f"aimodel-ig-blocked-{post}", gh=gh)
+            return f"AIモデル {post} Instagram: 停止中（利用者の判断待ち）"
+        if k == "aimodel_ig_reconcile":
+            e = ig.reconcile(post, gh=gh, wait=wait, polls=polls, root=root)
+            if not e:
+                notify("停止", f"AIモデル {post} Instagram: 送信結果が分からず、投稿一覧にも見つからない。再送しない",
+                       key=f"aimodel-ig-unknown-{post}-{now.date()}", gh=gh)
+                return f"AIモデル {post} Instagram: 照合で見つからない（再送しない）"
+            persist(None, f"tick: AIモデル {post} Instagram を照合して記録", git=git, path=lpath)
+            notify("公開完了", f"AIモデル {post} Instagram {e['instagram']['url']}（照合で確認）", key=f"aimodel-ig-published-{post}", gh=gh)
+            return f"AIモデル {post} Instagram 照合・記録"
+        if lock:
+            return f"AIモデル {post} Instagram: 共有ロックが {lock.get('holder')} に保持中のため見送り"
+        r = ig.post_once(post, gh=gh, wait=wait, polls=polls, root=root)
+        persist(None, f"tick: AIモデル {post} Instagram 投稿を記録", git=git, path=lpath)
+        url = r["entry"]["instagram"]["url"]
+        notify("公開完了", f"AIモデル {post} Instagram {url}", key=f"aimodel-ig-published-{post}", gh=gh)
+        return f"AIモデル {post} Instagram 投稿・記録 {url}"
+    except Exception as ex:  # noqa: BLE001
+        try:
+            persist(None, f"tick: AIモデル {post} Instagram の停止を記録", git=git, path=lpath)
+        except Exception:  # noqa: BLE001
+            pass
+        notify("停止", f"AIモデル {post} Instagram: {str(ex)[:300]}（再送しない）", key=f"aimodel-ig-err-{post}-{now.date()}", gh=gh)
+        return f"AIモデル {post} Instagram 停止: {str(ex)[:200]}"
 
 
 # ---------------- UNSCRIPTED AI（works/unscripted-ai）: 予約公開と公開の確認 ----------------
