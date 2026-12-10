@@ -161,3 +161,9 @@
 - 未実施（2026-12-10 時点）: アカウント開設（この会話から利用者の PC・Chrome に接続できない）、INSTAGRAM_AIMODEL_* の登録（inspect run 48594689802 で未登録を確認）、ユーザー名・ID の照合、LOOK 01 の投稿。
 - 動作確認（2026-12-10 16:45Z ごろ）: PR #140 のマージ後、auto-tick を dry-run で起動（run 48595670577、送信なし）→ `aimodel_plan: null`（対象なし・何もしない）。実データの look01 は approved=true・state=new だが、アカウント照合が未記録のため ig-plan は停止（送らない）。
 - 注意: 12/10 の定期 tick（schedule）は、自販機 第3話の作業の共有ロック（session_01Jd9Qi751eo3t8AEfwAq1Fb）が PR #137 のマージ待ちで残っているため「停止」で終わっている（AIモデルの変更とは無関係）。PR #137 のマージでロックが外れる。
+
+## 2026-12-11 JST 状態の確認と準備（利用者の指示。送信・課金なし）
+- LOOK 01: posts/look01.json の承認（動画 fc2ca591…・表紙 35d73339…・投稿文 1e257cba…）は Drive「AIモデル」の投稿版（storage_manifest_look01.json、保存時に取り出して一致を確認済み）と一致。投稿文の sha256 も再計算で一致。台帳 works/ai-model/ledger.json は posts {}（**未送信**）。publish_at なし＝手動初回のまま。
+- 送信は未実施: Instagram の開設と INSTAGRAM_AIMODEL_* の登録が未完了（利用者が iPhone で開設中）。
+- Meta 連携とシークレット登録の手順を docs/aimodel_instagram_setup.md にまとめた（Instagram Login・専用の新しいアプリ・既存の moyrr_s Auto Publisher は使わない）。
+- LOOK 02 の企画案: posts/look02_plan.md（未承認。有料生成・公開予約なし。見積もり 約85円、予算の出どころ未定）。
