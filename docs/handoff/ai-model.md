@@ -159,3 +159,5 @@
 - 定期投稿: auto tick（毎時 :07・:37）が `aimodel_instagram.next_action` で、承認（sha256 一致）と publish_at がそろい、時刻を過ぎ、専用アカウントのユーザー名と ID の照合が記録された投稿だけを1回送る（1回の実行で1本）。対象がなければ何もしない。結果不明は照合だけ、エラーは止まる（Issue #91 に通知）。共有ロック中は見送り。config の auto_post=false で止まる。
 - 新作の追加手順: posts/<id>.json（動画・表紙は Drive「AIモデル」に保存して drive_uri・sha256）→ 利用者の承認を approval に記録 → publish_at（タイムゾーン付き）を入れて main へ。
 - 未実施（2026-12-10 時点）: アカウント開設（この会話から利用者の PC・Chrome に接続できない）、INSTAGRAM_AIMODEL_* の登録（inspect run 48594689802 で未登録を確認）、ユーザー名・ID の照合、LOOK 01 の投稿。
+- 動作確認（2026-12-10 16:45Z ごろ）: PR #140 のマージ後、auto-tick を dry-run で起動（run 48595670577、送信なし）→ `aimodel_plan: null`（対象なし・何もしない）。実データの look01 は approved=true・state=new だが、アカウント照合が未記録のため ig-plan は停止（送らない）。
+- 注意: 12/10 の定期 tick（schedule）は、自販機 第3話の作業の共有ロック（session_01Jd9Qi751eo3t8AEfwAq1Fb）が PR #137 のマージ待ちで残っているため「停止」で終わっている（AIモデルの変更とは無関係）。PR #137 のマージでロックが外れる。
