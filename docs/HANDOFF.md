@@ -5,6 +5,11 @@
 主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
 
 ## 現在の状況
+- 2026-12-11 02:30 JST 予約の照合（利用者の依頼、読み取りだけ）:
+  - 自販機 第3話「まよいのランタン」: PR #137 は利用者がマージ済み（13e3a63）。共有ロックは解放済み（holder null、last_holder session_01Jd9Qi751eo3t8AEfwAq1Fb。この作業の費用は0円、修正生成の予約は settle 済み）。実行中の Actions なし。tick が非公開アップロード（8170f64）と予約（92d2822）を記録。
+    YouTube で読み直し（youtube-publish status run 48605351404）: **XHtPk9AZKUY・private・publishAt 2026-12-12T10:00:00Z（= 12/12 19:00 JST）・processed**。投稿版 sha256 3ff01bff0745… は承認と一致。アップロードは完了（再送なし）。
+  - UNSCRIPTED AI 第2回（ailab find run 48605423527）: **oEk53-ldS-8・private・publishAt 2026-12-12T12:00:00Z（= 12/12 21:00 JST）**。
+  - Instagram 第3話（@moyrr_s）は 12/12 の公開時に自動を1回試み、失敗なら手動（C）に切り替え（PR #136）。
 - 2026-12-10 04:50 JST 画面との照合の依頼（Claude in Chrome、読み取りだけ）: この会話（クラウド）からは利用者の Chrome・PC に接続できず（Claude in Chrome のツールなし、接続できる PC なし）、Instagram・Facebook/Meta・YouTube Studio の**画面は未確認**。代わりに API で読み取り:
   - 自販機 新チャンネル（UCm8qhXwyx3mC4whT5Sk3uDw・@moyrr_midnight）: 第1話 DIKnz_27SOU public（run 48378953004）、第2話 pU4mapdGeCA public（run 48378825201）・再生リスト「The Midnight Vending Machine｜午前0時の自販機」（公開・2本）に入っている（inspect run 48379025010）。第3話は**未アップロード・未予約**（PR #137 のマージ待ち。マージ後に tick が非公開アップロードと 12/12 19:00 の予約を行う）。
   - 旧チャンネル NSBSIQM1miA: 旧チャンネル用トークン失効のため API で読めない。台帳は 12/9 Studio で非公開（PR #135、画面で確認した記録）。

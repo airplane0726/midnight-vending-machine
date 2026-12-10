@@ -251,6 +251,10 @@ class TestAimodelPublish(unittest.TestCase):
     def test_schedule_ignores_post_without_publish_at(self):
         self.assertIsNone(amig.next_action(self.now(), self.root))      # LOOK 01 相当（publish_at なし）
 
+    def test_schedule_ignores_incomplete_post_without_publish_at(self):
+        (self.root / "posts" / "draft.json").write_text(json.dumps({"post": "draft"}), encoding="utf-8")
+        self.assertIsNone(amig.next_action(self.now(), self.root))
+
     def test_schedule_only_approved_and_due(self):
         self.write_post("look02", publish_at="2026-12-21T12:00:00+00:00", first="LOOK 02｜a")
         self.assertIsNone(amig.next_action(self.now(), self.root))      # 時刻前
