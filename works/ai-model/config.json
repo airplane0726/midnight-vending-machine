@@ -11,8 +11,8 @@
   "verified_username": null,
   "verified_user_id": null,
   "ledger_platform": "instagram_aimodel",
-  "auto_post": false,
-  "auto_post_note": "開設・読み取りでの照合・初回投稿の確認まで false。投稿（publish）の処理はまだない",
+  "auto_post": true,
+  "auto_post_note": "定期処理（auto tick）は、承認（動画・表紙・投稿文の sha256）と公開日時（publish_at）がそろい、時刻を過ぎ、専用アカウントのユーザー名と ID の照合が記録された投稿だけを1回送る。対象がなければ何もしない。false で止まる",
   "login_mode": "instagram",
   "login_mode_note": "Instagram Login（graph.instagram.com、権限 instagram_business_basic・instagram_business_content_publish。利用者の指定、公式資料との照合はこの環境から未実施）。統合ログイン（Facebook）を使うなら unified",
   "drive_folder": "AIモデル"

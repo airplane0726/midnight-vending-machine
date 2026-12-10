@@ -152,3 +152,10 @@
 - 認証方式: config の `login_mode` = instagram（Instagram Login、graph.instagram.com、権限 instagram_business_basic・instagram_business_content_publish。利用者の指定どおり。Meta の公式資料はこの環境から開けず、照合は未実施）。Facebook ページ経由の統合ログインにするなら unified。
 - 未確認・利用者の判断: ショーツの股の部分に布のしわが出るフレームがある（2026-12-07 の静止画でも同じ指摘）。Instagram の「AI 情報」ラベルは API で付けられないため、投稿文で明記している。
 - 次: アカウント開設 → シークレット登録 → `aimodel ig-inspect` で名前・ID を照合し config に記録（main に入れる）→ `aimodel ig-post --post look01`（1回だけ）→ プロフィールから開ける URL を台帳に記録。
+
+## LOOK 01 の公開承認と定期投稿（2026-12-10）
+- 利用者が今の動画・表紙・新しい投稿文（1行目「LOOK 01｜白シャツとティールの水着」、140文字・ハッシュタグ4個）で公開を承認（ショーツの布のしわも確認済み）。posts/look01.json の approval に動画・表紙・投稿文の sha256 を記録。中身が変われば承認は無効（送らない）。
+- LOOK 01 は手動で1回だけ（`aimodel ig-post --post look01`）。publish_at なしで定期処理の対象外（LOOK 01 を使った本番テストはしない）。
+- 定期投稿: auto tick（毎時 :07・:37）が `aimodel_instagram.next_action` で、承認（sha256 一致）と publish_at がそろい、時刻を過ぎ、専用アカウントのユーザー名と ID の照合が記録された投稿だけを1回送る（1回の実行で1本）。対象がなければ何もしない。結果不明は照合だけ、エラーは止まる（Issue #91 に通知）。共有ロック中は見送り。config の auto_post=false で止まる。
+- 新作の追加手順: posts/<id>.json（動画・表紙は Drive「AIモデル」に保存して drive_uri・sha256）→ 利用者の承認を approval に記録 → publish_at（タイムゾーン付き）を入れて main へ。
+- 未実施（2026-12-10 時点）: アカウント開設（この会話から利用者の PC・Chrome に接続できない）、INSTAGRAM_AIMODEL_* の登録（inspect run 48594689802 で未登録を確認）、ユーザー名・ID の照合、LOOK 01 の投稿。

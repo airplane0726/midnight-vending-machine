@@ -147,12 +147,63 @@ def plan(post: str, root: Path | None = None) -> dict[str, Any]:
         raise AimodelInstagramError({"posted": f"{post} は記録済み（送らない）",
                                      "unknown": f"{post} は前回の結果が不明（送らず find で照合する）",
                                      "error": f"{post} は前回エラー（自動で作り直さない。利用者の判断待ち）"}[st])
+    if not approved(post, root):
+        raise AimodelInstagramError(f"{post} は利用者の承認（動画・表紙・投稿文の sha256）が今の中身と一致しない（送らない）")
     for k in ("video", "cover"):
         if not (sp.get(k) or {}).get("drive_uri") or not (sp.get(k) or {}).get("sha256"):
             raise AimodelInstagramError(f"{k} の保存先（drive_uri）・sha256 が記録されていない")
     return {"post": post, "username": c["username"], "user_id": c["verified_user_id"],
             "video_sha256": sp["video"]["sha256"], "cover_sha256": sp["cover"]["sha256"],
             "caption_first_line": sp["caption_first_line"], "caption_chars": len(sp["caption"])}
+
+
+def approved(post: str, root: Path | None = None) -> bool:
+    """利用者の承認（動画・表紙・投稿文の sha256）が今の投稿の中身と一致するか。"""
+    sp = spec(post, root)
+    a = sp.get("approval") or {}
+    return bool(a) and a.get("video_sha256") == sp["video"]["sha256"] and a.get("cover_sha256") == sp["cover"]["sha256"] \
+        and a.get("caption_sha256") == hashlib.sha256(sp["caption"].encode()).hexdigest()
+
+
+def _parse(t: str) -> _dt.datetime:
+    d = _dt.datetime.fromisoformat(t.replace("Z", "+00:00"))
+    if d.tzinfo is None:
+        raise AimodelInstagramError(f"publish_at にタイムゾーンがない: {t}")
+    return d
+
+
+def next_action(now: _dt.datetime, root: Path | None = None) -> dict[str, Any] | None:
+    """定期処理（auto tick）の次の1件。承認と公開日時がそろい、時刻を過ぎた投稿だけ。なければ None（何もしない）。
+    結果不明の投稿は照合だけ、エラーの投稿は止まる（飛ばして次を送らない）。"""
+    try:
+        c = cfg(root)
+    except AimodelInstagramError:
+        return None
+    if not c.get("auto_post") or not (c.get("username") and c.get("verified_user_id")
+                                      and c.get("verified_username") == c["username"]):
+        return None
+    d = _root(root) / "posts"
+    due = []
+    for p in sorted(d.glob("*.json")) if d.exists() else []:
+        post = p.stem
+        try:
+            sp = spec(post, root)
+            if not sp.get("publish_at"):
+                continue
+            st = state(post, root)
+            if st == "posted":
+                continue
+            if st == "unknown":
+                return {"kind": "aimodel_ig_reconcile", "post": post}
+            if st == "error":
+                return {"kind": "aimodel_ig_blocked", "post": post}
+            if approved(post, root) and _parse(sp["publish_at"]) <= now:
+                due.append((_parse(sp["publish_at"]), post))
+        except AimodelInstagramError as e:
+            return {"kind": "aimodel_ig_blocked", "post": post, "why": str(e)}
+    if not due:
+        return None
+    return {"kind": "aimodel_ig_post", "post": min(due)[1]}   # 1回の実行で1本だけ
 
 
 def find(post: str, client: InstagramClient, root: Path | None = None, limit: int = 50) -> dict[str, Any] | None:
