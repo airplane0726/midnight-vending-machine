@@ -1,0 +1,68 @@
+# AIモデルの Instagram（作品専用アカウントだけ）。読み取りだけ（inspect＝接続先のユーザー名・ID／list＝投稿一覧）。
+#
+# - 認証は INSTAGRAM_AIMODEL_ACCESS_TOKEN／INSTAGRAM_AIMODEL_USER_ID だけ。自販機・UNSCRIPTED AI の INSTAGRAM_* は渡さない。
+# - ユーザー名が works/ai-model/config.json の instagram.username（未確定なら username_candidates）と違えば何もしない。
+# - 結果は「AIMODEL_IG_RESULT <依頼ID> <JSON>」の1行。トークンは表示しない。投稿はしない。
+name: aimodel-instagram
+run-name: aimodel-ig ${{ inputs.mode }} ${{ inputs.request_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "inspect／list（どちらも読み取りだけ）"
+        required: true
+        type: choice
+        options: [inspect, list]
+        default: inspect
+      request_id:
+        description: "依頼 ID（16進32文字）"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aimodel-instagram
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Fetch repository (read only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.sha }}
+        run: |
+          set -eu
+          git init -q repo
+          cd repo
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $auth" fetch -q --depth 1 "https://github.com/$REPO" "$REF"
+          git checkout -q FETCH_HEAD
+
+      - name: Check inputs
+        env:
+          MODE: ${{ inputs.mode }}
+          REQUEST_ID: ${{ inputs.request_id }}
+        run: |
+          set -eu
+          case "$MODE" in inspect|list) ;; *) echo "invalid mode"; exit 1;; esac
+          printf '%s' "$REQUEST_ID" | grep -Eq '^[0-9a-f]{32}$' || { echo "invalid request_id"; exit 1; }
+
+      - name: Instagram (read only)
+        working-directory: repo
+        env:
+          MODE: ${{ inputs.mode }}
+          REQUEST_ID: ${{ inputs.request_id }}
+          INSTAGRAM_AIMODEL_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_AIMODEL_ACCESS_TOKEN }}
+          INSTAGRAM_AIMODEL_USER_ID: ${{ secrets.INSTAGRAM_AIMODEL_USER_ID }}
+        run: |
+          set -eu
+          python3 -m storyengine aimodel ig-run --mode "$MODE" --request-id "$REQUEST_ID"
