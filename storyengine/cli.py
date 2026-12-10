@@ -1244,7 +1244,14 @@ def main(argv: list[str] | None = None) -> int:
     al.add_argument("--holder", default="")
     al.add_argument("--id", help="settle: 予約 ID")
     al.add_argument("--close", choices=["settled", "released"])
+    am = sub.add_parser("aimodel", help="AIモデル（works/ai-model）の Instagram（読み取りだけ）")
+    am.add_argument("action", choices=["ig-run"])
+    am.add_argument("--mode", choices=["inspect", "list"], default="inspect")
+    am.add_argument("--request-id", dest="request_id", default="")
     args = p.parse_args(argv)
+    if args.cmd == "aimodel":
+        from . import aimodel_instagram as amig
+        return amig.run_cli(args.mode, args.request_id)
     if args.cmd == "ailab":
         return cmd_ailab(args)
 

@@ -1,0 +1,14 @@
+{
+ "note": "AIモデルの投稿先の設定。秘密情報は書かない（認証は Actions の INSTAGRAM_AIMODEL_ACCESS_TOKEN／INSTAGRAM_AIMODEL_USER_ID だけ）",
+ "instagram": {
+  "display_name": "moyur｜AIコーデ日記",
+  "bio_required": "架空のAIモデルによるコーデ日記",
+  "username_candidates": ["moyur.looks", "moyur.lookbook"],
+  "username": null,
+  "verified_username": null,
+  "verified_user_id": null,
+  "ledger_platform": "instagram_aimodel",
+  "auto_post": false,
+  "auto_post_note": "開設・読み取りでの照合・初回投稿の確認まで false。投稿（publish）の処理はまだない"
+ }
+}
