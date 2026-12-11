@@ -1,13 +1,12 @@
 {
  "note": "AIモデルの投稿先の設定。秘密情報は書かない（認証は Actions の INSTAGRAM_AIMODEL_ACCESS_TOKEN／INSTAGRAM_AIMODEL_USER_ID だけ）",
  "instagram": {
-  "display_name": "moyur｜AIコーデ日記",
+  "display_name": "chiharu",
   "bio_required": "架空のAIモデルによるコーデ日記",
   "username_candidates": [
-   "moyur.looks",
-   "moyur.lookbook"
+   "chiha_rur"
   ],
-  "username": null,
+  "username": "chiha_rur",
   "verified_username": null,
   "verified_user_id": null,
   "ledger_platform": "instagram_aimodel",
@@ -15,6 +14,7 @@
   "auto_post_note": "定期処理（auto tick）は、承認（動画・表紙・投稿文の sha256）と公開日時（publish_at）がそろい、時刻を過ぎ、専用アカウントのユーザー名と ID の照合が記録された投稿だけを1回送る。対象がなければ何もしない。false で止まる",
   "login_mode": "instagram",
   "login_mode_note": "Instagram Login（graph.instagram.com、権限 instagram_business_basic・instagram_business_content_publish。利用者の指定、公式資料との照合はこの環境から未実施）。統合ログイン（Facebook）を使うなら unified",
-  "drive_folder": "AIモデル"
+  "drive_folder": "AIモデル",
+  "account_note": "2026-12-11 作成（メール moyur.model@icloud.com、クリエイターアカウント・カテゴリ「モデル」、自己紹介設定済み、AI生成のプロフィール表示オン）。ユーザー名は利用者の判断で chiha_rur のまま。API の照合（verified_*）は連携後の inspect で入れる"
  }
 }
