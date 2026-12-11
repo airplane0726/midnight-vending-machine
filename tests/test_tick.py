@@ -476,3 +476,11 @@ class TestInstagramBacklog(TickBase):
         self.assertEqual(pe.call_args.args[1], 1)
         self.assertEqual(pe.call_args.kwargs["targets"], ["instagram"])
         self.assertEqual([k for k, _ in self.notes], ["Instagram復旧", "公開完了"])
+
+    def test_instagram_failure_does_not_stop_other_work(self):
+        def boom():
+            raise auto.AutoError("接続できない")
+        r = self.run_tick(at("2026-12-06T11:07:00+00:00"), {"inspect": boom})
+        self.assertIn("他の処理は継続", " ".join(r["done"]))
+        self.assertEqual(r.get("stops") or [], [])
+        self.assertEqual(self.notes[0][0], "停止")

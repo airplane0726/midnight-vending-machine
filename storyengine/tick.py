@@ -324,8 +324,8 @@ def execute(series: Series, acts: list[dict[str, Any]], *, now: _dt.datetime | N
                                f"プロフィールで未投稿を確かめてから手動で投稿し、リール URL を Claude に送ってください"
                                f"（publish/ep{n:03d}/instagram.md の投稿文と承認済みの投稿版を使う）",
                                key=f"manual-{n}-{p}", gh=gh)
-            elif k == "ig_check":
-                done.append(ig_check(series, n, sha16, a.get("backlog") or [n], now=now, gh=gh, git=git, wait=wait,
+            elif k == "ig_check":   # Instagram の失敗は YouTube・他作品を止めない（中で受け止めて通知だけ）
+                done.append(ig_check_safe(series, n, sha16, a.get("backlog") or [n], now=now, gh=gh, git=git, wait=wait,
                                      polls=polls, stop=stop))
             elif k == "post":
                 out = auto.post_publish(series, n, gh=gh, wait=wait, polls=polls, now=now)
@@ -341,6 +341,15 @@ def execute(series: Series, acts: list[dict[str, Any]], *, now: _dt.datetime | N
             stop(f"第{n}話 {k}: GitHub の操作に失敗（{(ex.stderr or '')[:200]}）", f"gh-{k}-{n}-{now.date()}")
     stops.extend(NOTIFY_FAILURES)
     return {"done": done, "stops": stops}
+
+
+def ig_check_safe(series: Series, n: int, sha16: str, backlog: list[int], *, now, gh, git, wait, polls, stop) -> str:
+    try:
+        return ig_check(series, n, sha16, backlog, now=now, gh=gh, git=git, wait=wait, polls=polls, stop=stop)
+    except Exception as ex:  # noqa: BLE001  接続・送信のどの失敗も、この実行の他の処理を止めない。再送しない
+        notify("停止", f"自販機 第{n}話 Instagram（未投稿分）: {str(ex)[:300]}（再送しない。次の確認時刻に投稿一覧を照合）",
+               key=f"ig-backlog-err-{n}-{now.astimezone(auto.JST).date()}", gh=gh)
+        return f"第{n}話 Instagram は失敗（他の処理は継続）: {str(ex)[:160]}"
 
 
 def ig_check(series: Series, n: int, sha16: str, backlog: list[int], *, now, gh, git, wait, polls, stop) -> str:
