@@ -1,4 +1,26 @@
 {
  "note": "AIモデルの投稿記録（ほかの作品の台帳とは別）",
- "posts": {}
+ "posts": {
+  "look01": {
+   "instagram": {
+    "at": "2026-12-11T03:22:22Z",
+    "post_id": "DgywFUqhYhg",
+    "url": "https://www.instagram.com/reel/DgywFUqhYhg/",
+    "published_at": "2026-12-11T03:21Z（約。シェア完了の表示を確認。日本時間 12:21 ごろ）",
+    "account": "@chiha_rur",
+    "user_id": null,
+    "video_sha256": "fc2ca591114c8c16d6fe0b0cf08385a813168099d3324cadbfb65175a3cf66ae",
+    "caption_sha256": "ac19210f2673a99f（先頭16文字。approval.caption_sha256）",
+    "method": "Instagram 公式Web（Chrome、@chiha_rur でログイン）から手動で1回。API 連携は Facebook に入れないため未使用。リール、AI ラベルあり。表紙は最初のコマ（Web では画像指定なし）",
+    "verification": "Chrome でプロフィール（投稿0件→リール1件）と投稿ページ（AIコンテンツ表示・投稿文の1行目）を確認。動画は Drive の承認版（1dS_-0Ft…）を利用者がダウンロードフォルダから選択（sha256 の照合はこの環境では未実施）"
+   },
+   "history": [
+    {
+     "at": "2026-12-11T03:22:22Z",
+     "event": "instagram_published_web",
+     "verification": "profile+post page"
+    }
+   ]
+  }
+ }
 }
