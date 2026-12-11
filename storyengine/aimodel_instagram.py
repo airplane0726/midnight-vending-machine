@@ -187,9 +187,13 @@ def next_action(now: _dt.datetime, root: Path | None = None) -> dict[str, Any] |
     for p in sorted(d.glob("*.json")) if d.exists() else []:
         post = p.stem
         try:
+            raw = json.loads(p.read_text(encoding="utf-8"))
+        except ValueError:
+            return {"kind": "aimodel_ig_blocked", "post": post, "why": "posts の JSON が読めない"}
+        if not raw.get("publish_at"):   # 公開日時のない投稿（手動の初回・企画中）は定期処理で扱わない
+            continue
+        try:
             sp = spec(post, root)
-            if not sp.get("publish_at"):
-                continue
             st = state(post, root)
             if st == "posted":
                 continue

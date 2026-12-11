@@ -161,3 +161,15 @@
 - 未実施（2026-12-10 時点）: アカウント開設（この会話から利用者の PC・Chrome に接続できない）、INSTAGRAM_AIMODEL_* の登録（inspect run 48594689802 で未登録を確認）、ユーザー名・ID の照合、LOOK 01 の投稿。
 - 動作確認（2026-12-10 16:45Z ごろ）: PR #140 のマージ後、auto-tick を dry-run で起動（run 48595670577、送信なし）→ `aimodel_plan: null`（対象なし・何もしない）。実データの look01 は approved=true・state=new だが、アカウント照合が未記録のため ig-plan は停止（送らない）。
 - 注意: 12/10 の定期 tick（schedule）は、自販機 第3話の作業の共有ロック（session_01Jd9Qi751eo3t8AEfwAq1Fb）が PR #137 のマージ待ちで残っているため「停止」で終わっている（AIモデルの変更とは無関係）。PR #137 のマージでロックが外れる。
+
+## 2026-12-11 の確認と準備
+- LOOK 01: Drive「AIモデル」から投稿版・表紙を取り出し直し、承認の sha256 と一致（ファイル ID も記録と同じ）。投稿文の sha256 も承認と一致。台帳は未送信（posts 空）。手動の初回投稿のまま（publish_at なし）。
+- 専用シークレットはまだ未登録（inspect で確認）。利用者が iPhone で開設中。連携の手順は `docs/instagram_aimodel_setup.md`。
+- 定期処理: publish_at のない posts/*.json は読む前に飛ばす（企画中のファイルで止まらない）。
+- LOOK 02 の企画案: `works/ai-model/plans/look02.md`（未承認。有料生成・予約なし。見積もり 約85円、予算の出どころ未定）。
+
+## 2026-12-11 12:21 JST LOOK 01 公開（Instagram 公式Webから手動1回）
+- アカウント: @chiha_rur（表示名 chiharu、クリエイター／カテゴリ「モデル」、AI生成のプロフィール表示オン。メール moyur.model@icloud.com）。ユーザー名は利用者の判断で chiha_rur のまま。
+- LOOK 01: https://www.instagram.com/chiha_rur/reel/DgywFUqhYhg/ （2026-12-11 12:21 ごろ JST）。投稿文は名前を moyur→chiharu に直した版（利用者が承認）。AIラベルあり。表紙は動画の先頭フレーム（Web では画像指定なし。承認した表紙と同じ絵）。投稿ファイルは Drive の承認版を Chrome でダウンロードし利用者が選択。**投稿ファイルの sha256 一致は未確認**。台帳 works/ai-model/ledger.json に1件だけ記録。再投稿しない。
+- API 連携（INSTAGRAM_AIMODEL_*）は未登録。Meta の開発者画面に Facebook ログインが必要で、Facebook（Hieto Musya）に入れないため保留。
+- LOOK 02: 未承認の企画（plans/look02.md）。有料生成・公開予約なし。
