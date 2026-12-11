@@ -1,54 +1,68 @@
 {
-  "note": "UNSCRIPTED AI の公開記録（自販機の台帳とは別）",
-  "episodes": {
-    "1": {
-      "history": [
-        {
-          "at": "2026-12-05T12:02:41+00:00",
-          "event": "uploaded_private",
-          "verification": "actions_result:3ec2efd8397339e7500d4bddeb4c9bb8"
-        },
-        {
-          "at": "2026-12-05T13:55:15+00:00",
-          "event": "found_public",
-          "verification": "found:50df037912023f139b89c200c8289d33",
-          "note": "21:02 の auto で make_public は例外なく返ったが直後の再読込は private。21:55 の find（読み取り）で public を確認。間に利用者の画面操作があったかは未確認。再アップロード・再送なし"
-        }
-      ],
-      "uploads": {
-        "youtube_ailab": {
-          "at": "2026-12-05T12:02:41+00:00",
-          "video_id": "v9TCOxMt2fE",
-          "url": "https://youtube.com/shorts/v9TCOxMt2fE",
-          "video_sha256": "d34da9da20b459a5be123fa3f173bc882c8a478b640d1e228b763326a3110784"
-        }
-      },
-      "posts": {
-        "youtube_ailab": {
-          "at": "2026-12-05T13:55:15+00:00",
-          "post_id": "v9TCOxMt2fE",
-          "url": "https://youtube.com/shorts/v9TCOxMt2fE",
-          "verification": "found:50df037912023f139b89c200c8289d33"
-        }
-      }
+ "note": "UNSCRIPTED AI の公開記録（自販機の台帳とは別）",
+ "episodes": {
+  "1": {
+   "history": [
+    {
+     "at": "2026-12-05T12:02:41+00:00",
+     "event": "uploaded_private",
+     "verification": "actions_result:3ec2efd8397339e7500d4bddeb4c9bb8"
     },
-    "2": {
-      "history": [
-        {
-          "at": "2026-12-07T13:54:06+00:00",
-          "event": "scheduled",
-          "verification": "actions_result:830b2f9701d064ea89c4b500128d22b3（Actions 47835119496。tick はジョブログを読めず停止したため、結果行を手で照合して記録）"
-        }
-      ],
-      "uploads": {
-        "youtube_ailab": {
-          "at": "2026-12-07T13:54:06+00:00",
-          "video_id": "oEk53-ldS-8",
-          "url": "https://youtube.com/shorts/oEk53-ldS-8",
-          "video_sha256": "7d64ae4ee558bb8b39b8c6dc84c426f063129982b342c0c1360d61484630e262",
-          "publish_at": "2026-12-12T12:00:00Z"
-        }
-      }
+    {
+     "at": "2026-12-05T13:55:15+00:00",
+     "event": "found_public",
+     "verification": "found:50df037912023f139b89c200c8289d33",
+     "note": "21:02 の auto で make_public は例外なく返ったが直後の再読込は private。21:55 の find（読み取り）で public を確認。間に利用者の画面操作があったかは未確認。再アップロード・再送なし"
+    },
+    {
+     "at": "2026-12-11T03:32:58Z",
+     "event": "instagram_published_web",
+     "note": "利用者の指示（YouTube と同じく Instagram にも。遅れている分を追いつかせる）"
     }
+   ],
+   "uploads": {
+    "youtube_ailab": {
+     "at": "2026-12-05T12:02:41+00:00",
+     "video_id": "v9TCOxMt2fE",
+     "url": "https://youtube.com/shorts/v9TCOxMt2fE",
+     "video_sha256": "d34da9da20b459a5be123fa3f173bc882c8a478b640d1e228b763326a3110784"
+    }
+   },
+   "posts": {
+    "youtube_ailab": {
+     "at": "2026-12-05T13:55:15+00:00",
+     "post_id": "v9TCOxMt2fE",
+     "url": "https://youtube.com/shorts/v9TCOxMt2fE",
+     "verification": "found:50df037912023f139b89c200c8289d33"
+    },
+    "instagram_ailab": {
+     "at": "2026-12-11T03:32:58Z",
+     "post_id": "DgyxPlasihx",
+     "url": "https://www.instagram.com/reel/DgyxPlasihx/",
+     "account": "@moyrr_ailab",
+     "video_sha256": "d34da9da20b459a5be123fa3f173bc882c8a478b640d1e228b763326a3110784",
+     "method": "Instagram 公式Web（Chrome）から手動で1回。API 連携は Facebook に入れないため未使用。リール、AIラベルあり、投稿文は承認版（1203文字、全文一致を確認）",
+     "verification": "動画は GitHub main の承認版を Chrome で取得し sha256 一致を確認、利用者がダウンロードフォルダから選択。投稿前のプロフィールは0件、投稿後はリール1件（DgyxPlasihx）を確認"
+    }
+   }
+  },
+  "2": {
+   "history": [
+    {
+     "at": "2026-12-07T13:54:06+00:00",
+     "event": "scheduled",
+     "verification": "actions_result:830b2f9701d064ea89c4b500128d22b3（Actions 47835119496。tick はジョブログを読めず停止したため、結果行を手で照合して記録）"
+    }
+   ],
+   "uploads": {
+    "youtube_ailab": {
+     "at": "2026-12-07T13:54:06+00:00",
+     "video_id": "oEk53-ldS-8",
+     "url": "https://youtube.com/shorts/oEk53-ldS-8",
+     "video_sha256": "7d64ae4ee558bb8b39b8c6dc84c426f063129982b342c0c1360d61484630e262",
+     "publish_at": "2026-12-12T12:00:00Z"
+    }
+   }
   }
+ }
 }
