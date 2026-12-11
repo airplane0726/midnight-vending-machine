@@ -662,7 +662,11 @@ def cmd_instagram(series: Series, args) -> int:
     n = args.episode or _latest_episode(series)
     try:
         if args.action == "inspect":
-            instagram.inspect(instagram.from_env(), request_id=args.request_id or "")
+            try:
+                instagram.inspect(instagram.from_env(), request_id=args.request_id or "")
+            except instagram.InstagramError as ex:   # 使えない状態も結果行で返す（tick が読んで判断する）
+                instagram._emit(args.request_id or "", {"mode": "inspect", "status": "error", "error": str(ex)[:300]}, print)
+                raise
             return 0
         if args.action == "plan":
             pl = instagram.plan(series, n, args.sha or "")

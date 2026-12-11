@@ -483,6 +483,8 @@ def publish_due(series: Series, now: _dt.datetime | None = None) -> dict[str, An
         if at is None:
             return None if slot_date(series, n) is None else {"episode": n, "blocked": "公開時刻が未設定"}
         targets = publish_targets(series, n)
+        if ig_backlog_enabled(series):   # Instagram は確認できたときに古い順で送る（tick の ig_check）。ここでは待たない
+            targets = [t for t in targets if t != "instagram"]
         if not targets:
             continue
         if now < at:
@@ -497,6 +499,32 @@ def publish_due(series: Series, now: _dt.datetime | None = None) -> dict[str, An
             return {"episode": n, "blocked": f"第{n}話は未完成（{st or '未登録'}）。公開しない"}
         return {"episode": n, "targets": targets, "slot": at.isoformat()}
     return None
+
+
+def ig_backlog_cfg(series: Series) -> dict[str, Any]:
+    """publish/config.json の instagram_backlog（利用者の指示 2026-12-11）。enabled の間、Instagram は公開日時に送らず、
+    接続を確かめられたときに YouTube 公開済みの話を古い順に1本ずつ送る。"""
+    return publish.publish_config(series).get("instagram_backlog") or {}
+
+
+def ig_backlog_enabled(series: Series) -> bool:
+    return bool(ig_backlog_cfg(series).get("enabled"))
+
+
+def ig_backlog(series: Series) -> list[int]:
+    """YouTube（送信先チャンネル）で公開済み・承認済みで、Instagram が未記録の話（古い順）。
+    calendar.skip_platforms・手動投稿へ切り替えた話は除く（publish_targets と同じ判定）。"""
+    from . import youtube
+    if "instagram" not in load_standing(series).get("platforms", []):
+        return []
+    ypf = youtube.channel_cfg(series, active_channel(series))["ledger_platform"]
+    out = []
+    for k, e in sorted(publish.load_ledger(series)["episodes"].items(), key=lambda kv: int(kv[0])):
+        if e.get("status") not in ("approved", "published") or ypf not in (e.get("posts") or {}):
+            continue
+        if "instagram" in publish_targets(series, int(k)):
+            out.append(int(k))
+    return out
 
 
 def production_due(series: Series, n: int, now: _dt.datetime | None = None) -> tuple[bool, str]:
