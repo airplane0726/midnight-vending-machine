@@ -173,3 +173,9 @@
 - LOOK 01: https://www.instagram.com/chiha_rur/reel/DgywFUqhYhg/ （2026-12-11 12:21 ごろ JST）。投稿文は名前を moyur→chiharu に直した版（利用者が承認）。AIラベルあり。表紙は動画の先頭フレーム（Web では画像指定なし。承認した表紙と同じ絵）。投稿ファイルは Drive の承認版を Chrome でダウンロードし利用者が選択。**投稿ファイルの sha256 一致は未確認**。台帳 works/ai-model/ledger.json に1件だけ記録。再投稿しない。
 - API 連携（INSTAGRAM_AIMODEL_*）は未登録。Meta の開発者画面に Facebook ログインが必要で、Facebook（Hieto Musya）に入れないため保留。
 - LOOK 02: 未承認の企画（plans/look02.md）。有料生成・公開予約なし。
+
+## 2026-12-11 LOOK 02 の準備（利用者の指示: 静止画ループ・名前は chiharu・課金前で停止）
+- LOOK 01 は @chiha_rur に公開済み（PR #144、台帳 look01）。再投稿しない。
+- 既存の画像に「クリームニット×デニム」はないため、新しい静止画1枚（gen4_image 1080p、8クレジット＝約13円、予約14.72円）が必要。予算の出どころ（予備か配分変更か）は利用者の判断待ち。**課金前で停止**。
+- 無料の試写（動きと表紙の型だけ。衣装は別画像、投稿には使わない）を作成。企画・投稿文・費用は `works/ai-model/plans/look02.md`。
+- YouTube 2本（自販機第3話 XHtPk9AZKUY、UNSCRIPTED AI 第2回 oEk53-ldS-8）は予約を変えない。12/12 21:45 JST の確認予定（既存の予定タスク）で公開と台帳を照合する。
