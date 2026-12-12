@@ -1,0 +1,21 @@
+{
+ "episode": 4,
+ "note": "第4話の投稿パッケージの指示。表紙は edits/ep004_covers.json から選ぶ。追加生成なし：カット2の虹・カット5の雨のしかくと切手の絵（階段と丸い窓）・カット3の切手の受け渡しとボタンの灯りは既存画像からの合成。AI 利用の表示は episode.json の ai_disclosure。",
+ "cover": "A-stamp",
+ "stills": [
+  0.5,
+  5.6,
+  9.6,
+  14.6,
+  18.0,
+  19.5
+ ],
+ "hashtags_remove": [],
+ "en": {
+  "title": "The Hometown Stamp",
+  "caption": "Midnight, the same night. Another button lights up — and this time Poco can reach it. Out comes a tiny blank stamp. Stuck on the lantern, its empty frame fills with stone stairs going up, and a warm round window at the top.",
+  "short": "Stick it on, and you see where it came from.",
+  "youtube_title": "The Hometown Stamp｜ふるさとの切手｜The Midnight Vending Machine Ep. 4 #shorts",
+  "ai_disclosure": "Made from AI-generated images, then edited and composited."
+ }
+}

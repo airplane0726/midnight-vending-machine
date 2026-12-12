@@ -407,6 +407,3446 @@
           }
         }
       ]
+    },
+    "roughcut": {
+      "kind": "video",
+      "versions": [
+        {
+          "key": "sha256:80b7cf1f421b9b8c80eaebd362d8bd3337ac8308e0e7fde2b06cb0c1f6cbfa35",
+          "status": "complete",
+          "kind": "roughcut",
+          "conditions": {
+            "kind": "roughcut",
+            "version": 1,
+            "episode": 4,
+            "spec": {
+              "episode": 4,
+              "purpose": "仮編集（既存素材だけ・追加課金なし）。カット2・5の不足と、カット3→4のつながりを合成で直す",
+              "notes": [
+                "2026-12-13: 利用者の指示『Aの無料編集』。追加生成なし",
+                "カット2：画像のボタンは下段・画面左から2つ目が光っている（品質確認の『左端』は見誤り）。2つの虹をカット1の石畳から写し、雨のしかくの画面右へ置いた。押す瞬間はボタンに光を足して見せる",
+                "カット3：下段・画面左から2つ目のボタンの灯りを足し、1.9秒で消す。モチの額の切手を切り抜いて、ポコ自身の右の腕先へ渡す（元の位置はモチのフェルトで埋めた）。最後は切手へ寄る",
+                "カット3→4：カット4は台本どおりの『寄り』。切手に寄ったまま、ランタンの切手へ合わせてつなぎ（同じ物で画面をつなぐ）、そこから引いてポコとモチを見せる。ポコが自販機の画面左側へ回った位置はカット4・5で一致",
+                "カット4：白紙の切手に、にじむように階段と丸い窓の絵（図形）が浮かぶ",
+                "カット5：切手の雨雲の絵を周りの色で消し、カット4と同じ階段と丸い窓の絵を重ねた。切手に寄ってから引く。雨のしかくはカット2の画像から切り抜き、2つの虹の画面左の石畳（手前）へ置いた",
+                "音：すべて合成音（仮）"
+              ],
+              "output": {
+                "width": 1080,
+                "height": 1920,
+                "fps": 30
+              },
+              "assets": {
+                "btn_glow": {
+                  "op": "glow",
+                  "radius": 40,
+                  "color": [
+                    255,
+                    186,
+                    90
+                  ]
+                },
+                "touch_glow": {
+                  "op": "glow",
+                  "radius": 64,
+                  "color": [
+                    255,
+                    214,
+                    140
+                  ],
+                  "alpha": 0.9
+                },
+                "rb1": {
+                  "op": "crop",
+                  "src": "media/ep004/images/cut01_start-8ca965eb7bf376f6.png",
+                  "rect": [
+                    150,
+                    1530,
+                    310,
+                    150
+                  ]
+                },
+                "rb1_m": {
+                  "op": "mask",
+                  "size": [
+                    310,
+                    150
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        155,
+                        85,
+                        148,
+                        66
+                      ]
+                    }
+                  ],
+                  "feather": 16
+                },
+                "rb1c": {
+                  "op": "cutout",
+                  "src": "@rb1",
+                  "mask": "@rb1_m"
+                },
+                "rb2": {
+                  "op": "crop",
+                  "src": "media/ep004/images/cut01_start-8ca965eb7bf376f6.png",
+                  "rect": [
+                    600,
+                    1625,
+                    240,
+                    90
+                  ]
+                },
+                "rb2_m": {
+                  "op": "mask",
+                  "size": [
+                    240,
+                    90
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        120,
+                        48,
+                        110,
+                        38
+                      ]
+                    }
+                  ],
+                  "feather": 14
+                },
+                "rb2c": {
+                  "op": "cutout",
+                  "src": "@rb2",
+                  "mask": "@rb2_m"
+                },
+                "stamp3": {
+                  "op": "crop",
+                  "src": "media/ep004/images/cut03_start-6f41583ecdfa2f06.png",
+                  "rect": [
+                    408,
+                    1395,
+                    112,
+                    62
+                  ]
+                },
+                "stamp3_m": {
+                  "op": "mask",
+                  "size": [
+                    112,
+                    62
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        55,
+                        30,
+                        50,
+                        20
+                      ]
+                    }
+                  ],
+                  "feather": 2
+                },
+                "stamp3c": {
+                  "op": "cutout",
+                  "src": "@stamp3",
+                  "mask": "@stamp3_m"
+                },
+                "mask_stamp3": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        463,
+                        1425,
+                        58,
+                        28
+                      ]
+                    }
+                  ],
+                  "feather": 4
+                },
+                "k3": {
+                  "op": "fill",
+                  "src": "media/ep004/images/cut03_start-6f41583ecdfa2f06.png",
+                  "mask": "@mask_stamp3",
+                  "sigma": 14,
+                  "patches": [
+                    {
+                      "from": [
+                        372,
+                        1456,
+                        110,
+                        44
+                      ],
+                      "to": [
+                        410,
+                        1408
+                      ],
+                      "feather": 12
+                    }
+                  ]
+                },
+                "mask_cloud": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "rect": [
+                        114,
+                        1349,
+                        56,
+                        60
+                      ]
+                    }
+                  ],
+                  "feather": 2
+                },
+                "k5": {
+                  "op": "fill",
+                  "src": "media/ep004/images/cut05_start-8398bdaa609b3e41.png",
+                  "mask": "@mask_cloud",
+                  "sigma": 7
+                },
+                "ink": {
+                  "op": "glassbox",
+                  "size": [
+                    50,
+                    56
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    190,
+                    88,
+                    50
+                  ],
+                  "fill_alpha": 255,
+                  "edge_alpha": 255,
+                  "top_alpha": 255,
+                  "border": 1
+                },
+                "pic_m": {
+                  "op": "mask",
+                  "size": [
+                    50,
+                    56
+                  ],
+                  "shapes": [
+                    {
+                      "rect": [
+                        4,
+                        46,
+                        42,
+                        7
+                      ]
+                    },
+                    {
+                      "rect": [
+                        11,
+                        39,
+                        35,
+                        7
+                      ]
+                    },
+                    {
+                      "rect": [
+                        18,
+                        32,
+                        28,
+                        7
+                      ]
+                    },
+                    {
+                      "rect": [
+                        25,
+                        25,
+                        21,
+                        7
+                      ]
+                    },
+                    {
+                      "rect": [
+                        32,
+                        18,
+                        14,
+                        7
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        39,
+                        10,
+                        7,
+                        7
+                      ]
+                    }
+                  ],
+                  "feather": 0.6
+                },
+                "pic": {
+                  "op": "cutout",
+                  "src": "@ink",
+                  "mask": "@pic_m"
+                },
+                "pic4": {
+                  "op": "crop",
+                  "src": "@pic",
+                  "rect": [
+                    0,
+                    0,
+                    50,
+                    56
+                  ],
+                  "height": 52
+                },
+                "win_glow": {
+                  "op": "glow",
+                  "radius": 9,
+                  "color": [
+                    255,
+                    224,
+                    130
+                  ]
+                },
+                "cube": {
+                  "op": "crop",
+                  "src": "media/ep004/images/cut02_start-d3ed9d475f77878f.png",
+                  "rect": [
+                    66,
+                    1440,
+                    200,
+                    232
+                  ]
+                },
+                "cube_m": {
+                  "op": "mask",
+                  "size": [
+                    200,
+                    232
+                  ],
+                  "shapes": [
+                    {
+                      "rect": [
+                        8,
+                        8,
+                        184,
+                        216
+                      ]
+                    }
+                  ],
+                  "feather": 5
+                },
+                "cube_c": {
+                  "op": "cutout",
+                  "src": "@cube",
+                  "mask": "@cube_m"
+                },
+                "cube5": {
+                  "op": "crop",
+                  "src": "@cube_c",
+                  "rect": [
+                    0,
+                    0,
+                    200,
+                    232
+                  ],
+                  "height": 220
+                }
+              },
+              "shots": [
+                {
+                  "name": "もうひとつ光る",
+                  "duration": 3.0,
+                  "base": "media/ep004/images/cut01_start-8ca965eb7bf376f6.png",
+                  "camera": [
+                    [
+                      0,
+                      1.05,
+                      0.5,
+                      0.56
+                    ],
+                    [
+                      3.0,
+                      1.12,
+                      0.56,
+                      0.56
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "btn_glow",
+                      "anchor": "center",
+                      "x": 780,
+                      "y": 874,
+                      "fade_in": [
+                        0.1,
+                        0.12
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.3
+                  }
+                },
+                {
+                  "name": "とどくボタン",
+                  "duration": 4.0,
+                  "base": "media/ep004/images/cut02_start-d3ed9d475f77878f.png",
+                  "camera": [
+                    [
+                      0,
+                      1.06,
+                      0.45,
+                      0.6
+                    ],
+                    [
+                      1.3,
+                      1.1,
+                      0.56,
+                      0.56
+                    ],
+                    [
+                      2.6,
+                      1.16,
+                      0.62,
+                      0.5
+                    ],
+                    [
+                      4.0,
+                      1.12,
+                      0.55,
+                      0.56
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "rb1c",
+                      "x": 290,
+                      "y": 1590
+                    },
+                    {
+                      "asset": "rb2c",
+                      "x": 560,
+                      "y": 1690
+                    },
+                    {
+                      "asset": "touch_glow",
+                      "anchor": "center",
+                      "x": 820,
+                      "y": 903,
+                      "fade_in": [
+                        2.3,
+                        0.1
+                      ],
+                      "fade_out": [
+                        2.7,
+                        0.6
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.3
+                  }
+                },
+                {
+                  "name": "しろい切手",
+                  "duration": 4.0,
+                  "base": "media/ep004/images/cut03_start-6f41583ecdfa2f06.png",
+                  "camera": [
+                    [
+                      0,
+                      1.22,
+                      0.45,
+                      0.62
+                    ],
+                    [
+                      2.4,
+                      1.3,
+                      0.48,
+                      0.66
+                    ],
+                    [
+                      4.0,
+                      2.0,
+                      0.52,
+                      0.683
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "k3",
+                      "x": 0,
+                      "y": 0,
+                      "fade_in": [
+                        1.4,
+                        0.04
+                      ]
+                    },
+                    {
+                      "asset": "btn_glow",
+                      "anchor": "center",
+                      "x": 776,
+                      "y": 1020,
+                      "fade_out": [
+                        1.8,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "stamp3c",
+                      "anchor": "center",
+                      "x": [
+                        [
+                          1.4,
+                          463
+                        ],
+                        [
+                          2.4,
+                          600
+                        ]
+                      ],
+                      "y": [
+                        [
+                          1.4,
+                          1425
+                        ],
+                        [
+                          2.4,
+                          1398
+                        ]
+                      ],
+                      "fade_in": [
+                        1.4,
+                        0.04
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.35
+                  }
+                },
+                {
+                  "name": "ためしてみる",
+                  "duration": 5.0,
+                  "base": "media/ep004/images/cut04_start-10bd60badf05f54e.png",
+                  "camera": [
+                    [
+                      0,
+                      2.3,
+                      0.43,
+                      0.644
+                    ],
+                    [
+                      1.4,
+                      2.2,
+                      0.43,
+                      0.644
+                    ],
+                    [
+                      3.6,
+                      1.5,
+                      0.46,
+                      0.62
+                    ],
+                    [
+                      5.0,
+                      1.45,
+                      0.46,
+                      0.6
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "pic4",
+                      "x": 476,
+                      "y": 1288,
+                      "opacity": 0.85,
+                      "fade_in": [
+                        1.5,
+                        2.0
+                      ]
+                    },
+                    {
+                      "asset": "win_glow",
+                      "anchor": "center",
+                      "x": 511,
+                      "y": 1297,
+                      "fade_in": [
+                        2.2,
+                        1.3
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.4
+                  }
+                },
+                {
+                  "name": "階段の上へ",
+                  "duration": 4.0,
+                  "base": "@k5",
+                  "camera": [
+                    [
+                      0,
+                      2.4,
+                      0.21,
+                      0.672
+                    ],
+                    [
+                      1.2,
+                      2.3,
+                      0.21,
+                      0.672
+                    ],
+                    [
+                      3.0,
+                      1.08,
+                      0.42,
+                      0.6
+                    ],
+                    [
+                      4.0,
+                      1.06,
+                      0.42,
+                      0.6
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "pic",
+                      "x": 117,
+                      "y": 1352,
+                      "opacity": 0.85
+                    },
+                    {
+                      "asset": "win_glow",
+                      "anchor": "center",
+                      "x": 156,
+                      "y": 1362
+                    },
+                    {
+                      "asset": "cube5",
+                      "x": 40,
+                      "y": 1560
+                    }
+                  ]
+                }
+              ],
+              "sound": {
+                "seed": 14,
+                "ambience": [
+                  {
+                    "type": "hum",
+                    "freq": 50,
+                    "gain_db": -34,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 0.6
+                  },
+                  {
+                    "type": "wind",
+                    "gain_db": -40,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 1.0
+                  },
+                  {
+                    "type": "rain",
+                    "gain_db": -40,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 0.8
+                  }
+                ],
+                "events": [
+                  {
+                    "t": 0.1,
+                    "type": "click",
+                    "gain_db": -14
+                  },
+                  {
+                    "t": 3.8,
+                    "type": "knock",
+                    "freq": 420,
+                    "dur": 0.08,
+                    "gain_db": -22,
+                    "pan": 0.1
+                  },
+                  {
+                    "t": 4.3,
+                    "type": "knock",
+                    "freq": 400,
+                    "dur": 0.08,
+                    "gain_db": -22,
+                    "pan": 0.15
+                  },
+                  {
+                    "t": 5.4,
+                    "type": "click",
+                    "freq": 1800,
+                    "gain_db": -14,
+                    "pan": 0.1
+                  },
+                  {
+                    "t": 6.3,
+                    "type": "whoosh",
+                    "dur": 0.5,
+                    "up": false,
+                    "gain_db": -32
+                  },
+                  {
+                    "t": 7.6,
+                    "type": "rattle",
+                    "count": 2,
+                    "gain_db": -24,
+                    "pan": -0.1
+                  },
+                  {
+                    "t": 8.9,
+                    "type": "whoosh",
+                    "dur": 0.3,
+                    "up": false,
+                    "gain_db": -30
+                  },
+                  {
+                    "t": 12.2,
+                    "type": "thump",
+                    "freq": 220,
+                    "dur": 0.12,
+                    "gain_db": -24,
+                    "pan": -0.1
+                  },
+                  {
+                    "t": 16.9,
+                    "type": "knock",
+                    "freq": 420,
+                    "dur": 0.08,
+                    "gain_db": -23,
+                    "pan": -0.3
+                  },
+                  {
+                    "t": 19.0,
+                    "type": "rattle",
+                    "count": 2,
+                    "gain_db": -25,
+                    "pan": 0.2
+                  }
+                ],
+                "music": {
+                  "gain_db": -16,
+                  "notes": [
+                    [
+                      0.2,
+                      "musicbox",
+                      "A5",
+                      1.6
+                    ],
+                    [
+                      3.5,
+                      "musicbox",
+                      "C6",
+                      0.9
+                    ],
+                    [
+                      4.2,
+                      "musicbox",
+                      "D6",
+                      0.9
+                    ],
+                    [
+                      5.4,
+                      "musicbox",
+                      "F6",
+                      1.6
+                    ],
+                    [
+                      7.8,
+                      "celesta",
+                      "C6",
+                      0.8
+                    ],
+                    [
+                      8.5,
+                      "celesta",
+                      "D6",
+                      0.8
+                    ],
+                    [
+                      9.4,
+                      "celesta",
+                      "A5",
+                      1.2
+                    ],
+                    [
+                      12.9,
+                      "glass",
+                      "F5",
+                      1.6,
+                      {
+                        "gain_db": -4
+                      }
+                    ],
+                    [
+                      13.0,
+                      "musicbox",
+                      "F5",
+                      2.0
+                    ],
+                    [
+                      13.1,
+                      "musicbox",
+                      "A5",
+                      2.0
+                    ],
+                    [
+                      13.2,
+                      "musicbox",
+                      "C6",
+                      2.0
+                    ],
+                    [
+                      13.0,
+                      "glass",
+                      "F4",
+                      2.4,
+                      {
+                        "gain_db": -6
+                      }
+                    ],
+                    [
+                      14.6,
+                      "celesta",
+                      "A6",
+                      0.8
+                    ],
+                    [
+                      17.4,
+                      "musicbox",
+                      "E6",
+                      1.0
+                    ],
+                    [
+                      18.8,
+                      "musicbox",
+                      "E6",
+                      1.4,
+                      {
+                        "gain_db": -3
+                      }
+                    ]
+                  ]
+                }
+              }
+            },
+            "inputs": {
+              "media/ep004/images/cut01_start-8ca965eb7bf376f6.png": "7104b5093a228ee89f33092453ab5bbe821ebf9f710f0018559e920f5fea99b6",
+              "media/ep004/images/cut03_start-6f41583ecdfa2f06.png": "8b19026ce5c3e9506aad4ca6a8171ffcb854e8c2996318dffef65000b852db83",
+              "media/ep004/images/cut05_start-8398bdaa609b3e41.png": "f257e06f49b4fff35694fc3672978567387f7b6d8e413c96a0919a8231861073",
+              "media/ep004/images/cut02_start-d3ed9d475f77878f.png": "b2eee1fd76e9b849a74550f02ae46a706621dadc0dc7defb07d805813d5abbfd",
+              "media/ep004/images/cut04_start-10bd60badf05f54e.png": "5bcf34d2e65de59705b252eb91e786424e1cbc738b2398a5c10385d54cafa24e"
+            }
+          },
+          "file": "media/ep004/videos/roughcut-80b7cf1f421b9b8c.mp4",
+          "format": "mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 20.0,
+          "bytes": 23504015,
+          "sha256": "cee7a0ac0baa46a13db75384502639b2a24a1b4f7a997de8aedcfd02dbb495a2",
+          "cost_usd": 0.0,
+          "created_at": "2026-12-12T16:41:30+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1H9DfJ7YaVczwSLTSgqlLW3IEV7qb29dk",
+            "at": "2026-12-12T16:50:18+00:00"
+          }
+        },
+        {
+          "key": "sha256:d144df8e79c6fa7b032d22f2fa279ec3698db4003845299785485a7389811825",
+          "status": "complete",
+          "kind": "roughcut",
+          "conditions": {
+            "kind": "roughcut",
+            "version": 1,
+            "episode": 4,
+            "spec": {
+              "episode": 4,
+              "purpose": "仮編集（既存素材だけ・追加課金なし）。カット2・5の不足と、カット3→4のつながりを合成で直す",
+              "notes": [
+                "2026-12-13: 利用者の指示『Aの無料編集』。追加生成なし",
+                "カット2：画像のボタンは下段・画面左から2つ目が光っている（品質確認の『左端』は見誤り）。2つの虹をカット1の石畳から写し、雨のしかくの画面右へ置いた。押す瞬間はボタンに光を足して見せる",
+                "カット3：下段・画面左から2つ目のボタンの灯りを足し、1.9秒で消す。モチの額の切手を切り抜いて、ポコ自身の右の腕先へ渡す（元の位置はモチのフェルトで埋めた）。最後は切手へ寄る",
+                "カット3→4：カット4は台本どおりの『寄り』。切手に寄ったまま、ランタンの切手へ合わせてつなぎ（同じ物で画面をつなぐ）、そこから引いてポコとモチを見せる。ポコが自販機の画面左側へ回った位置はカット4・5で一致",
+                "カット4：白紙の切手に、にじむように階段と丸い窓の絵（図形）が浮かぶ",
+                "カット5：切手の雨雲の絵を周りの色で消し、カット4と同じ階段と丸い窓の絵を重ねた。切手に寄ってから引く。雨のしかくはカット2の画像から切り抜き、2つの虹の画面左の石畳（手前）へ置いた",
+                "音：すべて合成音（仮）"
+              ],
+              "output": {
+                "width": 1080,
+                "height": 1920,
+                "fps": 30
+              },
+              "assets": {
+                "btn_glow": {
+                  "op": "glow",
+                  "radius": 40,
+                  "color": [
+                    255,
+                    186,
+                    90
+                  ]
+                },
+                "touch_glow": {
+                  "op": "glow",
+                  "radius": 64,
+                  "color": [
+                    255,
+                    214,
+                    140
+                  ],
+                  "alpha": 0.9
+                },
+                "rb1": {
+                  "op": "crop",
+                  "src": "media/ep004/images/cut01_start-8ca965eb7bf376f6.png",
+                  "rect": [
+                    150,
+                    1530,
+                    310,
+                    150
+                  ]
+                },
+                "rb1_m": {
+                  "op": "mask",
+                  "size": [
+                    310,
+                    150
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        155,
+                        85,
+                        148,
+                        66
+                      ]
+                    }
+                  ],
+                  "feather": 16
+                },
+                "rb1c": {
+                  "op": "cutout",
+                  "src": "@rb1",
+                  "mask": "@rb1_m"
+                },
+                "rb2": {
+                  "op": "crop",
+                  "src": "media/ep004/images/cut01_start-8ca965eb7bf376f6.png",
+                  "rect": [
+                    600,
+                    1625,
+                    240,
+                    90
+                  ]
+                },
+                "rb2_m": {
+                  "op": "mask",
+                  "size": [
+                    240,
+                    90
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        120,
+                        48,
+                        110,
+                        38
+                      ]
+                    }
+                  ],
+                  "feather": 14
+                },
+                "rb2c": {
+                  "op": "cutout",
+                  "src": "@rb2",
+                  "mask": "@rb2_m"
+                },
+                "stamp3": {
+                  "op": "crop",
+                  "src": "media/ep004/images/cut03_start-6f41583ecdfa2f06.png",
+                  "rect": [
+                    408,
+                    1395,
+                    112,
+                    62
+                  ]
+                },
+                "stamp3_m": {
+                  "op": "mask",
+                  "size": [
+                    112,
+                    62
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        55,
+                        30,
+                        50,
+                        20
+                      ]
+                    }
+                  ],
+                  "feather": 2
+                },
+                "stamp3c": {
+                  "op": "cutout",
+                  "src": "@stamp3",
+                  "mask": "@stamp3_m"
+                },
+                "mask_stamp3": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        463,
+                        1426,
+                        58,
+                        28
+                      ]
+                    }
+                  ],
+                  "feather": 5
+                },
+                "k3": {
+                  "op": "fill",
+                  "src": "media/ep004/images/cut03_start-6f41583ecdfa2f06.png",
+                  "mask": "@mask_stamp3",
+                  "sigma": 9,
+                  "patches": [
+                    {
+                      "from": [
+                        428,
+                        1455,
+                        84,
+                        24
+                      ],
+                      "to": [
+                        410,
+                        1432
+                      ],
+                      "feather": 10
+                    },
+                    {
+                      "from": [
+                        428,
+                        1455,
+                        84,
+                        24
+                      ],
+                      "to": [
+                        446,
+                        1424
+                      ],
+                      "feather": 10
+                    }
+                  ]
+                },
+                "mask_cloud": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "rect": [
+                        114,
+                        1349,
+                        56,
+                        60
+                      ]
+                    }
+                  ],
+                  "feather": 2
+                },
+                "k5": {
+                  "op": "fill",
+                  "src": "media/ep004/images/cut05_start-8398bdaa609b3e41.png",
+                  "mask": "@mask_cloud",
+                  "sigma": 7
+                },
+                "ink": {
+                  "op": "glassbox",
+                  "size": [
+                    50,
+                    56
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    190,
+                    88,
+                    50
+                  ],
+                  "fill_alpha": 255,
+                  "edge_alpha": 255,
+                  "top_alpha": 255,
+                  "border": 1
+                },
+                "pic_m": {
+                  "op": "mask",
+                  "size": [
+                    50,
+                    56
+                  ],
+                  "shapes": [
+                    {
+                      "rect": [
+                        4,
+                        46,
+                        42,
+                        7
+                      ]
+                    },
+                    {
+                      "rect": [
+                        11,
+                        39,
+                        35,
+                        7
+                      ]
+                    },
+                    {
+                      "rect": [
+                        18,
+                        32,
+                        28,
+                        7
+                      ]
+                    },
+                    {
+                      "rect": [
+                        25,
+                        25,
+                        21,
+                        7
+                      ]
+                    },
+                    {
+                      "rect": [
+                        32,
+                        18,
+                        14,
+                        7
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        39,
+                        10,
+                        7,
+                        7
+                      ]
+                    }
+                  ],
+                  "feather": 0.6
+                },
+                "pic": {
+                  "op": "cutout",
+                  "src": "@ink",
+                  "mask": "@pic_m"
+                },
+                "pic4": {
+                  "op": "crop",
+                  "src": "@pic",
+                  "rect": [
+                    0,
+                    0,
+                    50,
+                    56
+                  ],
+                  "height": 52
+                },
+                "win_glow": {
+                  "op": "glow",
+                  "radius": 9,
+                  "color": [
+                    255,
+                    224,
+                    130
+                  ]
+                },
+                "cube": {
+                  "op": "crop",
+                  "src": "media/ep004/images/cut02_start-d3ed9d475f77878f.png",
+                  "rect": [
+                    66,
+                    1440,
+                    200,
+                    232
+                  ]
+                },
+                "cube_m": {
+                  "op": "mask",
+                  "size": [
+                    200,
+                    232
+                  ],
+                  "shapes": [
+                    {
+                      "rect": [
+                        8,
+                        8,
+                        184,
+                        216
+                      ]
+                    }
+                  ],
+                  "feather": 5
+                },
+                "cube_c": {
+                  "op": "cutout",
+                  "src": "@cube",
+                  "mask": "@cube_m"
+                },
+                "cube5": {
+                  "op": "crop",
+                  "src": "@cube_c",
+                  "rect": [
+                    0,
+                    0,
+                    200,
+                    232
+                  ],
+                  "height": 220
+                }
+              },
+              "shots": [
+                {
+                  "name": "もうひとつ光る",
+                  "duration": 3.0,
+                  "base": "media/ep004/images/cut01_start-8ca965eb7bf376f6.png",
+                  "camera": [
+                    [
+                      0,
+                      1.05,
+                      0.5,
+                      0.56
+                    ],
+                    [
+                      3.0,
+                      1.12,
+                      0.56,
+                      0.56
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "btn_glow",
+                      "anchor": "center",
+                      "x": 780,
+                      "y": 874,
+                      "fade_in": [
+                        0.1,
+                        0.12
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.3
+                  }
+                },
+                {
+                  "name": "とどくボタン",
+                  "duration": 4.0,
+                  "base": "media/ep004/images/cut02_start-d3ed9d475f77878f.png",
+                  "camera": [
+                    [
+                      0,
+                      1.06,
+                      0.45,
+                      0.6
+                    ],
+                    [
+                      1.3,
+                      1.1,
+                      0.56,
+                      0.56
+                    ],
+                    [
+                      2.6,
+                      1.16,
+                      0.62,
+                      0.5
+                    ],
+                    [
+                      4.0,
+                      1.12,
+                      0.55,
+                      0.56
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "rb1c",
+                      "x": 290,
+                      "y": 1590
+                    },
+                    {
+                      "asset": "rb2c",
+                      "x": 560,
+                      "y": 1690
+                    },
+                    {
+                      "asset": "touch_glow",
+                      "anchor": "center",
+                      "x": 820,
+                      "y": 903,
+                      "fade_in": [
+                        2.3,
+                        0.1
+                      ],
+                      "fade_out": [
+                        2.7,
+                        0.6
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.3
+                  }
+                },
+                {
+                  "name": "しろい切手",
+                  "duration": 4.0,
+                  "base": "media/ep004/images/cut03_start-6f41583ecdfa2f06.png",
+                  "camera": [
+                    [
+                      0,
+                      1.22,
+                      0.45,
+                      0.62
+                    ],
+                    [
+                      2.4,
+                      1.3,
+                      0.48,
+                      0.66
+                    ],
+                    [
+                      4.0,
+                      2.0,
+                      0.51,
+                      0.665
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "k3",
+                      "x": 0,
+                      "y": 0,
+                      "fade_in": [
+                        1.4,
+                        0.04
+                      ]
+                    },
+                    {
+                      "asset": "btn_glow",
+                      "anchor": "center",
+                      "x": 776,
+                      "y": 1020,
+                      "fade_out": [
+                        1.8,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "stamp3c",
+                      "anchor": "center",
+                      "x": [
+                        [
+                          1.4,
+                          463
+                        ],
+                        [
+                          2.4,
+                          588
+                        ]
+                      ],
+                      "y": [
+                        [
+                          1.4,
+                          1425
+                        ],
+                        [
+                          2.4,
+                          1360
+                        ]
+                      ],
+                      "fade_in": [
+                        1.4,
+                        0.04
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.35
+                  }
+                },
+                {
+                  "name": "ためしてみる",
+                  "duration": 5.0,
+                  "base": "media/ep004/images/cut04_start-10bd60badf05f54e.png",
+                  "camera": [
+                    [
+                      0,
+                      2.3,
+                      0.43,
+                      0.644
+                    ],
+                    [
+                      1.4,
+                      2.2,
+                      0.43,
+                      0.644
+                    ],
+                    [
+                      3.6,
+                      1.5,
+                      0.46,
+                      0.62
+                    ],
+                    [
+                      5.0,
+                      1.45,
+                      0.46,
+                      0.6
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "pic4",
+                      "x": 476,
+                      "y": 1288,
+                      "opacity": 0.85,
+                      "fade_in": [
+                        1.5,
+                        2.0
+                      ]
+                    },
+                    {
+                      "asset": "win_glow",
+                      "anchor": "center",
+                      "x": 511,
+                      "y": 1297,
+                      "fade_in": [
+                        2.2,
+                        1.3
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.2
+                  }
+                },
+                {
+                  "name": "階段の上へ",
+                  "duration": 4.0,
+                  "base": "@k5",
+                  "camera": [
+                    [
+                      0,
+                      2.4,
+                      0.21,
+                      0.672
+                    ],
+                    [
+                      1.2,
+                      2.3,
+                      0.21,
+                      0.672
+                    ],
+                    [
+                      3.0,
+                      1.08,
+                      0.42,
+                      0.6
+                    ],
+                    [
+                      4.0,
+                      1.06,
+                      0.42,
+                      0.6
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "pic",
+                      "x": 117,
+                      "y": 1352,
+                      "opacity": 0.85
+                    },
+                    {
+                      "asset": "win_glow",
+                      "anchor": "center",
+                      "x": 156,
+                      "y": 1362
+                    },
+                    {
+                      "asset": "cube5",
+                      "x": 40,
+                      "y": 1560
+                    }
+                  ]
+                }
+              ],
+              "sound": {
+                "seed": 14,
+                "ambience": [
+                  {
+                    "type": "hum",
+                    "freq": 50,
+                    "gain_db": -34,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 0.6
+                  },
+                  {
+                    "type": "wind",
+                    "gain_db": -40,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 1.0
+                  },
+                  {
+                    "type": "rain",
+                    "gain_db": -40,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 0.8
+                  }
+                ],
+                "events": [
+                  {
+                    "t": 0.1,
+                    "type": "click",
+                    "gain_db": -14
+                  },
+                  {
+                    "t": 3.8,
+                    "type": "knock",
+                    "freq": 420,
+                    "dur": 0.08,
+                    "gain_db": -22,
+                    "pan": 0.1
+                  },
+                  {
+                    "t": 4.3,
+                    "type": "knock",
+                    "freq": 400,
+                    "dur": 0.08,
+                    "gain_db": -22,
+                    "pan": 0.15
+                  },
+                  {
+                    "t": 5.4,
+                    "type": "click",
+                    "freq": 1800,
+                    "gain_db": -14,
+                    "pan": 0.1
+                  },
+                  {
+                    "t": 6.3,
+                    "type": "whoosh",
+                    "dur": 0.5,
+                    "up": false,
+                    "gain_db": -32
+                  },
+                  {
+                    "t": 7.6,
+                    "type": "rattle",
+                    "count": 2,
+                    "gain_db": -24,
+                    "pan": -0.1
+                  },
+                  {
+                    "t": 8.9,
+                    "type": "whoosh",
+                    "dur": 0.3,
+                    "up": false,
+                    "gain_db": -30
+                  },
+                  {
+                    "t": 12.2,
+                    "type": "thump",
+                    "freq": 220,
+                    "dur": 0.12,
+                    "gain_db": -24,
+                    "pan": -0.1
+                  },
+                  {
+                    "t": 16.9,
+                    "type": "knock",
+                    "freq": 420,
+                    "dur": 0.08,
+                    "gain_db": -23,
+                    "pan": -0.3
+                  },
+                  {
+                    "t": 19.0,
+                    "type": "rattle",
+                    "count": 2,
+                    "gain_db": -25,
+                    "pan": 0.2
+                  }
+                ],
+                "music": {
+                  "gain_db": -16,
+                  "notes": [
+                    [
+                      0.2,
+                      "musicbox",
+                      "A5",
+                      1.6
+                    ],
+                    [
+                      3.5,
+                      "musicbox",
+                      "C6",
+                      0.9
+                    ],
+                    [
+                      4.2,
+                      "musicbox",
+                      "D6",
+                      0.9
+                    ],
+                    [
+                      5.4,
+                      "musicbox",
+                      "F6",
+                      1.6
+                    ],
+                    [
+                      7.8,
+                      "celesta",
+                      "C6",
+                      0.8
+                    ],
+                    [
+                      8.5,
+                      "celesta",
+                      "D6",
+                      0.8
+                    ],
+                    [
+                      9.4,
+                      "celesta",
+                      "A5",
+                      1.2
+                    ],
+                    [
+                      12.9,
+                      "glass",
+                      "F5",
+                      1.6,
+                      {
+                        "gain_db": -4
+                      }
+                    ],
+                    [
+                      13.0,
+                      "musicbox",
+                      "F5",
+                      2.0
+                    ],
+                    [
+                      13.1,
+                      "musicbox",
+                      "A5",
+                      2.0
+                    ],
+                    [
+                      13.2,
+                      "musicbox",
+                      "C6",
+                      2.0
+                    ],
+                    [
+                      13.0,
+                      "glass",
+                      "F4",
+                      2.4,
+                      {
+                        "gain_db": -6
+                      }
+                    ],
+                    [
+                      14.6,
+                      "celesta",
+                      "A6",
+                      0.8
+                    ],
+                    [
+                      17.4,
+                      "musicbox",
+                      "E6",
+                      1.0
+                    ],
+                    [
+                      18.8,
+                      "musicbox",
+                      "E6",
+                      1.4,
+                      {
+                        "gain_db": -3
+                      }
+                    ]
+                  ]
+                }
+              }
+            },
+            "inputs": {
+              "media/ep004/images/cut01_start-8ca965eb7bf376f6.png": "7104b5093a228ee89f33092453ab5bbe821ebf9f710f0018559e920f5fea99b6",
+              "media/ep004/images/cut03_start-6f41583ecdfa2f06.png": "8b19026ce5c3e9506aad4ca6a8171ffcb854e8c2996318dffef65000b852db83",
+              "media/ep004/images/cut05_start-8398bdaa609b3e41.png": "f257e06f49b4fff35694fc3672978567387f7b6d8e413c96a0919a8231861073",
+              "media/ep004/images/cut02_start-d3ed9d475f77878f.png": "b2eee1fd76e9b849a74550f02ae46a706621dadc0dc7defb07d805813d5abbfd",
+              "media/ep004/images/cut04_start-10bd60badf05f54e.png": "5bcf34d2e65de59705b252eb91e786424e1cbc738b2398a5c10385d54cafa24e"
+            }
+          },
+          "file": "media/ep004/videos/roughcut-d144df8e79c6fa7b.mp4",
+          "format": "mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 20.0,
+          "bytes": 23653011,
+          "sha256": "bf1a8ac9c416eceb1bab3e6ea1f8b53fad43081b215ed0c4fcf488f120b7b887",
+          "cost_usd": 0.0,
+          "created_at": "2026-12-12T16:45:30+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1G-H-JN3i0nAxe00f7oI4hAr6EzEmcrpj",
+            "at": "2026-12-12T16:50:24+00:00"
+          }
+        },
+        {
+          "key": "sha256:32f0137ec849a614c79447ce445f6410122aed9f3b7301909c654311b50cd59b",
+          "status": "complete",
+          "kind": "roughcut",
+          "conditions": {
+            "kind": "roughcut",
+            "version": 1,
+            "episode": 4,
+            "spec": {
+              "episode": 4,
+              "purpose": "仮編集（既存素材だけ・追加課金なし）。カット2・5の不足と、カット3→4のつながりを合成で直す",
+              "notes": [
+                "2026-12-13: 利用者の指示『Aの無料編集』。追加生成なし",
+                "カット2：画像のボタンは下段・画面左から2つ目が光っている（品質確認の『左端』は見誤り）。2つの虹をカット1の石畳から写し、雨のしかくの画面右へ置いた。押す瞬間はボタンに光を足して見せる",
+                "カット3：下段・画面左から2つ目のボタンの灯りを足し、1.9秒で消す。モチの額の切手を切り抜いて、ポコ自身の右の腕先へ渡す（元の位置はモチのフェルトで埋めた）。最後は切手へ寄る",
+                "カット3→4：カット4は台本どおりの『寄り』。切手に寄ったまま、ランタンの切手へ合わせてつなぎ（同じ物で画面をつなぐ）、そこから引いてポコとモチを見せる。ポコが自販機の画面左側へ回った位置はカット4・5で一致",
+                "カット4：白紙の切手に、にじむように階段と丸い窓の絵（図形）が浮かぶ",
+                "カット5：切手の雨雲の絵を周りの色で消し、カット4と同じ階段と丸い窓の絵を重ねた。切手に寄ってから引く。雨のしかくはカット2の画像から切り抜き、2つの虹の画面左の石畳（手前）へ置いた",
+                "音：すべて合成音（仮）"
+              ],
+              "output": {
+                "width": 1080,
+                "height": 1920,
+                "fps": 30
+              },
+              "assets": {
+                "btn_glow": {
+                  "op": "glow",
+                  "radius": 40,
+                  "color": [
+                    255,
+                    186,
+                    90
+                  ]
+                },
+                "touch_glow": {
+                  "op": "glow",
+                  "radius": 64,
+                  "color": [
+                    255,
+                    214,
+                    140
+                  ],
+                  "alpha": 0.9
+                },
+                "rb1": {
+                  "op": "crop",
+                  "src": "media/ep004/images/cut01_start-8ca965eb7bf376f6.png",
+                  "rect": [
+                    150,
+                    1530,
+                    310,
+                    150
+                  ]
+                },
+                "rb1_m": {
+                  "op": "mask",
+                  "size": [
+                    310,
+                    150
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        155,
+                        85,
+                        148,
+                        66
+                      ]
+                    }
+                  ],
+                  "feather": 16
+                },
+                "rb1c": {
+                  "op": "cutout",
+                  "src": "@rb1",
+                  "mask": "@rb1_m"
+                },
+                "rb2": {
+                  "op": "crop",
+                  "src": "media/ep004/images/cut01_start-8ca965eb7bf376f6.png",
+                  "rect": [
+                    600,
+                    1625,
+                    240,
+                    90
+                  ]
+                },
+                "rb2_m": {
+                  "op": "mask",
+                  "size": [
+                    240,
+                    90
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        120,
+                        48,
+                        110,
+                        38
+                      ]
+                    }
+                  ],
+                  "feather": 14
+                },
+                "rb2c": {
+                  "op": "cutout",
+                  "src": "@rb2",
+                  "mask": "@rb2_m"
+                },
+                "stamp3": {
+                  "op": "crop",
+                  "src": "media/ep004/images/cut03_start-6f41583ecdfa2f06.png",
+                  "rect": [
+                    408,
+                    1395,
+                    112,
+                    62
+                  ]
+                },
+                "stamp3_m": {
+                  "op": "mask",
+                  "size": [
+                    112,
+                    62
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        55,
+                        30,
+                        50,
+                        20
+                      ]
+                    }
+                  ],
+                  "feather": 2
+                },
+                "stamp3c": {
+                  "op": "cutout",
+                  "src": "@stamp3",
+                  "mask": "@stamp3_m"
+                },
+                "mask_stamp3": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        463,
+                        1426,
+                        58,
+                        28
+                      ]
+                    }
+                  ],
+                  "feather": 5
+                },
+                "k3": {
+                  "op": "fill",
+                  "src": "media/ep004/images/cut03_start-6f41583ecdfa2f06.png",
+                  "mask": "@mask_stamp3",
+                  "sigma": 9,
+                  "patches": [
+                    {
+                      "from": [
+                        428,
+                        1455,
+                        84,
+                        24
+                      ],
+                      "to": [
+                        410,
+                        1432
+                      ],
+                      "feather": 10
+                    },
+                    {
+                      "from": [
+                        428,
+                        1455,
+                        84,
+                        24
+                      ],
+                      "to": [
+                        446,
+                        1424
+                      ],
+                      "feather": 10
+                    }
+                  ]
+                },
+                "mask_cloud": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "rect": [
+                        114,
+                        1349,
+                        56,
+                        60
+                      ]
+                    }
+                  ],
+                  "feather": 2
+                },
+                "k5": {
+                  "op": "fill",
+                  "src": "media/ep004/images/cut05_start-8398bdaa609b3e41.png",
+                  "mask": "@mask_cloud",
+                  "sigma": 7
+                },
+                "ink": {
+                  "op": "glassbox",
+                  "size": [
+                    50,
+                    56
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    190,
+                    88,
+                    50
+                  ],
+                  "fill_alpha": 255,
+                  "edge_alpha": 255,
+                  "top_alpha": 255,
+                  "border": 1
+                },
+                "pic_m": {
+                  "op": "mask",
+                  "size": [
+                    50,
+                    56
+                  ],
+                  "shapes": [
+                    {
+                      "rect": [
+                        4,
+                        46,
+                        42,
+                        7
+                      ]
+                    },
+                    {
+                      "rect": [
+                        11,
+                        39,
+                        35,
+                        7
+                      ]
+                    },
+                    {
+                      "rect": [
+                        18,
+                        32,
+                        28,
+                        7
+                      ]
+                    },
+                    {
+                      "rect": [
+                        25,
+                        25,
+                        21,
+                        7
+                      ]
+                    },
+                    {
+                      "rect": [
+                        32,
+                        18,
+                        14,
+                        7
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        39,
+                        10,
+                        7,
+                        7
+                      ]
+                    }
+                  ],
+                  "feather": 0.6
+                },
+                "pic": {
+                  "op": "cutout",
+                  "src": "@ink",
+                  "mask": "@pic_m"
+                },
+                "pic4": {
+                  "op": "crop",
+                  "src": "@pic",
+                  "rect": [
+                    0,
+                    0,
+                    50,
+                    56
+                  ],
+                  "height": 52
+                },
+                "win_glow": {
+                  "op": "glow",
+                  "radius": 12,
+                  "color": [
+                    255,
+                    226,
+                    140
+                  ]
+                },
+                "cube": {
+                  "op": "crop",
+                  "src": "media/ep004/images/cut02_start-d3ed9d475f77878f.png",
+                  "rect": [
+                    66,
+                    1440,
+                    200,
+                    232
+                  ]
+                },
+                "cube_m": {
+                  "op": "mask",
+                  "size": [
+                    200,
+                    232
+                  ],
+                  "shapes": [
+                    {
+                      "rect": [
+                        8,
+                        8,
+                        184,
+                        216
+                      ]
+                    }
+                  ],
+                  "feather": 5
+                },
+                "cube_c": {
+                  "op": "cutout",
+                  "src": "@cube",
+                  "mask": "@cube_m"
+                },
+                "cube5": {
+                  "op": "crop",
+                  "src": "@cube_c",
+                  "rect": [
+                    0,
+                    0,
+                    200,
+                    232
+                  ],
+                  "height": 220
+                }
+              },
+              "shots": [
+                {
+                  "name": "もうひとつ光る",
+                  "duration": 3.0,
+                  "base": "media/ep004/images/cut01_start-8ca965eb7bf376f6.png",
+                  "camera": [
+                    [
+                      0,
+                      1.05,
+                      0.5,
+                      0.56
+                    ],
+                    [
+                      3.0,
+                      1.12,
+                      0.56,
+                      0.56
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "btn_glow",
+                      "anchor": "center",
+                      "x": 780,
+                      "y": 874,
+                      "fade_in": [
+                        0.1,
+                        0.12
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.3
+                  }
+                },
+                {
+                  "name": "とどくボタン",
+                  "duration": 4.0,
+                  "base": "media/ep004/images/cut02_start-d3ed9d475f77878f.png",
+                  "camera": [
+                    [
+                      0,
+                      1.06,
+                      0.45,
+                      0.6
+                    ],
+                    [
+                      1.3,
+                      1.1,
+                      0.56,
+                      0.56
+                    ],
+                    [
+                      2.6,
+                      1.16,
+                      0.62,
+                      0.5
+                    ],
+                    [
+                      4.0,
+                      1.12,
+                      0.55,
+                      0.56
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "rb1c",
+                      "x": 290,
+                      "y": 1590
+                    },
+                    {
+                      "asset": "rb2c",
+                      "x": 560,
+                      "y": 1690
+                    },
+                    {
+                      "asset": "touch_glow",
+                      "anchor": "center",
+                      "x": 820,
+                      "y": 903,
+                      "fade_in": [
+                        2.3,
+                        0.1
+                      ],
+                      "fade_out": [
+                        2.7,
+                        0.6
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.3
+                  }
+                },
+                {
+                  "name": "しろい切手",
+                  "duration": 4.0,
+                  "base": "media/ep004/images/cut03_start-6f41583ecdfa2f06.png",
+                  "camera": [
+                    [
+                      0,
+                      1.22,
+                      0.45,
+                      0.62
+                    ],
+                    [
+                      2.4,
+                      1.3,
+                      0.48,
+                      0.66
+                    ],
+                    [
+                      4.0,
+                      2.0,
+                      0.51,
+                      0.665
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "k3",
+                      "x": 0,
+                      "y": 0,
+                      "fade_in": [
+                        1.4,
+                        0.04
+                      ]
+                    },
+                    {
+                      "asset": "btn_glow",
+                      "anchor": "center",
+                      "x": 776,
+                      "y": 1020,
+                      "fade_out": [
+                        1.8,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "stamp3c",
+                      "anchor": "center",
+                      "x": [
+                        [
+                          1.4,
+                          463
+                        ],
+                        [
+                          2.4,
+                          588
+                        ]
+                      ],
+                      "y": [
+                        [
+                          1.4,
+                          1425
+                        ],
+                        [
+                          2.4,
+                          1360
+                        ]
+                      ],
+                      "fade_in": [
+                        1.4,
+                        0.04
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.35
+                  }
+                },
+                {
+                  "name": "ためしてみる",
+                  "duration": 5.0,
+                  "base": "media/ep004/images/cut04_start-10bd60badf05f54e.png",
+                  "camera": [
+                    [
+                      0,
+                      2.3,
+                      0.43,
+                      0.644
+                    ],
+                    [
+                      1.4,
+                      2.2,
+                      0.43,
+                      0.644
+                    ],
+                    [
+                      3.6,
+                      1.5,
+                      0.46,
+                      0.62
+                    ],
+                    [
+                      5.0,
+                      1.45,
+                      0.46,
+                      0.6
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "pic4",
+                      "x": 476,
+                      "y": 1288,
+                      "opacity": 0.85,
+                      "fade_in": [
+                        1.5,
+                        2.0
+                      ]
+                    },
+                    {
+                      "asset": "win_glow",
+                      "anchor": "center",
+                      "x": 511,
+                      "y": 1297,
+                      "fade_in": [
+                        2.2,
+                        1.3
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.2
+                  }
+                },
+                {
+                  "name": "階段の上へ",
+                  "duration": 4.0,
+                  "base": "@k5",
+                  "camera": [
+                    [
+                      0,
+                      2.4,
+                      0.21,
+                      0.672
+                    ],
+                    [
+                      1.2,
+                      2.3,
+                      0.21,
+                      0.672
+                    ],
+                    [
+                      3.0,
+                      1.08,
+                      0.42,
+                      0.6
+                    ],
+                    [
+                      4.0,
+                      1.06,
+                      0.42,
+                      0.6
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "pic",
+                      "x": 117,
+                      "y": 1352,
+                      "opacity": 0.85
+                    },
+                    {
+                      "asset": "win_glow",
+                      "anchor": "center",
+                      "x": 156,
+                      "y": 1362
+                    },
+                    {
+                      "asset": "cube5",
+                      "x": 40,
+                      "y": 1560
+                    }
+                  ]
+                }
+              ],
+              "sound": {
+                "seed": 14,
+                "ambience": [
+                  {
+                    "type": "hum",
+                    "freq": 50,
+                    "gain_db": -34,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 0.6
+                  },
+                  {
+                    "type": "wind",
+                    "gain_db": -40,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 1.0
+                  },
+                  {
+                    "type": "rain",
+                    "gain_db": -40,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 0.8
+                  }
+                ],
+                "events": [
+                  {
+                    "t": 0.1,
+                    "type": "click",
+                    "gain_db": -14
+                  },
+                  {
+                    "t": 3.8,
+                    "type": "knock",
+                    "freq": 420,
+                    "dur": 0.08,
+                    "gain_db": -22,
+                    "pan": 0.1
+                  },
+                  {
+                    "t": 4.3,
+                    "type": "knock",
+                    "freq": 400,
+                    "dur": 0.08,
+                    "gain_db": -22,
+                    "pan": 0.15
+                  },
+                  {
+                    "t": 5.4,
+                    "type": "click",
+                    "freq": 1800,
+                    "gain_db": -14,
+                    "pan": 0.1
+                  },
+                  {
+                    "t": 6.3,
+                    "type": "whoosh",
+                    "dur": 0.5,
+                    "up": false,
+                    "gain_db": -32
+                  },
+                  {
+                    "t": 7.6,
+                    "type": "rattle",
+                    "count": 2,
+                    "gain_db": -24,
+                    "pan": -0.1
+                  },
+                  {
+                    "t": 8.9,
+                    "type": "whoosh",
+                    "dur": 0.3,
+                    "up": false,
+                    "gain_db": -30
+                  },
+                  {
+                    "t": 12.2,
+                    "type": "thump",
+                    "freq": 220,
+                    "dur": 0.12,
+                    "gain_db": -24,
+                    "pan": -0.1
+                  },
+                  {
+                    "t": 16.9,
+                    "type": "knock",
+                    "freq": 420,
+                    "dur": 0.08,
+                    "gain_db": -23,
+                    "pan": -0.3
+                  },
+                  {
+                    "t": 19.0,
+                    "type": "rattle",
+                    "count": 2,
+                    "gain_db": -25,
+                    "pan": 0.2
+                  }
+                ],
+                "music": {
+                  "gain_db": -16,
+                  "notes": [
+                    [
+                      0.2,
+                      "musicbox",
+                      "A5",
+                      1.6
+                    ],
+                    [
+                      3.5,
+                      "musicbox",
+                      "C6",
+                      0.9
+                    ],
+                    [
+                      4.2,
+                      "musicbox",
+                      "D6",
+                      0.9
+                    ],
+                    [
+                      5.4,
+                      "musicbox",
+                      "F6",
+                      1.6
+                    ],
+                    [
+                      7.8,
+                      "celesta",
+                      "C6",
+                      0.8
+                    ],
+                    [
+                      8.5,
+                      "celesta",
+                      "D6",
+                      0.8
+                    ],
+                    [
+                      9.4,
+                      "celesta",
+                      "A5",
+                      1.2
+                    ],
+                    [
+                      12.9,
+                      "glass",
+                      "F5",
+                      1.6,
+                      {
+                        "gain_db": -4
+                      }
+                    ],
+                    [
+                      13.0,
+                      "musicbox",
+                      "F5",
+                      2.0
+                    ],
+                    [
+                      13.1,
+                      "musicbox",
+                      "A5",
+                      2.0
+                    ],
+                    [
+                      13.2,
+                      "musicbox",
+                      "C6",
+                      2.0
+                    ],
+                    [
+                      13.0,
+                      "glass",
+                      "F4",
+                      2.4,
+                      {
+                        "gain_db": -6
+                      }
+                    ],
+                    [
+                      14.6,
+                      "celesta",
+                      "A6",
+                      0.8
+                    ],
+                    [
+                      17.4,
+                      "musicbox",
+                      "E6",
+                      1.0
+                    ],
+                    [
+                      18.8,
+                      "musicbox",
+                      "E6",
+                      1.4,
+                      {
+                        "gain_db": -3
+                      }
+                    ]
+                  ]
+                }
+              }
+            },
+            "inputs": {
+              "media/ep004/images/cut01_start-8ca965eb7bf376f6.png": "7104b5093a228ee89f33092453ab5bbe821ebf9f710f0018559e920f5fea99b6",
+              "media/ep004/images/cut03_start-6f41583ecdfa2f06.png": "8b19026ce5c3e9506aad4ca6a8171ffcb854e8c2996318dffef65000b852db83",
+              "media/ep004/images/cut05_start-8398bdaa609b3e41.png": "f257e06f49b4fff35694fc3672978567387f7b6d8e413c96a0919a8231861073",
+              "media/ep004/images/cut02_start-d3ed9d475f77878f.png": "b2eee1fd76e9b849a74550f02ae46a706621dadc0dc7defb07d805813d5abbfd",
+              "media/ep004/images/cut04_start-10bd60badf05f54e.png": "5bcf34d2e65de59705b252eb91e786424e1cbc738b2398a5c10385d54cafa24e"
+            }
+          },
+          "file": "media/ep004/videos/roughcut-32f0137ec849a614.mp4",
+          "format": "mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 20.0,
+          "bytes": 23655564,
+          "sha256": "4ed286ca68a1a49ffce22d5076e9408af6eded2b0ae135c77c561db31e906a02",
+          "cost_usd": 0.0,
+          "created_at": "2026-12-12T16:47:25+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1Gzqa3DJyKGTAuriKtzu7Z8uoKPWIV0tz",
+            "at": "2026-12-12T16:50:29+00:00"
+          }
+        }
+      ]
+    },
+    "final": {
+      "kind": "video",
+      "versions": [
+        {
+          "key": "sha256:8653ab0dcccbee420dc78a10758da27aa84414e89183e3d45b198638b6a5f1b7",
+          "status": "complete",
+          "kind": "final",
+          "role": "final_candidate",
+          "conditions": {
+            "kind": "final",
+            "version": 1,
+            "source": {
+              "slot": "roughcut",
+              "sha256": "4ed286ca68a1a49ffce22d5076e9408af6eded2b0ae135c77c561db31e906a02"
+            },
+            "crf": 17,
+            "preset": "slow",
+            "gop_sec": 1.0,
+            "fps": 30.0
+          },
+          "file": "media/ep004/videos/ep004-final-8653ab0dcccbee42.mp4",
+          "format": "mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 20.0,
+          "bytes": 26837217,
+          "sha256": "8eb74451bdaccc62be2c3cfb6d2bcc15cf56d2d4180a255f976192b94fb6d6b9",
+          "source_file": "media/ep004/videos/roughcut-32f0137ec849a614.mp4",
+          "checks": {
+            "ok": true,
+            "items": [
+              {
+                "item": "大きさ",
+                "value": "1080x1920",
+                "ok": true
+              },
+              {
+                "item": "フレームレート（一定）",
+                "value": "30fps",
+                "ok": true
+              },
+              {
+                "item": "映像",
+                "value": "h264 High yuv420p",
+                "ok": true
+              },
+              {
+                "item": "音声",
+                "value": "aac 48000Hz 2ch",
+                "ok": true
+              },
+              {
+                "item": "長さ",
+                "value": "20.000秒",
+                "ok": true
+              },
+              {
+                "item": "映像と音声の長さの差",
+                "value": "0ms",
+                "ok": true
+              },
+              {
+                "item": "音量（ラウドネス）",
+                "value": "-15.9 LUFS",
+                "ok": true
+              },
+              {
+                "item": "ピーク（音割れ）",
+                "value": "-1.7 dBTP",
+                "ok": true
+              },
+              {
+                "item": "キーフレーム間隔（最大）",
+                "value": "1.00秒",
+                "ok": true
+              },
+              {
+                "item": "faststart（先頭に目次）",
+                "value": "あり",
+                "ok": true
+              },
+              {
+                "item": "色の情報",
+                "value": "bt709/bt709/bt709",
+                "ok": true
+              }
+            ],
+            "loudness": {
+              "integrated_lufs": -15.9,
+              "lra_lu": 7.4,
+              "true_peak_dbfs": -1.7
+            }
+          },
+          "note": "",
+          "cost_usd": 0.0,
+          "created_at": "2026-12-12T16:48:08+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1o3ZVabFA9FusTclXFaAM53oD15pwKiuu",
+            "at": "2026-12-12T16:50:34+00:00"
+          }
+        }
+      ]
+    },
+    "cover_A-stamp": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:5b6438eba560e62569630e308548de34895cb2fdf40db3f869ecde35bfc7ec13",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "8eb74451bdaccc62be2c3cfb6d2bcc15cf56d2d4180a255f976192b94fb6d6b9",
+            "cover": {
+              "name": "A-stamp",
+              "label": "A ランタンの切手に階段と丸い窓",
+              "time": 16.6,
+              "shade": {
+                "y": 0,
+                "top": 0.6,
+                "height": 0.36
+              },
+              "lines": [
+                {
+                  "text": "午前0時の自販機",
+                  "size": 58,
+                  "y": 292,
+                  "color": "0xFFE7B8"
+                },
+                {
+                  "text": "第4話　ふるさとの切手",
+                  "size": 82,
+                  "y": 372,
+                  "color": "white",
+                  "border": 5
+                },
+                {
+                  "text": "貼ると、来た場所が見える。",
+                  "size": 52,
+                  "y": 500,
+                  "color": "0xFFE7B8"
+                }
+              ]
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep004/covers/cover-A-stamp-5b6438eba560e625.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4128475,
+          "sha256": "796d2fd30f8bc0a083ba3158280b92c21cee9676c3de9b96014d2b55b79a613f",
+          "cost_usd": 0.0,
+          "source_file": "media/ep004/videos/ep004-final-8653ab0dcccbee42.mp4",
+          "created_at": "2026-12-12T16:48:24+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://145P4bVrAmDc0fwnEy7vkW6VAWjXRxyWM",
+            "at": "2026-12-12T16:50:38+00:00"
+          }
+        },
+        {
+          "key": "sha256:e6c1d69d7b687f2a90b48ab6fe7ace5e4ced0752564364373725e470beb10246",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "8eb74451bdaccc62be2c3cfb6d2bcc15cf56d2d4180a255f976192b94fb6d6b9",
+            "cover": {
+              "name": "A-stamp",
+              "label": "A ランタンの切手に階段と丸い窓",
+              "time": 18.0,
+              "shade": {
+                "y": 0,
+                "top": 0.6,
+                "height": 0.36
+              },
+              "lines": [
+                {
+                  "text": "午前0時の自販機",
+                  "size": 58,
+                  "y": 292,
+                  "color": "0xFFE7B8"
+                },
+                {
+                  "text": "第4話　ふるさとの切手",
+                  "size": 82,
+                  "y": 372,
+                  "color": "white",
+                  "border": 5
+                },
+                {
+                  "text": "貼ると、来た場所が見える。",
+                  "size": 52,
+                  "y": 500,
+                  "color": "0xFFE7B8"
+                }
+              ]
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep004/covers/cover-A-stamp-e6c1d69d7b687f2a.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4070772,
+          "sha256": "72d5a1d04243cfda228916906a305d41e4ce86116220b59cfd470c50cf097b4c",
+          "cost_usd": 0.0,
+          "source_file": "media/ep004/videos/ep004-final-8653ab0dcccbee42.mp4",
+          "created_at": "2026-12-12T16:48:43+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1f3Dw8n25R0rp3jZIJe4vtUHBXTmL9Mo4",
+            "at": "2026-12-12T16:50:41+00:00"
+          }
+        }
+      ]
+    },
+    "cover_B-lantern": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:d311369911f4996d64a382c2f046b2b5d852f2694fbd8d1a1cacb319d630b58d",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "8eb74451bdaccc62be2c3cfb6d2bcc15cf56d2d4180a255f976192b94fb6d6b9",
+            "cover": {
+              "name": "B-lantern",
+              "label": "B 切手を貼ったランタンと雨のしかく",
+              "time": 19.5,
+              "shade": {
+                "y": 0,
+                "top": 0.6,
+                "height": 0.36
+              },
+              "lines": [
+                {
+                  "text": "午前0時の自販機",
+                  "size": 58,
+                  "y": 292,
+                  "color": "0xFFE7B8"
+                },
+                {
+                  "text": "第4話　ふるさとの切手",
+                  "size": 82,
+                  "y": 372,
+                  "color": "white",
+                  "border": 5
+                },
+                {
+                  "text": "階段の上の、丸い窓。",
+                  "size": 52,
+                  "y": 500,
+                  "color": "0xFFE7B8"
+                }
+              ]
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep004/covers/cover-B-lantern-d311369911f4996d.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4245456,
+          "sha256": "950ef96b4d809b6f04790fd7a590b0ca94792baebc8ff21818392a94729ddb7e",
+          "cost_usd": 0.0,
+          "source_file": "media/ep004/videos/ep004-final-8653ab0dcccbee42.mp4",
+          "created_at": "2026-12-12T16:48:25+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1pQj9nifZP-HBY-L97A_L5UH4oRA7FrQn",
+            "at": "2026-12-12T16:50:44+00:00"
+          }
+        }
+      ]
+    },
+    "cover_C-button": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:43ef025284c3f39e1e0e67d5ab1a02253bd8191aacafdeea4a64ab2978805aef",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "8eb74451bdaccc62be2c3cfb6d2bcc15cf56d2d4180a255f976192b94fb6d6b9",
+            "cover": {
+              "name": "C-button",
+              "label": "C 届くボタン",
+              "time": 5.6,
+              "shade": {
+                "y": 0,
+                "top": 0.6,
+                "height": 0.36
+              },
+              "lines": [
+                {
+                  "text": "午前0時の自販機",
+                  "size": 58,
+                  "y": 292,
+                  "color": "0xFFE7B8"
+                },
+                {
+                  "text": "第4話　ふるさとの切手",
+                  "size": 82,
+                  "y": 372,
+                  "color": "white",
+                  "border": 5
+                },
+                {
+                  "text": "今度は、届く。",
+                  "size": 52,
+                  "y": 500,
+                  "color": "0xFFE7B8"
+                }
+              ]
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep004/covers/cover-C-button-43ef025284c3f39e.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4276394,
+          "sha256": "92dfb311d12e4cb1af5aada6bb102d4c02539a90a523370b8cbf6a1bc37822ed",
+          "cost_usd": 0.0,
+          "source_file": "media/ep004/videos/ep004-final-8653ab0dcccbee42.mp4",
+          "created_at": "2026-12-12T16:48:27+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://106wKw3m_7fue6V6P7xzQ9FxaoQUa1yw3",
+            "at": "2026-12-12T16:50:48+00:00"
+          }
+        }
+      ]
+    },
+    "cover_EN-A-stamp": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:37bb41b52cdd2f4a9b9eb10dc94a5946342e5563bff6cf8decb01e0e4b33b684",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "8eb74451bdaccc62be2c3cfb6d2bcc15cf56d2d4180a255f976192b94fb6d6b9",
+            "cover": {
+              "name": "EN-A-stamp",
+              "label": "英語 A-stamp",
+              "time": 16.6,
+              "shade": {
+                "y": 0,
+                "top": 0.6,
+                "height": 0.42
+              },
+              "lines": [
+                {
+                  "text": "THE MIDNIGHT VENDING MACHINE",
+                  "size": 44,
+                  "y": 296,
+                  "color": "0xFFE7B8",
+                  "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+                },
+                {
+                  "text": "Ep. 4",
+                  "size": 54,
+                  "y": 364,
+                  "color": "white",
+                  "border": 4,
+                  "font": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
+                },
+                {
+                  "text": "The Hometown Stamp",
+                  "size": 74,
+                  "y": 432,
+                  "color": "white",
+                  "border": 5,
+                  "font": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
+                },
+                {
+                  "text": "Stick it on, and you see where it came from.",
+                  "size": 38,
+                  "y": 542,
+                  "color": "0xFFE7B8",
+                  "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+                }
+              ]
+            },
+            "font": "InterDisplay-SemiBold.otf"
+          },
+          "file": "media/ep004/covers/cover-EN-A-stamp-37bb41b52cdd2f4a.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4069496,
+          "sha256": "c1b7bd4e35f72bbc97f559b6fc0ebebfccd687a0d4623b8c8eb4fabd4ab71f93",
+          "cost_usd": 0.0,
+          "source_file": "media/ep004/videos/ep004-final-8653ab0dcccbee42.mp4",
+          "created_at": "2026-12-12T16:48:33+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1-Wd9aXyImKnphn7-PjWZfM9TZtOecrXI",
+            "at": "2026-12-12T16:50:51+00:00"
+          }
+        },
+        {
+          "key": "sha256:f0f96a100f1f5375a31203ff06ba26a39b66f06ead9c90c4ce06b65abb12ab73",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "8eb74451bdaccc62be2c3cfb6d2bcc15cf56d2d4180a255f976192b94fb6d6b9",
+            "cover": {
+              "name": "EN-A-stamp",
+              "label": "英語 A-stamp",
+              "time": 18.0,
+              "shade": {
+                "y": 0,
+                "top": 0.6,
+                "height": 0.42
+              },
+              "lines": [
+                {
+                  "text": "THE MIDNIGHT VENDING MACHINE",
+                  "size": 44,
+                  "y": 296,
+                  "color": "0xFFE7B8",
+                  "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+                },
+                {
+                  "text": "Ep. 4",
+                  "size": 54,
+                  "y": 364,
+                  "color": "white",
+                  "border": 4,
+                  "font": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
+                },
+                {
+                  "text": "The Hometown Stamp",
+                  "size": 74,
+                  "y": 432,
+                  "color": "white",
+                  "border": 5,
+                  "font": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
+                },
+                {
+                  "text": "Stick it on, and you see where it came from.",
+                  "size": 38,
+                  "y": 542,
+                  "color": "0xFFE7B8",
+                  "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+                }
+              ]
+            },
+            "font": "InterDisplay-SemiBold.otf"
+          },
+          "file": "media/ep004/covers/cover-EN-A-stamp-f0f96a100f1f5375.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4012439,
+          "sha256": "e6931f31e5757a8009a16625f662e491405bc7a20348b174a8f124290e36855e",
+          "cost_usd": 0.0,
+          "source_file": "media/ep004/videos/ep004-final-8653ab0dcccbee42.mp4",
+          "created_at": "2026-12-12T16:48:44+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1axu579C-K5d1aQdZMD358Q0izjIBi2kv",
+            "at": "2026-12-12T16:50:54+00:00"
+          }
+        }
+      ]
+    },
+    "post": {
+      "kind": "video",
+      "versions": [
+        {
+          "key": "sha256:d066b8b73e453fa0e83724d33bcbc600008cd1157a7864b22ee22e1dececda62",
+          "status": "complete",
+          "kind": "post",
+          "conditions": {
+            "kind": "post",
+            "version": 1,
+            "master_sha256": "8eb74451bdaccc62be2c3cfb6d2bcc15cf56d2d4180a255f976192b94fb6d6b9",
+            "logo": {
+              "text": "moyrr_s",
+              "font_size": 34,
+              "opacity": 0.7,
+              "position": {
+                "x": "W-w-36",
+                "y": "232"
+              }
+            },
+            "brand_status": "final"
+          },
+          "file": "media/ep004/videos/ep004-post-d066b8b73e453fa0.mp4",
+          "format": "mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 20.0,
+          "bytes": 25479917,
+          "sha256": "3c04490368a4f14cdbfc7b9cfde8168511450d3eb3b16e47ad0ae123377caee3",
+          "master_file": "media/ep004/videos/ep004-final-8653ab0dcccbee42.mp4",
+          "checks": {
+            "ok": true,
+            "items": [
+              {
+                "item": "大きさ",
+                "value": "1080x1920",
+                "ok": true
+              },
+              {
+                "item": "フレームレート（一定）",
+                "value": "30fps",
+                "ok": true
+              },
+              {
+                "item": "映像",
+                "value": "h264 High yuv420p",
+                "ok": true
+              },
+              {
+                "item": "音声",
+                "value": "aac 48000Hz 2ch",
+                "ok": true
+              },
+              {
+                "item": "長さ",
+                "value": "20.000秒",
+                "ok": true
+              },
+              {
+                "item": "映像と音声の長さの差",
+                "value": "0ms",
+                "ok": true
+              },
+              {
+                "item": "音量（ラウドネス）",
+                "value": "-15.9 LUFS",
+                "ok": true
+              },
+              {
+                "item": "ピーク（音割れ）",
+                "value": "-1.7 dBTP",
+                "ok": true
+              },
+              {
+                "item": "キーフレーム間隔（最大）",
+                "value": "1.00秒",
+                "ok": true
+              },
+              {
+                "item": "faststart（先頭に目次）",
+                "value": "あり",
+                "ok": true
+              },
+              {
+                "item": "色の情報",
+                "value": "bt709/bt709/bt709",
+                "ok": true
+              }
+            ],
+            "loudness": {
+              "integrated_lufs": -15.9,
+              "lra_lu": 7.4,
+              "true_peak_dbfs": -1.7
+            }
+          },
+          "cost_usd": 0.0,
+          "created_at": "2026-12-12T16:49:26+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1LQoS3Qf-3DCTLBV_ywTtGO4Nan8tmKO5",
+            "at": "2026-12-12T16:50:59+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-00.50s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:cd5411ee2c03a42f6a657881b8d3c4b80be82a93ddb393f9b7138adcc9263a63",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "8eb74451bdaccc62be2c3cfb6d2bcc15cf56d2d4180a255f976192b94fb6d6b9",
+            "cover": {
+              "name": "still-00.50s",
+              "time": 0.5
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep004/covers/cover-still-00.50s-cd5411ee2c03a42f.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4545635,
+          "sha256": "dcb6ddc163058528757712731151156e507b1d4c265f73c2cef3c0b34828e1ac",
+          "cost_usd": 0.0,
+          "source_file": "media/ep004/videos/ep004-final-8653ab0dcccbee42.mp4",
+          "created_at": "2026-12-12T16:49:27+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1gqo0QG19aT05_uUiMiBzcgj7cinPk13i",
+            "at": "2026-12-12T16:51:02+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-05.60s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:918293b3b93a82e16d7795dc629c925d26007d2e1d59474c7ace2cb2ab3c108d",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "8eb74451bdaccc62be2c3cfb6d2bcc15cf56d2d4180a255f976192b94fb6d6b9",
+            "cover": {
+              "name": "still-05.60s",
+              "time": 5.6
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep004/covers/cover-still-05.60s-918293b3b93a82e1.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4571309,
+          "sha256": "5fb869e6ac7bae39784c9fdd2cf76673eb04e3592db9ca5fe005127aeb1a750f",
+          "cost_usd": 0.0,
+          "source_file": "media/ep004/videos/ep004-final-8653ab0dcccbee42.mp4",
+          "created_at": "2026-12-12T16:49:28+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1nqOrD58yBm2y3HAoVTFO-jLEWhSMN-Ry",
+            "at": "2026-12-12T16:51:06+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-09.60s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:56b1d314d61364429699c1ddf5735c10243247e4c28645a12542f053cd8929ca",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "8eb74451bdaccc62be2c3cfb6d2bcc15cf56d2d4180a255f976192b94fb6d6b9",
+            "cover": {
+              "name": "still-09.60s",
+              "time": 9.6
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep004/covers/cover-still-09.60s-56b1d314d6136442.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4562636,
+          "sha256": "2522a5d927ab8335172f6232083a8642c0176839f8ff347db93ee327415e3012",
+          "cost_usd": 0.0,
+          "source_file": "media/ep004/videos/ep004-final-8653ab0dcccbee42.mp4",
+          "created_at": "2026-12-12T16:49:28+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1znxTLaWjnF4rKuVlSa1C2q3qXTyhihYK",
+            "at": "2026-12-12T16:51:09+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-14.60s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:caf917a48fb7ecd9c550e4be18cc3e2faf4ccb81f23b57b3455b52960d07522c",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "8eb74451bdaccc62be2c3cfb6d2bcc15cf56d2d4180a255f976192b94fb6d6b9",
+            "cover": {
+              "name": "still-14.60s",
+              "time": 14.6
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep004/covers/cover-still-14.60s-caf917a48fb7ecd9.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 3976397,
+          "sha256": "27119c2d26f45e0f916a9dcea9f6fbef81140928199e1329af8a94101763aec3",
+          "cost_usd": 0.0,
+          "source_file": "media/ep004/videos/ep004-final-8653ab0dcccbee42.mp4",
+          "created_at": "2026-12-12T16:49:29+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1L3swIjhPwXKY9j4u2xpJQHizosxLwFS5",
+            "at": "2026-12-12T16:51:12+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-18.00s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:5052c567a0b1a06f841e8dfb8aff2e405701eaeda3d2bbe60add8cc6c6221abd",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "8eb74451bdaccc62be2c3cfb6d2bcc15cf56d2d4180a255f976192b94fb6d6b9",
+            "cover": {
+              "name": "still-18.00s",
+              "time": 18.0
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep004/covers/cover-still-18.00s-5052c567a0b1a06f.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4358571,
+          "sha256": "46c1c5785e6eb48f60a029875254d8950911aadc87b6813fa2a19629ba4c7ac5",
+          "cost_usd": 0.0,
+          "source_file": "media/ep004/videos/ep004-final-8653ab0dcccbee42.mp4",
+          "created_at": "2026-12-12T16:49:30+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1ZE8nNpSdr5vy0MDOaZmrumc3n1Lpgs5i",
+            "at": "2026-12-12T16:51:15+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-19.50s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:3acd28dc758394309b31840850debe7d0e264fd11beb17f9d251a460302c4eca",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "8eb74451bdaccc62be2c3cfb6d2bcc15cf56d2d4180a255f976192b94fb6d6b9",
+            "cover": {
+              "name": "still-19.50s",
+              "time": 19.5
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep004/covers/cover-still-19.50s-3acd28dc75839430.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4573983,
+          "sha256": "f0e321d9bd6bf123e5f7ebb941c866efa88101ed6560f2da3b48cd821158a8a5",
+          "cost_usd": 0.0,
+          "source_file": "media/ep004/videos/ep004-final-8653ab0dcccbee42.mp4",
+          "created_at": "2026-12-12T16:49:30+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1AbkTAlwt2hMoBx-6etwLenDpKCwBxgQG",
+            "at": "2026-12-12T16:51:18+00:00"
+          }
+        }
+      ]
     }
   }
 }
