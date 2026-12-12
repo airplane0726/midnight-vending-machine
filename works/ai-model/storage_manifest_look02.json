@@ -1,0 +1,30 @@
+{
+ "provider": "google-drive",
+ "folder_name": "AIモデル",
+ "folder_id": "1pGgy78yiegfY_9TSswMx3HTUDdv9TkQR",
+ "visibility": "private（共有・公開リンクなし）",
+ "saved_at": "2026-12-12T04:23:22+00:00",
+ "files": [
+  {
+   "path": "media/look02/look02_post.mp4",
+   "bytes": 1551860,
+   "sha256": "ddd2618071e1025bb852efe974610be25bc9a4fb88ea17877e4491773abc9a33",
+   "uri": "gdrive://1-rgJErI4_jNrCcccOAIDcVnoooKZKddY",
+   "verified": true
+  },
+  {
+   "path": "media/look02/look02_cover.jpg",
+   "bytes": 337758,
+   "sha256": "fb9084e0cf224744930359e0e9ec95e550cb6af9d0296c4dbf6cd0aa167e4aa8",
+   "uri": "gdrive://1uNZcgWeIFDR0AHbOvu9XBr8EDUd10YnC",
+   "verified": true
+  },
+  {
+   "path": "media/stills/look02_knit_denim.png",
+   "bytes": 2368648,
+   "sha256": "226f92515762897991ffe85d0edb5896562def32b4f76767de5e6cbc77fbc809",
+   "uri": "gdrive://19hraKpbJ-0y2TxzU93r7cZzslyqZH2wS",
+   "verified": true
+  }
+ ]
+}
