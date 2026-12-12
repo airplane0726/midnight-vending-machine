@@ -310,6 +310,15 @@
           "platform": "youtube_midnight",
           "publish_at": "2026-12-12T10:00:00Z",
           "request_id": "521f637fa11a0dda549316034ba2b48b"
+        },
+        {
+          "at": "2026-12-12T15:19:14+00:00",
+          "event": "playlist_added",
+          "step": "playlist",
+          "request_id": "c42505fde94f9558e8ace5fc717783b7",
+          "platform": "youtube_midnight",
+          "playlist_id": "PLVK70r-WHOhQ",
+          "added": true
         }
       ],
       "package_sha256": "sha256:4fff0ba4056358a2954e772c4144ac26ce486cbce69b320d32b5065ad3950505",
