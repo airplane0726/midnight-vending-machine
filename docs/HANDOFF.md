@@ -5,6 +5,11 @@
 主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
 
 ## 現在の状況
+- 2026-12-13 01:40 JST 自販機 第4話「ふるさとの切手」の制作を開始し、**画像の品質確認で不合格・停止**（利用者の「進めることは進めて良い」、事前承認 #158）:
+  - ロック取得（session_01Jd9Qi751eo3t8AEfwAq1Fb）→ validate → auto approve-draft（standing_approval）→ 登録 → 予約 add953ad210ba34a（$0.6928）→ 画像5枚生成（初回は Drive のトークン未取得で送信前に停止・費用なし、drive-token 経由で再実行）→ Drive に保存し restore --check で全件一致 → settle。
+  - 実費 **$0.4121（約66円）**。12月 全体 消費590円・残り2,410円、自販機 消費259円・残り1,241円、第4話 66円。
+  - 品質確認（auto qa images fail）: カット5の切手の絵が雨雲（台本は石の階段と丸い窓＝結末）・雨のしかくなし／カット2は光るボタンが下段の画面左端（台本は左から2つ目）・虹なし／カット3→4でポコが自販機の画面右側から左側へ移る。カット1・3・4・人物の外見・文字なしは合格。
+  - 規則どおり作り直さず停止。**ロックは保持**（状態は把握済み：費用確定・予約 settled・画像は保存済み）。公開予定 12/15 19:00。直し方（無料の編集か、有料の修正生成か）は利用者の判断待ち。
 - 2026-12-13 01:20 JST YouTube 認証を本番環境で再発行（利用者の指示。費用0円）:
   - Google Auth Platform（midnight-vending-machine）を本番環境へ切り替えた後、YOUTUBE_MIDNIGHT_REFRESH_TOKEN・YOUTUBE_AILAB_REFRESH_TOKEN を youtube-token（Issue #155 経由の暗号化受け渡し）で再発行し、利用者が GitHub で更新。値は会話・ログに出していない。
   - 読み取りで照合: whoami midnight → @moyrr_midnight（UCm8qhXwyx3mC4whT5Sk3uDw）、第3話 XHtPk9AZKUY public・processed。whoami ailab → @moyrr_ailab（UC8WV84HPTfKe48jRAqjCI7A）、ailab find 第2回 oEk53-ldS-8 public。auto-tick selftest ok:true、dry-run は plan 空（エラーなし）。
