@@ -52,6 +52,10 @@
      "at": "2026-12-07T13:54:06+00:00",
      "event": "scheduled",
      "verification": "actions_result:830b2f9701d064ea89c4b500128d22b3（Actions 47835119496。tick はジョブログを読めず停止したため、結果行を手で照合して記録）"
+    },
+    {
+     "at": "2026-12-12T14:40:29Z",
+     "event": "instagram_published_web"
     }
    ],
    "uploads": {
@@ -61,6 +65,19 @@
      "url": "https://youtube.com/shorts/oEk53-ldS-8",
      "video_sha256": "7d64ae4ee558bb8b39b8c6dc84c426f063129982b342c0c1360d61484630e262",
      "publish_at": "2026-12-12T12:00:00Z"
+    }
+   },
+   "posts": {
+    "instagram_ailab": {
+     "at": "2026-12-12T14:40:29Z",
+     "post_id": "Dg2ia_Qsku8",
+     "url": "https://www.instagram.com/reel/Dg2ia_Qsku8/",
+     "published_at_jst": "2026-12-12 23:40",
+     "account": "@moyrr_ailab",
+     "video_sha256": "7d64ae4ee558bb8b39b8c6dc84c426f063129982b342c0c1360d61484630e262",
+     "method": "Instagram 公式Web（Chrome）から手動で1回（利用者が公開を承認）。リール、AIラベルあり、元の比率、投稿文は承認版1363文字（全文一致を確認）",
+     "verification": "動画は GitHub main の承認版を Chrome で取得し sha256 一致を確認して保存、利用者が選択（一度 LOOK 02 の動画が選ばれたため投稿せず破棄し、選び直し）。投稿前のプロフィールは1件、投稿後はリール2件",
+     "note": "YouTube 公開（oEk53-ldS-8）はブラウザーで公開済みを確認。台帳の YouTube 公開記録は YouTube 認証の失効で未反映"
     }
    }
   }
