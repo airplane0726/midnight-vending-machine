@@ -21,6 +21,26 @@
      "verification": "profile+post page"
     }
    ]
+  },
+  "look02": {
+   "instagram": {
+    "at": "2026-12-12T09:46:27Z",
+    "post_id": "Dg2A1D1Bhz8",
+    "url": "https://www.instagram.com/chiha_rur/reel/Dg2A1D1Bhz8/",
+    "published_at_jst": "2026-12-12 18:46（投稿ページで「30秒前」と表示されたのを確認）",
+    "account": "@chiha_rur",
+    "video_sha256": "ddd2618071e1025bb852efe974610be25bc9a4fb88ea17877e4491773abc9a33（Drive の完成版。投稿ファイルとの sha256 照合は未確認）",
+    "caption_sha256_16": "f8edf32df3ed4f66",
+    "method": "Instagram 公式Web（Chrome、@chiha_rur でログイン）から手動で1回。リール、AIラベルあり、元の比率。表紙は動画の先頭フレーム（Web 編集画面の既定。look02_cover.jpg は未使用）",
+    "verification": "投稿前: プロフィール投稿1件（LOOK 01 のみ）。動画は Drive の完成版を Chrome でダウンロードし利用者が選択。投稿文は入力後に161文字の全文一致を確認。投稿後: リール一覧2件（Dg2A1D1Bhz8, DgywFUqhYhg）、投稿ページに AIコンテンツ表示と投稿文"
+   },
+   "history": [
+    {
+     "at": "2026-12-12T09:46:27Z",
+     "event": "instagram_published_web",
+     "note": "利用者が公開を承認（完成版）"
+    }
+   ]
   }
  }
 }
