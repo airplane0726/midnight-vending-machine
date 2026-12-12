@@ -5,6 +5,11 @@
 主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
 
 ## 現在の状況
+- 2026-12-13 01:20 JST YouTube 認証を本番環境で再発行（利用者の指示。費用0円）:
+  - Google Auth Platform（midnight-vending-machine）を本番環境へ切り替えた後、YOUTUBE_MIDNIGHT_REFRESH_TOKEN・YOUTUBE_AILAB_REFRESH_TOKEN を youtube-token（Issue #155 経由の暗号化受け渡し）で再発行し、利用者が GitHub で更新。値は会話・ログに出していない。
+  - 読み取りで照合: whoami midnight → @moyrr_midnight（UCm8qhXwyx3mC4whT5Sk3uDw）、第3話 XHtPk9AZKUY public・processed。whoami ailab → @moyrr_ailab（UC8WV84HPTfKe48jRAqjCI7A）、ailab find 第2回 oEk53-ldS-8 public。auto-tick selftest ok:true、dry-run は plan 空（エラーなし）。
+  - 利用者の指示「4は続きは作って」で第4話の一時停止（#157）を解除する PR #158（standing_approval enabled=true）。マージは利用者の承認待ち。第4話は plans/ep004.json（#145「ふるさとの切手」）を使う。
+  - UNSCRIPTED AI 第3回（12/19 枠）は未制作（ailab next = produce）。次の定期実行は 12/19 21:01 のため、それまでに制作するかは利用者の判断待ち。
 - 2026-12-11 02:30 JST 予約の照合（利用者の依頼、読み取りだけ）:
   - 自販機 第3話「まよいのランタン」: PR #137 は利用者がマージ済み（13e3a63）。共有ロックは解放済み（holder null、last_holder session_01Jd9Qi751eo3t8AEfwAq1Fb。この作業の費用は0円、修正生成の予約は settle 済み）。実行中の Actions なし。tick が非公開アップロード（8170f64）と予約（92d2822）を記録。
     YouTube で読み直し（youtube-publish status run 48605351404）: **XHtPk9AZKUY・private・publishAt 2026-12-12T10:00:00Z（= 12/12 19:00 JST）・processed**。投稿版 sha256 3ff01bff0745… は承認と一致。アップロードは完了（再送なし）。
