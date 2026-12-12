@@ -1,0 +1,37 @@
+{
+ "post": "look02",
+ "title": "LOOK 02",
+ "note": "静止画1枚（gen4_image、2026-12-12、8クレジット）から手元の編集で作った5秒ループ。動画・表紙は公開リポジトリに入れない（Drive「AIモデル」）。公開・予約は利用者が完成版を見てから判断（approval・publish_at はまだない＝定期処理の対象外）",
+ "source": {
+  "still": "media/stills/look02_knit_denim.png",
+  "sha256": "226f92515762897991ffe85d0edb5896562def32b4f76767de5e6cbc77fbc809",
+  "drive_uri": "gdrive://19hraKpbJ-0y2TxzU93r7cZzslyqZH2wS",
+  "task": "3c5456f1-af50-4f5e-b4f0-566f299d164d"
+ },
+ "video": {
+  "file": "media/look02/look02_post.mp4",
+  "sha256": "ddd2618071e1025bb852efe974610be25bc9a4fb88ea17877e4491773abc9a33",
+  "drive_uri": "gdrive://1-rgJErI4_jNrCcccOAIDcVnoooKZKddY",
+  "spec": "H.264 High 1080×1920 24fps 5.0秒 120フレーム 音声なし。静止画（1088×1920 の中央 1080 幅）に、ゆっくり寄って戻る動き（最大3.5%）とごく弱い明るさの揺れ。最初と最後がつながるループ"
+ },
+ "cover": {
+  "file": "media/look02/look02_cover.jpg",
+  "sha256": "fb9084e0cf224744930359e0e9ec95e550cb6af9d0296c4dbf6cd0aa167e4aa8",
+  "drive_uri": "gdrive://1uNZcgWeIFDR0AHbOvu9XBr8EDUd10YnC",
+  "from": "静止画＋下部に「LOOK 02 / cream knit × denim / 架空のAIモデル ｜ AI-generated」（LOOK 01 と同じ位置・書体）"
+ },
+ "caption": "LOOK 02｜クリームニットとデニムショーツ\n\n日が落ちる前の部屋で、帰ってきてもう一度鏡の前へ。\nクリームと黒に、スマホだけピンク。\n\n架空のAIモデル「chiharu」のコーデ日記。\nAIで作った1枚の画像に、ゆっくりした動きをつけた5秒のループです。\n\n#AIモデル #コーデ日記 #冬コーデ #AIFashion",
+ "caption_first_line": "LOOK 02｜クリームニットとデニムショーツ",
+ "checks": {
+  "caption_chars": 161,
+  "hashtags": 4
+ },
+ "review": [
+  "鏡に映った1人だけ・ピンクのスマホ・クリームのケーブルニット・黒のトップス・デニムショーツ・夕方の生活感のある部屋は指示どおり",
+  "黒のトップスの胸元上部が透けるメッシュ（依頼文では不透明を指定。胸は不透明な布で覆われている）",
+  "顔: 目・顔の大部分はスマホと手で隠れているが、スマホの左端から頬の端がわずかに見える",
+  "靴下はくしゅっとした短めではなく、ひざ下までの白いソックス（リボン付き）"
+ ],
+ "approval": null,
+ "publish_at": null
+}

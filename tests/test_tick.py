@@ -164,6 +164,10 @@ class TestSameDayOtherPlatform(TickBase):
         cal = json.loads(auto.calendar_path(self.series).read_text())
         cal["skip_platforms"] = {}
         auto.calendar_path(self.series).write_text(json.dumps(cal))
+        cp = self.root / "publish" / "config.json"
+        cfg = json.loads(cp.read_text(encoding="utf-8"))
+        cfg.pop("instagram_backlog", None)   # 従来の経路（公開日時に Instagram も送る）
+        cp.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
         d = auto.publish_due(self.series, at("2026-12-06T10:40:00+00:00"))
         self.assertEqual(d.get("targets"), ["instagram"])
 
@@ -423,3 +427,60 @@ class TestSyncGuards(TickBase):
         self.assertEqual(r, {"posted": True, "attempts": []})
         with self.assertRaises(tick.TickError):
             tick.sync_tick(self.series, 1, "youtube_midnight", gh=gh, git=self._git(ok), wait=lambda s: None, video_id="OTHER")
+
+
+class TestInstagramBacklog(TickBase):
+    """2026-12-11: Instagram は公開日時に送らず、決めた時刻に接続を読み、使えれば古い順に1本だけ送る。"""
+    def setUp(self):
+        super().setUp()
+        led = publish.load_ledger(self.series)
+        e = led["episodes"]["1"]
+        e["posts"].pop("instagram")
+        e["posts"]["youtube_midnight"] = {"at": "2026-12-06T10:05:00+00:00", "post_id": "NEW1"}
+        publish.save_ledger(self.series, led)
+        cal = json.loads(auto.calendar_path(self.series).read_text())
+        cal["skip_platforms"] = {}
+        auto.calendar_path(self.series).write_text(json.dumps(cal))
+        cp = self.root / "publish" / "config.json"
+        cfg = json.loads(cp.read_text(encoding="utf-8"))
+        cfg["instagram_backlog"] = {"enabled": True, "username": "moyrr_s", "check_hours_jst": [20]}
+        cp.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
+        p = mock.patch.object(auto, "post_publish_due", return_value=[])   # 後処理はこのテストの対象外
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_publish_due_no_longer_waits_for_instagram(self):
+        self.assertIsNone(auto.publish_due(self.series, at("2026-12-06T10:40:00+00:00")))
+        self.assertEqual(auto.ig_backlog(self.series), [1])
+
+    def test_check_only_at_configured_hours(self):
+        self.assertNotIn("ig_check", [a["kind"] for a in tick.plan(self.series, at("2026-12-06T10:40:00+00:00"))])
+        p = tick.plan(self.series, at("2026-12-06T11:07:00+00:00"))   # 20:07 JST
+        self.assertEqual([a for a in p if a["kind"] == "ig_check"][0]["episode"], 1)
+
+    def test_blocked_sends_nothing_and_does_not_notify(self):
+        r = self.run_tick(at("2026-12-06T11:07:00+00:00"), {"inspect": {"status": "error", "error": "API access blocked."}})
+        self.assertEqual(self.sent, ["inspect"])
+        self.assertEqual(self.notes, [])
+        self.assertIn("まだ使えない", " ".join(r["done"]))
+
+    def test_wrong_account_stops(self):
+        self.run_tick(at("2026-12-06T11:07:00+00:00"), {"inspect": {"status": "inspected", "username": "other"}})
+        self.assertEqual(self.sent, ["inspect"])
+        self.assertEqual(self.notes[0][0], "停止")
+
+    def test_recovered_notifies_and_posts_oldest_once(self):
+        with mock.patch.object(auto, "publish_episode", return_value={"instagram": {"url": "https://ig/r/1"}}) as pe:
+            self.run_tick(at("2026-12-06T11:07:00+00:00"), {"inspect": {"status": "inspected", "username": "moyrr_s"}})
+        pe.assert_called_once()
+        self.assertEqual(pe.call_args.args[1], 1)
+        self.assertEqual(pe.call_args.kwargs["targets"], ["instagram"])
+        self.assertEqual([k for k, _ in self.notes], ["Instagram復旧", "公開完了"])
+
+    def test_instagram_failure_does_not_stop_other_work(self):
+        def boom():
+            raise auto.AutoError("接続できない")
+        r = self.run_tick(at("2026-12-06T11:07:00+00:00"), {"inspect": boom})
+        self.assertIn("他の処理は継続", " ".join(r["done"]))
+        self.assertEqual(r.get("stops") or [], [])
+        self.assertEqual(self.notes[0][0], "停止")
