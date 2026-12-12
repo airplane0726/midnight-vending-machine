@@ -64,6 +64,20 @@
       "status": "settled",
       "at": "2026-12-09T17:53:16+00:00",
       "closed_note": ""
+    },
+    {
+      "id": "8d8d9546696ed93a",
+      "month": "2026-12",
+      "series": "ai-model",
+      "episode": 3,
+      "jpy": 14.72,
+      "usd": 0.08,
+      "holder": "ai-model-session_01Jd9Qi751eo3t8AEfwAq1Fb",
+      "status": "settled",
+      "at": "2026-12-12T04:20:27+00:00",
+      "funding": "reserve",
+      "note": "LOOK 02 の静止画1枚（gen4_image 1080p、1回・再生成なし）。予備から今回のみ上限15円（2026-12-12 利用者承認）。ai-model は作品別の配分がないため、同じ確認（全作品合計・予備の残り 215円・利用者の上限・開いている予約なし）を手で行って予約",
+      "closed_note": "実費 8クレジット＝$0.08（776→768）。ledger other_spends に1件記録"
     }
   ]
 }

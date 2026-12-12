@@ -60,5 +60,29 @@
   "credits": 8,
   "file": "media/stills/still01_swim_send2.png",
   "sha256": "e6a59168e9b4a5034d36dfbe7344fee8082a5f07eef85294309c9310eb01325b"
+ },
+ {
+  "name": "look02_knit_denim",
+  "model": "gen4_image",
+  "ratio": "1080:1920",
+  "at": "2026-12-12T04:20:30+00:00",
+  "reference": "references/ref_7view.png",
+  "reference_crop": [
+   0,
+   0,
+   1312,
+   657
+  ],
+  "reference_sent": "1312x657 JPEG",
+  "estimate_credits": 8,
+  "balance_before": 776,
+  "status": "succeeded",
+  "prompt": "Photorealistic winter fashion photo, a smartphone mirror selfie. Only the reflection in a full-length mirror is visible: exactly one woman, no second person, no real body in the foreground. The same fictional adult woman as @model, clearly in her late twenties, same shoulder width and adult proportions, long straight black hair behind her shoulders, natural bangs. A pink smartphone held in front of her face hides her entire face. She wears an opaque cream chunky oversized knit cardigan worn open, an opaque black ribbed camisole, high-waisted light denim shorts and white slouchy socks. Lived-in bedroom at dusk: rumpled white sheets with a coat and scarf on the bed, a straw tote bag, sneakers on a wooden floor, a warm lamp on. Relaxed, natural, non-sexual pose. Realistic skin and knit texture, five fingers per hand. No nudity, no see-through fabric, no text.",
+  "task": "3c5456f1-af50-4f5e-b4f0-566f299d164d",
+  "task_status": "SUCCEEDED",
+  "balance_after": 768,
+  "credits": 8,
+  "file": "media/stills/look02_knit_denim.png",
+  "sha256": "226f92515762897991ffe85d0edb5896562def32b4f76767de5e6cbc77fbc809"
  }
 ]
