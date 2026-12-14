@@ -1,0 +1,32 @@
+{
+  "note": "公開7日後と月末の指標（読み取りだけ）。analytics_state: ok／no_rows＝行なし（原因未確定。経過日数で決めない）／unavailable＝取得できなかった（エラー内容を残す）。judgement=hold は判断保留（再生100未満などの目安。実測値は残す）。取れない項目は 0 とは扱わない。",
+  "records": [
+    {
+      "episode": 1,
+      "kind": "day7",
+      "collected_at": "2026-12-14T10:02:15+00:00",
+      "channel_key": "midnight",
+      "video_id": "DIKnz_27SOU",
+      "format": "short",
+      "duration_sec": 21,
+      "days_since_publish": 8.0,
+      "metrics": {
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "commentCount": 0,
+        "comments": 0,
+        "likeCount": 0,
+        "likes": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "viewCount": 2,
+        "views": 0
+      },
+      "unavailable": {},
+      "analytics_state": "ok",
+      "judgement": "hold",
+      "cost_jpy": 129,
+      "request_id": "040ddf50e6474773980f87b21ee48661"
+    }
+  ]
+}
