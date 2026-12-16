@@ -1,7 +1,7 @@
 {
- "note": "3日ごとの台本作成の開始判定（pipeline due）。前回の開始から interval_days（起動時刻のずれは grace_hours まで許容）。2026-12-02 に利用者の指示で有効化。起動は Claude Code の予約タスク（毎月1,4,7…日 12:47 JST）。",
- "enabled": true,
- "interval_days": 3,
- "last_started_at": null,
- "grace_hours": 12
+  "note": "3日ごとの台本作成の開始判定（pipeline due）。前回の開始から interval_days（起動時刻のずれは grace_hours まで許容）。2026-12-02 に利用者の指示で有効化。起動は Claude Code の予約タスク（毎月1,4,7…日 12:47 JST）。",
+  "enabled": true,
+  "interval_days": 3,
+  "last_started_at": "2026-12-16T10:02:18+00:00",
+  "grace_hours": 12
 }
