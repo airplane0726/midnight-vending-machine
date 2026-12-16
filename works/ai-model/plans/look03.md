@@ -8,16 +8,16 @@
 - 生活感のある同じ部屋（乱れた白いシーツのベッド、木の床、スタンドライト）。
 - 「架空のAIモデル｜AI-generated」の表示、Instagram の AI ラベル。
 
-## 変えるもの（LOOK 03 の見どころ）
+## 変えるもの（LOOK 03 の見どころ。2026-12-13 改訂：よりリアルに・露出を LOOK 01 以上に）
 - テーマ: **12月の夜、出かける直前**（LOOK 01 朝・LOOK 02 夕方 → LOOK 03 夜）。
-- 衣装: 黒のリブニットのオフショルダー・ミニワンピース（厚手・不透明）＋黒のロングブーツ＋細いゴールドのネックレス。肩・鎖骨・脚を見せる大人っぽい色気。
-- 光: 窓の外は夜、室内は電球色のスタンドライトとベッド脇の小さなイルミネーションライト（暖色の玉ボケ）。
-- 小物: ベッドの上に黒のコートと小さなショルダーバッグ。
-- 守る線: 布はすべて不透明。**胸元にメッシュ・レース・透け素材を使わない**（LOOK 02 で胸元上部がメッシュに見えた点の対策）。性的なポーズ・言葉はなし。頬や顔の端も見せない。
+- 衣装: 黒のサテンのスリップ・ミニワンピース（細い肩ひも・不透明）＋黒のストラップヒール＋細いゴールドのネックレス。肩・鎖骨・腕・脚を見せ、露出は LOOK 01 より高め。
+- リアルさ: スマホ撮りらしい少しの傾き・自然なノイズ・軽いレンズのゆがみ、毛穴まで見える肌の質感、補正なし。
+- 光: 窓の外は夜、室内は電球色のスタンドライトと小さなイルミネーションの玉ボケ。
+- 守る線: 布はすべて不透明。下着・透け素材・ヌードなし（Instagram・YouTube の規約内）。性的なポーズ・言葉はなし。顔・頬は隠す。
 
-## 依頼文（案。gen4_image 1080p・1080:1920・7面図を @model として参照。941文字、1000以内）
+## 依頼文（案。gen4_image 1080p・1080:1920・7面図を @model として参照。959文字、1000以内）
 ```
-Photorealistic winter night fashion photo, a smartphone mirror selfie. Only the reflection in a full-length mirror is visible: exactly one woman, no second person, no real body in the foreground. The same fictional adult woman as @model, clearly in her late twenties, same shoulder width and adult proportions, long straight black hair behind her shoulders, natural bangs. A pink smartphone held close in front of her face hides her entire face, including cheeks and chin. She wears a thick opaque black ribbed-knit off-shoulder mini dress with a solid knit neckline (no mesh, no lace), black knee-high boots and a thin gold necklace. Lived-in bedroom at night: rumpled white sheets with a black coat and a small shoulder bag on the bed, a warm table lamp and small warm string lights, dark window. Relaxed, natural, non-sexual standing pose. Realistic skin and knit texture, five fingers per hand. No nudity, no see-through fabric, no text.
+Photorealistic candid smartphone mirror selfie at night, shot on a phone camera: slight tilt, natural grain, mild lens distortion, true-to-life skin texture with pores, no retouching. Only the reflection in a full-length mirror is visible: exactly one woman, no second person, no real body in the foreground. The same fictional adult woman as @model, clearly in her late twenties, adult proportions, long straight black hair, natural bangs. A pink smartphone in front of her face hides her whole face, cheeks and chin. She wears an opaque black satin slip mini dress with thin spaghetti straps, bare shoulders, collarbones and arms, hem at mid-thigh, bare legs and black strappy heels, a thin gold necklace. Lived-in bedroom: rumpled white sheets, black coat on the bed, warm lamp, small warm string-light bokeh, dark window. Relaxed, confident standing pose, one hand on her hip. Five fingers per hand. No nudity, no see-through fabric, no lingerie, no text.
 ```
 
 ## 編集（無料。LOOK 02 と同じ手順）
@@ -27,10 +27,10 @@ Photorealistic winter night fashion photo, a smartphone mirror selfie. Only the 
 
 ## 投稿文（案）
 ```
-LOOK 03｜黒ニットのワンピースとロングブーツ
+LOOK 03｜黒サテンのスリップワンピース
 
 12月の夜、出かける前にもう一度だけ鏡の前へ。
-黒でまとめて、スマホだけピンク。
+肩ひもの細い黒サテンに、スマホだけピンク。
 
 架空のAIモデル「chiharu」のコーデ日記。
 AIで作った1枚の画像に、ゆっくりした動きをつけた5秒のループです。
