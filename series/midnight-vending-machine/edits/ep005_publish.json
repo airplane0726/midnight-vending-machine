@@ -1,0 +1,21 @@
+{
+ "episode": 5,
+ "note": "第5話の投稿パッケージの指示。表紙は edits/ep005_covers.json から選ぶ。追加生成なし：カット1・5の雨のしかく、カット2・3の糸巻きの受け渡しとボタンの灯り、光る糸、階段の上の窓の灯りは既存画像からの合成。AI 利用の表示は episode.json の ai_disclosure。",
+ "cover": "A-thread",
+ "stills": [
+  0.5,
+  5.6,
+  9.6,
+  14.6,
+  17.0,
+  19.7
+ ],
+ "hashtags_remove": [],
+ "en": {
+  "title": "The Tether Spool",
+  "caption": "Midnight, the same night. One more button lights up. Out comes a tiny wooden spool of glowing thread. Poco keeps one end, Mochi keeps the spool — and however far Poco walks, a single tug still reaches the other side.",
+  "short": "However far apart, one tug reaches you.",
+  "youtube_title": "The Tether Spool｜つなぎの糸巻き｜The Midnight Vending Machine Ep. 5 #shorts",
+  "ai_disclosure": "Made from AI-generated images, then edited and composited."
+ }
+}

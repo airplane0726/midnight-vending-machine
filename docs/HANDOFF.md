@@ -5,6 +5,12 @@
 主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
 
 ## 現在の状況
+- 2026-12-17 JST 自販機 第5話「つなぎの糸巻き」を**無料の編集で仕上げ、品質確認に合格**（利用者の指示。追加費用 0円。Instagram 現行アカウント向けのリール素材まで。投稿・予約・YouTube の作業・PR のマージはしていない）:
+  - edits/ep005_roughcut.json（既存の5枚だけ）: カット1に雨のしかく（カット5から切り抜き、2つの虹の画面左）とボタンの灯り、最後は光るボタンへ寄る／カット2は同じボタンの寄りから始めて引く（ランタンの持ち替えは寄りの間）、押す光・モチが押し出す糸巻き（カット3から切り抜き）・3.1秒で消灯／カット3は糸巻きをモチの前へ渡し（元の位置は自販機の面で埋めた）、腕先の輪から光る糸、最後は糸巻きへ寄る／カット4は糸巻きの寄りから引き、糸の合図の光／カット5は雨のしかくを虹の間から虹の画面左へ移し、糸の合図2回と階段の上の丸い窓の灯り。
+  - final ep005-final-efcbf1d0df2a35ee.mp4（自動確認すべて合格）、投稿版 ep005-post-f7aefa20ec85e0ef.mp4（sha256 2ddb1c7d48b5…）、表紙 A-thread（日）・EN-A-thread（英）・静止画6枚・各投稿先の文章・手動投稿シート。Drive に保存し restore --check で第5話の全件一致。
+  - auto qa images pass（再記録）・video pass → request-review（確認待ち）。**approve-publish は未実行**（承認後に main へ入ると auto-tick が YouTube へ送るため。今回の指示の範囲外）。
+  - 注意: brand/brand.json の Instagram は moyrr_s。利用者の言う現行アカウント @poco.midnight は未登録（投稿版の作者ロゴ・note/YouTube の文章は moyrr_s）。brand.json は変えていない。
+  - 費用: 第5話 66円（画像のみ）。12月 全体 消費656円・残り2,344円、自販機 消費325円・残り1,075円。
 - 2026-12-16 19:05 JST 自販機 第5話「つなぎの糸巻き」の制作を開始し、**画像の品質確認で不合格・停止**（定期実行、事前承認 standing_approval）:
   - 接続確認（push 権限・lock-status --remote・OpenAI 200）→ auto next=new → ロック取得（session_01Jd9Qi6JNYg9neBJjJzFhqG）→ mark-started → plans/ep005.json を作成（第4話と同じ夜の続き。新しい品物「つなぎの糸巻き」：糸の端と糸巻きを別々の者が持つと光って切れずに伸び、引いた回数だけ相手に伝わる）→ validate → auto approve-draft → 登録 → 予約 fb13c77fcf6b99d8（$0.6928）→ drive-token 経由で画像5枚生成・Drive に保存（storage 未保存 0/5）→ settle。
   - 改善の試み（1つ）: 最後の1秒に、階段の上の丸い窓に灯りがともる小さな引き。見る指標は平均視聴率・リピート（第1話 day7 は再生2で判断保留）。
