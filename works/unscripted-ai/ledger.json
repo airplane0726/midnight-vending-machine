@@ -91,6 +91,24 @@
           "verification": "scheduled_publish:a23965aac2d5c425c506e988197fb61b"
         }
       }
+    },
+    "3": {
+      "history": [
+        {
+          "at": "2026-12-17T05:20:53+00:00",
+          "event": "scheduled",
+          "verification": "actions_result:d6a7519bb385eaf048bf314c2b945581"
+        }
+      ],
+      "uploads": {
+        "youtube_ailab": {
+          "at": "2026-12-17T05:20:53+00:00",
+          "video_id": "aHH8zoikjsg",
+          "url": "https://youtube.com/shorts/aHH8zoikjsg",
+          "video_sha256": "7ccfd506e4a810f815f887ae267c51cc0f55162e6b53ace3d46c90a98e3af3f9",
+          "publish_at": "2026-12-19T12:00:00Z"
+        }
+      }
     }
   }
 }
