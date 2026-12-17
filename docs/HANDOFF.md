@@ -5,6 +5,7 @@
 主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
 
 ## 現在の状況
+- 2026-12-17 14:00 JST AIモデル chiharu LOOK 03（定期実行の追加工程）: **見送り（送信前・費用0円）**。共有ロックは空いていたが、依頼文が参照する基準の7面図 `works/ai-model/references/ref_7view.png` が公開リポジトリに入っておらず（in_git false、Drive「AIモデル」gdrive://1xKmzsXp… にだけ保存）、この新しい環境に取り出す既存の storyengine コマンドがない（restore・import-zip は連載の画像用）。基準画像なしで送ると承認済みの依頼文（@model 参照）と条件が変わるため生成しない。コードは変更していない。LOOK 03 が未生成のため、ダンス試作（gen4_turbo）も行わない。予約・ロックの取得なし。次: 7面図を取り出す手段（例: drive-token の --then で使える取り出しコマンドの追加、または利用者がこの環境へ渡す）を利用者が決める。
 - 2026-12-17 13:55 JST UNSCRIPTED AI 第3回「Sugar that un-melts」を制作（定期実行 UNSCRIPTED AI（Code）、事前承認 standing_approval）:
   - 接続確認（push 権限・lock-status --remote・OpenAI 200・Runway 200）→ ailab next=produce（第3回・12/19 21:00 枠）→ ロック取得（ailab-session_01Jd9Qi4X6iKydKzuQJpefMt）→ 予約 c911e40d1bf4c852（$1.00、1.15倍で184円）。
   - AI の選択: お題「紅茶の中で溶けた砂糖が角砂糖に戻る」、方法「始まりの静止画1枚（gen4_image）＋ gen4_turbo 5秒、終わりの形は文章だけで指示。作り直しは各1回まで」。
