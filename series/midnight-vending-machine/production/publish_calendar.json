@@ -32,5 +32,9 @@
    "instagram"
   ]
  },
- "manual_fallback_note": "2026-12-10 利用者の指示: 第3話の Instagram は 12/12 の公開時に自動投稿を1回だけ試み、失敗したら今回だけ手動（C）に切り替える。切り替え後は自動で再送しない（台帳 history の manual_pending）。利用者がプロフィールで未投稿を確かめて投稿し、返したリール URL を publish record で記録する"
+ "manual_fallback_note": "2026-12-10 利用者の指示: 第3話の Instagram は 12/12 の公開時に自動投稿を1回だけ試み、失敗したら今回だけ手動（C）に切り替える。切り替え後は自動で再送しない（台帳 history の manual_pending）。利用者がプロフィールで未投稿を確かめて投稿し、返したリール URL を publish record で記録する",
+ "date_overrides": {
+  "5": "2026-12-19"
+ },
+ "date_overrides_note": "2026-12-17 利用者（もゆ）の指示: 第5話だけ公開を 12/19 19:00 JST にする（12/18 枠は Instagram の Buffer 予約と Drive 保存が期限 12/17 19:00 に間に合わないため）。第6話以降の日付は変えない。"
 }
