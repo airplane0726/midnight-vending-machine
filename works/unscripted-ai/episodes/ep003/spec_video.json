@@ -1,0 +1,4 @@
+{"_est": 25, "model": "gen4_turbo", "ratio": "720:1280", "duration": 5, "seed": 3303,
+ "promptImage": [{"uri": "src/start2.jpg", "position": "first"}],
+ "promptText": "Locked-off static camera, photorealistic macro shot, no cuts, time running in reverse. The drifting cloud of sugar grains inside the tea pulls itself together: the grains gather and pack tightly, the syrup swirls flow back into them, and they assemble into one solid, sharp-edged white sugar cube. The finished sugar cube then rises slowly up through the tea and comes to rest floating at the calm surface. Warm light, no camera movement, no spoon, no people, no hands, no text."}
+

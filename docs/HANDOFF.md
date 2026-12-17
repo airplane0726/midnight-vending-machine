@@ -25,6 +25,15 @@
   - auto qa images pass（再記録）・video pass → request-review（確認待ち）。**approve-publish は未実行**（承認後に main へ入ると auto-tick が YouTube へ送るため。今回の指示の範囲外）。
   - 注意: brand/brand.json の Instagram は moyrr_s。利用者の言う現行アカウント @poco.midnight は未登録（投稿版の作者ロゴ・note/YouTube の文章は moyrr_s）。brand.json は変えていない。
   - 費用: 第5話 66円（画像のみ）。12月 全体 消費656円・残り2,344円、自販機 消費325円・残り1,075円。
+- 2026-12-17 14:00 JST AIモデル chiharu LOOK 03（定期実行の追加工程）: **見送り（送信前・費用0円）**。共有ロックは空いていたが、依頼文が参照する基準の7面図 `works/ai-model/references/ref_7view.png` が公開リポジトリに入っておらず（in_git false、Drive「AIモデル」gdrive://1xKmzsXp… にだけ保存）、この新しい環境に取り出す既存の storyengine コマンドがない（restore・import-zip は連載の画像用）。基準画像なしで送ると承認済みの依頼文（@model 参照）と条件が変わるため生成しない。コードは変更していない。LOOK 03 が未生成のため、ダンス試作（gen4_turbo）も行わない。予約・ロックの取得なし。次: 7面図を取り出す手段（例: drive-token の --then で使える取り出しコマンドの追加、または利用者がこの環境へ渡す）を利用者が決める。
+- 2026-12-17 13:55 JST UNSCRIPTED AI 第3回「Sugar that un-melts」を制作（定期実行 UNSCRIPTED AI（Code）、事前承認 standing_approval）:
+  - 接続確認（push 権限・lock-status --remote・OpenAI 200・Runway 200）→ ailab next=produce（第3回・12/19 21:00 枠）→ ロック取得（ailab-session_01Jd9Qi4X6iKydKzuQJpefMt）→ 予約 c911e40d1bf4c852（$1.00、1.15倍で184円）。
+  - AI の選択: お題「紅茶の中で溶けた砂糖が角砂糖に戻る」、方法「始まりの静止画1枚（gen4_image）＋ gen4_turbo 5秒、終わりの形は文章だけで指示。作り直しは各1回まで」。
+  - 結果: 静止画1枚目は不採用（泡のよう）、2枚目を採用。動画は2回とも指示どおりにならず（1回目は手袋の手、2回目はトングが外から立方体を入れる）。上限に達したので生成を止め、2本を生成したまま見せる回に編集（24.9秒）。品質確認 pass（qa.json、video sha256 7ccfd506…）、投稿版 package.json。
+  - 改善の試み（1つ）: 生成した動画を2.4秒目から見せる・25秒以内（experiments.json）。
+  - 実費 **Runway 66クレジット＝$0.66（106円）**、settle 済み。12月 全体 消費762円・残り4,238円、UNSCRIPTED AI 消費339円・残り861円。
+  - 次: 制作 PR のマージ後、Actions の auto tick が 12/19 21:00 JST の枠へ非公開＋publishAt で予約し、公開後に public を確認して記録。即時公開はしない。
+  - 注: 全テストは main（3238f1d）の時点で既に失敗あり（test_budget の上限値など、#174 の予算変更後）。この作業ではコードを変更していない。
 - 2026-12-16 19:05 JST 自販機 第5話「つなぎの糸巻き」の制作を開始し、**画像の品質確認で不合格・停止**（定期実行、事前承認 standing_approval）:
   - 接続確認（push 権限・lock-status --remote・OpenAI 200）→ auto next=new → ロック取得（session_01Jd9Qi6JNYg9neBJjJzFhqG）→ mark-started → plans/ep005.json を作成（第4話と同じ夜の続き。新しい品物「つなぎの糸巻き」：糸の端と糸巻きを別々の者が持つと光って切れずに伸び、引いた回数だけ相手に伝わる）→ validate → auto approve-draft → 登録 → 予約 fb13c77fcf6b99d8（$0.6928）→ drive-token 経由で画像5枚生成・Drive に保存（storage 未保存 0/5）→ settle。
   - 改善の試み（1つ）: 最後の1秒に、階段の上の丸い窓に灯りがともる小さな引き。見る指標は平均視聴率・リピート（第1話 day7 は再生2で判断保留）。
