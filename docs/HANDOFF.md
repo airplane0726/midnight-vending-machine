@@ -5,6 +5,10 @@
 主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
 
 ## 現在の状況
+- 2026-12-17 16時台 JST 自販機 第5話 **糸巻きの縁なじませ（無料）と Instagram 用ロゴ「poco.midnight」（@なし）の書き出し**（利用者の方針。追加費用 0円。再生成・承認・マージ・投稿・予約はしていない）:
+  - edits/ep005_roughcut.json: 糸巻きの切り抜き spool_m を糸巻きの形（傾きに合わせた上下のつば＋細い胴）に合わせ、ぼかし 1.5→2.5。カット3の光る糸を 170→200px に伸ばして胴まで届かせた。変化は 4.8〜12秒の糸巻きと糸の周りだけ（旧仮編集とのコマ比較で確認）。
+  - 新しい原版 ep005-final-5d9847bc6cc84115.mp4（sha256 c624523c…、自動確認すべて合格）。Instagram 用 ep005-post-instagram-172121f2957f8e0a.mp4（sha256 afea0d52…、作者表記 poco.midnight、post_instagram 枠）。YouTube 用 post（moyrr_s 表記、sha 2ddb1c7d…）・brand.json・表紙・第4話は変更なし。表紙 A（14.6秒）は変更範囲外で作り直し不要。表紙 C（5.6秒）は旧原版のまま。
+  - Drive への保存は、この環境からのアップロードが HTTP 403 で失敗（storage=upload_failed）。「保存完了」ではない。保存できる環境で persist --episode 5 が必要。
 - 2026-12-17 JST 自販機 第5話 **Instagram 専用の投稿版（作者表記 @poco.midnight）を別ファイルで作成**（利用者の指示。追加費用 0円。brand.json・投稿版 post・表紙・投稿文・第4話は変更なし。承認・マージ・投稿・予約はしていない）:
   - ロゴなし原版 ep005-final-efcbf1d0df2a35ee.mp4 に、投稿版と同じ位置・字体・大きさ・不透明度で「@poco.midnight」を重ねた media/ep005/videos/ep005-post-instagram-8dbe012fbe6825ff.mp4（sha256 dbde62b8d3f040afe3906459ec88fb96f2d6c7a8dc21006bd2026fb79985cfe4）。生成記録の別枠 post_instagram に記録（承認・確認待ちの post＝sha256 2ddb1c7d48b5… は変えていない）。
   - 自動確認すべて合格（1080x1920・30fps・20.000秒・-15.7 LUFS・-1.8 dBTP・音声は原版と同一）、黒コマなし、1秒ごとのコマで映像は原版と同じ。Drive に保存し restore --check で一致。
