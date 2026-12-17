@@ -5,8 +5,7 @@
  "approved_by_user_at": "2026-12-02T16:00:00+00:00",
  "series_id": "midnight-vending-machine",
  "platforms": [
-  "youtube",
-  "instagram"
+  "youtube"
  ],
  "from_episode": 3,
  "min_interval_days": 3,
@@ -20,5 +19,6 @@
   "費用・結果・ロックの状態が不明"
  ],
  "approval_note": "2026-12-02 利用者が第3話からの事前承認を指示（予算・品質・停止条件は docs/automation.md のとおり。課金結果が不明な画像生成は再試行せず停止）",
- "resume_note": "2026-12-13 利用者が「4は続きは作って」と指示し、一時停止（2026-12-13 A）を解除して再び有効化。"
+ "resume_note": "2026-12-13 利用者が「4は続きは作って」と指示し、一時停止（2026-12-13 A）を解除して再び有効化。",
+ "platforms_note": "2026-12-17 利用者（もゆ）の指示で Instagram の投稿先を @poco.midnight（Buffer・本人予約）に変更。自動処理（tick）からは Instagram へ送らない（旧 @moyrr_s の instagram-publish を使わない）。Instagram は公開先でリール URL を確認してから publish record で記録する。"
 }
