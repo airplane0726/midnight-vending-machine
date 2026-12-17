@@ -1,0 +1,4 @@
+{"_est": 25, "model": "gen4_turbo", "ratio": "720:1280", "duration": 5, "seed": 3304,
+ "promptImage": [{"uri": "src/start2.jpg", "position": "first"}],
+ "promptText": "Locked-off static camera, photorealistic macro shot, single continuous take. Nothing enters the frame from outside. The cloud of tiny sugar grains floating inside the tea moves toward its own center: the grains cluster, press together and harden into one small solid white sugar cube with sharp edges, right where the cloud was. The tea around it becomes perfectly clear. The new white sugar cube then drifts gently upward and stops just under the calm tea surface. No hands, no people, no spoon, no objects dropped in, no text."}
+
