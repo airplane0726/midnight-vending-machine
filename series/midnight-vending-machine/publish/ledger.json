@@ -446,6 +446,12 @@
           "at": "2026-12-17T07:37:18+00:00",
           "event": "approved",
           "post_sha256": "85ce560a310b8403c94348122f68f51db7fcabc52b64678b3db867e75d777682"
+        },
+        {
+          "at": "2026-12-17T08:16:10+00:00",
+          "event": "uploaded",
+          "platform": "youtube_midnight",
+          "privacy": "private"
         }
       ],
       "package_sha256": "sha256:d02ef86dafb4300f31b5571f17c865c6ea693626afe63ffe2e09d0db07ff8920",
@@ -455,6 +461,16 @@
         "package_sha256": "sha256:d02ef86dafb4300f31b5571f17c865c6ea693626afe63ffe2e09d0db07ff8920",
         "at": "2026-12-17T07:37:18+00:00",
         "note": "standing_approval e3a14a8be11e（品質確認 合格）"
+      },
+      "uploads": {
+        "youtube_midnight": {
+          "at": "2026-12-17T08:16:10+00:00",
+          "video_id": "lxTNIeJ3W6E",
+          "url": "https://youtube.com/shorts/lxTNIeJ3W6E",
+          "privacy": "private",
+          "post_sha256": "85ce560a310b8403c94348122f68f51db7fcabc52b64678b3db867e75d777682",
+          "request_id": "cc4aca0674dc9b9ffe32c6ac602b278f"
+        }
       }
     }
   }
