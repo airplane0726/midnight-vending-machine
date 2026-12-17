@@ -5,6 +5,31 @@
 主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
 
 ## 現在の状況
+- 2026-12-17 16:40 JST 自販機 第5話 **YouTube（@moyrr_midnight）を今日 12/17 19:00 JST 公開に向けて準備**（もゆ本人の最新指示。Instagram の同時予約は前提にしない。追加費用 0円）:
+  - 公開暦に話ごとの日付の例外 date_overrides（#181 と同じ仕組み）を入れ、第5話だけ 2026-12-17（第6話 12/21・第7話 12/24 は不変）。#181（12/19 案）はマージしない。
+  - 投稿パッケージを #182 の保存済み修正版で作り直し（投稿版 ep005-post-8945e3fc55059d6d.mp4 sha256 85ce560a310b…、原版 6ec9927b…、表紙・静止画も新原版から作り直して Drive 保存・照合済み）。動画QA pass → request-review → auto approve-publish（approved・85ce560a310b8403）。
+  - 共有ロックは session_01Jd9Qi751eo3t8AEfwAq1Fb が保持中（16:34 取得）。この PR が main に入ったらロックを外し、auto-tick が非公開アップロード（18:30 まで）→ 予約（18:45 まで）を行う。間に合わなければ予約は設定されない（即時公開はしない）。
+  - Instagram は投稿先が確定するまで操作しない（@poco.midnight・旧 @moyrr_s とも）。
+- 2026-12-17 JST 自販機 第5話の **Drive 保存をクラウド側で代行**（利用者の指示。追加費用 0円。マージ・承認・予約・投稿・有料生成はしていない。共有ロックは空きを確認し、取得していない）:
+  - ウェブ側の修正版（roughcut 5fe77c49…・原版 c624523c…・Instagram 用 afea0d52…）はその環境だけにあり Drive 保存が HTTP 403 で失敗していたため取得できない。生成記録では status=unavailable にした（保存されていない）。
+  - #171（#180 取り込み済み）の素材を Drive から restore し、同じ編集指示 ep005_roughcut.json で無料で再書き出し。エンコード環境の違いで SHA-256 は一致しないが、旧原版とのコマ比較で変化は 4.8〜12秒（糸巻きと糸）だけ、12秒以降は平均 45 dB で同じ絵。
+  - 保存（Drive・読み戻しで SHA-256 一致）: 原版 ep005-final-a2007acc4362e4dd.mp4（sha256 6ec9927b06d5…、自動確認すべて合格）、YouTube 用 ep005-post-8945e3fc55059d6d.mp4（moyrr_s、sha256 85ce560a310b…）、Instagram 用 ep005-post-instagram-79ae33d88faacb79.mp4（poco.midnight、sha256 0ccc089530ab…）、表紙 A cover-A-thread-4f90b80e75d71115.png（既存・14.6秒は変更範囲外のため作り直さず、読み戻しで一致）。
+  - 投稿パッケージ（manifest）と承認台帳は旧の投稿版（2ddb1c7d…）のまま。新しい投稿版で承認するには、#181（公開暦）の後に publish package → request-review → 承認が必要。
+- 2026-12-17 16時台 JST 自販機 第5話 **糸巻きの縁なじませ（無料）と Instagram 用ロゴ「poco.midnight」（@なし）の書き出し**（利用者の方針。追加費用 0円。再生成・承認・マージ・投稿・予約はしていない）:
+  - edits/ep005_roughcut.json: 糸巻きの切り抜き spool_m を糸巻きの形（傾きに合わせた上下のつば＋細い胴）に合わせ、ぼかし 1.5→2.5。カット3の光る糸を 170→200px に伸ばして胴まで届かせた。変化は 4.8〜12秒の糸巻きと糸の周りだけ（旧仮編集とのコマ比較で確認）。
+  - 新しい原版 ep005-final-5d9847bc6cc84115.mp4（sha256 c624523c…、自動確認すべて合格）。Instagram 用 ep005-post-instagram-172121f2957f8e0a.mp4（sha256 afea0d52…、作者表記 poco.midnight、post_instagram 枠）。YouTube 用 post（moyrr_s 表記、sha 2ddb1c7d…）・brand.json・表紙・第4話は変更なし。表紙 A（14.6秒）は変更範囲外で作り直し不要。表紙 C（5.6秒）は旧原版のまま。
+  - Drive への保存は、この環境からのアップロードが HTTP 403 で失敗（storage=upload_failed）。「保存完了」ではない。保存できる環境で persist --episode 5 が必要。
+- 2026-12-17 JST 自販機 第5話 **Instagram 専用の投稿版（作者表記 @poco.midnight）を別ファイルで作成**（利用者の指示。追加費用 0円。brand.json・投稿版 post・表紙・投稿文・第4話は変更なし。承認・マージ・投稿・予約はしていない）:
+  - ロゴなし原版 ep005-final-efcbf1d0df2a35ee.mp4 に、投稿版と同じ位置・字体・大きさ・不透明度で「@poco.midnight」を重ねた media/ep005/videos/ep005-post-instagram-8dbe012fbe6825ff.mp4（sha256 dbde62b8d3f040afe3906459ec88fb96f2d6c7a8dc21006bd2026fb79985cfe4）。生成記録の別枠 post_instagram に記録（承認・確認待ちの post＝sha256 2ddb1c7d48b5… は変えていない）。
+  - 自動確認すべて合格（1080x1920・30fps・20.000秒・-15.7 LUFS・-1.8 dBTP・音声は原版と同一）、黒コマなし、1秒ごとのコマで映像は原版と同じ。Drive に保存し restore --check で一致。
+  - 注意: 文字が長くなった分、カット2のボタンの寄り（約4秒）で作者表記が上段のボタンにかかる（半透明。光るボタンにはかからない）。
+  - 自動の Instagram 送信（instagram-publish）は投稿版 post と brand.json を使うため、このファイルを送るには送信元の扱いを利用者が決める必要がある。
+- 2026-12-17 JST 自販機 第5話「つなぎの糸巻き」を**無料の編集で仕上げ、品質確認に合格**（利用者の指示。追加費用 0円。Instagram 現行アカウント向けのリール素材まで。投稿・予約・YouTube の作業・PR のマージはしていない）:
+  - edits/ep005_roughcut.json（既存の5枚だけ）: カット1に雨のしかく（カット5から切り抜き、2つの虹の画面左）とボタンの灯り、最後は光るボタンへ寄る／カット2は同じボタンの寄りから始めて引く（ランタンの持ち替えは寄りの間）、押す光・モチが押し出す糸巻き（カット3から切り抜き）・3.1秒で消灯／カット3は糸巻きをモチの前へ渡し（元の位置は自販機の面で埋めた）、腕先の輪から光る糸、最後は糸巻きへ寄る／カット4は糸巻きの寄りから引き、糸の合図の光／カット5は雨のしかくを虹の間から虹の画面左へ移し、糸の合図2回と階段の上の丸い窓の灯り。
+  - final ep005-final-efcbf1d0df2a35ee.mp4（自動確認すべて合格）、投稿版 ep005-post-f7aefa20ec85e0ef.mp4（sha256 2ddb1c7d48b5…）、表紙 A-thread（日）・EN-A-thread（英）・静止画6枚・各投稿先の文章・手動投稿シート。Drive に保存し restore --check で第5話の全件一致。
+  - auto qa images pass（再記録）・video pass → request-review（確認待ち）。**approve-publish は未実行**（承認後に main へ入ると auto-tick が YouTube へ送るため。今回の指示の範囲外）。
+  - 注意: brand/brand.json の Instagram は moyrr_s。利用者の言う現行アカウント @poco.midnight は未登録（投稿版の作者ロゴ・note/YouTube の文章は moyrr_s）。brand.json は変えていない。
+  - 費用: 第5話 66円（画像のみ）。12月 全体 消費656円・残り2,344円、自販機 消費325円・残り1,075円。
 - 2026-12-17 14:00 JST AIモデル chiharu LOOK 03（定期実行の追加工程）: **見送り（送信前・費用0円）**。共有ロックは空いていたが、依頼文が参照する基準の7面図 `works/ai-model/references/ref_7view.png` が公開リポジトリに入っておらず（in_git false、Drive「AIモデル」gdrive://1xKmzsXp… にだけ保存）、この新しい環境に取り出す既存の storyengine コマンドがない（restore・import-zip は連載の画像用）。基準画像なしで送ると承認済みの依頼文（@model 参照）と条件が変わるため生成しない。コードは変更していない。LOOK 03 が未生成のため、ダンス試作（gen4_turbo）も行わない。予約・ロックの取得なし。次: 7面図を取り出す手段（例: drive-token の --then で使える取り出しコマンドの追加、または利用者がこの環境へ渡す）を利用者が決める。
 - 2026-12-17 13:55 JST UNSCRIPTED AI 第3回「Sugar that un-melts」を制作（定期実行 UNSCRIPTED AI（Code）、事前承認 standing_approval）:
   - 接続確認（push 権限・lock-status --remote・OpenAI 200・Runway 200）→ ailab next=produce（第3回・12/19 21:00 枠）→ ロック取得（ailab-session_01Jd9Qi4X6iKydKzuQJpefMt）→ 予約 c911e40d1bf4c852（$1.00、1.15倍で184円）。
