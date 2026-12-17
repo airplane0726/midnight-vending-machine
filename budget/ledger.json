@@ -97,6 +97,18 @@
    "note": "利用者承認（gen4_image・1080p・1回、上限15円、再生成なし）。依頼文868文字。残高の前後差で計測 776→768。task 3c5456f1-af50-4f5e-b4f0-566f299d164d。記録 works/ai-model/records.json",
    "funding": "reserve",
    "funding_note": "2026-12-12 利用者が予備からの充当を許可（この1枚・上限15円だけ）"
+  },
+  {
+   "month": "2026-12",
+   "date": "2026-12-17",
+   "series": "unscripted-ai",
+   "episode": 3,
+   "provider": "runway",
+   "item": "第3回 Sugar that un-melts（gen4_image 2枚＋gen4_turbo 5秒2回）",
+   "credits": 66,
+   "usd": 0.66,
+   "status": "succeeded",
+   "note": "事前承認（1回240円・作品の月1,200円）の範囲。予約 c911e40d1bf4c852（$1.00）。残高の前後差で計測 768→702。記録 works/unscripted-ai/episodes/ep003/records.json"
   }
  ]
 }

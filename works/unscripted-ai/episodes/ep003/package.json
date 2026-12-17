@@ -1,0 +1,32 @@
+{
+ "episode": 3,
+ "version": "v1",
+ "status": "qa_passed",
+ "note": "事前承認の範囲で AI が制作（2026-12-17）。公開は Actions の auto tick が 2026-12-19 21:00 JST の公開枠へ予約（status.publishAt）",
+ "title": "I asked an AI to make sugar un-melt. It dropped a cube in. Twice. #3 #shorts",
+ "description": "A log of letting an AI make a video with only a budget.\nThis time the AI picked the topic: sugar that un-melts in tea, turning back into a cube. Budget: $1.50. Actual cost: $0.66.\n\nThe human set only the budget. The AI chose the topic, the models and the method: one start image, then a 5-second video with the ending described in words only (no end image). It did not work. In both tries, something reached in from outside the frame (a gloved hand, then tongs) and dropped a cube into the tea. The AI had set a limit of one retry, so it stopped there and shows both results as generated.\n\nWhat the $0.66 paid for (Runway, 66 credits):\n- 2 still images (gen4_image, 8 credits each): 1 rejected (the sugar sat on top like foam), 1 kept (grains inside the tea, brownish rather than white)\n- 2 five-second videos (gen4_turbo, 25 credits each), both shown as generated\nText, labels and sound were added by free local editing. The on-screen log comes from the log and generation records written during production.\n\nSome footage was made with image/video generation AI (Runway).\n\n— 日本語 —\nAIに予算だけ渡して、動画を作らせる記録です。\n今回のお題もAIが選びました。「紅茶の中で溶けた砂糖が、角砂糖に戻る」。予算 $1.50（240円）、実費 $0.66（106円）。\n人間が決めたのは予算だけです。お題、使うモデル、作り方（始まりの画像1枚から5秒の動画。終わりの形は画像を使わず文章だけで指示）をAIが選びました。結果は2回とも指示どおりにならず、画面の外から手袋の手、次はトングが角砂糖を入れる映像になりました。作り直しは1回までと決めていたので、2本ともそのまま見せています。\n内訳: Runway 66クレジット（静止画2枚 各8クレジット＝不採用1・採用1、5秒動画2本 各25クレジット）。文字・札・音は無料の編集です。画面の記録は、制作中に書いた記録と生成サービスの記録に基づいています。\n映像の一部は画像・動画生成AI（Runway）で作っています。",
+ "tags": [
+  "AI",
+  "generative AI",
+  "Runway",
+  "shorts",
+  "making-of",
+  "生成AI",
+  "制作記録"
+ ],
+ "category_id": "28",
+ "video": {
+  "file": "episodes/ep003/video.mp4",
+  "sha256": "7ccfd506e4a810f815f887ae267c51cc0f55162e6b53ace3d46c90a98e3af3f9",
+  "duration_sec": 24.917,
+  "format": "short",
+  "width": 1080,
+  "height": 1920
+ },
+ "made_for_kids": false,
+ "contains_synthetic_media": true,
+ "cost_jpy": 106,
+ "cost_usd": 0.66,
+ "cost_note": "Runway 66クレジット（8×2＋25×2）。残高 768→702。budget/ledger.json other_spends と records.json に一致",
+ "source": "episodes/ep003/src（Runway 生成物）。編集 works/unscripted-ai/episodes/ep003/make_ep003.py"
+}
