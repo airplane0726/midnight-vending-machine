@@ -381,6 +381,9 @@ def slot_date(series: Series, n: int) -> _dt.date | None:
     c = load_calendar(series)
     if not c or not c.get("enabled"):
         return None
+    ov = (c.get("date_overrides") or {}).get(str(n))   # 話ごとの公開日の例外（利用者の指示があるときだけ。ほかの話の日付は動かさない）
+    if ov:
+        return _dt.date.fromisoformat(ov)
     first = _dt.date.fromisoformat(c["first_date"])
     return first + _dt.timedelta(days=int(c.get("interval_days", 3)) * (n - int(c.get("first_episode", 1))))
 

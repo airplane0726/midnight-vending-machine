@@ -32,5 +32,9 @@
    "instagram"
   ]
  },
- "manual_fallback_note": "2026-12-10 利用者の指示: 第3話の Instagram は 12/12 の公開時に自動投稿を1回だけ試み、失敗したら今回だけ手動（C）に切り替える。切り替え後は自動で再送しない（台帳 history の manual_pending）。利用者がプロフィールで未投稿を確かめて投稿し、返したリール URL を publish record で記録する"
+ "manual_fallback_note": "2026-12-10 利用者の指示: 第3話の Instagram は 12/12 の公開時に自動投稿を1回だけ試み、失敗したら今回だけ手動（C）に切り替える。切り替え後は自動で再送しない（台帳 history の manual_pending）。利用者がプロフィールで未投稿を確かめて投稿し、返したリール URL を publish record で記録する",
+ "date_overrides": {
+  "5": "2026-12-17"
+ },
+ "date_overrides_note": "2026-12-17 利用者（もゆ）の指示: 第5話の YouTube（@moyrr_midnight）だけ公開を 12/17 19:00 JST にする（Instagram の同時予約は前提にしない。Instagram は別に追いつかせる）。第6話以降の日付は変えない。"
 }

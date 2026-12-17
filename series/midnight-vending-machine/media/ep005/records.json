@@ -7093,6 +7093,63 @@
             "uri": "gdrive://1_SRsVI2CHZBS2xVSnQxzUOedeAchdd7x",
             "at": "2026-12-16T10:58:57+00:00"
           }
+        },
+        {
+          "key": "sha256:7f8d931532cf69976f5339644124b7f238fcbfb154c2d00dab7bbedbc4a33749",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "6ec9927b06d54fac5baf85a4caf587c0d8501498f61c48f0b7ed4801b0197eba",
+            "cover": {
+              "name": "A-thread",
+              "label": "A 光る糸でつながるポコとモチ",
+              "time": 14.6,
+              "shade": {
+                "y": 0,
+                "top": 0.6,
+                "height": 0.36
+              },
+              "lines": [
+                {
+                  "text": "午前0時の自販機",
+                  "size": 58,
+                  "y": 292,
+                  "color": "0xFFE7B8"
+                },
+                {
+                  "text": "第5話　つなぎの糸巻き",
+                  "size": 82,
+                  "y": 372,
+                  "color": "white",
+                  "border": 5
+                },
+                {
+                  "text": "離れても、引けば届く。",
+                  "size": 52,
+                  "y": 500,
+                  "color": "0xFFE7B8"
+                }
+              ]
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep005/covers/cover-A-thread-7f8d931532cf6997.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4055253,
+          "sha256": "e19f40b1968e42f84d0f1156b4d36b7075150489b462a5b0b8d01c6490024c51",
+          "cost_usd": 0.0,
+          "source_file": "media/ep005/videos/ep005-final-a2007acc4362e4dd.mp4",
+          "created_at": "2026-12-17T07:35:09+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1OCEtVGXzflVgh8pW3ruHy3vtF0KKNTKf",
+            "at": "2026-12-17T07:36:07+00:00"
+          }
         }
       ]
     },
@@ -7155,6 +7212,63 @@
             "uri": "gdrive://1HkDvnOaY-s1ybjPK4H55G3-fws0s5Bfk",
             "at": "2026-12-16T10:59:00+00:00"
           }
+        },
+        {
+          "key": "sha256:d74b9f64a04ec30feb225019170e790502bab9bcd79c9d8bd19c4ea11edd84e3",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "6ec9927b06d54fac5baf85a4caf587c0d8501498f61c48f0b7ed4801b0197eba",
+            "cover": {
+              "name": "B-window",
+              "label": "B 糸の先、階段の上の灯り",
+              "time": 19.7,
+              "shade": {
+                "y": 0,
+                "top": 0.6,
+                "height": 0.36
+              },
+              "lines": [
+                {
+                  "text": "午前0時の自販機",
+                  "size": 58,
+                  "y": 292,
+                  "color": "0xFFE7B8"
+                },
+                {
+                  "text": "第5話　つなぎの糸巻き",
+                  "size": 82,
+                  "y": 372,
+                  "color": "white",
+                  "border": 5
+                },
+                {
+                  "text": "階段の上に、灯りがひとつ。",
+                  "size": 52,
+                  "y": 500,
+                  "color": "0xFFE7B8"
+                }
+              ]
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep005/covers/cover-B-window-d74b9f64a04ec30f.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4406858,
+          "sha256": "73c9e8b236e6742098dbf8a69efca2136f029486a88c17cc58c9dfd0deb68098",
+          "cost_usd": 0.0,
+          "source_file": "media/ep005/videos/ep005-final-a2007acc4362e4dd.mp4",
+          "created_at": "2026-12-17T07:35:11+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1l9vytVk2R_eGoz3TI6rLh9W_GBJxT1tm",
+            "at": "2026-12-17T07:36:10+00:00"
+          }
         }
       ]
     },
@@ -7216,6 +7330,63 @@
             "provider": "google-drive",
             "uri": "gdrive://1C_eCE3gAtlaOroQHz1rKT3hQFcqnl0Y7",
             "at": "2026-12-16T10:59:03+00:00"
+          }
+        },
+        {
+          "key": "sha256:33937e45aa948e4dfe4509e1bf728b0fc9dac696f4c2fbed7250a2ad9eae83e8",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "6ec9927b06d54fac5baf85a4caf587c0d8501498f61c48f0b7ed4801b0197eba",
+            "cover": {
+              "name": "C-spool",
+              "label": "C モチが押し出す糸巻き",
+              "time": 5.6,
+              "shade": {
+                "y": 0,
+                "top": 0.6,
+                "height": 0.36
+              },
+              "lines": [
+                {
+                  "text": "午前0時の自販機",
+                  "size": 58,
+                  "y": 292,
+                  "color": "0xFFE7B8"
+                },
+                {
+                  "text": "第5話　つなぎの糸巻き",
+                  "size": 82,
+                  "y": 372,
+                  "color": "white",
+                  "border": 5
+                },
+                {
+                  "text": "今夜の品物は、糸巻き。",
+                  "size": 52,
+                  "y": 500,
+                  "color": "0xFFE7B8"
+                }
+              ]
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep005/covers/cover-C-spool-33937e45aa948e4d.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4194287,
+          "sha256": "24d148b61fc7458542efb5480d7c771c138728e467d6550948353aa6901b9990",
+          "cost_usd": 0.0,
+          "source_file": "media/ep005/videos/ep005-final-a2007acc4362e4dd.mp4",
+          "created_at": "2026-12-17T07:35:12+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1OCzKa-UdJAxbuXyfueZSXNwbAlFvLBw_",
+            "at": "2026-12-17T07:36:13+00:00"
           }
         }
       ]
@@ -7532,6 +7703,36 @@
             "uri": "gdrive://1yCN0YYRM6p8GM1143a3MZlvAS8qqQQ-M",
             "at": "2026-12-16T10:59:15+00:00"
           }
+        },
+        {
+          "key": "sha256:85b065a2900b1388120e0c22cca77e91c0bde103c916494e3d5622e4d7782c0a",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "6ec9927b06d54fac5baf85a4caf587c0d8501498f61c48f0b7ed4801b0197eba",
+            "cover": {
+              "name": "still-00.50s",
+              "time": 0.5
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep005/covers/cover-still-00.50s-85b065a2900b1388.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4448936,
+          "sha256": "4b3c27dd3c1d27a40666f6866a98d0f862a305b582225f5f0f100b2a8ffb309d",
+          "cost_usd": 0.0,
+          "source_file": "media/ep005/videos/ep005-final-a2007acc4362e4dd.mp4",
+          "created_at": "2026-12-17T07:35:13+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1Nsi45IZHNyFy62eFDuSs8DeqNfohBubL",
+            "at": "2026-12-17T07:36:16+00:00"
+          }
         }
       ]
     },
@@ -7566,6 +7767,36 @@
             "provider": "google-drive",
             "uri": "gdrive://1ZW-itf1hgVR5IkK6e9IaOFqxU2cwN1T3",
             "at": "2026-12-16T10:59:18+00:00"
+          }
+        },
+        {
+          "key": "sha256:81b0bc65ae2de4486c900326d855696deff378ec2a6e43c90235e10fdbadf50e",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "6ec9927b06d54fac5baf85a4caf587c0d8501498f61c48f0b7ed4801b0197eba",
+            "cover": {
+              "name": "still-05.60s",
+              "time": 5.6
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep005/covers/cover-still-05.60s-81b0bc65ae2de448.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4485027,
+          "sha256": "0b7d61098e730fd63a2f0911f96216c064eebf232bd39f15b9a921586cc5914b",
+          "cost_usd": 0.0,
+          "source_file": "media/ep005/videos/ep005-final-a2007acc4362e4dd.mp4",
+          "created_at": "2026-12-17T07:35:13+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1Pgh9ijbT_ypibqJaNIFKdYeBiEYHCza4",
+            "at": "2026-12-17T07:36:19+00:00"
           }
         }
       ]
@@ -7602,6 +7833,36 @@
             "uri": "gdrive://1bLtgo3p_dTx_Dgec2SuWh5avhP1fI5B-",
             "at": "2026-12-16T10:59:21+00:00"
           }
+        },
+        {
+          "key": "sha256:ebcd9618d6d8f591902342b4e0c46ab937036a816464b668ef1109f4ce8c7901",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "6ec9927b06d54fac5baf85a4caf587c0d8501498f61c48f0b7ed4801b0197eba",
+            "cover": {
+              "name": "still-09.60s",
+              "time": 9.6
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep005/covers/cover-still-09.60s-ebcd9618d6d8f591.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4428864,
+          "sha256": "4ee7688a5e43503b2b687433bb004574c962fb644f07dfdc6f1e5fcd64d78d97",
+          "cost_usd": 0.0,
+          "source_file": "media/ep005/videos/ep005-final-a2007acc4362e4dd.mp4",
+          "created_at": "2026-12-17T07:35:14+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1vE6r4ZOEbae8MvZpfZDcJhOf7P-NiAg5",
+            "at": "2026-12-17T07:36:22+00:00"
+          }
         }
       ]
     },
@@ -7636,6 +7897,36 @@
             "provider": "google-drive",
             "uri": "gdrive://1ljMBsY6TAfTq3qypHnfcm-NSRYXEYc3x",
             "at": "2026-12-16T10:59:25+00:00"
+          }
+        },
+        {
+          "key": "sha256:b2e84d0c2dc96852a16c54adc6f7ee7c503f332dc1e7848226748a5b9a6225da",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "6ec9927b06d54fac5baf85a4caf587c0d8501498f61c48f0b7ed4801b0197eba",
+            "cover": {
+              "name": "still-14.60s",
+              "time": 14.6
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep005/covers/cover-still-14.60s-b2e84d0c2dc96852.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4341836,
+          "sha256": "2422388c95a09099f5f14e3f0432793e24c9829ee7bbbe05f5b1c956d45969cd",
+          "cost_usd": 0.0,
+          "source_file": "media/ep005/videos/ep005-final-a2007acc4362e4dd.mp4",
+          "created_at": "2026-12-17T07:35:14+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1qD39frmDjfQqqfyD0uL6I_Ig-tmESVTE",
+            "at": "2026-12-17T07:36:26+00:00"
           }
         }
       ]
@@ -7672,6 +7963,36 @@
             "uri": "gdrive://1h4UpddZwSlJuanONXiB9_NxYsVLrx-_C",
             "at": "2026-12-16T10:59:28+00:00"
           }
+        },
+        {
+          "key": "sha256:4c430e740f967e3ad258d36e2bb2cd93bbc72e153f0062d54f574f2f7d74a52c",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "6ec9927b06d54fac5baf85a4caf587c0d8501498f61c48f0b7ed4801b0197eba",
+            "cover": {
+              "name": "still-17.00s",
+              "time": 17.0
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep005/covers/cover-still-17.00s-4c430e740f967e3a.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4911125,
+          "sha256": "1717d4a19b803118e464ecf4adb847ad9756955aec16bb0326330d53ab370038",
+          "cost_usd": 0.0,
+          "source_file": "media/ep005/videos/ep005-final-a2007acc4362e4dd.mp4",
+          "created_at": "2026-12-17T07:35:15+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1gvu7FLzgK9rg4ffNR-fT9Rq1ffRsnBK5",
+            "at": "2026-12-17T07:36:29+00:00"
+          }
         }
       ]
     },
@@ -7706,6 +8027,36 @@
             "provider": "google-drive",
             "uri": "gdrive://1ARFODWiBSEkCnPp0306nA2d2vntbhU6y",
             "at": "2026-12-16T10:59:31+00:00"
+          }
+        },
+        {
+          "key": "sha256:734350ecec3641cf5a13f57c953ce4af066fe2c9668854b0a3a090aadcf9cf73",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "6ec9927b06d54fac5baf85a4caf587c0d8501498f61c48f0b7ed4801b0197eba",
+            "cover": {
+              "name": "still-19.70s",
+              "time": 19.7
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep005/covers/cover-still-19.70s-734350ecec3641cf.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4697424,
+          "sha256": "af7e2a87eb384833230af585b11bc8e84902a11f3e80b89679f62a8d73f2c8ba",
+          "cost_usd": 0.0,
+          "source_file": "media/ep005/videos/ep005-final-a2007acc4362e4dd.mp4",
+          "created_at": "2026-12-17T07:35:16+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1xYUBiQw-mcTZjn41CAb8ym_uZQCYL5u-",
+            "at": "2026-12-17T07:36:32+00:00"
           }
         }
       ]
