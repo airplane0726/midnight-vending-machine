@@ -5,6 +5,11 @@
 主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
 
 ## 現在の状況
+- 2026-12-17 JST 自販機 第5話の **Drive 保存をクラウド側で代行**（利用者の指示。追加費用 0円。マージ・承認・予約・投稿・有料生成はしていない。共有ロックは空きを確認し、取得していない）:
+  - ウェブ側の修正版（roughcut 5fe77c49…・原版 c624523c…・Instagram 用 afea0d52…）はその環境だけにあり Drive 保存が HTTP 403 で失敗していたため取得できない。生成記録では status=unavailable にした（保存されていない）。
+  - #171（#180 取り込み済み）の素材を Drive から restore し、同じ編集指示 ep005_roughcut.json で無料で再書き出し。エンコード環境の違いで SHA-256 は一致しないが、旧原版とのコマ比較で変化は 4.8〜12秒（糸巻きと糸）だけ、12秒以降は平均 45 dB で同じ絵。
+  - 保存（Drive・読み戻しで SHA-256 一致）: 原版 ep005-final-a2007acc4362e4dd.mp4（sha256 6ec9927b06d5…、自動確認すべて合格）、YouTube 用 ep005-post-8945e3fc55059d6d.mp4（moyrr_s、sha256 85ce560a310b…）、Instagram 用 ep005-post-instagram-79ae33d88faacb79.mp4（poco.midnight、sha256 0ccc089530ab…）、表紙 A cover-A-thread-4f90b80e75d71115.png（既存・14.6秒は変更範囲外のため作り直さず、読み戻しで一致）。
+  - 投稿パッケージ（manifest）と承認台帳は旧の投稿版（2ddb1c7d…）のまま。新しい投稿版で承認するには、#181（公開暦）の後に publish package → request-review → 承認が必要。
 - 2026-12-17 16時台 JST 自販機 第5話 **糸巻きの縁なじませ（無料）と Instagram 用ロゴ「poco.midnight」（@なし）の書き出し**（利用者の方針。追加費用 0円。再生成・承認・マージ・投稿・予約はしていない）:
   - edits/ep005_roughcut.json: 糸巻きの切り抜き spool_m を糸巻きの形（傾きに合わせた上下のつば＋細い胴）に合わせ、ぼかし 1.5→2.5。カット3の光る糸を 170→200px に伸ばして胴まで届かせた。変化は 4.8〜12秒の糸巻きと糸の周りだけ（旧仮編集とのコマ比較で確認）。
   - 新しい原版 ep005-final-5d9847bc6cc84115.mp4（sha256 c624523c…、自動確認すべて合格）。Instagram 用 ep005-post-instagram-172121f2957f8e0a.mp4（sha256 afea0d52…、作者表記 poco.midnight、post_instagram 枠）。YouTube 用 post（moyrr_s 表記、sha 2ddb1c7d…）・brand.json・表紙・第4話は変更なし。表紙 A（14.6秒）は変更範囲外で作り直し不要。表紙 C（5.6秒）は旧原版のまま。
