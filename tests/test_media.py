@@ -7,6 +7,7 @@ from __future__ import annotations
 import copy
 import io
 import json
+import re
 import shutil
 import struct
 import tempfile
@@ -90,13 +91,24 @@ class FakeStore(AssetStore):
         return dest
 
 
+def ignore_after_first(*patterns):
+    """実データの第2話以降（epNNN で N>=2）と指定のパターンを写さない。話が増えてもテストが壊れないようにする"""
+    base = shutil.ignore_patterns(*patterns)
+
+    def _ignore(d, names):
+        out = set(base(d, names))
+        out.update(n for n in names if re.fullmatch(r"ep\d{3}", n) and int(n[2:]) >= 2)
+        return out
+    return _ignore
+
+
 class MediaTestCase(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.root = self.tmp / "series"
         # 第1話が最新話の状態で試す（実データの第2話以降は写さず、履歴を作り直す）
         shutil.copytree(SERIES_SRC, self.root,
-                        ignore=shutil.ignore_patterns("drafts", "media", ".lock", "ep002", "ep003", "ep004"))
+                        ignore=ignore_after_first("drafts", "media", ".lock"))
         from storyengine.commit import rebuild_state
         rebuild_state(load_series(self.root))
         self.set_config(lambda c: c.setdefault("generation", {}).update(

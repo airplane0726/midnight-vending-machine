@@ -190,3 +190,11 @@
 ## 2026-12-13 LOOK 03 の準備（利用者の指示: LOOK 02 と同じ1枚＋無料の編集。企画・見積もり・予備費残額・公開方法の候補まで）
 - 企画・依頼文（941文字）・投稿文・見積もり・公開方法の候補: `works/ai-model/plans/look03.md`。黒ニットのオフショルダー・ミニワンピース＋ロングブーツ（12月の夜）。胸元のメッシュ・透けを避ける指定を追加（LOOK 02 の確認点への対策）。
 - 見積もり 約13円（予約14.72円・上限15円）。予備の残り202円。**金額と予算の出どころの明示承認まで有料生成・公開はしない。**
+
+## 2026-12-18 基準の7面図を新しい環境へ取り出す手順（LOOK 03 の見送りの解消）
+- 7面図 `references/ref_7view.png` は公開リポジトリに入れない（非公開）。新しい環境では生成の前に、Drive から取り出す（無料・読み取りだけ）:
+  1. `python3 -m storyengine drive-token begin --mode google > <作業用ファイル>`
+  2. GitHub の `drive-token.yml` を main で起動（入力 request_id・public_key・mode=google）→ 実行名「drive-token <request_id>」のジョブログを保存
+  3. `python3 -m storyengine drive-token finish --request-id <ID> --log <ログ> --then archive-restore --manifest works/ai-model/storage_manifest.json --base works/ai-model references/ref_7view.png`
+- 取り出した画像の大きさと sha256（bb25c747…）が目録と一致したときだけ置く。一致しなければ置かず、生成もしない。手元に一致するファイルがあれば通信しない。
+- 2026-12-18 に実地で確認: 手元の画像を退避してから上の手順で取り出し、元と完全に一致（2,561,600 バイト）。費用 0円。

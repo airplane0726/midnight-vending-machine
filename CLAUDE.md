@@ -35,6 +35,7 @@ python3 -m storyengine images --dry-run       # 画像生成の対象・参照�
 python3 -m storyengine persist                # 生成済み画像を永続保存先（Google ドライブ）へ送り、復元を確認する
 python3 -m storyengine restore [--check]      # 保存先から画像を取り戻す／全件を照合（生成はしない）
 python3 -m storyengine import-zip <zip>       # 記録と一致する画像だけを ZIP から戻す（新しい環境で画像がないとき）
+python3 -m storyengine archive-restore --manifest <目録> --base <基準> [パス…]  # archive で保存したファイル（例: AIモデルの7面図）をドライブから取り出し sha256 照合。drive-token finish の --then で使う
 python3 -m storyengine drive-token begin|finish|cleanup  # Actions から暗号化した Drive 用トークンを受け取る（下記）
 python3 -m storyengine budget [--episode N]   # 今月の制作費（消費）・上限・前払いの入金
 python3 -m storyengine animatic --episode N   # 採用画像だけで構成確認用の動画（無料）
