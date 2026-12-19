@@ -10,7 +10,7 @@
   - 音: 音楽は7.0〜12.6秒で止め、鈴2回（8.4・9.1秒）と遅れて返る音2回（11.6・12.3秒）をその間に収めた（台本のカット4の1.7・2.5秒を0.6・1.3秒に早めた）。音声解析で確認済み。
   - final ep006-final-9f84e79bc16e43e1.mp4（自動確認すべて合格、sha256 c5fd4e9654eb…）、投稿版 ep006-post-3ee9b83b41a5ccfd.mp4（moyrr_s ロゴ、sha256 03f0a32bbe54…）、表紙 EN-A-bell（英語、Inter）・EN-B-window・静止画6枚。Drive に保存し restore --check で第6話の全件が一致（verified）。
   - auto qa images pass（再記録、カット3不使用）・video pass → request-review → auto approve-publish（approved・03f0a32bbe5490a4）→ publish manual。
-  - YouTube: 現時点で**未予約**（第6話のアップロード・予約の記録なし）。この記録が main に入ってからロックを外し、auto-tick が非公開アップロード → 12/21 19:00 JST の予約（publishAt）を行う。Instagram・別作品は変更していない。
+  - YouTube: #192 のマージ後にロックを外し、auto-tick が非公開アップロード（動画ID LhUKFKXbo6o、2026-12-19 13:23 JST、投稿版 sha256 03f0a32bbe54… と一致）→ 予約公開を設定（publishAt 2026-12-21T10:00:00Z＝**12/21 19:00 JST**、Actions の結果で確認、13:24 JST に台帳へ記録）。重複なし。Instagram・別作品は変更していない。
   - 費用: 第6話 66円（画像のみ。今回の編集は0円）。12月 全体 消費828円・残り4,172円、自販機 消費391円。
 - 2026-12-19 13:00 JST 確認（利用者「再度お願いします」。費用0円・変更は PR #189 の追従だけ）: パソコン moyur_paso の moyu フォルダは引き続きクラウドから使えない（not_available）ため、音楽 @s_moyur の照合は未実施。自販機 第6話の無料修正は、ロックを持つ定期実行のセッション（session_01Jd9Qi4d782h241DwbYTMxu）がウェブ側の指示（もゆ本人承認）で 12:54 JST に再開しているため、この会話では手を出さない（重複防止）。PR #189 を main（#191 まで）に追従させ、全 348 件のテスト成功を確認。マージは利用者の返答待ち。
 - 2026-12-18 19:15 JST 自販機 第6話「こだまの鈴」の制作を開始し、**画像の品質確認で不合格・停止**（定期実行、事前承認 standing_approval）:
