@@ -5,6 +5,7 @@
 主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
 
 ## 現在の状況
+- 2026-12-19 13:00 JST 確認（利用者「再度お願いします」。費用0円・変更は PR #189 の追従だけ）: パソコン moyur_paso の moyu フォルダは引き続きクラウドから使えない（not_available）ため、音楽 @s_moyur の照合は未実施。自販機 第6話の無料修正は、ロックを持つ定期実行のセッション（session_01Jd9Qi4d782h241DwbYTMxu）がウェブ側の指示（もゆ本人承認）で 12:54 JST に再開しているため、この会話では手を出さない（重複防止）。PR #189 を main（#191 まで）に追従させ、全 348 件のテスト成功を確認。マージは利用者の返答待ち。
 - 2026-12-18 19:15 JST 自販機 第6話「こだまの鈴」の制作を開始し、**画像の品質確認で不合格・停止**（定期実行、事前承認 standing_approval）:
   - 接続確認（push 権限・lock-status --remote・OpenAI 200）→ auto next=new（暦: 公開予定 12/21 19:00 JST、制作は 12/18 から）→ ロック取得（session_01Jd9Qi4d782h241DwbYTMxu）。`pipeline mark-started` は旧来の3日間隔（schedule.json の前回 12/16）で「まだ開始日時ではない」と出たが、暦（publish_calendar.json）が有効な間は auto next がこれを使わないため、記録せずに進めた（schedule.json は変更していない）。
   - plans/ep006.json を作成（第5話と同じ夜の続き。新しい品物「こだまの鈴」：振った回数だけ、少し遅れて遠くから同じ音が返る。階段の上から2回返り、丸い窓の灯りが揺れる。モチが糸を引いて送り出し、ポコは階段の方へ2歩）→ validate → auto approve-draft → 登録 → 予約 d26df94e804c6616（$0.6928）→ drive-token 経由で画像5枚生成・Drive に保存 → settle。
