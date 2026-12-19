@@ -141,5 +141,38 @@
    ],
    "costume": "衣装は不透明・ずれなし"
   }
+ },
+ {
+  "name": "look03_video2",
+  "model": "gen4_turbo",
+  "at": "2026-12-19T09:24:26+00:00",
+  "start_image": "media/stills/look03_red_sequin.png",
+  "start_image_sent": "1080x1920 JPEG",
+  "estimate_credits": 25,
+  "balance_before": 669,
+  "status": "succeeded",
+  "prompt": "Locked-off tripod camera: absolutely no zoom, no pan, no camera movement; the full-length mirror framing stays identical for all five seconds. In the mirror reflection, the woman keeps facing the mirror the whole time. She takes one small half step and turns her hips about twenty degrees to one side, pauses, and eases back; she never turns her back to the mirror. Her pink smartphone stays fixed in front of her face. Her opaque, well-fitted red sequin dress stays perfectly in place while the sequins shimmer and sparkle in the warm lamp light. Black boots stay unchanged. The mirror frame, bed and lamp stay still. Natural hands with five fingers, subtle realistic motion. No close-up.",
+  "group": "look03",
+  "task": "2e381aa4-a4eb-493c-b39e-63e8eef5f22a",
+  "task_status": "SUCCEEDED",
+  "balance_after": 644,
+  "credits": 25,
+  "file": "media/look03/look03_video2.mp4",
+  "sha256": "0698aa9cecb9682b58cb18db27c1019d071852410d9d08716b925d76e3d88bf5",
+  "qa": {
+   "result": "fail",
+   "at": "2026-12-19T09:30Z",
+   "checked": "5秒を0.5秒ごと＋0.8〜5.0秒を細かく目視",
+   "reasons": [
+    "動き: 依頼の『半歩だけ向きを変える』がなく、手を振る・胸元で手を動かすだけ",
+    "衣装: 3.4秒以降にスパンコールが薄れて無地に近づき、裾の形（フリル状）とブーツの丈が変わる（衣装の一貫性が崩れる）",
+    "顔: 3.4秒以降にスマホが横へずれ、顔全体が見える（LOOK の決まりの『顔はスマホで隠す』から外れる。顔立ちも静止画から変わる）"
+   ],
+   "ok": [
+    "画角はほぼ固定・全身が入っている",
+    "鏡像は成立（背中を向けない）",
+    "透け・衣装のずれ・胸元の寄りはない"
+   ]
+  }
  }
 ]

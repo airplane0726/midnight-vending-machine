@@ -137,6 +137,20 @@
    "note": "利用者承認の範囲。予約 21f0f94cfca19cc2。残高 694→669。task 6e4f8a89-cc08-48e5-aef5-c2b80cf38512。品質確認で不合格（鏡像・動き・画角）。記録 works/ai-model/records.json",
    "funding": "reserve",
    "funding_note": "承認 aimodel-look03-redsequin-20261219"
+  },
+  {
+   "month": "2026-12",
+   "date": "2026-12-19",
+   "series": "ai-model",
+   "episode": 4,
+   "provider": "runway",
+   "item": "LOOK 03 動画2回目（gen4_turbo 5秒、同じ静止画から。1回目の不合格を確認したうえで承認条件どおり最後の1回）",
+   "credits": 25,
+   "usd": 0.25,
+   "status": "succeeded",
+   "note": "予約 544a47e796aec31d。残高 669→644。task 2e381aa4-a4eb-493c-b39e-63e8eef5f22a。品質確認で不合格（動き・衣装の一貫性・顔）。記録 works/ai-model/records.json",
+   "funding": "reserve",
+   "funding_note": "承認 aimodel-look03-redsequin-20261219"
   }
  ]
 }
