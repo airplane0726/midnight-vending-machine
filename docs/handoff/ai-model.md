@@ -198,3 +198,8 @@
   3. `python3 -m storyengine drive-token finish --request-id <ID> --log <ログ> --then archive-restore --manifest works/ai-model/storage_manifest.json --base works/ai-model references/ref_7view.png`
 - 取り出した画像の大きさと sha256（bb25c747…）が目録と一致したときだけ置く。一致しなければ置かず、生成もしない。手元に一致するファイルがあれば通信しない。
 - 2026-12-18 に実地で確認: 手元の画像を退避してから上の手順で取り出し、元と完全に一致（2,561,600 バイト）。費用 0円。
+
+## 2026-12-19 LOOK 03 赤いスパンコール新案（予備から今回だけ最大120円・利用者承認）
+- 結果: 不合格・公開しない（詳細は docs/HANDOFF.md と works/ai-model/plans/look03.md 冒頭、records.json の qa）。
+- 予備からの単発承認は budget/exceptions.json の reserve_approvals に記録し、`python3 -m storyengine reserve-one-off --approval <ID> --work-series ai-model --episode N --usd X --holder H` で工程ごとに予約する（承認の上限・予備の残り・全体の月の上限を確認。作品の枠・1本の上限・予備の総額は変えない）。
+- 動画ツール runway_i2v.py は spec の `_group`・`_max`・`_cap_jpy` でその回の動画回数と上限を決める。

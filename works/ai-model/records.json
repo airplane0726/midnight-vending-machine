@@ -84,5 +84,95 @@
   "credits": 8,
   "file": "media/stills/look02_knit_denim.png",
   "sha256": "226f92515762897991ffe85d0edb5896562def32b4f76767de5e6cbc77fbc809"
+ },
+ {
+  "name": "look03_red_sequin",
+  "model": "gen4_image",
+  "ratio": "1080:1920",
+  "at": "2026-12-19T06:27:06+00:00",
+  "reference": "references/ref_7view.png",
+  "reference_crop": [
+   0,
+   0,
+   1312,
+   657
+  ],
+  "reference_sent": "1312x657 JPEG",
+  "estimate_credits": 8,
+  "balance_before": 702,
+  "status": "succeeded",
+  "prompt": "Photorealistic full-length fashion photo of a mirror reflection in a warm-lit bedroom, fixed camera, head-to-toe framing. Only the reflection in a tall standing mirror is visible: exactly one woman, no second person, no real body in the foreground. The same fictional adult woman as @model, clearly in her late twenties, adult proportions, long straight black hair, natural bangs. A pink smartphone held in front of her face hides her whole face, cheeks and chin. She wears a well-tailored red sequin mini dress with a deep V neckline, fully lined and opaque, neatly fitted with structured facings that stay in place, long sleeves, hem at mid-thigh, and black knee-high leather boots. The sequins catch the warm lamp light with small sparkles. Cozy room: warm table lamp, wooden floor, neat bed with white sheets behind. Relaxed standing pose, body angled slightly to the side. Five fingers per hand. Editorial fashion shoot. No see-through fabric, no lingerie, no nudity, no text.",
+  "task": "7d61fa26-4074-4a8a-94f3-e86e3f3bb0da",
+  "task_status": "SUCCEEDED",
+  "balance_after": 694,
+  "credits": 8,
+  "file": "media/stills/look03_red_sequin.png",
+  "sha256": "3808cc21290d85d9a59ac5b1c3983c4130a551c4f86497c837e3632cdea2445e",
+  "group": "look03",
+  "note": "作業環境の入れ替わりで手元のファイルが消えたため、2026-12-19 09:23Z に同じ task の出力を再取得（無料）。sha256 一致"
+ },
+ {
+  "name": "look03_video1",
+  "model": "gen4_turbo",
+  "at": "2026-12-19T06:28:17+00:00",
+  "start_image": "media/stills/look03_red_sequin.png",
+  "start_image_sent": "1080x1920 JPEG",
+  "estimate_credits": 25,
+  "balance_before": 694,
+  "status": "succeeded",
+  "prompt": "Locked-off static camera, no zoom, no camera movement, full-length framing kept the whole time. In the mirror reflection, the woman calmly turns half a step to her side and back, shifting her weight gently; the red sequins on her well-fitted, opaque dress shimmer and sparkle in the warm lamp light. Her pink smartphone stays in front of her face. The dress and boots stay perfectly in place. The mirror frame, bed and lamp stay still. Natural hands with five fingers, smooth realistic motion. No close-up.",
+  "group": "look03",
+  "task": "6e4f8a89-cc08-48e5-aef5-c2b80cf38512",
+  "task_status": "SUCCEEDED",
+  "balance_after": 669,
+  "credits": 25,
+  "file": "media/look03/look03_video1.mp4",
+  "sha256": "8cf61ab4c8f33a64039051cd2cf61f2afc3fb44a36c48b8174b40b9a5d33eb5f",
+  "note": "同じ task の出力を 09:23Z に再取得（無料）。sha256 一致",
+  "qa": {
+   "result": "fail",
+   "at": "2026-12-19T06:31Z",
+   "checked": "5秒を0.5秒ごと＋2.4〜4.4秒を細かく目視",
+   "reasons": [
+    "鏡: 2.9秒以降に背中を鏡へ向けるのに、スマホが後頭部の前に映り続ける（鏡像として成立しない）",
+    "動き: 半歩の向き替えではなく約180度回転",
+    "画角: 途中で寄って固定でない",
+    "顔: 2.4〜2.9秒に横顔が見える"
+   ],
+   "costume": "衣装は不透明・ずれなし"
+  }
+ },
+ {
+  "name": "look03_video2",
+  "model": "gen4_turbo",
+  "at": "2026-12-19T09:24:26+00:00",
+  "start_image": "media/stills/look03_red_sequin.png",
+  "start_image_sent": "1080x1920 JPEG",
+  "estimate_credits": 25,
+  "balance_before": 669,
+  "status": "succeeded",
+  "prompt": "Locked-off tripod camera: absolutely no zoom, no pan, no camera movement; the full-length mirror framing stays identical for all five seconds. In the mirror reflection, the woman keeps facing the mirror the whole time. She takes one small half step and turns her hips about twenty degrees to one side, pauses, and eases back; she never turns her back to the mirror. Her pink smartphone stays fixed in front of her face. Her opaque, well-fitted red sequin dress stays perfectly in place while the sequins shimmer and sparkle in the warm lamp light. Black boots stay unchanged. The mirror frame, bed and lamp stay still. Natural hands with five fingers, subtle realistic motion. No close-up.",
+  "group": "look03",
+  "task": "2e381aa4-a4eb-493c-b39e-63e8eef5f22a",
+  "task_status": "SUCCEEDED",
+  "balance_after": 644,
+  "credits": 25,
+  "file": "media/look03/look03_video2.mp4",
+  "sha256": "0698aa9cecb9682b58cb18db27c1019d071852410d9d08716b925d76e3d88bf5",
+  "qa": {
+   "result": "fail",
+   "at": "2026-12-19T09:30Z",
+   "checked": "5秒を0.5秒ごと＋0.8〜5.0秒を細かく目視",
+   "reasons": [
+    "動き: 依頼の『半歩だけ向きを変える』がなく、手を振る・胸元で手を動かすだけ",
+    "衣装: 3.4秒以降にスパンコールが薄れて無地に近づき、裾の形（フリル状）とブーツの丈が変わる（衣装の一貫性が崩れる）",
+    "顔: 3.4秒以降にスマホが横へずれ、顔全体が見える（LOOK の決まりの『顔はスマホで隠す』から外れる。顔立ちも静止画から変わる）"
+   ],
+   "ok": [
+    "画角はほぼ固定・全身が入っている",
+    "鏡像は成立（背中を向けない）",
+    "透け・衣装のずれ・胸元の寄りはない"
+   ]
+  }
  }
 ]

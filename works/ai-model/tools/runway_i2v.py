@@ -23,15 +23,19 @@ def main():
     name, spec = sys.argv[1], json.loads(pathlib.Path(sys.argv[2]).read_text())
     recs = json.loads(REC.read_text()) if REC.exists() else []
     if any(r["status"] not in ("succeeded", "failed_no_charge") for r in recs): sys.exit("結果が不明な記録あり。停止")
-    if sum(r["status"] == "succeeded" or r.get("credits", 0) > 0 for r in recs) >= MAX_GENERATIONS: sys.exit("生成回数の上限（1回）に達した")
+    # spec の _group があれば、その回の動画だけを数える（_max 回まで・_cap_jpy 円まで。承認ごとに spec に書く）
+    group = spec.pop("_group", None); max_gen = spec.pop("_max", MAX_GENERATIONS); cap = spec.pop("_cap_jpy", CAP_JPY)
+    if any(r["name"] == name for r in recs): sys.exit(f"{name} は送信済み。再送しない")
+    mine = [r for r in recs if r.get("group") == group and r.get("model") != "gen4_image"] if group else recs
+    if sum(r["status"] == "succeeded" or r.get("credits", 0) > 0 for r in mine) >= max_gen: sys.exit(f"生成回数の上限（{max_gen}回）に達した")
     est = spec.pop("_est"); jpy = est / 100 * RATE * MARGIN
-    if jpy > CAP_JPY: sys.exit(f"見積もり {jpy:.0f}円が上限 {CAP_JPY}円を超える")
+    if jpy > cap: sys.exit(f"見積もり {jpy:.0f}円が上限 {cap}円を超える")
     src = WORK / spec["promptImage"][0]["uri"]; spec["promptImage"][0]["uri"], size = start_image(src)
     b0 = balance()
     if b0 < est: sys.exit("残高不足")
     rec = {"name": name, "model": spec["model"], "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
            "start_image": str(src.relative_to(WORK)), "start_image_sent": f"{size[0]}x{size[1]} JPEG", "estimate_credits": est,
-           "balance_before": b0, "status": "sent", "prompt": spec["promptText"]}
+           "balance_before": b0, "status": "sent", "prompt": spec["promptText"], **({"group": group} if group else {})}
     recs.append(rec); REC.write_text(json.dumps(recs, ensure_ascii=False, indent=1))
     try:
         t = req("POST", "/image_to_video", spec)
@@ -46,7 +50,7 @@ def main():
     rec["task_status"] = s["status"]; time.sleep(3)
     rec["balance_after"] = balance(); rec["credits"] = b0 - rec["balance_after"]
     if s["status"] == "SUCCEEDED":
-        out = WORK / "media" / "ep001" / f"{name}.mp4"; out.parent.mkdir(parents=True, exist_ok=True)
+        out = WORK / "media" / (group or "ep001") / f"{name}.mp4"; out.parent.mkdir(parents=True, exist_ok=True)
         urllib.request.urlretrieve(s["output"][0], out); rec["file"] = str(out.relative_to(WORK)); rec["status"] = "succeeded"
         import hashlib; rec["sha256"] = hashlib.sha256(out.read_bytes()).hexdigest()
     else:

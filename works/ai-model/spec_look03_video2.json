@@ -1,0 +1,16 @@
+{
+ "_group": "look03",
+ "_max": 2,
+ "_cap_jpy": 60,
+ "_est": 25,
+ "model": "gen4_turbo",
+ "promptImage": [
+  {
+   "uri": "media/stills/look03_red_sequin.png",
+   "position": "first"
+  }
+ ],
+ "promptText": "Locked-off tripod camera: absolutely no zoom, no pan, no camera movement; the full-length mirror framing stays identical for all five seconds. In the mirror reflection, the woman keeps facing the mirror the whole time. She takes one small half step and turns her hips about twenty degrees to one side, pauses, and eases back; she never turns her back to the mirror. Her pink smartphone stays fixed in front of her face. Her opaque, well-fitted red sequin dress stays perfectly in place while the sequins shimmer and sparkle in the warm lamp light. Black boots stay unchanged. The mirror frame, bed and lamp stay still. Natural hands with five fingers, subtle realistic motion. No close-up.",
+ "ratio": "720:1280",
+ "duration": 5
+}
