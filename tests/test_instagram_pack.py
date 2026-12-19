@@ -64,6 +64,17 @@ class InstagramPackTest(unittest.TestCase):
         self.assertEqual(s["candidates"][0]["at"][:16], "2026-12-20T19:00")
         self.assertEqual(ip.slot_candidates(self.series, 1)["status"], "already_queued")
 
+    def test_adopted_slot_is_used_and_blocks_others(self):
+        self.cal(date_overrides={"5": "2026-12-17"})
+        e = self.q(6, 24)
+        e["status"] = "adopted"
+        self.write_queue([self.q(k, 18 + k) for k in range(1, 6)] + [e])
+        now = dt.datetime(2026, 12, 19, 13, 0, tzinfo=JST)
+        s = ip.slot_candidates(self.series, 6, now=now)
+        self.assertEqual((s["status"], s["candidates"][0]["at"][:16]), ("adopted", "2026-12-24T19:00"))
+        s7 = ip.slot_candidates(self.series, 7, now=now)        # 第7話は採用済みの 12/24 を避ける
+        self.assertNotIn("2026-12-24T19:00", [c["at"][:16] for c in s7["candidates"]])
+
 
 if __name__ == "__main__":
     unittest.main()

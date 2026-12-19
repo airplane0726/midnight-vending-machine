@@ -22,7 +22,7 @@ Drive の保存先: フォルダ「poco.midnight Instagram 受け渡し」（非
 
 ## 予約してよい条件（Dot・本人が確認すること）
 1. `instagram_handoff.json` の `qa.ok` が true。
-2. `schedule.status` が `ready`（候補1つ）。`split` のときは、別の話の公開と同じ日時のため**予約せず**、候補（`schedule.candidates`）から本人が選ぶ。`already_queued` なら予約しない（二重予約防止）。
+2. `schedule.status` が `adopted`（利用者が採用した枠。`schedule.entry.at` の日時で予約してよい）か `ready`（候補1つ）。`split` のときは、別の話の公開と同じ日時のため**予約せず**、候補（`schedule.candidates`）から本人が選ぶ。`already_queued` なら予約しない（二重予約防止）。
 3. 動画は Drive の `epNNN__epNNN-post-instagram-….mp4`（sha256 が記録と一致するもの）。YouTube 用（`…-post-….mp4`、moyrr_s 表記）は使わない。
 4. カバーは `cover.recommended` の秒・フレームを選ぶ。
 5. 投稿先は @poco.midnight だけ。リール。AI 情報のラベルは投稿時に付ける（Buffer で付けられなければ投稿後にアプリで付ける）。

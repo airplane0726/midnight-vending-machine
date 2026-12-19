@@ -1,5 +1,5 @@
 {
- "_note": "Instagram（Buffer）に入っている予約の写し。投稿候補日時の計算に使う（同じ話の二重予約・同じ日時の重なりを防ぐ）。Buffer の登録・変更はここからはしない。更新は本人、または Buffer を読み取りで確認した Dot の報告による。",
+ "_note": "Instagram（Buffer）に入っている予約の写し。投稿候補日時の計算に使う（同じ話の二重予約・同じ日時の重なりを防ぐ）。Buffer の登録・変更はここからはしない。更新は本人、または Buffer を読み取りで確認した Dot の報告による。 status: scheduled/published＝Buffer に入っている、adopted＝利用者が枠を採用済みで Buffer 登録は Dot 側。",
  "post_time": "19:00",
  "timezone": "Asia/Tokyo",
  "source": "2026-12-19 利用者経由の報告: 公式 Buffer 連携を Dot が読み取りで確認（@poco.midnight 第1〜5話 12/19〜23 各19:00 Automatic）。UNSCRIPTED AI 第3回（別アカウント）の 12/19 21:00 予約は対象外",
@@ -43,6 +43,14 @@
    "status": "scheduled",
    "mode": "Automatic",
    "route": "buffer"
+  },
+  {
+   "episode": 6,
+   "account": "poco.midnight",
+   "at": "2026-12-24T19:00:00+09:00",
+   "status": "adopted",
+   "route": "buffer",
+   "note": "2026-12-19 利用者（佐々木さん経由・もゆ本人）が採用: @poco.midnight の第5話の次。第7話の YouTube 公開（別プラットフォーム）と同時刻だが、Instagram 側は第6話の順序を優先。Buffer への登録は Dot 側（Claude は予約しない）"
   }
  ]
 }

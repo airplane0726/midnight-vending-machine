@@ -134,7 +134,8 @@ def cover_candidates(series: Series, n: int, video: Path, fps: float, duration: 
         y = _luma(full)
         cands.append({"time_sec": round(idx / fps, 3), "frame_index": idx, "timecode": _tc(idx, fps),
                       "label": label, "file": series.rel(full), "grid_preview": series.rel(grid),
-                      "sha256": hashlib.sha256(full.read_bytes()).hexdigest(),
+                      "sha256": hashlib.sha256(full.read_bytes()).hexdigest(), "bytes": full.stat().st_size,
+                      "grid_sha256": hashlib.sha256(grid.read_bytes()).hexdigest(), "grid_bytes": grid.stat().st_size,
                       "mean_luma": round(y, 1), "ok": y >= 30})
     if not cands:
         raise PackError("表紙の候補にできる時刻がありません（edits/epNNN_covers.json か manifest の stills）")
@@ -156,10 +157,13 @@ def slot_candidates(series: Series, n: int, now: _dt.datetime | None = None) -> 
     hour, minute = map(int, str(q.get("post_time") or "19:00").split(":"))
     taken = {}
     for e in q.get("entries", []):
-        if e.get("account") == t["username"] and e.get("status") in ("scheduled", "published"):
+        if e.get("account") == t["username"] and e.get("status") in ("scheduled", "published", "adopted"):
             taken[e["at"]] = e
             if int(e.get("episode", 0)) == n:
-                return {"status": "already_queued", "entry": e, "candidates": []}
+                # adopted＝利用者が枠を採用済み（Buffer への登録は Dot 側）。scheduled/published＝Buffer に入っている
+                st = "adopted" if e["status"] == "adopted" else "already_queued"
+                return {"status": st, "entry": e, "candidates": [{"at": e["at"], "conflict": []}],
+                        "note": e.get("note", "")}
     last = max((_dt.datetime.fromisoformat(a) for a in taken), default=None)
     yt = {}
     for k in range(1, n + 3):
@@ -224,6 +228,7 @@ def build(series: Series, n: int, *, now: _dt.datetime | None = None) -> dict[st
                   "how": "Buffer・Instagram の「カバー」で動画内のフレームを選ぶ（別画像の指定は不要）。上の秒・フレームに合わせる",
                   "candidates": covers},
         "caption": {"file": series.rel(cap_file), "sha256": hashlib.sha256(cap["text"].encode()).hexdigest(),
+                    "bytes": len(cap["text"].encode()),
                     "hashtags": cap["hashtags"], "dropped_hashtags": cap["dropped_hashtags"]},
         "qa": {"ok": all(q["ok"] for q in qa), "items": qa, "by": "ai"},
         "schedule": sched,
@@ -251,7 +256,7 @@ def persist(series: Series, n: int, store=None) -> dict[str, Any]:
         uri = store.upload(p, key)           # 保存後にダウンロードして sha256 照合済み（違えば DriveError）
         fid = uri.removeprefix("gdrive://")
         out[rel] = {"uri": uri, "web": f"https://drive.google.com/file/d/{fid}/view",
-                    "sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "verified": True}
+                    "sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "bytes": p.stat().st_size, "verified": True}
     h["drive"] = {"folder": folder, "files": out,
                   "verified_at": _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0).isoformat()}
     atomic_write_json(handoff_path(series, n), h)
