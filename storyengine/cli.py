@@ -471,6 +471,60 @@ def cmd_restore(series: Series, args) -> int:
     return 1 if any(st == "failed" for _, st, _ in results) or not results else 0
 
 
+def cmd_archive_restore(series: Series, args, store=None) -> int:
+    """archive で保存したファイルを、目録（--manifest）の記録どおりに Google ドライブから取り出す。
+    手元に同じ sha256 のファイルがあれば通信しない。取り出したら大きさと sha256 を照合し、一致したときだけ置く。
+    生成・アップロード・削除・共有の変更はしない。"""
+    from . import google_drive
+
+    man_path = Path(args.manifest)
+    try:
+        man = json.loads(man_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        print(f"エラー: 目録を読めません: {e}", file=sys.stderr)
+        return 2
+    base = Path(args.base).resolve()
+    entries = {f["path"]: f for f in man.get("files", [])}
+    want = list(args.paths) or list(entries)
+    missing = [w for w in want if w not in entries]
+    if missing:
+        print(f"エラー: 目録にないパス: {', '.join(missing)}", file=sys.stderr)
+        return 2
+    code = 0
+    for rel in want:
+        ent = entries[rel]
+        dest = (base / rel).resolve()
+        if base not in dest.parents:
+            print(f"エラー: 基準ディレクトリの外は書きません: {rel}", file=sys.stderr)
+            return 2
+        if dest.exists() and hashlib.sha256(dest.read_bytes()).hexdigest() == ent["sha256"]:
+            print(f"  手元にあり一致（通信なし）: {rel}")
+            continue
+        if store is None:
+            store = google_drive.GoogleDriveStore({"params": {"folder_name": man.get("folder_name") or "archive"}})
+        tmpdir = Path(tempfile.mkdtemp())
+        try:
+            tmp = store.download(ent["uri"], tmpdir / "part")
+            data = Path(tmp).read_bytes()
+            digest = hashlib.sha256(data).hexdigest()
+            if digest != ent["sha256"] or (ent.get("bytes") is not None and len(data) != int(ent["bytes"])):
+                print(f"  不一致のため置かない: {rel}（{len(data)} バイト、sha256 先頭 {digest[:12]}）", file=sys.stderr)
+                code = 1
+                continue
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            part = dest.with_name(dest.name + ".part")
+            part.write_bytes(data)
+            os.chmod(part, 0o600)
+            os.replace(part, dest)
+            print(f"  取り出し・照合 OK: {rel}（{len(data)} バイト、sha256 先頭 {digest[:12]}）")
+        except (google_drive.DriveError, OSError) as e:
+            print(f"  取り出せません: {rel}: {e}", file=sys.stderr)
+            code = 1
+        finally:
+            shutil.rmtree(tmpdir, ignore_errors=True)
+    return code
+
+
 def cmd_import_zip(series: Series, args) -> int:
     from . import media
 
@@ -1134,6 +1188,10 @@ def main(argv: list[str] | None = None) -> int:
     ar.add_argument("--base", required=True, help="保存名の基準ディレクトリ（ここからの相対パスで保存）")
     ar.add_argument("--manifest", required=True, help="結果（フォルダ ID・ファイル ID・sha256）を書くファイル")
     ar.add_argument("files", nargs="+")
+    arr = sub.add_parser("archive-restore", help="archive で保存したファイルを目録どおりに Google ドライブから取り出し、sha256 を照合する（生成・送信なし）")
+    arr.add_argument("--manifest", required=True, help="archive が書いた目録（例: works/ai-model/storage_manifest.json）")
+    arr.add_argument("--base", required=True, help="目録のパスの基準ディレクトリ（例: works/ai-model）")
+    arr.add_argument("paths", nargs="*", help="取り出すパス（目録の path）。省略すると目録の全件")
     iz = sub.add_parser("import-zip", help="記録と一致する画像だけを ZIP から手元に戻す（生成・通信なし）")
     iz.add_argument("zip")
     iz.add_argument("--episode", type=int)
@@ -1279,7 +1337,7 @@ def main(argv: list[str] | None = None) -> int:
 
     handlers = {"brief": cmd_brief, "scaffold": cmd_scaffold, "validate": cmd_validate,
                 "commit": cmd_commit, "render": cmd_render, "rebuild": cmd_rebuild, "status": cmd_status, "images": cmd_images, "persist": cmd_persist,
-                "restore": cmd_restore, "archive": cmd_archive, "import-zip": cmd_import_zip,
+                "restore": cmd_restore, "archive": cmd_archive, "archive-restore": cmd_archive_restore, "import-zip": cmd_import_zip,
                 "drive-token": cmd_drive_token, "animatic": cmd_animatic, "roughcut": cmd_roughcut, "finalize": cmd_finalize, "cover": cmd_cover, "brand": cmd_brand, "publish": cmd_publish, "site": cmd_site, "instagram": cmd_instagram, "youtube": cmd_youtube, "pipeline": cmd_pipeline, "auto": cmd_auto,
                 "video-trial": cmd_video_trial, "budget": cmd_budget}
     try:

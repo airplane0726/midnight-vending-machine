@@ -24,6 +24,7 @@ class BudgetCase(unittest.TestCase):
         pol = json.loads(pp.read_text(encoding="utf-8"))
         for k in ("series_caps_jpy", "series_episode_caps_jpy", "reserve_jpy", "series_aliases", "estimate_margin"):
             pol.pop(k, None)
+        pol["monthly_cap_jpy"] = 3000  # 実データの上限（利用者が変えることがある）に依らず、テストは 3,000円で確かめる
         pp.write_text(json.dumps(pol, ensure_ascii=False), encoding="utf-8")
         (self.tmp / "budget" / "reservations.json").unlink(missing_ok=True)
         self.rec_dir = self.tmp / "series" / "s1" / "media" / "ep001"

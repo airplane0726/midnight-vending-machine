@@ -12,7 +12,7 @@ from unittest import mock
 from storyengine import budget, pipeline, publish
 from storyengine.commit import rebuild_state
 from storyengine.series import load_series
-from tests.test_media import SERIES_SRC
+from tests.test_media import SERIES_SRC, ignore_after_first
 
 APPROVED_SHA = "e267b707af45d97fc794af7f5fb19e5b110eeb312cf7a5526d0237060b4ae5fc"
 
@@ -24,7 +24,7 @@ class Base(unittest.TestCase):
         # 素材（media の動画・画像）は写さない。台帳・manifest・下書き・承認記録は写す
         # 第2話以降は実データでは登録済み。登録前の状態から試すため、第2話の登録と素材は写さず、履歴を作り直す
         shutil.copytree(SERIES_SRC, self.root,
-                        ignore=shutil.ignore_patterns("drafts", "videos", "images", "covers", ".lock", "ep002", "ep003"))
+                        ignore=ignore_after_first("drafts", "videos", "images", "covers", ".lock"))
         self.set_gate(None)  # 既定（従来どおり全投稿先）から始め、各テストで条件を明示する
         # 実データの公開暦・送信先チャンネルは写さない（暦なし・旧チャンネルの従来の動きから試す。暦は個別のテストで作る）
         (self.root / "production" / "publish_calendar.json").unlink(missing_ok=True)
@@ -36,7 +36,7 @@ class Base(unittest.TestCase):
         rebuild_state(self.series)
         # 実データの第2話の承認台帳（確認待ち・承認済み）も写さない（登録前の状態に合わせる）
         led = publish.load_ledger(self.series)
-        [led["episodes"].pop(k, None) for k in ("2", "3")]
+        [led["episodes"].pop(k) for k in [k for k in led["episodes"] if k != "1"]]
         publish.save_ledger(self.series, led)
         # 実データの有料承認（第2話 $0.70）は写さない。下書きの承認だけ残して、承認前の状態から試す
         ap = pipeline.load_approvals(self.series)

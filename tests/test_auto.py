@@ -33,7 +33,8 @@ class TestStanding(AutoBase):
         self.standing()
         self.assertTrue(auto.standing_active(self.series, 2)[0])
         self.assertFalse(auto.standing_active(self.series, 1)[0])   # 対象より前の話
-        self.standing(monthly_cap_jpy=5000)
+        cap = budget.load()[0]["monthly_cap_jpy"]
+        self.standing(monthly_cap_jpy=cap + 1000)
         self.assertFalse(auto.standing_active(self.series, 2)[0])   # policy より大きい上限は無効
         self.standing(approved_by_user_at=None)
         self.assertFalse(auto.standing_active(self.series, 2)[0])
@@ -522,6 +523,8 @@ class TestLegacyHideAndAnalytics(TestCalendar):
         self.assertEqual(sent, ["playlist", "hide-legacy"])
 
     def test_analytics_due_day7_once(self):
+        # 実データの分析記録（第1話 day7 などは記録済み）は写さず、未分析の状態から試す
+        auto.analytics_path(self.series).write_text(json.dumps({"records": []}), encoding="utf-8")
         led = publish.load_ledger(self.series)
         led["episodes"]["1"]["posts"]["youtube_midnight"] = {"at": "2026-12-05T10:00:00+00:00", "post_id": "NEW1"}
         publish.save_ledger(self.series, led)
