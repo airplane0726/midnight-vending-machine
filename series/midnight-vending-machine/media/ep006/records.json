@@ -4857,6 +4857,112 @@
           }
         }
       ]
+    },
+    "post_instagram": {
+      "kind": "video",
+      "versions": [
+        {
+          "key": "sha256:30329b2c74148918515f54ed3420bbdd66a41897a5fe2f047fc4bea428d07f28",
+          "status": "complete",
+          "kind": "post",
+          "conditions": {
+            "kind": "post_instagram",
+            "version": 1,
+            "master_sha256": "c5fd4e9654eb3d8808b72fe55e34da5cd41a76dee9a283b30d67d18930525406",
+            "logo": {
+              "text": "poco.midnight",
+              "font_size": 34,
+              "opacity": 0.7,
+              "position": {
+                "x": "W-w-36",
+                "y": "232"
+              }
+            },
+            "brand_status": "final"
+          },
+          "file": "media/ep006/videos/ep006-post-instagram-30329b2c74148918.mp4",
+          "format": "mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 20.0,
+          "bytes": 24737616,
+          "sha256": "d335f00aff2df37a39e953270f4ae16ff8f340f08b9ffcdf00e3497b3962418e",
+          "master_file": "media/ep006/videos/ep006-final-9f84e79bc16e43e1.mp4",
+          "checks": {
+            "ok": true,
+            "items": [
+              {
+                "item": "大きさ",
+                "value": "1080x1920",
+                "ok": true
+              },
+              {
+                "item": "フレームレート（一定）",
+                "value": "30fps",
+                "ok": true
+              },
+              {
+                "item": "映像",
+                "value": "h264 High yuv420p",
+                "ok": true
+              },
+              {
+                "item": "音声",
+                "value": "aac 48000Hz 2ch",
+                "ok": true
+              },
+              {
+                "item": "長さ",
+                "value": "20.000秒",
+                "ok": true
+              },
+              {
+                "item": "映像と音声の長さの差",
+                "value": "0ms",
+                "ok": true
+              },
+              {
+                "item": "音量（ラウドネス）",
+                "value": "-16.0 LUFS",
+                "ok": true
+              },
+              {
+                "item": "ピーク（音割れ）",
+                "value": "-2.0 dBTP",
+                "ok": true
+              },
+              {
+                "item": "キーフレーム間隔（最大）",
+                "value": "1.00秒",
+                "ok": true
+              },
+              {
+                "item": "faststart（先頭に目次）",
+                "value": "あり",
+                "ok": true
+              },
+              {
+                "item": "色の情報",
+                "value": "bt709/bt709/bt709",
+                "ok": true
+              }
+            ],
+            "loudness": {
+              "integrated_lufs": -16.0,
+              "lra_lu": 5.8,
+              "true_peak_dbfs": -2.0
+            }
+          },
+          "cost_usd": 0.0,
+          "created_at": "2026-12-19T04:43:37+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1mKi2Rug3-faSuRUxuLl8T3xTktC3HCNL",
+            "at": "2026-12-19T04:45:06+00:00"
+          }
+        }
+      ]
     }
   }
 }

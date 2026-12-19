@@ -1,0 +1,48 @@
+{
+ "_note": "Instagram（Buffer）に入っている予約の写し。投稿候補日時の計算に使う（同じ話の二重予約・同じ日時の重なりを防ぐ）。Buffer の登録・変更はここからはしない。更新は本人、または Buffer を読み取りで確認した Dot の報告による。",
+ "post_time": "19:00",
+ "timezone": "Asia/Tokyo",
+ "source": "2026-12-19 利用者経由の報告: 公式 Buffer 連携を Dot が読み取りで確認（@poco.midnight 第1〜5話 12/19〜23 各19:00 Automatic）。UNSCRIPTED AI 第3回（別アカウント）の 12/19 21:00 予約は対象外",
+ "entries": [
+  {
+   "episode": 1,
+   "account": "poco.midnight",
+   "at": "2026-12-19T19:00:00+09:00",
+   "status": "scheduled",
+   "mode": "Automatic",
+   "route": "buffer"
+  },
+  {
+   "episode": 2,
+   "account": "poco.midnight",
+   "at": "2026-12-20T19:00:00+09:00",
+   "status": "scheduled",
+   "mode": "Automatic",
+   "route": "buffer"
+  },
+  {
+   "episode": 3,
+   "account": "poco.midnight",
+   "at": "2026-12-21T19:00:00+09:00",
+   "status": "scheduled",
+   "mode": "Automatic",
+   "route": "buffer"
+  },
+  {
+   "episode": 4,
+   "account": "poco.midnight",
+   "at": "2026-12-22T19:00:00+09:00",
+   "status": "scheduled",
+   "mode": "Automatic",
+   "route": "buffer"
+  },
+  {
+   "episode": 5,
+   "account": "poco.midnight",
+   "at": "2026-12-23T19:00:00+09:00",
+   "status": "scheduled",
+   "mode": "Automatic",
+   "route": "buffer"
+  }
+ ]
+}

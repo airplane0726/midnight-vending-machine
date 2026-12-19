@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "episode": 6,
+  "title": "こだまの鈴",
+  "created_at": "2026-12-19T04:45:25+00:00",
+  "destination": {
+    "platform": "instagram",
+    "account": "@poco.midnight",
+    "route": "buffer",
+    "type": "reel",
+    "not_to": [
+      "@moyrr_s"
+    ]
+  },
+  "video": {
+    "file": "media/ep006/videos/ep006-post-instagram-30329b2c74148918.mp4",
+    "sha256": "d335f00aff2df37a39e953270f4ae16ff8f340f08b9ffcdf00e3497b3962418e",
+    "bytes": 24737616,
+    "duration": 20.0,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "master": {
+      "file": "media/ep006/videos/ep006-final-9f84e79bc16e43e1.mp4",
+      "sha256": "c5fd4e9654eb3d8808b72fe55e34da5cd41a76dee9a283b30d67d18930525406"
+    },
+    "logo": "poco.midnight"
+  },
+  "cover": {
+    "recommended": {
+      "time_sec": 9.3,
+      "frame_index": 279,
+      "timecode": "00:00:09:09",
+      "label": "英語 A 鈴を鳴らすポコと糸巻きのモチ"
+    },
+    "how": "Buffer・Instagram の「カバー」で動画内のフレームを選ぶ（別画像の指定は不要）。上の秒・フレームに合わせる",
+    "candidates": [
+      {
+        "time_sec": 9.3,
+        "frame_index": 279,
+        "timecode": "00:00:09:09",
+        "label": "英語 A 鈴を鳴らすポコと糸巻きのモチ",
+        "file": "media/ep006/covers/ig-frame-09.30s.png",
+        "grid_preview": "media/ep006/covers/ig-frame-09.30s-grid3x4.png",
+        "sha256": "08d9b931288cdd7ed2a14e2d4e9ce903c988fe7b7fd3192956ddd3d6e33a4994",
+        "mean_luma": 110.7,
+        "ok": true
+      },
+      {
+        "time_sec": 11.7,
+        "frame_index": 351,
+        "timecode": "00:00:11:21",
+        "label": "英語 B 返ってくる音と階段の上の窓",
+        "file": "media/ep006/covers/ig-frame-11.70s.png",
+        "grid_preview": "media/ep006/covers/ig-frame-11.70s-grid3x4.png",
+        "sha256": "ccc9ea2d0d37af1b941dae4076cd5dd9cdb2e209f46be30f1d6e6f273719d4a0",
+        "mean_luma": 96.2,
+        "ok": true
+      },
+      {
+        "time_sec": 0.5,
+        "frame_index": 15,
+        "timecode": "00:00:00:15",
+        "label": "静止画の候補",
+        "file": "media/ep006/covers/ig-frame-00.50s.png",
+        "grid_preview": "media/ep006/covers/ig-frame-00.50s-grid3x4.png",
+        "sha256": "7b5c7e518898a6755ab4c7a147d9b254c1657e365426c6fec8dce7b07cdc4391",
+        "mean_luma": 92.1,
+        "ok": true
+      },
+      {
+        "time_sec": 4.0,
+        "frame_index": 120,
+        "timecode": "00:00:04:00",
+        "label": "静止画の候補",
+        "file": "media/ep006/covers/ig-frame-04.00s.png",
+        "grid_preview": "media/ep006/covers/ig-frame-04.00s-grid3x4.png",
+        "sha256": "3554372a1c80d50b467b8de71f0ec446e69a50ed0462626b91047c4d00de5cf6",
+        "mean_luma": 109.3,
+        "ok": true
+      },
+      {
+        "time_sec": 6.6,
+        "frame_index": 198,
+        "timecode": "00:00:06:18",
+        "label": "静止画の候補",
+        "file": "media/ep006/covers/ig-frame-06.60s.png",
+        "grid_preview": "media/ep006/covers/ig-frame-06.60s-grid3x4.png",
+        "sha256": "add8b0070d19fa6749d534116ecaacb810e64611e0a09998037987c3c2532043",
+        "mean_luma": 105.2,
+        "ok": true
+      },
+      {
+        "time_sec": 19.7,
+        "frame_index": 591,
+        "timecode": "00:00:19:21",
+        "label": "静止画の候補",
+        "file": "media/ep006/covers/ig-frame-19.70s.png",
+        "grid_preview": "media/ep006/covers/ig-frame-19.70s-grid3x4.png",
+        "sha256": "2f28f3eb36bca250c2cbe032739c4aa657ac2c1e6245243a0cd3f0d683778b12",
+        "mean_luma": 101.2,
+        "ok": true
+      }
+    ]
+  },
+  "caption": {
+    "file": "publish/ep006/instagram_poco.txt",
+    "sha256": "bc041be1bdc03000c1c82cb140bb2956928a8f155ff9aa3b27b38ab05ba5cf21",
+    "hashtags": [
+      "#午前0時の自販機",
+      "#ポコ",
+      "#モチ",
+      "#ショートアニメ",
+      "#ミニチュア"
+    ],
+    "dropped_hashtags": [
+      "#shortanimation"
+    ]
+  },
+  "qa": {
+    "ok": true,
+    "items": [
+      {
+        "item": "動画の書き出し確認（大きさ・fps・音量・音割れ・長さ・faststart）",
+        "ok": true
+      },
+      {
+        "item": "作者表記",
+        "ok": true,
+        "value": "poco.midnight"
+      },
+      {
+        "item": "静止イントロなし（原版と同じ長さ）",
+        "ok": true,
+        "value": "20.000秒（原版 20.0秒）"
+      },
+      {
+        "item": "表紙フレームの明るさ",
+        "ok": true,
+        "value": "平均 110.7"
+      },
+      {
+        "item": "AI 使用の明記",
+        "ok": true,
+        "value": "あり"
+      },
+      {
+        "item": "ハッシュタグ 5 個以内",
+        "ok": true,
+        "value": "5 個（元 6 個）"
+      },
+      {
+        "item": "2200 文字以内",
+        "ok": true,
+        "value": "247 文字"
+      }
+    ],
+    "by": "ai"
+  },
+  "schedule": {
+    "status": "split",
+    "candidates": [
+      {
+        "at": "2026-12-24T19:00:00+09:00",
+        "conflict": [
+          "第7話の YouTube 公開と同じ日時"
+        ]
+      },
+      {
+        "at": "2026-12-25T19:00:00+09:00",
+        "conflict": []
+      }
+    ],
+    "rule": "Buffer の既存予約の翌日以降・その話の YouTube 公開以降の 19:00。別の話の公開と同じ日時なら予約せず候補を分ける"
+  },
+  "rules": [
+    "投稿・予約は Buffer で本人（または承認を受けた Dot）が行う。このファイルは素材の受け渡しだけ",
+    "同じ話を二度予約しない（publish/instagram_queue.json と台帳で確認）",
+    "旧アカウントへは投稿しない",
+    "Instagram の「AI 情報」ラベルは投稿時に付ける（Buffer で付けられない場合は投稿後にアプリで付ける）"
+  ],
+  "drive": {
+    "folder": "poco.midnight Instagram 受け渡し",
+    "files": {
+      "media/ep006/videos/ep006-post-instagram-30329b2c74148918.mp4": {
+        "uri": "gdrive://1N_TrNI15NdyiyXu-oQwjSwtsOTmSZfKF",
+        "web": "https://drive.google.com/file/d/1N_TrNI15NdyiyXu-oQwjSwtsOTmSZfKF/view",
+        "sha256": "d335f00aff2df37a39e953270f4ae16ff8f340f08b9ffcdf00e3497b3962418e",
+        "verified": true
+      },
+      "publish/ep006/instagram_poco.txt": {
+        "uri": "gdrive://13OGULfBqsIFISzdO8jyymrWk0-sf5Qhs",
+        "web": "https://drive.google.com/file/d/13OGULfBqsIFISzdO8jyymrWk0-sf5Qhs/view",
+        "sha256": "bc041be1bdc03000c1c82cb140bb2956928a8f155ff9aa3b27b38ab05ba5cf21",
+        "verified": true
+      },
+      "media/ep006/covers/ig-frame-09.30s.png": {
+        "uri": "gdrive://1rJapvkt8OY5eEXON8ggsCMYIDek6PDnw",
+        "web": "https://drive.google.com/file/d/1rJapvkt8OY5eEXON8ggsCMYIDek6PDnw/view",
+        "sha256": "08d9b931288cdd7ed2a14e2d4e9ce903c988fe7b7fd3192956ddd3d6e33a4994",
+        "verified": true
+      },
+      "media/ep006/covers/ig-frame-11.70s.png": {
+        "uri": "gdrive://1L3GE_6gSQCM9lml8wOTlHBqBOiaFzhxY",
+        "web": "https://drive.google.com/file/d/1L3GE_6gSQCM9lml8wOTlHBqBOiaFzhxY/view",
+        "sha256": "ccc9ea2d0d37af1b941dae4076cd5dd9cdb2e209f46be30f1d6e6f273719d4a0",
+        "verified": true
+      },
+      "media/ep006/covers/ig-frame-00.50s.png": {
+        "uri": "gdrive://1D4vwX7bYqgc2Fb0ZVvRkvV3f4qqaewsj",
+        "web": "https://drive.google.com/file/d/1D4vwX7bYqgc2Fb0ZVvRkvV3f4qqaewsj/view",
+        "sha256": "7b5c7e518898a6755ab4c7a147d9b254c1657e365426c6fec8dce7b07cdc4391",
+        "verified": true
+      },
+      "media/ep006/covers/ig-frame-04.00s.png": {
+        "uri": "gdrive://116m0f8ziMGPF9ZIv4c-Ab23wfQly-yQX",
+        "web": "https://drive.google.com/file/d/116m0f8ziMGPF9ZIv4c-Ab23wfQly-yQX/view",
+        "sha256": "3554372a1c80d50b467b8de71f0ec446e69a50ed0462626b91047c4d00de5cf6",
+        "verified": true
+      },
+      "media/ep006/covers/ig-frame-06.60s.png": {
+        "uri": "gdrive://1GRwSTw9RdBV4vFhSygnNCjiYbpxyP0qf",
+        "web": "https://drive.google.com/file/d/1GRwSTw9RdBV4vFhSygnNCjiYbpxyP0qf/view",
+        "sha256": "add8b0070d19fa6749d534116ecaacb810e64611e0a09998037987c3c2532043",
+        "verified": true
+      },
+      "media/ep006/covers/ig-frame-19.70s.png": {
+        "uri": "gdrive://1PCYIf3NkcbgbCuYbyscJUJ9qliB-g-yv",
+        "web": "https://drive.google.com/file/d/1PCYIf3NkcbgbCuYbyscJUJ9qliB-g-yv/view",
+        "sha256": "2f28f3eb36bca250c2cbe032739c4aa657ac2c1e6245243a0cd3f0d683778b12",
+        "verified": true
+      },
+      "media/ep006/covers/ig-frame-09.30s-grid3x4.png": {
+        "uri": "gdrive://1VbhTx1wJ8R_ESlnDDnWEntdwrk9Mholv",
+        "web": "https://drive.google.com/file/d/1VbhTx1wJ8R_ESlnDDnWEntdwrk9Mholv/view",
+        "sha256": "85887986bc47f98b11e21de6c60dd2fd7e24c98562387269451010479bf77444",
+        "verified": true
+      },
+      "media/ep006/covers/ig-frame-11.70s-grid3x4.png": {
+        "uri": "gdrive://1mKQ-NjrxIj7Rd14ZzLDgX53A0OtbIE9f",
+        "web": "https://drive.google.com/file/d/1mKQ-NjrxIj7Rd14ZzLDgX53A0OtbIE9f/view",
+        "sha256": "a874f6317ddbc9f883b5502de63e0a6c4e887eafb21e694a82b1c6e9cfd7dddb",
+        "verified": true
+      },
+      "media/ep006/covers/ig-frame-00.50s-grid3x4.png": {
+        "uri": "gdrive://17RKHwrvnOHzF4pOYl5Zp57G10wVYbjE4",
+        "web": "https://drive.google.com/file/d/17RKHwrvnOHzF4pOYl5Zp57G10wVYbjE4/view",
+        "sha256": "3558c5503f89f6d860ca69c315e71fc136295ad790ac6b33c8f6b263a5ddee5d",
+        "verified": true
+      },
+      "media/ep006/covers/ig-frame-04.00s-grid3x4.png": {
+        "uri": "gdrive://1xe_O1diUxgC-JC6Q_PR7-PGI0QPNkf45",
+        "web": "https://drive.google.com/file/d/1xe_O1diUxgC-JC6Q_PR7-PGI0QPNkf45/view",
+        "sha256": "7918b23b7d96ca9994eefc139b08db27edec3bc67bd62ddb86305a4225ca07e2",
+        "verified": true
+      },
+      "media/ep006/covers/ig-frame-06.60s-grid3x4.png": {
+        "uri": "gdrive://11KpddL2-bOjhbmlZpG5ATgiOl3MLUXkT",
+        "web": "https://drive.google.com/file/d/11KpddL2-bOjhbmlZpG5ATgiOl3MLUXkT/view",
+        "sha256": "6fccd4eba58170e0c32939821d85abbdac95a4c71d2c50ce743c4a6aa53acb0e",
+        "verified": true
+      },
+      "media/ep006/covers/ig-frame-19.70s-grid3x4.png": {
+        "uri": "gdrive://11GwiZzbh2YFe45A2WfOVppGbDP_nvJ30",
+        "web": "https://drive.google.com/file/d/11GwiZzbh2YFe45A2WfOVppGbDP_nvJ30/view",
+        "sha256": "e2e7fb7d5e29aac6cfce7223d306b415fb073e1d4d974c0bdf8f7e749e6c4361",
+        "verified": true
+      }
+    },
+    "verified_at": "2026-12-19T04:46:11+00:00"
+  }
+}

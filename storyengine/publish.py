@@ -204,10 +204,14 @@ def _latest(series: Series, n: int, slot: str) -> dict[str, Any]:
     return vs[-1]
 
 
-def post_video(series: Series, n: int) -> dict[str, Any]:
-    """ロゴなしの原版（生成記録 final）に小さな作者ロゴを重ね、投稿版（post）として記録する。原版は残す。"""
+def post_video(series: Series, n: int, *, slot_name: str = "post", logo_text: str | None = None) -> dict[str, Any]:
+    """ロゴなしの原版（生成記録 final）に小さな作者ロゴを重ね、投稿版（post）として記録する。原版は残す。
+    slot_name / logo_text を指定すると、投稿先別の版（例: Instagram 用 post_instagram、作者表記だけ違う）を別枠で作る。
+    既定（post）の条件・ファイル名は従来どおり。"""
     from . import finalize
     brand = load_brand(series)
+    if logo_text is not None:
+        brand = dict(brand, logo=dict(brand.get("logo") or {}, text=logo_text))
     lg = dict(brand.get("logo") or {})
     pos = dict((publish_config(series).get("logo") or {}), **(lg.get("position") or {}))
     with exclusive_lock(series.lock_path):
@@ -219,14 +223,17 @@ def post_video(series: Series, n: int) -> dict[str, Any]:
                 "logo": {"text": fill(lg.get("text", "{{brand.name_en}}"), {"brand": brand}),
                          "font_size": lg.get("font_size", 34), "opacity": lg.get("opacity", 0.7), "position": pos},
                 "brand_status": brand.get("status")}
+        if slot_name != "post":
+            cond["kind"] = slot_name
         key = content_hash(cond)
         rec = load_records(series, n)
-        slot = rec["slots"].setdefault("post", {"kind": "video", "versions": []})
+        slot = rec["slots"].setdefault(slot_name, {"kind": "video", "versions": []})
         for v in slot["versions"]:
             if v.get("status") == "complete" and v["key"] == key and series.resolve(v["file"]).exists():
                 return {"action": "reuse", "version": v}
         out_dir = mpath.parent
-        final = out_dir / f"ep{n:03d}-post-{key.split(':', 1)[1][:16]}.mp4"
+        stem = "post" if slot_name == "post" else slot_name.replace("_", "-")
+        final = out_dir / f"ep{n:03d}-{stem}-{key.split(':', 1)[1][:16]}.mp4"
         work = Path(tempfile.mkdtemp(prefix="post-", dir=out_dir))
         try:
             logo = logo_png(brand, work / "logo.png")
