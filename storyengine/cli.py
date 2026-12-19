@@ -657,6 +657,37 @@ def cmd_brand(series: Series, args) -> int:
     return 0
 
 
+def _instagram_pack(series: Series, n: int, args) -> int:
+    """Instagram（Buffer 経由）へ渡す素材一式（専用版の動画・表紙フレーム・投稿文・受け渡し記録）。投稿・予約はしない。"""
+    from . import google_drive, instagram_pack as ip
+    try:
+        h = ip.build(series, n)
+    except (ip.PackError, KeyError, StopIteration) as e:
+        print(f"エラー: {e}", file=sys.stderr)
+        return 1
+    print(f"第{n}話 Instagram 素材（{h['destination']['account']}・{h['destination']['route']}）")
+    print(f"  動画: {h['video']['file']}（sha256 {h['video']['sha256'][:16]}…・作者表記 {h['video']['logo']}）")
+    r = h["cover"]["recommended"]
+    print(f"  表紙: {r['time_sec']}秒（フレーム {r['frame_index']}・{r['timecode']}）{r['label']}")
+    print(f"  投稿文: {h['caption']['file']}（ハッシュタグ {len(h['caption']['hashtags'])} 個）")
+    for q in h["qa"]["items"]:
+        print(f"  [{'OK' if q['ok'] else 'NG'}] {q['item']} {q.get('value', '')}")
+    s = h["schedule"]
+    print(f"  投稿候補: {s['status']} " + " / ".join(c['at'] + (f"（{'・'.join(c['conflict'])}）" if c['conflict'] else '') for c in s.get('candidates', [])))
+    if not h["qa"]["ok"]:
+        print("品質確認に不合格の項目があります。保存しません。", file=sys.stderr)
+        return 1
+    if args.persist:
+        try:
+            res = ip.persist(series, n)
+        except (google_drive.DriveError, OSError) as e:
+            print(f"エラー: Drive への保存・照合に失敗: {e}", file=sys.stderr)
+            return 1
+        print(f"  Drive「{res['folder']}」に {len(res['files'])} 件＋受け渡し記録を保存し、読み戻して一致を確認")
+    print(f"受け渡し記録: {os.path.relpath(ip.handoff_path(series, n))}")
+    return 0
+
+
 def cmd_publish(series: Series, args) -> int:
     from . import publish
 
@@ -669,6 +700,8 @@ def cmd_publish(series: Series, args) -> int:
         if args.action == "manual":
             print(f"手動投稿用シート: {os.path.relpath(publish.manual_sheet(series, n))}")
             return 0
+        if args.action == "instagram-pack":
+            return _instagram_pack(series, n, args)
         if args.action == "package":
             man = publish.build_package(series, n)
             print(f"第{n}話の投稿パッケージ: {os.path.relpath(publish.package_dir(series, n))}/manifest.json")
@@ -1206,7 +1239,8 @@ def main(argv: list[str] | None = None) -> int:
                      help="最後に置く。トークンを使って続けて実行する storyengine のコマンド。複数は + で区切る（例: --then images --dry-run + restore --check）")
     bp = sub.add_parser("brand", help="作者ブランドのプロフィール・作品紹介・文字ロゴを brand/out に作る（無料）")
     pb = sub.add_parser("publish", help="投稿パッケージ・確認・承認・投稿記録（公開そのものはしない）")
-    pb.add_argument("action", choices=["status", "package", "request-review", "approve", "check", "record", "manual"])
+    pb.add_argument("action", choices=["status", "package", "request-review", "approve", "check", "record", "manual", "instagram-pack"])
+    pb.add_argument("--persist", action="store_true", help="instagram-pack: 受け渡しフォルダ（Drive）へ保存し読み戻して照合（drive-token の --then で使う）")
     pb.add_argument("--episode", type=int)
     pb.add_argument("--sha", help="approve: 利用者が確認した投稿版の sha256 の先頭8文字以上 / record: 手元に投稿版が無いときだけ、投稿した版の sha256（64文字。承認と完全一致のときだけ記録）")
     pb.add_argument("--platform", help="check / record: youtube・instagram・tiktok・note・x")
