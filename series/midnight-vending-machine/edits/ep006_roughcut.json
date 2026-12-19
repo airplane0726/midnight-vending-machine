@@ -1,0 +1,953 @@
+{
+ "episode": 6,
+ "purpose": "仮編集（既存素材だけ・追加課金なし）。画像の品質確認で落ちたカット3を使わず、合格したカット2・4の寄りと鈴の切り抜きでつなぐ（左右反転なし）",
+ "notes": [
+  "2026-12-19: 利用者（もゆ）の承認で無料修正。追加生成なし・費用0円。カット3の画像（cut03_start）は使わない",
+  "カット1：下段・画面左端のボタンに灯り、モチの1回の引きで糸の両端（ポコ自身の左の腕先・糸巻き）が光る。最後は光るボタンへ寄る",
+  "カット2：光るボタンの寄りから始め、押す瞬間の光、モチの前から鈴（カット4の画像から切り抜き）が出てポコ自身の右の腕先（画面左側の腕）へ。3.1秒でボタンの灯りを隣のボタンの模様で消す。糸巻きからポコの体の陰へ光る糸を描き足す。最後は鈴へ寄る",
+  "カット3（差し替え）：カット4の画像の寄り。鈴＝ポコ自身の右の腕先、ランタンと光る輪＝ポコ自身の左の腕先（画像どおり・反転なし）。糸巻きからポコの体の陰へ光る糸を描き足す。鈴を2回鳴らす（光と小さな揺れ）",
+  "カット4：カット4の画像を引きで。返る鈴の音2回に合わせて階段の上の丸い窓の灯りが揺れる。音楽を止めた区間（7〜12.5秒）に、鈴2回（8.4・9.1秒）と遅れて返る音2回（11.6・12.3秒）を収めるため、台本の返る音（カット4の1.7・2.5秒）を0.6・1.3秒に早めた",
+  "カット5：モチの1回の引きで糸の両端が光り、最後は階段と丸い窓の灯りへ寄る",
+  "音：すべて合成音"
+ ],
+ "output": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "assets": {
+  "btn_glow": {
+   "op": "glow",
+   "radius": 40,
+   "color": [
+    255,
+    186,
+    90
+   ]
+  },
+  "touch_glow": {
+   "op": "glow",
+   "radius": 64,
+   "color": [
+    255,
+    214,
+    140
+   ],
+   "alpha": 0.9
+  },
+  "pulse": {
+   "op": "glow",
+   "radius": 26,
+   "color": [
+    255,
+    226,
+    150
+   ],
+   "alpha": 0.95
+  },
+  "ring": {
+   "op": "glow",
+   "radius": 34,
+   "color": [
+    255,
+    236,
+    190
+   ],
+   "alpha": 0.8
+  },
+  "win_core": {
+   "op": "glow",
+   "radius": 24,
+   "color": [
+    255,
+    214,
+    120
+   ]
+  },
+  "win_halo": {
+   "op": "glow",
+   "radius": 72,
+   "color": [
+    255,
+    196,
+    100
+   ],
+   "alpha": 0.9
+  },
+  "bell": {
+   "op": "crop",
+   "src": "media/ep006/images/cut04_start-81a2e41a34c9f7ad.png",
+   "rect": [
+    620,
+    1392,
+    90,
+    124
+   ]
+  },
+  "bell_m": {
+   "op": "mask",
+   "size": [
+    90,
+    124
+   ],
+   "shapes": [
+    {
+     "rect": [
+      38,
+      0,
+      11,
+      38
+     ]
+    },
+    {
+     "ellipse": [
+      44,
+      62,
+      26,
+      28
+     ]
+    },
+    {
+     "rect": [
+      6,
+      62,
+      78,
+      46
+     ]
+    },
+    {
+     "ellipse": [
+      44,
+      116,
+      8,
+      8
+     ]
+    }
+   ],
+   "feather": 2
+  },
+  "bell_c": {
+   "op": "cutout",
+   "src": "@bell",
+   "mask": "@bell_m"
+  },
+  "bell2": {
+   "op": "crop",
+   "src": "@bell_c",
+   "rect": [
+    0,
+    0,
+    90,
+    124
+   ],
+   "height": 112
+  },
+  "mask_btn2": {
+   "op": "mask",
+   "size": [
+    1152,
+    2048
+   ],
+   "shapes": [
+    {
+     "ellipse": [
+      797,
+      923,
+      21,
+      21
+     ]
+    }
+   ],
+   "feather": 4
+  },
+  "k2": {
+   "op": "fill",
+   "src": "media/ep006/images/cut02_start-ca3bc1b7585cb1b7.png",
+   "mask": "@mask_btn2",
+   "sigma": 9,
+   "patches": [
+    {
+     "from": [
+      816,
+      904,
+      38,
+      38
+     ],
+     "to": [
+      778,
+      904
+     ],
+     "feather": 8
+    }
+   ]
+  },
+  "thread2": {
+   "op": "glassbox",
+   "size": [
+    48,
+    3
+   ],
+   "depth": [
+    0,
+    0
+   ],
+   "color": [
+    255,
+    196,
+    100
+   ],
+   "fill_alpha": 255,
+   "edge_alpha": 255,
+   "top_alpha": 255,
+   "border": 1
+  },
+  "thread4": {
+   "op": "glassbox",
+   "size": [
+    230,
+    3
+   ],
+   "depth": [
+    0,
+    0
+   ],
+   "color": [
+    255,
+    196,
+    100
+   ],
+   "fill_alpha": 255,
+   "edge_alpha": 255,
+   "top_alpha": 255,
+   "border": 1
+  },
+  "thread2_g": {
+   "op": "glassbox",
+   "size": [
+    48,
+    12
+   ],
+   "depth": [
+    0,
+    0
+   ],
+   "color": [
+    255,
+    190,
+    90
+   ],
+   "fill_alpha": 60,
+   "edge_alpha": 60,
+   "top_alpha": 60,
+   "border": 1
+  },
+  "thread4_g": {
+   "op": "glassbox",
+   "size": [
+    230,
+    12
+   ],
+   "depth": [
+    0,
+    0
+   ],
+   "color": [
+    255,
+    190,
+    90
+   ],
+   "fill_alpha": 60,
+   "edge_alpha": 60,
+   "top_alpha": 60,
+   "border": 1
+  }
+ },
+ "shots": [
+  {
+   "name": "よっつめの灯り",
+   "duration": 3.0,
+   "base": "media/ep006/images/cut01_start-7032f7e28bdcfd4f.png",
+   "camera": [
+    [
+     0,
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.5,
+     1.05,
+     0.53,
+     0.5
+    ],
+    [
+     3.0,
+     2.6,
+     0.747,
+     0.432
+    ]
+   ],
+   "layers": [
+    {
+     "asset": "btn_glow",
+     "anchor": "center",
+     "x": 860,
+     "y": 885,
+     "fade_in": [
+      0.1,
+      0.12
+     ]
+    },
+    {
+     "asset": "pulse",
+     "anchor": "center",
+     "x": 822,
+     "y": 742,
+     "fade_in": [
+      0.5,
+      0.06
+     ],
+     "fade_out": [
+      0.6,
+      0.3
+     ]
+    },
+    {
+     "asset": "pulse",
+     "anchor": "center",
+     "x": 346,
+     "y": 748,
+     "fade_in": [
+      0.62,
+      0.06
+     ],
+     "fade_out": [
+      0.72,
+      0.3
+     ]
+    }
+   ],
+   "shake": [
+    {
+     "at": 0.62,
+     "dur": 0.2,
+     "amp": 1.5
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.15
+   }
+  },
+  {
+   "name": "鈴",
+   "duration": 4.0,
+   "base": "media/ep006/images/cut02_start-ca3bc1b7585cb1b7.png",
+   "camera": [
+    [
+     0,
+     2.6,
+     0.692,
+     0.451
+    ],
+    [
+     0.9,
+     2.45,
+     0.69,
+     0.455
+    ],
+    [
+     2.0,
+     1.3,
+     0.53,
+     0.69
+    ],
+    [
+     3.2,
+     1.3,
+     0.53,
+     0.7
+    ],
+    [
+     4.0,
+     2.2,
+     0.52,
+     0.76
+    ]
+   ],
+   "layers": [
+    {
+     "asset": "k2",
+     "x": 0,
+     "y": 0,
+     "fade_in": [
+      3.1,
+      0.15
+     ]
+    },
+    {
+     "asset": "thread2_g",
+     "x": 564.0,
+     "y": 1439.0,
+     "angle": 7.125016348901798
+    },
+    {
+     "asset": "thread2",
+     "x": 564.0,
+     "y": 1439.0,
+     "angle": 7.125016348901798
+    },
+    {
+     "asset": "touch_glow",
+     "anchor": "center",
+     "x": 797,
+     "y": 923,
+     "fade_in": [
+      0.55,
+      0.1
+     ],
+     "fade_out": [
+      0.9,
+      0.6
+     ]
+    },
+    {
+     "asset": "bell2",
+     "anchor": "center",
+     "x": [
+      [
+       1.5,
+       560
+      ],
+      [
+       2.8,
+       600
+      ]
+     ],
+     "y": [
+      [
+       1.5,
+       1430
+      ],
+      [
+       2.8,
+       1534
+      ]
+     ],
+     "fade_in": [
+      1.5,
+      0.25
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.2
+   }
+  },
+  {
+   "name": "ちりん、ちりん",
+   "duration": 4.0,
+   "base": "media/ep006/images/cut04_start-81a2e41a34c9f7ad.png",
+   "camera": [
+    [
+     0,
+     2.2,
+     0.577,
+     0.713
+    ],
+    [
+     1.0,
+     1.75,
+     0.625,
+     0.69
+    ],
+    [
+     2.6,
+     1.75,
+     0.62,
+     0.69
+    ],
+    [
+     4.0,
+     1.9,
+     0.56,
+     0.66
+    ]
+   ],
+   "layers": [
+    {
+     "asset": "thread4_g",
+     "x": 598.0,
+     "y": 1507.0,
+     "angle": 19.855214369321057
+    },
+    {
+     "asset": "thread4",
+     "x": 598.0,
+     "y": 1507.0,
+     "angle": 19.855214369321057
+    },
+    {
+     "asset": "ring",
+     "anchor": "center",
+     "x": 664,
+     "y": 1478,
+     "fade_in": [
+      1.4,
+      0.05
+     ],
+     "fade_out": [
+      1.5,
+      0.4
+     ]
+    },
+    {
+     "asset": "ring",
+     "anchor": "center",
+     "x": 664,
+     "y": 1478,
+     "fade_in": [
+      2.1,
+      0.05
+     ],
+     "fade_out": [
+      2.2,
+      0.4
+     ]
+    }
+   ],
+   "shake": [
+    {
+     "at": 1.4,
+     "dur": 0.2,
+     "amp": 1.5
+    },
+    {
+     "at": 2.1,
+     "dur": 0.2,
+     "amp": 1.5
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "name": "こだま",
+   "duration": 5.0,
+   "base": "media/ep006/images/cut04_start-81a2e41a34c9f7ad.png",
+   "camera": [
+    [
+     0,
+     1.12,
+     0.42,
+     0.47
+    ],
+    [
+     1.9,
+     1.12,
+     0.4,
+     0.45
+    ],
+    [
+     5.0,
+     1.45,
+     0.55,
+     0.66
+    ]
+   ],
+   "layers": [
+    {
+     "asset": "thread4_g",
+     "x": 598.0,
+     "y": 1507.0,
+     "angle": 19.855214369321057
+    },
+    {
+     "asset": "thread4",
+     "x": 598.0,
+     "y": 1507.0,
+     "angle": 19.855214369321057
+    },
+    {
+     "asset": "win_halo",
+     "anchor": "center",
+     "x": 152,
+     "y": 665,
+     "fade_in": [
+      0.6,
+      0.08
+     ],
+     "fade_out": [
+      0.75,
+      0.45
+     ]
+    },
+    {
+     "asset": "win_core",
+     "anchor": "center",
+     "x": 152,
+     "y": 665,
+     "fade_in": [
+      0.6,
+      0.08
+     ],
+     "fade_out": [
+      0.75,
+      0.45
+     ]
+    },
+    {
+     "asset": "win_halo",
+     "anchor": "center",
+     "x": 152,
+     "y": 665,
+     "fade_in": [
+      1.3,
+      0.08
+     ],
+     "fade_out": [
+      1.45,
+      0.45
+     ]
+    },
+    {
+     "asset": "win_core",
+     "anchor": "center",
+     "x": 152,
+     "y": 665,
+     "fade_in": [
+      1.3,
+      0.08
+     ],
+     "fade_out": [
+      1.45,
+      0.45
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "name": "いってくる",
+   "duration": 4.0,
+   "base": "media/ep006/images/cut05_start-2c5826b71c6dc0cd.png",
+   "camera": [
+    [
+     0,
+     1.1,
+     0.5,
+     0.55
+    ],
+    [
+     1.2,
+     1.1,
+     0.5,
+     0.55
+    ],
+    [
+     4.0,
+     1.35,
+     0.3,
+     0.45
+    ]
+   ],
+   "layers": [
+    {
+     "asset": "pulse",
+     "anchor": "center",
+     "x": 705,
+     "y": 872,
+     "fade_in": [
+      0.4,
+      0.06
+     ],
+     "fade_out": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "asset": "pulse",
+     "anchor": "center",
+     "x": 543,
+     "y": 792,
+     "fade_in": [
+      0.5,
+      0.06
+     ],
+     "fade_out": [
+      0.6,
+      0.3
+     ]
+    },
+    {
+     "asset": "win_halo",
+     "anchor": "center",
+     "x": 187,
+     "y": 685,
+     "fade_in": [
+      2.4,
+      1.0
+     ]
+    },
+    {
+     "asset": "win_core",
+     "anchor": "center",
+     "x": 187,
+     "y": 685,
+     "fade_in": [
+      2.4,
+      0.8
+     ]
+    }
+   ],
+   "shake": [
+    {
+     "at": 0.5,
+     "dur": 0.2,
+     "amp": 1.5
+    }
+   ]
+  }
+ ],
+ "sound": {
+  "seed": 16,
+  "ambience": [
+   {
+    "type": "hum",
+    "freq": 50,
+    "gain_db": -34,
+    "start": 0,
+    "end": 20,
+    "fade": 0.6
+   },
+   {
+    "type": "wind",
+    "gain_db": -40,
+    "start": 0,
+    "end": 20,
+    "fade": 1.0
+   },
+   {
+    "type": "rain",
+    "gain_db": -42,
+    "start": 0,
+    "end": 20,
+    "fade": 0.8
+   }
+  ],
+  "events": [
+   {
+    "t": 0.1,
+    "type": "click",
+    "gain_db": -14
+   },
+   {
+    "t": 0.6,
+    "type": "click",
+    "freq": 2600,
+    "gain_db": -20
+   },
+   {
+    "t": 1.8,
+    "type": "knock",
+    "freq": 420,
+    "dur": 0.08,
+    "gain_db": -23,
+    "pan": -0.1
+   },
+   {
+    "t": 2.3,
+    "type": "knock",
+    "freq": 400,
+    "dur": 0.08,
+    "gain_db": -23,
+    "pan": 0.0
+   },
+   {
+    "t": 3.9,
+    "type": "click",
+    "freq": 1800,
+    "gain_db": -14,
+    "pan": 0.15
+   },
+   {
+    "t": 4.8,
+    "type": "rattle",
+    "count": 1,
+    "gain_db": -24,
+    "pan": -0.1
+   },
+   {
+    "t": 5.8,
+    "type": "bell",
+    "note": "E6",
+    "dur": 0.6,
+    "gain_db": -32
+   },
+   {
+    "t": 6.3,
+    "type": "whoosh",
+    "dur": 0.4,
+    "up": false,
+    "gain_db": -32
+   },
+   {
+    "t": 8.4,
+    "type": "bell",
+    "note": "E6",
+    "dur": 2.0,
+    "gain_db": -13
+   },
+   {
+    "t": 9.1,
+    "type": "bell",
+    "note": "E6",
+    "dur": 2.0,
+    "gain_db": -13
+   },
+   {
+    "t": 11.6,
+    "type": "bell",
+    "note": "E6",
+    "dur": 2.4,
+    "gain_db": -27,
+    "pan": -0.6
+   },
+   {
+    "t": 12.3,
+    "type": "bell",
+    "note": "E6",
+    "dur": 2.4,
+    "gain_db": -27,
+    "pan": -0.6
+   },
+   {
+    "t": 16.4,
+    "type": "click",
+    "freq": 2600,
+    "gain_db": -20
+   },
+   {
+    "t": 18.6,
+    "type": "knock",
+    "freq": 420,
+    "dur": 0.08,
+    "gain_db": -24,
+    "pan": -0.3
+   },
+   {
+    "t": 19.4,
+    "type": "knock",
+    "freq": 400,
+    "dur": 0.08,
+    "gain_db": -25,
+    "pan": -0.35
+   }
+  ],
+  "music": {
+   "gain_db": -16,
+   "notes": [
+    [
+     0.2,
+     "musicbox",
+     "A5",
+     1.6
+    ],
+    [
+     3.5,
+     "celesta",
+     "C6",
+     0.6
+    ],
+    [
+     4.0,
+     "celesta",
+     "D6",
+     0.6
+    ],
+    [
+     4.5,
+     "celesta",
+     "E6",
+     0.6
+    ],
+    [
+     5.0,
+     "celesta",
+     "G6",
+     1.2
+    ],
+    [
+     12.6,
+     "musicbox",
+     "F5",
+     2.0
+    ],
+    [
+     12.7,
+     "musicbox",
+     "A5",
+     2.0
+    ],
+    [
+     12.8,
+     "musicbox",
+     "C6",
+     2.0
+    ],
+    [
+     12.6,
+     "glass",
+     "F4",
+     2.4,
+     {
+      "gain_db": -6
+     }
+    ],
+    [
+     14.6,
+     "celesta",
+     "A6",
+     0.8
+    ],
+    [
+     16.5,
+     "musicbox",
+     "C6",
+     0.8
+    ],
+    [
+     17.3,
+     "musicbox",
+     "E6",
+     0.8
+    ],
+    [
+     18.8,
+     "glass",
+     "E5",
+     1.8,
+     {
+      "gain_db": -4
+     }
+    ],
+    [
+     18.9,
+     "musicbox",
+     "E6",
+     1.2,
+     {
+      "gain_db": -3
+     }
+    ]
+   ]
+  }
+ }
+}
