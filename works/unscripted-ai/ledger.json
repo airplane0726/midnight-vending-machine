@@ -98,6 +98,11 @@
           "at": "2026-12-17T05:20:53+00:00",
           "event": "scheduled",
           "verification": "actions_result:d6a7519bb385eaf048bf314c2b945581"
+        },
+        {
+          "at": "2026-12-19T15:36:47+00:00",
+          "event": "found_public",
+          "verification": "scheduled_publish:7af8efe7af66f634a1b3cb481bc4af06"
         }
       ],
       "uploads": {
@@ -107,6 +112,14 @@
           "url": "https://youtube.com/shorts/aHH8zoikjsg",
           "video_sha256": "7ccfd506e4a810f815f887ae267c51cc0f55162e6b53ace3d46c90a98e3af3f9",
           "publish_at": "2026-12-19T12:00:00Z"
+        }
+      },
+      "posts": {
+        "youtube_ailab": {
+          "at": "2026-12-19T15:36:47+00:00",
+          "post_id": "aHH8zoikjsg",
+          "url": "https://youtube.com/shorts/aHH8zoikjsg",
+          "verification": "scheduled_publish:7af8efe7af66f634a1b3cb481bc4af06"
         }
       }
     }
