@@ -29,12 +29,37 @@ def _paths(root: Path | None = None) -> tuple[Path, Path]:
     return base / "policy.json", base / "ledger.json"
 
 
-def load(root: Path | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
+_MONTHLY_LIMIT_KEYS = frozenset({
+    "monthly_cap_jpy", "reserve_jpy", "series_caps_jpy", "series_episode_caps_jpy",
+})
+
+
+def load(root: Path | None = None, *, month: str | None = None,
+         now: _dt.datetime | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
+    """対象月に有効な上限を読む。台帳・予約の金額や換算レートは切り替えない。"""
     pol, led = _paths(root)
     if not pol.is_file():
         raise BudgetError(f"予算方針がありません: {pol}")
     ledger = read_json(led) if led.is_file() else {"deposits": [], "planned_deposits": [], "other_spends": []}
-    return read_json(pol), ledger
+    policy = read_json(pol)
+    if month is None:
+        tz = policy.get("timezone", "Asia/Tokyo")
+        month = current_month(tz) if now is None else current_month(tz, now)
+    effective = policy.get("effective_monthly_limits", {})
+    if not isinstance(effective, dict):
+        raise BudgetError("effective_monthly_limits は YYYY-MM をキーにする必要があります")
+    for start, limits in effective.items():
+        try:
+            valid_month = _dt.date.fromisoformat(start + "-01").isoformat()[:7] == start
+        except (TypeError, ValueError):
+            valid_month = False
+        if not valid_month or not isinstance(limits, dict) or limits.keys() != _MONTHLY_LIMIT_KEYS:
+            raise BudgetError("effective_monthly_limits には正しい適用開始月と4種類の上限を指定してください")
+    starts = [start for start in effective if start <= month]
+    if starts:
+        # 最新の適用開始月の限度額だけを選択。将来分を過去月に適用しない。
+        policy.update(effective[max(starts)])
+    return {**policy, "budget_month": month}, ledger
 
 
 def month_of(ts: str, tz: str) -> str:
@@ -48,9 +73,11 @@ def current_month(tz: str, now: _dt.datetime | None = None) -> str:
     return (now or _dt.datetime.now(_dt.timezone.utc)).astimezone(ZoneInfo(tz)).strftime("%Y-%m")
 
 
-def spends(root: Path | None = None) -> list[dict[str, Any]]:
+def spends(root: Path | None = None, *, policy: dict[str, Any] | None = None,
+           ledger: dict[str, Any] | None = None) -> list[dict[str, Any]]:
     """生成記録と ledger の other_spends から、費用の一覧を作る。"""
-    policy, ledger = load(root)
+    if policy is None or ledger is None:
+        policy, ledger = load(root)
     tz = policy.get("timezone", "Asia/Tokyo")
     out = []
     base = root or REPO_ROOT
@@ -81,6 +108,11 @@ def work_of(policy: dict[str, Any], series_id: str | None) -> str | None:
     return (policy.get("series_aliases") or {}).get(series_id, series_id)
 
 
+def episode_cap(policy: dict[str, Any], series_id: str | None) -> float:
+    """作品別の設定がある場合は対象月の1本上限を返す。"""
+    return (policy.get("series_episode_caps_jpy") or {}).get(work_of(policy, series_id), policy["per_episode_cap_jpy"])
+
+
 def reservations_path(root: Path | None = None) -> Path:
     return (root or REPO_ROOT) / "budget" / "reservations.json"
 
@@ -96,9 +128,14 @@ def open_reservations(root: Path | None = None, *, month: str | None = None) -> 
 
 def summary(root: Path | None = None, *, month: str | None = None, series: str | None = None,
             episode: int | None = None) -> dict[str, Any]:
-    policy, ledger = load(root)
-    month = month or current_month(policy.get("timezone", "Asia/Tokyo"))
-    rows = spends(root)
+    policy, ledger = load(root, month=month)
+    return _summary(root, policy, ledger, series=series, episode=episode)
+
+
+def _summary(root: Path | None, policy: dict[str, Any], ledger: dict[str, Any], *,
+             series: str | None, episode: int | None) -> dict[str, Any]:
+    month = policy["budget_month"]
+    rows = spends(root, policy=policy, ledger=ledger)
     m_usd = sum(r["usd"] for r in rows if r["month"] == month)
     e_usd = sum(r["usd"] for r in rows if series and r.get("series") == series and r.get("episode") == episode)
     w = work_of(policy, series)
@@ -117,18 +154,20 @@ def summary(root: Path | None = None, *, month: str | None = None, series: str |
             "reserved_open_jpy": sum(r["jpy"] for r in res),
             "monthly_cap_jpy": policy["monthly_cap_jpy"],
             "month_remaining_jpy": policy["monthly_cap_jpy"] - to_jpy(policy, m_usd),
-            "episode_spent_jpy": to_jpy(policy, e_usd), "per_episode_cap_jpy": policy["per_episode_cap_jpy"],
+            "episode_spent_jpy": to_jpy(policy, e_usd),
+            "per_episode_cap_jpy": episode_cap(policy, series),
             "deposits": ledger.get("deposits", []), "planned_deposits": ledger.get("planned_deposits", []),
             "rate": policy["usd_jpy_rate"]}
 
 
 def check(estimate_usd: float, *, series: str, episode: int, root: Path | None = None,
-          allow_over_episode: bool = False, exclude_reservation: str | None = None) -> dict[str, Any]:
+          allow_over_episode: bool = False, exclude_reservation: str | None = None,
+          now: _dt.datetime | None = None) -> dict[str, Any]:
     """これから使う見積もり額が上限内か。超えるなら BudgetError（送らない）。
     見積もりは estimate_margin（為替・入力料金の余裕）を掛けて円にする。予約済み（実行中・結果不明）の額も使用中として数える。
     月の上限は、全作品の合計（予備 reserve_jpy は自動では使わない）と、作品ごとの上限（series_caps_jpy）の両方で見る。"""
-    policy, _ = load(root)
-    s = summary(root, series=series, episode=episode)
+    policy, ledger = load(root, now=now)
+    s = _summary(root, policy, ledger, series=series, episode=episode)
     add = to_jpy(policy, estimate_usd) * float(policy.get("estimate_margin", 1.0))
     held = sum(r["jpy"] for r in open_reservations(root, month=s["month"]) if r.get("id") != exclude_reservation)
     held_work = sum(r["jpy"] for r in open_reservations(root, month=s["month"])
@@ -146,7 +185,7 @@ def check(estimate_usd: float, *, series: str, episode: int, root: Path | None =
         if (s["work_spent_jpy"] or 0) + held_work + add > float(caps[s["work"]]) + 1e-9:
             raise BudgetError(f"{s['work']} の月の上限 {caps[s['work']]}円を超えるため送りません"
                               f"（今月の消費 {s['work_spent_jpy']:.0f}円＋予約中 {held_work:.0f}円＋見積もり {add:.0f}円）")
-    ep_cap = float((policy.get("series_episode_caps_jpy") or {}).get(s["work"], policy["per_episode_cap_jpy"]))
+    ep_cap = float(s["per_episode_cap_jpy"])
     if s["episode_spent_jpy"] + add > ep_cap + 1e-9 and not allow_over_episode:
         raise BudgetError(f"1本の上限 {ep_cap:.0f}円（原則）を超えます"
                           f"（この話の消費 {s['episode_spent_jpy']:.0f}円＋見積もり {add:.0f}円）。"
@@ -159,12 +198,12 @@ def reserve(max_usd: float, *, series: str, episode: int, holder: str, root: Pat
     """有料処理の前に、その工程の最大額を予約する（check を通った場合だけ）。予約は消費が記録されるまで使用中として数える。"""
     import secrets
     from .storage import atomic_write_json, exclusive_lock
-    policy, _ = load(root)
     with exclusive_lock((root or REPO_ROOT) / "budget" / ".reservations.lock"):
-        c = check(max_usd, series=series, episode=episode, root=root)
+        now = now or _dt.datetime.now(_dt.timezone.utc)
+        c = check(max_usd, series=series, episode=episode, root=root, now=now)
         item = {"id": secrets.token_hex(8), "month": c["month"], "series": series, "episode": episode,
                 "jpy": round(c["estimate_jpy"], 2), "usd": max_usd, "holder": holder, "status": "open",
-                "at": (now or _dt.datetime.now(_dt.timezone.utc)).replace(microsecond=0).isoformat()}
+                "at": now.replace(microsecond=0).isoformat()}
         d = load_reservations(root)
         d["items"].append(item)
         atomic_write_json(reservations_path(root), d)

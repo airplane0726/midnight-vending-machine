@@ -266,7 +266,8 @@ def cmd_budget(series: Series, args) -> int:
 
     try:
         s = budget.summary(month=args.month, series=series.id, episode=args.episode)
-        rows = budget.spends()
+        policy, ledger = budget.load(month=s["month"])
+        rows = budget.spends(policy=policy, ledger=ledger)
     except budget.BudgetError as e:
         print(f"エラー: {e}", file=sys.stderr)
         return 2
@@ -289,7 +290,8 @@ def cmd_budget(series: Series, args) -> int:
             k = (r.get("series"), r.get("episode"))
             per_ep[k] = per_ep.get(k, 0.0) + r["usd"]
     for (sid, ep), usd in sorted(per_ep.items(), key=lambda x: (str(x[0][0]), x[0][1] or 0)):
-        print(f"  {sid} 第{ep}話: {usd * s['rate']:.0f}円（${usd:.4f}）/ 1本の上限 {s['per_episode_cap_jpy']}円（原則）")
+        cap = budget.episode_cap(policy, sid)
+        print(f"  {sid} 第{ep}話: {usd * s['rate']:.0f}円（${usd:.4f}）/ 1本の上限 {cap}円（原則）")
     print("  前払いの入金（消費とは別）:")
     for d in s["deposits"]:
         if "face_value" in d:

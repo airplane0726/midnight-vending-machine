@@ -1,7 +1,7 @@
 {
  "_note": "制作の予算方針（利用者が決めたもの）。変更は利用者の指示があるときだけ。",
  "currency": "JPY",
- "monthly_cap_jpy": 5000,
+ "monthly_cap_jpy": 3000,
  "per_episode_cap_jpy": 300,
  "per_episode_cap_mode": "soft",
  "per_episode_cap_note": "1本は原則300円以内。超える場合は利用者の明示の指示が必要。月の上限が常に優先（超える依頼は送らない）。",
@@ -26,16 +26,31 @@
  "deposit_rule": "前払いの入金は、金額を事前に利用者が確認してから利用者が行う。入金（budget/ledger.json の deposits）と消費（生成記録の費用）は分けて記録する。",
  "publish_rule": "事前承認（作品ごとの standing_approval.json）の範囲は、予算・品質確認に合格した回を毎回の承認なしで公開する。それ以外は投稿前に利用者が確認する。",
  "series_caps_jpy": {
-  "midnight-vending-machine": 2800,
+  "midnight-vending-machine": 1400,
   "unscripted-ai": 1200,
-  "ai-model": 500
+  "ai-model": 100
  },
  "series_episode_caps_jpy": {
   "unscripted-ai": 240,
-  "ai-model": 70
+  "ai-model": 30
  },
- "reserve_jpy": 500,
+ "reserve_jpy": 300,
  "reserve_auto_use": false,
+ "effective_monthly_limits": {
+  "2027-01": {
+   "monthly_cap_jpy": 5000,
+   "reserve_jpy": 500,
+   "series_caps_jpy": {
+    "midnight-vending-machine": 2800,
+    "unscripted-ai": 1200,
+    "ai-model": 500
+   },
+   "series_episode_caps_jpy": {
+    "unscripted-ai": 240,
+    "ai-model": 70
+   }
+  }
+ },
  "series_aliases": {
   "strange-factory": "unscripted-ai",
   "ai-budget-series": "unscripted-ai"

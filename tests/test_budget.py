@@ -22,7 +22,7 @@ class BudgetCase(unittest.TestCase):
         # 作品別の上限・予備・見積もりの余裕は tests/test_budget_works.py で確かめる。ここは従来の月・1本の上限だけ
         pp = self.tmp / "budget" / "policy.json"
         pol = json.loads(pp.read_text(encoding="utf-8"))
-        for k in ("series_caps_jpy", "series_episode_caps_jpy", "reserve_jpy", "series_aliases", "estimate_margin"):
+        for k in ("series_caps_jpy", "series_episode_caps_jpy", "reserve_jpy", "series_aliases", "estimate_margin", "effective_monthly_limits"):
             pol.pop(k, None)
         pol["monthly_cap_jpy"] = 3000  # 実データの上限（利用者が変えることがある）に依らず、テストは 3,000円で確かめる
         pp.write_text(json.dumps(pol, ensure_ascii=False), encoding="utf-8")
