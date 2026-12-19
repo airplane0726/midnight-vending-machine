@@ -1,0 +1,21 @@
+{
+ "episode": 6,
+ "note": "第6話の投稿パッケージの指示。表紙は edits/ep006_covers.json から選ぶ。追加生成なし：カット3の画像は使わず、カット2・4の寄りと鈴の切り抜き（カット4の画像から）でつないだ。ボタンの灯り、光る糸、返る音に合わせた窓の灯りは既存画像からの合成。AI 利用の表示は episode.json の ai_disclosure。",
+ "cover": "EN-A-bell",
+ "stills": [
+  0.5,
+  4.0,
+  6.6,
+  9.3,
+  11.7,
+  19.7
+ ],
+ "hashtags_remove": [],
+ "en": {
+  "title": "The Echo Bell",
+  "caption": "Midnight, the same night. One more button lights up, and Mochi tugs the thread to tell Poco. Out comes a tiny brass bell. Poco rings it twice toward the stairs — and waits.",
+  "short": "Ring it twice. Listen.",
+  "youtube_title": "The Echo Bell｜こだまの鈴｜The Midnight Vending Machine Ep. 6 #shorts",
+  "ai_disclosure": "Made from AI-generated images, then edited and composited."
+ }
+}

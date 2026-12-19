@@ -407,6 +407,4456 @@
           }
         }
       ]
+    },
+    "roughcut": {
+      "kind": "video",
+      "versions": [
+        {
+          "key": "sha256:5b3c0c5caacb5bbcaa2d6a9eb745f82ff2b8147f90129e114dc4966a783bd82e",
+          "status": "complete",
+          "kind": "roughcut",
+          "conditions": {
+            "kind": "roughcut",
+            "version": 1,
+            "episode": 6,
+            "spec": {
+              "episode": 6,
+              "purpose": "仮編集（既存素材だけ・追加課金なし）。画像の品質確認で落ちたカット3を使わず、合格したカット2・4の寄りと鈴の切り抜きでつなぐ（左右反転なし）",
+              "notes": [
+                "2026-12-19: 利用者（もゆ）の承認で無料修正。追加生成なし・費用0円。カット3の画像（cut03_start）は使わない",
+                "カット1：下段・画面左端のボタンに灯り、モチの1回の引きで糸の両端（ポコ自身の左の腕先・糸巻き）が光る。最後は光るボタンへ寄る",
+                "カット2：光るボタンの寄りから始め、押す瞬間の光、モチの前から鈴（カット4の画像から切り抜き）が出てポコ自身の右の腕先（画面左側の腕）へ。3.1秒でボタンの灯りを隣のボタンの模様で消す。糸巻きからポコの体の陰へ光る糸を描き足す。最後は鈴へ寄る",
+                "カット3（差し替え）：カット4の画像の寄り。鈴＝ポコ自身の右の腕先、ランタンと光る輪＝ポコ自身の左の腕先（画像どおり・反転なし）。糸巻きからポコの体の陰へ光る糸を描き足す。鈴を2回鳴らす（光と小さな揺れ）",
+                "カット4：カット4の画像を引きで。返る鈴の音2回に合わせて階段の上の丸い窓の灯りが揺れる。音楽を止めた区間（7〜12.5秒）に、鈴2回（8.4・9.1秒）と遅れて返る音2回（11.6・12.3秒）を収めるため、台本の返る音（カット4の1.7・2.5秒）を0.6・1.3秒に早めた",
+                "カット5：モチの1回の引きで糸の両端が光り、最後は階段と丸い窓の灯りへ寄る",
+                "音：すべて合成音"
+              ],
+              "output": {
+                "width": 1080,
+                "height": 1920,
+                "fps": 30
+              },
+              "assets": {
+                "btn_glow": {
+                  "op": "glow",
+                  "radius": 40,
+                  "color": [
+                    255,
+                    186,
+                    90
+                  ]
+                },
+                "touch_glow": {
+                  "op": "glow",
+                  "radius": 64,
+                  "color": [
+                    255,
+                    214,
+                    140
+                  ],
+                  "alpha": 0.9
+                },
+                "pulse": {
+                  "op": "glow",
+                  "radius": 26,
+                  "color": [
+                    255,
+                    226,
+                    150
+                  ],
+                  "alpha": 0.95
+                },
+                "ring": {
+                  "op": "glow",
+                  "radius": 34,
+                  "color": [
+                    255,
+                    236,
+                    190
+                  ],
+                  "alpha": 0.8
+                },
+                "win_core": {
+                  "op": "glow",
+                  "radius": 24,
+                  "color": [
+                    255,
+                    214,
+                    120
+                  ]
+                },
+                "win_halo": {
+                  "op": "glow",
+                  "radius": 72,
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "alpha": 0.9
+                },
+                "bell": {
+                  "op": "crop",
+                  "src": "media/ep006/images/cut04_start-81a2e41a34c9f7ad.png",
+                  "rect": [
+                    620,
+                    1392,
+                    90,
+                    124
+                  ]
+                },
+                "bell_m": {
+                  "op": "mask",
+                  "size": [
+                    90,
+                    124
+                  ],
+                  "shapes": [
+                    {
+                      "rect": [
+                        38,
+                        0,
+                        11,
+                        38
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        44,
+                        62,
+                        26,
+                        28
+                      ]
+                    },
+                    {
+                      "rect": [
+                        6,
+                        62,
+                        78,
+                        46
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        44,
+                        116,
+                        8,
+                        8
+                      ]
+                    }
+                  ],
+                  "feather": 2
+                },
+                "bell_c": {
+                  "op": "cutout",
+                  "src": "@bell",
+                  "mask": "@bell_m"
+                },
+                "bell2": {
+                  "op": "crop",
+                  "src": "@bell_c",
+                  "rect": [
+                    0,
+                    0,
+                    90,
+                    124
+                  ],
+                  "height": 112
+                },
+                "mask_btn2": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        797,
+                        923,
+                        21,
+                        21
+                      ]
+                    }
+                  ],
+                  "feather": 4
+                },
+                "k2": {
+                  "op": "fill",
+                  "src": "media/ep006/images/cut02_start-ca3bc1b7585cb1b7.png",
+                  "mask": "@mask_btn2",
+                  "sigma": 9,
+                  "patches": [
+                    {
+                      "from": [
+                        816,
+                        904,
+                        38,
+                        38
+                      ],
+                      "to": [
+                        778,
+                        904
+                      ],
+                      "feather": 8
+                    }
+                  ]
+                },
+                "thread2": {
+                  "op": "glassbox",
+                  "size": [
+                    113,
+                    4
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    255,
+                    222,
+                    150
+                  ],
+                  "fill_alpha": 255,
+                  "edge_alpha": 255,
+                  "top_alpha": 255,
+                  "border": 1
+                },
+                "thread4": {
+                  "op": "glassbox",
+                  "size": [
+                    246,
+                    4
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    255,
+                    222,
+                    150
+                  ],
+                  "fill_alpha": 255,
+                  "edge_alpha": 255,
+                  "top_alpha": 255,
+                  "border": 1
+                }
+              },
+              "shots": [
+                {
+                  "name": "よっつめの灯り",
+                  "duration": 3.0,
+                  "base": "media/ep006/images/cut01_start-7032f7e28bdcfd4f.png",
+                  "camera": [
+                    [
+                      0,
+                      1.0,
+                      0.5,
+                      0.5
+                    ],
+                    [
+                      1.5,
+                      1.05,
+                      0.53,
+                      0.5
+                    ],
+                    [
+                      3.0,
+                      2.6,
+                      0.747,
+                      0.432
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "btn_glow",
+                      "anchor": "center",
+                      "x": 860,
+                      "y": 885,
+                      "fade_in": [
+                        0.1,
+                        0.12
+                      ]
+                    },
+                    {
+                      "asset": "pulse",
+                      "anchor": "center",
+                      "x": 822,
+                      "y": 742,
+                      "fade_in": [
+                        0.5,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.6,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "pulse",
+                      "anchor": "center",
+                      "x": 346,
+                      "y": 748,
+                      "fade_in": [
+                        0.62,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.72,
+                        0.3
+                      ]
+                    }
+                  ],
+                  "shake": [
+                    {
+                      "at": 0.62,
+                      "dur": 0.2,
+                      "amp": 1.5
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.15
+                  }
+                },
+                {
+                  "name": "鈴",
+                  "duration": 4.0,
+                  "base": "media/ep006/images/cut02_start-ca3bc1b7585cb1b7.png",
+                  "camera": [
+                    [
+                      0,
+                      2.6,
+                      0.692,
+                      0.451
+                    ],
+                    [
+                      0.9,
+                      2.45,
+                      0.69,
+                      0.455
+                    ],
+                    [
+                      2.0,
+                      1.3,
+                      0.53,
+                      0.69
+                    ],
+                    [
+                      3.2,
+                      1.3,
+                      0.53,
+                      0.72
+                    ],
+                    [
+                      4.0,
+                      2.2,
+                      0.52,
+                      0.83
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "thread2",
+                      "x": 596.0,
+                      "y": 1446.5,
+                      "angle": 8.630801788548439
+                    },
+                    {
+                      "asset": "touch_glow",
+                      "anchor": "center",
+                      "x": 797,
+                      "y": 923,
+                      "fade_in": [
+                        0.55,
+                        0.1
+                      ],
+                      "fade_out": [
+                        0.9,
+                        0.6
+                      ]
+                    },
+                    {
+                      "asset": "bell2",
+                      "anchor": "center",
+                      "x": [
+                        [
+                          1.5,
+                          560
+                        ],
+                        [
+                          2.8,
+                          598
+                        ]
+                      ],
+                      "y": [
+                        [
+                          1.5,
+                          1430
+                        ],
+                        [
+                          2.8,
+                          1748
+                        ]
+                      ],
+                      "fade_in": [
+                        1.5,
+                        0.25
+                      ]
+                    },
+                    {
+                      "asset": "k2",
+                      "x": 0,
+                      "y": 0,
+                      "fade_in": [
+                        3.1,
+                        0.15
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.2
+                  }
+                },
+                {
+                  "name": "ちりん、ちりん",
+                  "duration": 4.0,
+                  "base": "media/ep006/images/cut04_start-81a2e41a34c9f7ad.png",
+                  "camera": [
+                    [
+                      0,
+                      2.2,
+                      0.577,
+                      0.713
+                    ],
+                    [
+                      1.0,
+                      1.75,
+                      0.625,
+                      0.69
+                    ],
+                    [
+                      2.6,
+                      1.75,
+                      0.62,
+                      0.69
+                    ],
+                    [
+                      4.0,
+                      1.9,
+                      0.56,
+                      0.66
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "thread4",
+                      "x": 601.0,
+                      "y": 1503.0,
+                      "angle": 25.523424501068014
+                    },
+                    {
+                      "asset": "ring",
+                      "anchor": "center",
+                      "x": 664,
+                      "y": 1478,
+                      "fade_in": [
+                        1.4,
+                        0.05
+                      ],
+                      "fade_out": [
+                        1.5,
+                        0.4
+                      ]
+                    },
+                    {
+                      "asset": "ring",
+                      "anchor": "center",
+                      "x": 664,
+                      "y": 1478,
+                      "fade_in": [
+                        2.1,
+                        0.05
+                      ],
+                      "fade_out": [
+                        2.2,
+                        0.4
+                      ]
+                    }
+                  ],
+                  "shake": [
+                    {
+                      "at": 1.4,
+                      "dur": 0.2,
+                      "amp": 1.5
+                    },
+                    {
+                      "at": 2.1,
+                      "dur": 0.2,
+                      "amp": 1.5
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.3
+                  }
+                },
+                {
+                  "name": "こだま",
+                  "duration": 5.0,
+                  "base": "media/ep006/images/cut04_start-81a2e41a34c9f7ad.png",
+                  "camera": [
+                    [
+                      0,
+                      1.12,
+                      0.42,
+                      0.47
+                    ],
+                    [
+                      1.9,
+                      1.12,
+                      0.4,
+                      0.45
+                    ],
+                    [
+                      5.0,
+                      1.45,
+                      0.55,
+                      0.66
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "thread4",
+                      "x": 601.0,
+                      "y": 1503.0,
+                      "angle": 25.523424501068014
+                    },
+                    {
+                      "asset": "win_halo",
+                      "anchor": "center",
+                      "x": 152,
+                      "y": 665,
+                      "fade_in": [
+                        0.6,
+                        0.08
+                      ],
+                      "fade_out": [
+                        0.75,
+                        0.45
+                      ]
+                    },
+                    {
+                      "asset": "win_core",
+                      "anchor": "center",
+                      "x": 152,
+                      "y": 665,
+                      "fade_in": [
+                        0.6,
+                        0.08
+                      ],
+                      "fade_out": [
+                        0.75,
+                        0.45
+                      ]
+                    },
+                    {
+                      "asset": "win_halo",
+                      "anchor": "center",
+                      "x": 152,
+                      "y": 665,
+                      "fade_in": [
+                        1.3,
+                        0.08
+                      ],
+                      "fade_out": [
+                        1.45,
+                        0.45
+                      ]
+                    },
+                    {
+                      "asset": "win_core",
+                      "anchor": "center",
+                      "x": 152,
+                      "y": 665,
+                      "fade_in": [
+                        1.3,
+                        0.08
+                      ],
+                      "fade_out": [
+                        1.45,
+                        0.45
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.3
+                  }
+                },
+                {
+                  "name": "いってくる",
+                  "duration": 4.0,
+                  "base": "media/ep006/images/cut05_start-2c5826b71c6dc0cd.png",
+                  "camera": [
+                    [
+                      0,
+                      1.1,
+                      0.5,
+                      0.55
+                    ],
+                    [
+                      1.2,
+                      1.1,
+                      0.5,
+                      0.55
+                    ],
+                    [
+                      4.0,
+                      1.35,
+                      0.3,
+                      0.45
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "pulse",
+                      "anchor": "center",
+                      "x": 705,
+                      "y": 872,
+                      "fade_in": [
+                        0.4,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.5,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "pulse",
+                      "anchor": "center",
+                      "x": 543,
+                      "y": 792,
+                      "fade_in": [
+                        0.5,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.6,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "win_halo",
+                      "anchor": "center",
+                      "x": 187,
+                      "y": 685,
+                      "fade_in": [
+                        2.4,
+                        1.0
+                      ]
+                    },
+                    {
+                      "asset": "win_core",
+                      "anchor": "center",
+                      "x": 187,
+                      "y": 685,
+                      "fade_in": [
+                        2.4,
+                        0.8
+                      ]
+                    }
+                  ],
+                  "shake": [
+                    {
+                      "at": 0.5,
+                      "dur": 0.2,
+                      "amp": 1.5
+                    }
+                  ]
+                }
+              ],
+              "sound": {
+                "seed": 16,
+                "ambience": [
+                  {
+                    "type": "hum",
+                    "freq": 50,
+                    "gain_db": -34,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 0.6
+                  },
+                  {
+                    "type": "wind",
+                    "gain_db": -40,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 1.0
+                  },
+                  {
+                    "type": "rain",
+                    "gain_db": -42,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 0.8
+                  }
+                ],
+                "events": [
+                  {
+                    "t": 0.1,
+                    "type": "click",
+                    "gain_db": -14
+                  },
+                  {
+                    "t": 0.6,
+                    "type": "click",
+                    "freq": 2600,
+                    "gain_db": -20
+                  },
+                  {
+                    "t": 1.8,
+                    "type": "knock",
+                    "freq": 420,
+                    "dur": 0.08,
+                    "gain_db": -23,
+                    "pan": -0.1
+                  },
+                  {
+                    "t": 2.3,
+                    "type": "knock",
+                    "freq": 400,
+                    "dur": 0.08,
+                    "gain_db": -23,
+                    "pan": 0.0
+                  },
+                  {
+                    "t": 3.9,
+                    "type": "click",
+                    "freq": 1800,
+                    "gain_db": -14,
+                    "pan": 0.15
+                  },
+                  {
+                    "t": 4.8,
+                    "type": "rattle",
+                    "count": 1,
+                    "gain_db": -24,
+                    "pan": -0.1
+                  },
+                  {
+                    "t": 5.8,
+                    "type": "bell",
+                    "note": "E6",
+                    "dur": 0.6,
+                    "gain_db": -32
+                  },
+                  {
+                    "t": 6.3,
+                    "type": "whoosh",
+                    "dur": 0.4,
+                    "up": false,
+                    "gain_db": -32
+                  },
+                  {
+                    "t": 8.4,
+                    "type": "bell",
+                    "note": "E6",
+                    "dur": 2.0,
+                    "gain_db": -13
+                  },
+                  {
+                    "t": 9.1,
+                    "type": "bell",
+                    "note": "E6",
+                    "dur": 2.0,
+                    "gain_db": -13
+                  },
+                  {
+                    "t": 11.6,
+                    "type": "bell",
+                    "note": "E6",
+                    "dur": 2.4,
+                    "gain_db": -27,
+                    "pan": -0.6
+                  },
+                  {
+                    "t": 12.3,
+                    "type": "bell",
+                    "note": "E6",
+                    "dur": 2.4,
+                    "gain_db": -27,
+                    "pan": -0.6
+                  },
+                  {
+                    "t": 16.4,
+                    "type": "click",
+                    "freq": 2600,
+                    "gain_db": -20
+                  },
+                  {
+                    "t": 18.6,
+                    "type": "knock",
+                    "freq": 420,
+                    "dur": 0.08,
+                    "gain_db": -24,
+                    "pan": -0.3
+                  },
+                  {
+                    "t": 19.4,
+                    "type": "knock",
+                    "freq": 400,
+                    "dur": 0.08,
+                    "gain_db": -25,
+                    "pan": -0.35
+                  }
+                ],
+                "music": {
+                  "gain_db": -16,
+                  "notes": [
+                    [
+                      0.2,
+                      "musicbox",
+                      "A5",
+                      1.6
+                    ],
+                    [
+                      3.5,
+                      "celesta",
+                      "C6",
+                      0.6
+                    ],
+                    [
+                      4.0,
+                      "celesta",
+                      "D6",
+                      0.6
+                    ],
+                    [
+                      4.5,
+                      "celesta",
+                      "E6",
+                      0.6
+                    ],
+                    [
+                      5.0,
+                      "celesta",
+                      "G6",
+                      1.2
+                    ],
+                    [
+                      12.6,
+                      "musicbox",
+                      "F5",
+                      2.0
+                    ],
+                    [
+                      12.7,
+                      "musicbox",
+                      "A5",
+                      2.0
+                    ],
+                    [
+                      12.8,
+                      "musicbox",
+                      "C6",
+                      2.0
+                    ],
+                    [
+                      12.6,
+                      "glass",
+                      "F4",
+                      2.4,
+                      {
+                        "gain_db": -6
+                      }
+                    ],
+                    [
+                      14.6,
+                      "celesta",
+                      "A6",
+                      0.8
+                    ],
+                    [
+                      16.5,
+                      "musicbox",
+                      "C6",
+                      0.8
+                    ],
+                    [
+                      17.3,
+                      "musicbox",
+                      "E6",
+                      0.8
+                    ],
+                    [
+                      18.8,
+                      "glass",
+                      "E5",
+                      1.8,
+                      {
+                        "gain_db": -4
+                      }
+                    ],
+                    [
+                      18.9,
+                      "musicbox",
+                      "E6",
+                      1.2,
+                      {
+                        "gain_db": -3
+                      }
+                    ]
+                  ]
+                }
+              }
+            },
+            "inputs": {
+              "media/ep006/images/cut04_start-81a2e41a34c9f7ad.png": "05c98e484e042c02665564ea8f70322696f9323375a09aef52686517483d031a",
+              "media/ep006/images/cut02_start-ca3bc1b7585cb1b7.png": "df9bd67e76d1bd1999dfe342f19b8d575647b710264f259417375f86a104a56e",
+              "media/ep006/images/cut01_start-7032f7e28bdcfd4f.png": "a6844aaecda12d01f847eb2994738a17f115199bdb023a0ec0b78ef31a6ae8ec",
+              "media/ep006/images/cut05_start-2c5826b71c6dc0cd.png": "bb5eb07c5de8089d713f4f32f31c10e790e0c9a2311e03f2b3f75623a60b8139"
+            }
+          },
+          "file": "media/ep006/videos/roughcut-5b3c0c5caacb5bbc.mp4",
+          "format": "mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 20.0,
+          "bytes": 21749274,
+          "sha256": "6a2dc8370b1d2d5208f571723b42c89892c06f23ebd4c5471f1ae1663aa18081",
+          "cost_usd": 0.0,
+          "created_at": "2026-12-19T03:58:47+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1QrWe4KhCS9zHl9fR58uom84hQng-94T7",
+            "at": "2026-12-19T04:06:36+00:00"
+          }
+        },
+        {
+          "key": "sha256:f3137e0f1408b92818bf4dffd253420aa8821088b2895dbd3cb7b4f2c87e95d7",
+          "status": "complete",
+          "kind": "roughcut",
+          "conditions": {
+            "kind": "roughcut",
+            "version": 1,
+            "episode": 6,
+            "spec": {
+              "episode": 6,
+              "purpose": "仮編集（既存素材だけ・追加課金なし）。画像の品質確認で落ちたカット3を使わず、合格したカット2・4の寄りと鈴の切り抜きでつなぐ（左右反転なし）",
+              "notes": [
+                "2026-12-19: 利用者（もゆ）の承認で無料修正。追加生成なし・費用0円。カット3の画像（cut03_start）は使わない",
+                "カット1：下段・画面左端のボタンに灯り、モチの1回の引きで糸の両端（ポコ自身の左の腕先・糸巻き）が光る。最後は光るボタンへ寄る",
+                "カット2：光るボタンの寄りから始め、押す瞬間の光、モチの前から鈴（カット4の画像から切り抜き）が出てポコ自身の右の腕先（画面左側の腕）へ。3.1秒でボタンの灯りを隣のボタンの模様で消す。糸巻きからポコの体の陰へ光る糸を描き足す。最後は鈴へ寄る",
+                "カット3（差し替え）：カット4の画像の寄り。鈴＝ポコ自身の右の腕先、ランタンと光る輪＝ポコ自身の左の腕先（画像どおり・反転なし）。糸巻きからポコの体の陰へ光る糸を描き足す。鈴を2回鳴らす（光と小さな揺れ）",
+                "カット4：カット4の画像を引きで。返る鈴の音2回に合わせて階段の上の丸い窓の灯りが揺れる。音楽を止めた区間（7〜12.5秒）に、鈴2回（8.4・9.1秒）と遅れて返る音2回（11.6・12.3秒）を収めるため、台本の返る音（カット4の1.7・2.5秒）を0.6・1.3秒に早めた",
+                "カット5：モチの1回の引きで糸の両端が光り、最後は階段と丸い窓の灯りへ寄る",
+                "音：すべて合成音"
+              ],
+              "output": {
+                "width": 1080,
+                "height": 1920,
+                "fps": 30
+              },
+              "assets": {
+                "btn_glow": {
+                  "op": "glow",
+                  "radius": 40,
+                  "color": [
+                    255,
+                    186,
+                    90
+                  ]
+                },
+                "touch_glow": {
+                  "op": "glow",
+                  "radius": 64,
+                  "color": [
+                    255,
+                    214,
+                    140
+                  ],
+                  "alpha": 0.9
+                },
+                "pulse": {
+                  "op": "glow",
+                  "radius": 26,
+                  "color": [
+                    255,
+                    226,
+                    150
+                  ],
+                  "alpha": 0.95
+                },
+                "ring": {
+                  "op": "glow",
+                  "radius": 34,
+                  "color": [
+                    255,
+                    236,
+                    190
+                  ],
+                  "alpha": 0.8
+                },
+                "win_core": {
+                  "op": "glow",
+                  "radius": 24,
+                  "color": [
+                    255,
+                    214,
+                    120
+                  ]
+                },
+                "win_halo": {
+                  "op": "glow",
+                  "radius": 72,
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "alpha": 0.9
+                },
+                "bell": {
+                  "op": "crop",
+                  "src": "media/ep006/images/cut04_start-81a2e41a34c9f7ad.png",
+                  "rect": [
+                    620,
+                    1392,
+                    90,
+                    124
+                  ]
+                },
+                "bell_m": {
+                  "op": "mask",
+                  "size": [
+                    90,
+                    124
+                  ],
+                  "shapes": [
+                    {
+                      "rect": [
+                        38,
+                        0,
+                        11,
+                        38
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        44,
+                        62,
+                        26,
+                        28
+                      ]
+                    },
+                    {
+                      "rect": [
+                        6,
+                        62,
+                        78,
+                        46
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        44,
+                        116,
+                        8,
+                        8
+                      ]
+                    }
+                  ],
+                  "feather": 2
+                },
+                "bell_c": {
+                  "op": "cutout",
+                  "src": "@bell",
+                  "mask": "@bell_m"
+                },
+                "bell2": {
+                  "op": "crop",
+                  "src": "@bell_c",
+                  "rect": [
+                    0,
+                    0,
+                    90,
+                    124
+                  ],
+                  "height": 112
+                },
+                "mask_btn2": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        797,
+                        923,
+                        21,
+                        21
+                      ]
+                    }
+                  ],
+                  "feather": 4
+                },
+                "k2": {
+                  "op": "fill",
+                  "src": "media/ep006/images/cut02_start-ca3bc1b7585cb1b7.png",
+                  "mask": "@mask_btn2",
+                  "sigma": 9,
+                  "patches": [
+                    {
+                      "from": [
+                        816,
+                        904,
+                        38,
+                        38
+                      ],
+                      "to": [
+                        778,
+                        904
+                      ],
+                      "feather": 8
+                    }
+                  ]
+                },
+                "thread2": {
+                  "op": "glassbox",
+                  "size": [
+                    48,
+                    4
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    255,
+                    208,
+                    125
+                  ],
+                  "fill_alpha": 255,
+                  "edge_alpha": 255,
+                  "top_alpha": 255,
+                  "border": 1
+                },
+                "thread4": {
+                  "op": "glassbox",
+                  "size": [
+                    233,
+                    4
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    255,
+                    208,
+                    125
+                  ],
+                  "fill_alpha": 255,
+                  "edge_alpha": 255,
+                  "top_alpha": 255,
+                  "border": 1
+                },
+                "thread2_g": {
+                  "op": "glassbox",
+                  "size": [
+                    48,
+                    12
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    255,
+                    200,
+                    110
+                  ],
+                  "fill_alpha": 70,
+                  "edge_alpha": 70,
+                  "top_alpha": 70,
+                  "border": 1
+                },
+                "thread4_g": {
+                  "op": "glassbox",
+                  "size": [
+                    233,
+                    12
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    255,
+                    200,
+                    110
+                  ],
+                  "fill_alpha": 70,
+                  "edge_alpha": 70,
+                  "top_alpha": 70,
+                  "border": 1
+                }
+              },
+              "shots": [
+                {
+                  "name": "よっつめの灯り",
+                  "duration": 3.0,
+                  "base": "media/ep006/images/cut01_start-7032f7e28bdcfd4f.png",
+                  "camera": [
+                    [
+                      0,
+                      1.0,
+                      0.5,
+                      0.5
+                    ],
+                    [
+                      1.5,
+                      1.05,
+                      0.53,
+                      0.5
+                    ],
+                    [
+                      3.0,
+                      2.6,
+                      0.747,
+                      0.432
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "btn_glow",
+                      "anchor": "center",
+                      "x": 860,
+                      "y": 885,
+                      "fade_in": [
+                        0.1,
+                        0.12
+                      ]
+                    },
+                    {
+                      "asset": "pulse",
+                      "anchor": "center",
+                      "x": 822,
+                      "y": 742,
+                      "fade_in": [
+                        0.5,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.6,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "pulse",
+                      "anchor": "center",
+                      "x": 346,
+                      "y": 748,
+                      "fade_in": [
+                        0.62,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.72,
+                        0.3
+                      ]
+                    }
+                  ],
+                  "shake": [
+                    {
+                      "at": 0.62,
+                      "dur": 0.2,
+                      "amp": 1.5
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.15
+                  }
+                },
+                {
+                  "name": "鈴",
+                  "duration": 4.0,
+                  "base": "media/ep006/images/cut02_start-ca3bc1b7585cb1b7.png",
+                  "camera": [
+                    [
+                      0,
+                      2.6,
+                      0.692,
+                      0.451
+                    ],
+                    [
+                      0.9,
+                      2.45,
+                      0.69,
+                      0.455
+                    ],
+                    [
+                      2.0,
+                      1.3,
+                      0.53,
+                      0.69
+                    ],
+                    [
+                      3.2,
+                      1.3,
+                      0.53,
+                      0.7
+                    ],
+                    [
+                      4.0,
+                      2.2,
+                      0.52,
+                      0.76
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "thread2_g",
+                      "x": 564.0,
+                      "y": 1439.0,
+                      "angle": 7.125016348901798
+                    },
+                    {
+                      "asset": "thread2",
+                      "x": 564.0,
+                      "y": 1439.0,
+                      "angle": 7.125016348901798
+                    },
+                    {
+                      "asset": "touch_glow",
+                      "anchor": "center",
+                      "x": 797,
+                      "y": 923,
+                      "fade_in": [
+                        0.55,
+                        0.1
+                      ],
+                      "fade_out": [
+                        0.9,
+                        0.6
+                      ]
+                    },
+                    {
+                      "asset": "bell2",
+                      "anchor": "center",
+                      "x": [
+                        [
+                          1.5,
+                          560
+                        ],
+                        [
+                          2.8,
+                          600
+                        ]
+                      ],
+                      "y": [
+                        [
+                          1.5,
+                          1430
+                        ],
+                        [
+                          2.8,
+                          1556
+                        ]
+                      ],
+                      "fade_in": [
+                        1.5,
+                        0.25
+                      ]
+                    },
+                    {
+                      "asset": "k2",
+                      "x": 0,
+                      "y": 0,
+                      "fade_in": [
+                        3.1,
+                        0.15
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.2
+                  }
+                },
+                {
+                  "name": "ちりん、ちりん",
+                  "duration": 4.0,
+                  "base": "media/ep006/images/cut04_start-81a2e41a34c9f7ad.png",
+                  "camera": [
+                    [
+                      0,
+                      2.2,
+                      0.577,
+                      0.713
+                    ],
+                    [
+                      1.0,
+                      1.75,
+                      0.625,
+                      0.69
+                    ],
+                    [
+                      2.6,
+                      1.75,
+                      0.62,
+                      0.69
+                    ],
+                    [
+                      4.0,
+                      1.9,
+                      0.56,
+                      0.66
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "thread4_g",
+                      "x": 595.0,
+                      "y": 1500.0,
+                      "angle": 25.463345061871614
+                    },
+                    {
+                      "asset": "thread4",
+                      "x": 595.0,
+                      "y": 1500.0,
+                      "angle": 25.463345061871614
+                    },
+                    {
+                      "asset": "ring",
+                      "anchor": "center",
+                      "x": 664,
+                      "y": 1478,
+                      "fade_in": [
+                        1.4,
+                        0.05
+                      ],
+                      "fade_out": [
+                        1.5,
+                        0.4
+                      ]
+                    },
+                    {
+                      "asset": "ring",
+                      "anchor": "center",
+                      "x": 664,
+                      "y": 1478,
+                      "fade_in": [
+                        2.1,
+                        0.05
+                      ],
+                      "fade_out": [
+                        2.2,
+                        0.4
+                      ]
+                    }
+                  ],
+                  "shake": [
+                    {
+                      "at": 1.4,
+                      "dur": 0.2,
+                      "amp": 1.5
+                    },
+                    {
+                      "at": 2.1,
+                      "dur": 0.2,
+                      "amp": 1.5
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.3
+                  }
+                },
+                {
+                  "name": "こだま",
+                  "duration": 5.0,
+                  "base": "media/ep006/images/cut04_start-81a2e41a34c9f7ad.png",
+                  "camera": [
+                    [
+                      0,
+                      1.12,
+                      0.42,
+                      0.47
+                    ],
+                    [
+                      1.9,
+                      1.12,
+                      0.4,
+                      0.45
+                    ],
+                    [
+                      5.0,
+                      1.45,
+                      0.55,
+                      0.66
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "thread4_g",
+                      "x": 595.0,
+                      "y": 1500.0,
+                      "angle": 25.463345061871614
+                    },
+                    {
+                      "asset": "thread4",
+                      "x": 595.0,
+                      "y": 1500.0,
+                      "angle": 25.463345061871614
+                    },
+                    {
+                      "asset": "win_halo",
+                      "anchor": "center",
+                      "x": 152,
+                      "y": 665,
+                      "fade_in": [
+                        0.6,
+                        0.08
+                      ],
+                      "fade_out": [
+                        0.75,
+                        0.45
+                      ]
+                    },
+                    {
+                      "asset": "win_core",
+                      "anchor": "center",
+                      "x": 152,
+                      "y": 665,
+                      "fade_in": [
+                        0.6,
+                        0.08
+                      ],
+                      "fade_out": [
+                        0.75,
+                        0.45
+                      ]
+                    },
+                    {
+                      "asset": "win_halo",
+                      "anchor": "center",
+                      "x": 152,
+                      "y": 665,
+                      "fade_in": [
+                        1.3,
+                        0.08
+                      ],
+                      "fade_out": [
+                        1.45,
+                        0.45
+                      ]
+                    },
+                    {
+                      "asset": "win_core",
+                      "anchor": "center",
+                      "x": 152,
+                      "y": 665,
+                      "fade_in": [
+                        1.3,
+                        0.08
+                      ],
+                      "fade_out": [
+                        1.45,
+                        0.45
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.3
+                  }
+                },
+                {
+                  "name": "いってくる",
+                  "duration": 4.0,
+                  "base": "media/ep006/images/cut05_start-2c5826b71c6dc0cd.png",
+                  "camera": [
+                    [
+                      0,
+                      1.1,
+                      0.5,
+                      0.55
+                    ],
+                    [
+                      1.2,
+                      1.1,
+                      0.5,
+                      0.55
+                    ],
+                    [
+                      4.0,
+                      1.35,
+                      0.3,
+                      0.45
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "pulse",
+                      "anchor": "center",
+                      "x": 705,
+                      "y": 872,
+                      "fade_in": [
+                        0.4,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.5,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "pulse",
+                      "anchor": "center",
+                      "x": 543,
+                      "y": 792,
+                      "fade_in": [
+                        0.5,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.6,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "win_halo",
+                      "anchor": "center",
+                      "x": 187,
+                      "y": 685,
+                      "fade_in": [
+                        2.4,
+                        1.0
+                      ]
+                    },
+                    {
+                      "asset": "win_core",
+                      "anchor": "center",
+                      "x": 187,
+                      "y": 685,
+                      "fade_in": [
+                        2.4,
+                        0.8
+                      ]
+                    }
+                  ],
+                  "shake": [
+                    {
+                      "at": 0.5,
+                      "dur": 0.2,
+                      "amp": 1.5
+                    }
+                  ]
+                }
+              ],
+              "sound": {
+                "seed": 16,
+                "ambience": [
+                  {
+                    "type": "hum",
+                    "freq": 50,
+                    "gain_db": -34,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 0.6
+                  },
+                  {
+                    "type": "wind",
+                    "gain_db": -40,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 1.0
+                  },
+                  {
+                    "type": "rain",
+                    "gain_db": -42,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 0.8
+                  }
+                ],
+                "events": [
+                  {
+                    "t": 0.1,
+                    "type": "click",
+                    "gain_db": -14
+                  },
+                  {
+                    "t": 0.6,
+                    "type": "click",
+                    "freq": 2600,
+                    "gain_db": -20
+                  },
+                  {
+                    "t": 1.8,
+                    "type": "knock",
+                    "freq": 420,
+                    "dur": 0.08,
+                    "gain_db": -23,
+                    "pan": -0.1
+                  },
+                  {
+                    "t": 2.3,
+                    "type": "knock",
+                    "freq": 400,
+                    "dur": 0.08,
+                    "gain_db": -23,
+                    "pan": 0.0
+                  },
+                  {
+                    "t": 3.9,
+                    "type": "click",
+                    "freq": 1800,
+                    "gain_db": -14,
+                    "pan": 0.15
+                  },
+                  {
+                    "t": 4.8,
+                    "type": "rattle",
+                    "count": 1,
+                    "gain_db": -24,
+                    "pan": -0.1
+                  },
+                  {
+                    "t": 5.8,
+                    "type": "bell",
+                    "note": "E6",
+                    "dur": 0.6,
+                    "gain_db": -32
+                  },
+                  {
+                    "t": 6.3,
+                    "type": "whoosh",
+                    "dur": 0.4,
+                    "up": false,
+                    "gain_db": -32
+                  },
+                  {
+                    "t": 8.4,
+                    "type": "bell",
+                    "note": "E6",
+                    "dur": 2.0,
+                    "gain_db": -13
+                  },
+                  {
+                    "t": 9.1,
+                    "type": "bell",
+                    "note": "E6",
+                    "dur": 2.0,
+                    "gain_db": -13
+                  },
+                  {
+                    "t": 11.6,
+                    "type": "bell",
+                    "note": "E6",
+                    "dur": 2.4,
+                    "gain_db": -27,
+                    "pan": -0.6
+                  },
+                  {
+                    "t": 12.3,
+                    "type": "bell",
+                    "note": "E6",
+                    "dur": 2.4,
+                    "gain_db": -27,
+                    "pan": -0.6
+                  },
+                  {
+                    "t": 16.4,
+                    "type": "click",
+                    "freq": 2600,
+                    "gain_db": -20
+                  },
+                  {
+                    "t": 18.6,
+                    "type": "knock",
+                    "freq": 420,
+                    "dur": 0.08,
+                    "gain_db": -24,
+                    "pan": -0.3
+                  },
+                  {
+                    "t": 19.4,
+                    "type": "knock",
+                    "freq": 400,
+                    "dur": 0.08,
+                    "gain_db": -25,
+                    "pan": -0.35
+                  }
+                ],
+                "music": {
+                  "gain_db": -16,
+                  "notes": [
+                    [
+                      0.2,
+                      "musicbox",
+                      "A5",
+                      1.6
+                    ],
+                    [
+                      3.5,
+                      "celesta",
+                      "C6",
+                      0.6
+                    ],
+                    [
+                      4.0,
+                      "celesta",
+                      "D6",
+                      0.6
+                    ],
+                    [
+                      4.5,
+                      "celesta",
+                      "E6",
+                      0.6
+                    ],
+                    [
+                      5.0,
+                      "celesta",
+                      "G6",
+                      1.2
+                    ],
+                    [
+                      12.6,
+                      "musicbox",
+                      "F5",
+                      2.0
+                    ],
+                    [
+                      12.7,
+                      "musicbox",
+                      "A5",
+                      2.0
+                    ],
+                    [
+                      12.8,
+                      "musicbox",
+                      "C6",
+                      2.0
+                    ],
+                    [
+                      12.6,
+                      "glass",
+                      "F4",
+                      2.4,
+                      {
+                        "gain_db": -6
+                      }
+                    ],
+                    [
+                      14.6,
+                      "celesta",
+                      "A6",
+                      0.8
+                    ],
+                    [
+                      16.5,
+                      "musicbox",
+                      "C6",
+                      0.8
+                    ],
+                    [
+                      17.3,
+                      "musicbox",
+                      "E6",
+                      0.8
+                    ],
+                    [
+                      18.8,
+                      "glass",
+                      "E5",
+                      1.8,
+                      {
+                        "gain_db": -4
+                      }
+                    ],
+                    [
+                      18.9,
+                      "musicbox",
+                      "E6",
+                      1.2,
+                      {
+                        "gain_db": -3
+                      }
+                    ]
+                  ]
+                }
+              }
+            },
+            "inputs": {
+              "media/ep006/images/cut04_start-81a2e41a34c9f7ad.png": "05c98e484e042c02665564ea8f70322696f9323375a09aef52686517483d031a",
+              "media/ep006/images/cut02_start-ca3bc1b7585cb1b7.png": "df9bd67e76d1bd1999dfe342f19b8d575647b710264f259417375f86a104a56e",
+              "media/ep006/images/cut01_start-7032f7e28bdcfd4f.png": "a6844aaecda12d01f847eb2994738a17f115199bdb023a0ec0b78ef31a6ae8ec",
+              "media/ep006/images/cut05_start-2c5826b71c6dc0cd.png": "bb5eb07c5de8089d713f4f32f31c10e790e0c9a2311e03f2b3f75623a60b8139"
+            }
+          },
+          "file": "media/ep006/videos/roughcut-f3137e0f1408b928.mp4",
+          "format": "mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 20.0,
+          "bytes": 21732189,
+          "sha256": "b05593a2bbb2c665dcdf0dcfbaa641edc49e7a1f91ae773fcc9a2e2d91c24760",
+          "cost_usd": 0.0,
+          "created_at": "2026-12-19T04:00:39+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1bmSQnPfyqtAXOV1WTl3dlJvNSlmLT_TA",
+            "at": "2026-12-19T04:06:41+00:00"
+          }
+        },
+        {
+          "key": "sha256:3cdd138ccb57835cf074fc3fdeb63b4335d65fc67ac75bda49edaba16e05a7a1",
+          "status": "complete",
+          "kind": "roughcut",
+          "conditions": {
+            "kind": "roughcut",
+            "version": 1,
+            "episode": 6,
+            "spec": {
+              "episode": 6,
+              "purpose": "仮編集（既存素材だけ・追加課金なし）。画像の品質確認で落ちたカット3を使わず、合格したカット2・4の寄りと鈴の切り抜きでつなぐ（左右反転なし）",
+              "notes": [
+                "2026-12-19: 利用者（もゆ）の承認で無料修正。追加生成なし・費用0円。カット3の画像（cut03_start）は使わない",
+                "カット1：下段・画面左端のボタンに灯り、モチの1回の引きで糸の両端（ポコ自身の左の腕先・糸巻き）が光る。最後は光るボタンへ寄る",
+                "カット2：光るボタンの寄りから始め、押す瞬間の光、モチの前から鈴（カット4の画像から切り抜き）が出てポコ自身の右の腕先（画面左側の腕）へ。3.1秒でボタンの灯りを隣のボタンの模様で消す。糸巻きからポコの体の陰へ光る糸を描き足す。最後は鈴へ寄る",
+                "カット3（差し替え）：カット4の画像の寄り。鈴＝ポコ自身の右の腕先、ランタンと光る輪＝ポコ自身の左の腕先（画像どおり・反転なし）。糸巻きからポコの体の陰へ光る糸を描き足す。鈴を2回鳴らす（光と小さな揺れ）",
+                "カット4：カット4の画像を引きで。返る鈴の音2回に合わせて階段の上の丸い窓の灯りが揺れる。音楽を止めた区間（7〜12.5秒）に、鈴2回（8.4・9.1秒）と遅れて返る音2回（11.6・12.3秒）を収めるため、台本の返る音（カット4の1.7・2.5秒）を0.6・1.3秒に早めた",
+                "カット5：モチの1回の引きで糸の両端が光り、最後は階段と丸い窓の灯りへ寄る",
+                "音：すべて合成音"
+              ],
+              "output": {
+                "width": 1080,
+                "height": 1920,
+                "fps": 30
+              },
+              "assets": {
+                "btn_glow": {
+                  "op": "glow",
+                  "radius": 40,
+                  "color": [
+                    255,
+                    186,
+                    90
+                  ]
+                },
+                "touch_glow": {
+                  "op": "glow",
+                  "radius": 64,
+                  "color": [
+                    255,
+                    214,
+                    140
+                  ],
+                  "alpha": 0.9
+                },
+                "pulse": {
+                  "op": "glow",
+                  "radius": 26,
+                  "color": [
+                    255,
+                    226,
+                    150
+                  ],
+                  "alpha": 0.95
+                },
+                "ring": {
+                  "op": "glow",
+                  "radius": 34,
+                  "color": [
+                    255,
+                    236,
+                    190
+                  ],
+                  "alpha": 0.8
+                },
+                "win_core": {
+                  "op": "glow",
+                  "radius": 24,
+                  "color": [
+                    255,
+                    214,
+                    120
+                  ]
+                },
+                "win_halo": {
+                  "op": "glow",
+                  "radius": 72,
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "alpha": 0.9
+                },
+                "bell": {
+                  "op": "crop",
+                  "src": "media/ep006/images/cut04_start-81a2e41a34c9f7ad.png",
+                  "rect": [
+                    620,
+                    1392,
+                    90,
+                    124
+                  ]
+                },
+                "bell_m": {
+                  "op": "mask",
+                  "size": [
+                    90,
+                    124
+                  ],
+                  "shapes": [
+                    {
+                      "rect": [
+                        38,
+                        0,
+                        11,
+                        38
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        44,
+                        62,
+                        26,
+                        28
+                      ]
+                    },
+                    {
+                      "rect": [
+                        6,
+                        62,
+                        78,
+                        46
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        44,
+                        116,
+                        8,
+                        8
+                      ]
+                    }
+                  ],
+                  "feather": 2
+                },
+                "bell_c": {
+                  "op": "cutout",
+                  "src": "@bell",
+                  "mask": "@bell_m"
+                },
+                "bell2": {
+                  "op": "crop",
+                  "src": "@bell_c",
+                  "rect": [
+                    0,
+                    0,
+                    90,
+                    124
+                  ],
+                  "height": 112
+                },
+                "mask_btn2": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        797,
+                        923,
+                        21,
+                        21
+                      ]
+                    }
+                  ],
+                  "feather": 4
+                },
+                "k2": {
+                  "op": "fill",
+                  "src": "media/ep006/images/cut02_start-ca3bc1b7585cb1b7.png",
+                  "mask": "@mask_btn2",
+                  "sigma": 9,
+                  "patches": [
+                    {
+                      "from": [
+                        816,
+                        904,
+                        38,
+                        38
+                      ],
+                      "to": [
+                        778,
+                        904
+                      ],
+                      "feather": 8
+                    }
+                  ]
+                },
+                "thread2": {
+                  "op": "glassbox",
+                  "size": [
+                    48,
+                    3
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "fill_alpha": 255,
+                  "edge_alpha": 255,
+                  "top_alpha": 255,
+                  "border": 1
+                },
+                "thread4": {
+                  "op": "glassbox",
+                  "size": [
+                    225,
+                    3
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "fill_alpha": 255,
+                  "edge_alpha": 255,
+                  "top_alpha": 255,
+                  "border": 1
+                },
+                "thread2_g": {
+                  "op": "glassbox",
+                  "size": [
+                    48,
+                    12
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    255,
+                    190,
+                    90
+                  ],
+                  "fill_alpha": 60,
+                  "edge_alpha": 60,
+                  "top_alpha": 60,
+                  "border": 1
+                },
+                "thread4_g": {
+                  "op": "glassbox",
+                  "size": [
+                    225,
+                    12
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    255,
+                    190,
+                    90
+                  ],
+                  "fill_alpha": 60,
+                  "edge_alpha": 60,
+                  "top_alpha": 60,
+                  "border": 1
+                }
+              },
+              "shots": [
+                {
+                  "name": "よっつめの灯り",
+                  "duration": 3.0,
+                  "base": "media/ep006/images/cut01_start-7032f7e28bdcfd4f.png",
+                  "camera": [
+                    [
+                      0,
+                      1.0,
+                      0.5,
+                      0.5
+                    ],
+                    [
+                      1.5,
+                      1.05,
+                      0.53,
+                      0.5
+                    ],
+                    [
+                      3.0,
+                      2.6,
+                      0.747,
+                      0.432
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "btn_glow",
+                      "anchor": "center",
+                      "x": 860,
+                      "y": 885,
+                      "fade_in": [
+                        0.1,
+                        0.12
+                      ]
+                    },
+                    {
+                      "asset": "pulse",
+                      "anchor": "center",
+                      "x": 822,
+                      "y": 742,
+                      "fade_in": [
+                        0.5,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.6,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "pulse",
+                      "anchor": "center",
+                      "x": 346,
+                      "y": 748,
+                      "fade_in": [
+                        0.62,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.72,
+                        0.3
+                      ]
+                    }
+                  ],
+                  "shake": [
+                    {
+                      "at": 0.62,
+                      "dur": 0.2,
+                      "amp": 1.5
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.15
+                  }
+                },
+                {
+                  "name": "鈴",
+                  "duration": 4.0,
+                  "base": "media/ep006/images/cut02_start-ca3bc1b7585cb1b7.png",
+                  "camera": [
+                    [
+                      0,
+                      2.6,
+                      0.692,
+                      0.451
+                    ],
+                    [
+                      0.9,
+                      2.45,
+                      0.69,
+                      0.455
+                    ],
+                    [
+                      2.0,
+                      1.3,
+                      0.53,
+                      0.69
+                    ],
+                    [
+                      3.2,
+                      1.3,
+                      0.53,
+                      0.7
+                    ],
+                    [
+                      4.0,
+                      2.2,
+                      0.52,
+                      0.76
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "k2",
+                      "x": 0,
+                      "y": 0,
+                      "fade_in": [
+                        3.1,
+                        0.15
+                      ]
+                    },
+                    {
+                      "asset": "thread2_g",
+                      "x": 564.0,
+                      "y": 1439.0,
+                      "angle": 7.125016348901798
+                    },
+                    {
+                      "asset": "thread2",
+                      "x": 564.0,
+                      "y": 1439.0,
+                      "angle": 7.125016348901798
+                    },
+                    {
+                      "asset": "touch_glow",
+                      "anchor": "center",
+                      "x": 797,
+                      "y": 923,
+                      "fade_in": [
+                        0.55,
+                        0.1
+                      ],
+                      "fade_out": [
+                        0.9,
+                        0.6
+                      ]
+                    },
+                    {
+                      "asset": "bell2",
+                      "anchor": "center",
+                      "x": [
+                        [
+                          1.5,
+                          560
+                        ],
+                        [
+                          2.8,
+                          600
+                        ]
+                      ],
+                      "y": [
+                        [
+                          1.5,
+                          1430
+                        ],
+                        [
+                          2.8,
+                          1556
+                        ]
+                      ],
+                      "fade_in": [
+                        1.5,
+                        0.25
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.2
+                  }
+                },
+                {
+                  "name": "ちりん、ちりん",
+                  "duration": 4.0,
+                  "base": "media/ep006/images/cut04_start-81a2e41a34c9f7ad.png",
+                  "camera": [
+                    [
+                      0,
+                      2.2,
+                      0.577,
+                      0.713
+                    ],
+                    [
+                      1.0,
+                      1.75,
+                      0.625,
+                      0.69
+                    ],
+                    [
+                      2.6,
+                      1.75,
+                      0.62,
+                      0.69
+                    ],
+                    [
+                      4.0,
+                      1.9,
+                      0.56,
+                      0.66
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "thread4_g",
+                      "x": 597.0,
+                      "y": 1497.0,
+                      "angle": 18.113065807523288
+                    },
+                    {
+                      "asset": "thread4",
+                      "x": 597.0,
+                      "y": 1497.0,
+                      "angle": 18.113065807523288
+                    },
+                    {
+                      "asset": "ring",
+                      "anchor": "center",
+                      "x": 664,
+                      "y": 1478,
+                      "fade_in": [
+                        1.4,
+                        0.05
+                      ],
+                      "fade_out": [
+                        1.5,
+                        0.4
+                      ]
+                    },
+                    {
+                      "asset": "ring",
+                      "anchor": "center",
+                      "x": 664,
+                      "y": 1478,
+                      "fade_in": [
+                        2.1,
+                        0.05
+                      ],
+                      "fade_out": [
+                        2.2,
+                        0.4
+                      ]
+                    }
+                  ],
+                  "shake": [
+                    {
+                      "at": 1.4,
+                      "dur": 0.2,
+                      "amp": 1.5
+                    },
+                    {
+                      "at": 2.1,
+                      "dur": 0.2,
+                      "amp": 1.5
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.3
+                  }
+                },
+                {
+                  "name": "こだま",
+                  "duration": 5.0,
+                  "base": "media/ep006/images/cut04_start-81a2e41a34c9f7ad.png",
+                  "camera": [
+                    [
+                      0,
+                      1.12,
+                      0.42,
+                      0.47
+                    ],
+                    [
+                      1.9,
+                      1.12,
+                      0.4,
+                      0.45
+                    ],
+                    [
+                      5.0,
+                      1.45,
+                      0.55,
+                      0.66
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "thread4_g",
+                      "x": 597.0,
+                      "y": 1497.0,
+                      "angle": 18.113065807523288
+                    },
+                    {
+                      "asset": "thread4",
+                      "x": 597.0,
+                      "y": 1497.0,
+                      "angle": 18.113065807523288
+                    },
+                    {
+                      "asset": "win_halo",
+                      "anchor": "center",
+                      "x": 152,
+                      "y": 665,
+                      "fade_in": [
+                        0.6,
+                        0.08
+                      ],
+                      "fade_out": [
+                        0.75,
+                        0.45
+                      ]
+                    },
+                    {
+                      "asset": "win_core",
+                      "anchor": "center",
+                      "x": 152,
+                      "y": 665,
+                      "fade_in": [
+                        0.6,
+                        0.08
+                      ],
+                      "fade_out": [
+                        0.75,
+                        0.45
+                      ]
+                    },
+                    {
+                      "asset": "win_halo",
+                      "anchor": "center",
+                      "x": 152,
+                      "y": 665,
+                      "fade_in": [
+                        1.3,
+                        0.08
+                      ],
+                      "fade_out": [
+                        1.45,
+                        0.45
+                      ]
+                    },
+                    {
+                      "asset": "win_core",
+                      "anchor": "center",
+                      "x": 152,
+                      "y": 665,
+                      "fade_in": [
+                        1.3,
+                        0.08
+                      ],
+                      "fade_out": [
+                        1.45,
+                        0.45
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.3
+                  }
+                },
+                {
+                  "name": "いってくる",
+                  "duration": 4.0,
+                  "base": "media/ep006/images/cut05_start-2c5826b71c6dc0cd.png",
+                  "camera": [
+                    [
+                      0,
+                      1.1,
+                      0.5,
+                      0.55
+                    ],
+                    [
+                      1.2,
+                      1.1,
+                      0.5,
+                      0.55
+                    ],
+                    [
+                      4.0,
+                      1.35,
+                      0.3,
+                      0.45
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "pulse",
+                      "anchor": "center",
+                      "x": 705,
+                      "y": 872,
+                      "fade_in": [
+                        0.4,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.5,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "pulse",
+                      "anchor": "center",
+                      "x": 543,
+                      "y": 792,
+                      "fade_in": [
+                        0.5,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.6,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "win_halo",
+                      "anchor": "center",
+                      "x": 187,
+                      "y": 685,
+                      "fade_in": [
+                        2.4,
+                        1.0
+                      ]
+                    },
+                    {
+                      "asset": "win_core",
+                      "anchor": "center",
+                      "x": 187,
+                      "y": 685,
+                      "fade_in": [
+                        2.4,
+                        0.8
+                      ]
+                    }
+                  ],
+                  "shake": [
+                    {
+                      "at": 0.5,
+                      "dur": 0.2,
+                      "amp": 1.5
+                    }
+                  ]
+                }
+              ],
+              "sound": {
+                "seed": 16,
+                "ambience": [
+                  {
+                    "type": "hum",
+                    "freq": 50,
+                    "gain_db": -34,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 0.6
+                  },
+                  {
+                    "type": "wind",
+                    "gain_db": -40,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 1.0
+                  },
+                  {
+                    "type": "rain",
+                    "gain_db": -42,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 0.8
+                  }
+                ],
+                "events": [
+                  {
+                    "t": 0.1,
+                    "type": "click",
+                    "gain_db": -14
+                  },
+                  {
+                    "t": 0.6,
+                    "type": "click",
+                    "freq": 2600,
+                    "gain_db": -20
+                  },
+                  {
+                    "t": 1.8,
+                    "type": "knock",
+                    "freq": 420,
+                    "dur": 0.08,
+                    "gain_db": -23,
+                    "pan": -0.1
+                  },
+                  {
+                    "t": 2.3,
+                    "type": "knock",
+                    "freq": 400,
+                    "dur": 0.08,
+                    "gain_db": -23,
+                    "pan": 0.0
+                  },
+                  {
+                    "t": 3.9,
+                    "type": "click",
+                    "freq": 1800,
+                    "gain_db": -14,
+                    "pan": 0.15
+                  },
+                  {
+                    "t": 4.8,
+                    "type": "rattle",
+                    "count": 1,
+                    "gain_db": -24,
+                    "pan": -0.1
+                  },
+                  {
+                    "t": 5.8,
+                    "type": "bell",
+                    "note": "E6",
+                    "dur": 0.6,
+                    "gain_db": -32
+                  },
+                  {
+                    "t": 6.3,
+                    "type": "whoosh",
+                    "dur": 0.4,
+                    "up": false,
+                    "gain_db": -32
+                  },
+                  {
+                    "t": 8.4,
+                    "type": "bell",
+                    "note": "E6",
+                    "dur": 2.0,
+                    "gain_db": -13
+                  },
+                  {
+                    "t": 9.1,
+                    "type": "bell",
+                    "note": "E6",
+                    "dur": 2.0,
+                    "gain_db": -13
+                  },
+                  {
+                    "t": 11.6,
+                    "type": "bell",
+                    "note": "E6",
+                    "dur": 2.4,
+                    "gain_db": -27,
+                    "pan": -0.6
+                  },
+                  {
+                    "t": 12.3,
+                    "type": "bell",
+                    "note": "E6",
+                    "dur": 2.4,
+                    "gain_db": -27,
+                    "pan": -0.6
+                  },
+                  {
+                    "t": 16.4,
+                    "type": "click",
+                    "freq": 2600,
+                    "gain_db": -20
+                  },
+                  {
+                    "t": 18.6,
+                    "type": "knock",
+                    "freq": 420,
+                    "dur": 0.08,
+                    "gain_db": -24,
+                    "pan": -0.3
+                  },
+                  {
+                    "t": 19.4,
+                    "type": "knock",
+                    "freq": 400,
+                    "dur": 0.08,
+                    "gain_db": -25,
+                    "pan": -0.35
+                  }
+                ],
+                "music": {
+                  "gain_db": -16,
+                  "notes": [
+                    [
+                      0.2,
+                      "musicbox",
+                      "A5",
+                      1.6
+                    ],
+                    [
+                      3.5,
+                      "celesta",
+                      "C6",
+                      0.6
+                    ],
+                    [
+                      4.0,
+                      "celesta",
+                      "D6",
+                      0.6
+                    ],
+                    [
+                      4.5,
+                      "celesta",
+                      "E6",
+                      0.6
+                    ],
+                    [
+                      5.0,
+                      "celesta",
+                      "G6",
+                      1.2
+                    ],
+                    [
+                      12.6,
+                      "musicbox",
+                      "F5",
+                      2.0
+                    ],
+                    [
+                      12.7,
+                      "musicbox",
+                      "A5",
+                      2.0
+                    ],
+                    [
+                      12.8,
+                      "musicbox",
+                      "C6",
+                      2.0
+                    ],
+                    [
+                      12.6,
+                      "glass",
+                      "F4",
+                      2.4,
+                      {
+                        "gain_db": -6
+                      }
+                    ],
+                    [
+                      14.6,
+                      "celesta",
+                      "A6",
+                      0.8
+                    ],
+                    [
+                      16.5,
+                      "musicbox",
+                      "C6",
+                      0.8
+                    ],
+                    [
+                      17.3,
+                      "musicbox",
+                      "E6",
+                      0.8
+                    ],
+                    [
+                      18.8,
+                      "glass",
+                      "E5",
+                      1.8,
+                      {
+                        "gain_db": -4
+                      }
+                    ],
+                    [
+                      18.9,
+                      "musicbox",
+                      "E6",
+                      1.2,
+                      {
+                        "gain_db": -3
+                      }
+                    ]
+                  ]
+                }
+              }
+            },
+            "inputs": {
+              "media/ep006/images/cut04_start-81a2e41a34c9f7ad.png": "05c98e484e042c02665564ea8f70322696f9323375a09aef52686517483d031a",
+              "media/ep006/images/cut02_start-ca3bc1b7585cb1b7.png": "df9bd67e76d1bd1999dfe342f19b8d575647b710264f259417375f86a104a56e",
+              "media/ep006/images/cut01_start-7032f7e28bdcfd4f.png": "a6844aaecda12d01f847eb2994738a17f115199bdb023a0ec0b78ef31a6ae8ec",
+              "media/ep006/images/cut05_start-2c5826b71c6dc0cd.png": "bb5eb07c5de8089d713f4f32f31c10e790e0c9a2311e03f2b3f75623a60b8139"
+            }
+          },
+          "file": "media/ep006/videos/roughcut-3cdd138ccb57835c.mp4",
+          "format": "mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 20.0,
+          "bytes": 21713310,
+          "sha256": "ac0fbc5fd8976d8f2d5e433df988ac6b0ed75d013194fd0b9a217dc2bff038b9",
+          "cost_usd": 0.0,
+          "created_at": "2026-12-19T04:02:19+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1fH72Oj-yvFArymCa60Pxs7rjew9gTOEV",
+            "at": "2026-12-19T04:06:46+00:00"
+          }
+        },
+        {
+          "key": "sha256:507177b31d0492ffdbdefe654d06c20a24fe7c521b47d1d7fc345a04032fcff2",
+          "status": "complete",
+          "kind": "roughcut",
+          "conditions": {
+            "kind": "roughcut",
+            "version": 1,
+            "episode": 6,
+            "spec": {
+              "episode": 6,
+              "purpose": "仮編集（既存素材だけ・追加課金なし）。画像の品質確認で落ちたカット3を使わず、合格したカット2・4の寄りと鈴の切り抜きでつなぐ（左右反転なし）",
+              "notes": [
+                "2026-12-19: 利用者（もゆ）の承認で無料修正。追加生成なし・費用0円。カット3の画像（cut03_start）は使わない",
+                "カット1：下段・画面左端のボタンに灯り、モチの1回の引きで糸の両端（ポコ自身の左の腕先・糸巻き）が光る。最後は光るボタンへ寄る",
+                "カット2：光るボタンの寄りから始め、押す瞬間の光、モチの前から鈴（カット4の画像から切り抜き）が出てポコ自身の右の腕先（画面左側の腕）へ。3.1秒でボタンの灯りを隣のボタンの模様で消す。糸巻きからポコの体の陰へ光る糸を描き足す。最後は鈴へ寄る",
+                "カット3（差し替え）：カット4の画像の寄り。鈴＝ポコ自身の右の腕先、ランタンと光る輪＝ポコ自身の左の腕先（画像どおり・反転なし）。糸巻きからポコの体の陰へ光る糸を描き足す。鈴を2回鳴らす（光と小さな揺れ）",
+                "カット4：カット4の画像を引きで。返る鈴の音2回に合わせて階段の上の丸い窓の灯りが揺れる。音楽を止めた区間（7〜12.5秒）に、鈴2回（8.4・9.1秒）と遅れて返る音2回（11.6・12.3秒）を収めるため、台本の返る音（カット4の1.7・2.5秒）を0.6・1.3秒に早めた",
+                "カット5：モチの1回の引きで糸の両端が光り、最後は階段と丸い窓の灯りへ寄る",
+                "音：すべて合成音"
+              ],
+              "output": {
+                "width": 1080,
+                "height": 1920,
+                "fps": 30
+              },
+              "assets": {
+                "btn_glow": {
+                  "op": "glow",
+                  "radius": 40,
+                  "color": [
+                    255,
+                    186,
+                    90
+                  ]
+                },
+                "touch_glow": {
+                  "op": "glow",
+                  "radius": 64,
+                  "color": [
+                    255,
+                    214,
+                    140
+                  ],
+                  "alpha": 0.9
+                },
+                "pulse": {
+                  "op": "glow",
+                  "radius": 26,
+                  "color": [
+                    255,
+                    226,
+                    150
+                  ],
+                  "alpha": 0.95
+                },
+                "ring": {
+                  "op": "glow",
+                  "radius": 34,
+                  "color": [
+                    255,
+                    236,
+                    190
+                  ],
+                  "alpha": 0.8
+                },
+                "win_core": {
+                  "op": "glow",
+                  "radius": 24,
+                  "color": [
+                    255,
+                    214,
+                    120
+                  ]
+                },
+                "win_halo": {
+                  "op": "glow",
+                  "radius": 72,
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "alpha": 0.9
+                },
+                "bell": {
+                  "op": "crop",
+                  "src": "media/ep006/images/cut04_start-81a2e41a34c9f7ad.png",
+                  "rect": [
+                    620,
+                    1392,
+                    90,
+                    124
+                  ]
+                },
+                "bell_m": {
+                  "op": "mask",
+                  "size": [
+                    90,
+                    124
+                  ],
+                  "shapes": [
+                    {
+                      "rect": [
+                        38,
+                        0,
+                        11,
+                        38
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        44,
+                        62,
+                        26,
+                        28
+                      ]
+                    },
+                    {
+                      "rect": [
+                        6,
+                        62,
+                        78,
+                        46
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        44,
+                        116,
+                        8,
+                        8
+                      ]
+                    }
+                  ],
+                  "feather": 2
+                },
+                "bell_c": {
+                  "op": "cutout",
+                  "src": "@bell",
+                  "mask": "@bell_m"
+                },
+                "bell2": {
+                  "op": "crop",
+                  "src": "@bell_c",
+                  "rect": [
+                    0,
+                    0,
+                    90,
+                    124
+                  ],
+                  "height": 112
+                },
+                "mask_btn2": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        797,
+                        923,
+                        21,
+                        21
+                      ]
+                    }
+                  ],
+                  "feather": 4
+                },
+                "k2": {
+                  "op": "fill",
+                  "src": "media/ep006/images/cut02_start-ca3bc1b7585cb1b7.png",
+                  "mask": "@mask_btn2",
+                  "sigma": 9,
+                  "patches": [
+                    {
+                      "from": [
+                        816,
+                        904,
+                        38,
+                        38
+                      ],
+                      "to": [
+                        778,
+                        904
+                      ],
+                      "feather": 8
+                    }
+                  ]
+                },
+                "thread2": {
+                  "op": "glassbox",
+                  "size": [
+                    48,
+                    3
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "fill_alpha": 255,
+                  "edge_alpha": 255,
+                  "top_alpha": 255,
+                  "border": 1
+                },
+                "thread4": {
+                  "op": "glassbox",
+                  "size": [
+                    230,
+                    3
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "fill_alpha": 255,
+                  "edge_alpha": 255,
+                  "top_alpha": 255,
+                  "border": 1
+                },
+                "thread2_g": {
+                  "op": "glassbox",
+                  "size": [
+                    48,
+                    12
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    255,
+                    190,
+                    90
+                  ],
+                  "fill_alpha": 60,
+                  "edge_alpha": 60,
+                  "top_alpha": 60,
+                  "border": 1
+                },
+                "thread4_g": {
+                  "op": "glassbox",
+                  "size": [
+                    230,
+                    12
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    255,
+                    190,
+                    90
+                  ],
+                  "fill_alpha": 60,
+                  "edge_alpha": 60,
+                  "top_alpha": 60,
+                  "border": 1
+                }
+              },
+              "shots": [
+                {
+                  "name": "よっつめの灯り",
+                  "duration": 3.0,
+                  "base": "media/ep006/images/cut01_start-7032f7e28bdcfd4f.png",
+                  "camera": [
+                    [
+                      0,
+                      1.0,
+                      0.5,
+                      0.5
+                    ],
+                    [
+                      1.5,
+                      1.05,
+                      0.53,
+                      0.5
+                    ],
+                    [
+                      3.0,
+                      2.6,
+                      0.747,
+                      0.432
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "btn_glow",
+                      "anchor": "center",
+                      "x": 860,
+                      "y": 885,
+                      "fade_in": [
+                        0.1,
+                        0.12
+                      ]
+                    },
+                    {
+                      "asset": "pulse",
+                      "anchor": "center",
+                      "x": 822,
+                      "y": 742,
+                      "fade_in": [
+                        0.5,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.6,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "pulse",
+                      "anchor": "center",
+                      "x": 346,
+                      "y": 748,
+                      "fade_in": [
+                        0.62,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.72,
+                        0.3
+                      ]
+                    }
+                  ],
+                  "shake": [
+                    {
+                      "at": 0.62,
+                      "dur": 0.2,
+                      "amp": 1.5
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.15
+                  }
+                },
+                {
+                  "name": "鈴",
+                  "duration": 4.0,
+                  "base": "media/ep006/images/cut02_start-ca3bc1b7585cb1b7.png",
+                  "camera": [
+                    [
+                      0,
+                      2.6,
+                      0.692,
+                      0.451
+                    ],
+                    [
+                      0.9,
+                      2.45,
+                      0.69,
+                      0.455
+                    ],
+                    [
+                      2.0,
+                      1.3,
+                      0.53,
+                      0.69
+                    ],
+                    [
+                      3.2,
+                      1.3,
+                      0.53,
+                      0.7
+                    ],
+                    [
+                      4.0,
+                      2.2,
+                      0.52,
+                      0.76
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "k2",
+                      "x": 0,
+                      "y": 0,
+                      "fade_in": [
+                        3.1,
+                        0.15
+                      ]
+                    },
+                    {
+                      "asset": "thread2_g",
+                      "x": 564.0,
+                      "y": 1439.0,
+                      "angle": 7.125016348901798
+                    },
+                    {
+                      "asset": "thread2",
+                      "x": 564.0,
+                      "y": 1439.0,
+                      "angle": 7.125016348901798
+                    },
+                    {
+                      "asset": "touch_glow",
+                      "anchor": "center",
+                      "x": 797,
+                      "y": 923,
+                      "fade_in": [
+                        0.55,
+                        0.1
+                      ],
+                      "fade_out": [
+                        0.9,
+                        0.6
+                      ]
+                    },
+                    {
+                      "asset": "bell2",
+                      "anchor": "center",
+                      "x": [
+                        [
+                          1.5,
+                          560
+                        ],
+                        [
+                          2.8,
+                          600
+                        ]
+                      ],
+                      "y": [
+                        [
+                          1.5,
+                          1430
+                        ],
+                        [
+                          2.8,
+                          1534
+                        ]
+                      ],
+                      "fade_in": [
+                        1.5,
+                        0.25
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.2
+                  }
+                },
+                {
+                  "name": "ちりん、ちりん",
+                  "duration": 4.0,
+                  "base": "media/ep006/images/cut04_start-81a2e41a34c9f7ad.png",
+                  "camera": [
+                    [
+                      0,
+                      2.2,
+                      0.577,
+                      0.713
+                    ],
+                    [
+                      1.0,
+                      1.75,
+                      0.625,
+                      0.69
+                    ],
+                    [
+                      2.6,
+                      1.75,
+                      0.62,
+                      0.69
+                    ],
+                    [
+                      4.0,
+                      1.9,
+                      0.56,
+                      0.66
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "thread4_g",
+                      "x": 598.0,
+                      "y": 1507.0,
+                      "angle": 19.855214369321057
+                    },
+                    {
+                      "asset": "thread4",
+                      "x": 598.0,
+                      "y": 1507.0,
+                      "angle": 19.855214369321057
+                    },
+                    {
+                      "asset": "ring",
+                      "anchor": "center",
+                      "x": 664,
+                      "y": 1478,
+                      "fade_in": [
+                        1.4,
+                        0.05
+                      ],
+                      "fade_out": [
+                        1.5,
+                        0.4
+                      ]
+                    },
+                    {
+                      "asset": "ring",
+                      "anchor": "center",
+                      "x": 664,
+                      "y": 1478,
+                      "fade_in": [
+                        2.1,
+                        0.05
+                      ],
+                      "fade_out": [
+                        2.2,
+                        0.4
+                      ]
+                    }
+                  ],
+                  "shake": [
+                    {
+                      "at": 1.4,
+                      "dur": 0.2,
+                      "amp": 1.5
+                    },
+                    {
+                      "at": 2.1,
+                      "dur": 0.2,
+                      "amp": 1.5
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.3
+                  }
+                },
+                {
+                  "name": "こだま",
+                  "duration": 5.0,
+                  "base": "media/ep006/images/cut04_start-81a2e41a34c9f7ad.png",
+                  "camera": [
+                    [
+                      0,
+                      1.12,
+                      0.42,
+                      0.47
+                    ],
+                    [
+                      1.9,
+                      1.12,
+                      0.4,
+                      0.45
+                    ],
+                    [
+                      5.0,
+                      1.45,
+                      0.55,
+                      0.66
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "thread4_g",
+                      "x": 598.0,
+                      "y": 1507.0,
+                      "angle": 19.855214369321057
+                    },
+                    {
+                      "asset": "thread4",
+                      "x": 598.0,
+                      "y": 1507.0,
+                      "angle": 19.855214369321057
+                    },
+                    {
+                      "asset": "win_halo",
+                      "anchor": "center",
+                      "x": 152,
+                      "y": 665,
+                      "fade_in": [
+                        0.6,
+                        0.08
+                      ],
+                      "fade_out": [
+                        0.75,
+                        0.45
+                      ]
+                    },
+                    {
+                      "asset": "win_core",
+                      "anchor": "center",
+                      "x": 152,
+                      "y": 665,
+                      "fade_in": [
+                        0.6,
+                        0.08
+                      ],
+                      "fade_out": [
+                        0.75,
+                        0.45
+                      ]
+                    },
+                    {
+                      "asset": "win_halo",
+                      "anchor": "center",
+                      "x": 152,
+                      "y": 665,
+                      "fade_in": [
+                        1.3,
+                        0.08
+                      ],
+                      "fade_out": [
+                        1.45,
+                        0.45
+                      ]
+                    },
+                    {
+                      "asset": "win_core",
+                      "anchor": "center",
+                      "x": 152,
+                      "y": 665,
+                      "fade_in": [
+                        1.3,
+                        0.08
+                      ],
+                      "fade_out": [
+                        1.45,
+                        0.45
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.3
+                  }
+                },
+                {
+                  "name": "いってくる",
+                  "duration": 4.0,
+                  "base": "media/ep006/images/cut05_start-2c5826b71c6dc0cd.png",
+                  "camera": [
+                    [
+                      0,
+                      1.1,
+                      0.5,
+                      0.55
+                    ],
+                    [
+                      1.2,
+                      1.1,
+                      0.5,
+                      0.55
+                    ],
+                    [
+                      4.0,
+                      1.35,
+                      0.3,
+                      0.45
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "pulse",
+                      "anchor": "center",
+                      "x": 705,
+                      "y": 872,
+                      "fade_in": [
+                        0.4,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.5,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "pulse",
+                      "anchor": "center",
+                      "x": 543,
+                      "y": 792,
+                      "fade_in": [
+                        0.5,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.6,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "win_halo",
+                      "anchor": "center",
+                      "x": 187,
+                      "y": 685,
+                      "fade_in": [
+                        2.4,
+                        1.0
+                      ]
+                    },
+                    {
+                      "asset": "win_core",
+                      "anchor": "center",
+                      "x": 187,
+                      "y": 685,
+                      "fade_in": [
+                        2.4,
+                        0.8
+                      ]
+                    }
+                  ],
+                  "shake": [
+                    {
+                      "at": 0.5,
+                      "dur": 0.2,
+                      "amp": 1.5
+                    }
+                  ]
+                }
+              ],
+              "sound": {
+                "seed": 16,
+                "ambience": [
+                  {
+                    "type": "hum",
+                    "freq": 50,
+                    "gain_db": -34,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 0.6
+                  },
+                  {
+                    "type": "wind",
+                    "gain_db": -40,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 1.0
+                  },
+                  {
+                    "type": "rain",
+                    "gain_db": -42,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 0.8
+                  }
+                ],
+                "events": [
+                  {
+                    "t": 0.1,
+                    "type": "click",
+                    "gain_db": -14
+                  },
+                  {
+                    "t": 0.6,
+                    "type": "click",
+                    "freq": 2600,
+                    "gain_db": -20
+                  },
+                  {
+                    "t": 1.8,
+                    "type": "knock",
+                    "freq": 420,
+                    "dur": 0.08,
+                    "gain_db": -23,
+                    "pan": -0.1
+                  },
+                  {
+                    "t": 2.3,
+                    "type": "knock",
+                    "freq": 400,
+                    "dur": 0.08,
+                    "gain_db": -23,
+                    "pan": 0.0
+                  },
+                  {
+                    "t": 3.9,
+                    "type": "click",
+                    "freq": 1800,
+                    "gain_db": -14,
+                    "pan": 0.15
+                  },
+                  {
+                    "t": 4.8,
+                    "type": "rattle",
+                    "count": 1,
+                    "gain_db": -24,
+                    "pan": -0.1
+                  },
+                  {
+                    "t": 5.8,
+                    "type": "bell",
+                    "note": "E6",
+                    "dur": 0.6,
+                    "gain_db": -32
+                  },
+                  {
+                    "t": 6.3,
+                    "type": "whoosh",
+                    "dur": 0.4,
+                    "up": false,
+                    "gain_db": -32
+                  },
+                  {
+                    "t": 8.4,
+                    "type": "bell",
+                    "note": "E6",
+                    "dur": 2.0,
+                    "gain_db": -13
+                  },
+                  {
+                    "t": 9.1,
+                    "type": "bell",
+                    "note": "E6",
+                    "dur": 2.0,
+                    "gain_db": -13
+                  },
+                  {
+                    "t": 11.6,
+                    "type": "bell",
+                    "note": "E6",
+                    "dur": 2.4,
+                    "gain_db": -27,
+                    "pan": -0.6
+                  },
+                  {
+                    "t": 12.3,
+                    "type": "bell",
+                    "note": "E6",
+                    "dur": 2.4,
+                    "gain_db": -27,
+                    "pan": -0.6
+                  },
+                  {
+                    "t": 16.4,
+                    "type": "click",
+                    "freq": 2600,
+                    "gain_db": -20
+                  },
+                  {
+                    "t": 18.6,
+                    "type": "knock",
+                    "freq": 420,
+                    "dur": 0.08,
+                    "gain_db": -24,
+                    "pan": -0.3
+                  },
+                  {
+                    "t": 19.4,
+                    "type": "knock",
+                    "freq": 400,
+                    "dur": 0.08,
+                    "gain_db": -25,
+                    "pan": -0.35
+                  }
+                ],
+                "music": {
+                  "gain_db": -16,
+                  "notes": [
+                    [
+                      0.2,
+                      "musicbox",
+                      "A5",
+                      1.6
+                    ],
+                    [
+                      3.5,
+                      "celesta",
+                      "C6",
+                      0.6
+                    ],
+                    [
+                      4.0,
+                      "celesta",
+                      "D6",
+                      0.6
+                    ],
+                    [
+                      4.5,
+                      "celesta",
+                      "E6",
+                      0.6
+                    ],
+                    [
+                      5.0,
+                      "celesta",
+                      "G6",
+                      1.2
+                    ],
+                    [
+                      12.6,
+                      "musicbox",
+                      "F5",
+                      2.0
+                    ],
+                    [
+                      12.7,
+                      "musicbox",
+                      "A5",
+                      2.0
+                    ],
+                    [
+                      12.8,
+                      "musicbox",
+                      "C6",
+                      2.0
+                    ],
+                    [
+                      12.6,
+                      "glass",
+                      "F4",
+                      2.4,
+                      {
+                        "gain_db": -6
+                      }
+                    ],
+                    [
+                      14.6,
+                      "celesta",
+                      "A6",
+                      0.8
+                    ],
+                    [
+                      16.5,
+                      "musicbox",
+                      "C6",
+                      0.8
+                    ],
+                    [
+                      17.3,
+                      "musicbox",
+                      "E6",
+                      0.8
+                    ],
+                    [
+                      18.8,
+                      "glass",
+                      "E5",
+                      1.8,
+                      {
+                        "gain_db": -4
+                      }
+                    ],
+                    [
+                      18.9,
+                      "musicbox",
+                      "E6",
+                      1.2,
+                      {
+                        "gain_db": -3
+                      }
+                    ]
+                  ]
+                }
+              }
+            },
+            "inputs": {
+              "media/ep006/images/cut04_start-81a2e41a34c9f7ad.png": "05c98e484e042c02665564ea8f70322696f9323375a09aef52686517483d031a",
+              "media/ep006/images/cut02_start-ca3bc1b7585cb1b7.png": "df9bd67e76d1bd1999dfe342f19b8d575647b710264f259417375f86a104a56e",
+              "media/ep006/images/cut01_start-7032f7e28bdcfd4f.png": "a6844aaecda12d01f847eb2994738a17f115199bdb023a0ec0b78ef31a6ae8ec",
+              "media/ep006/images/cut05_start-2c5826b71c6dc0cd.png": "bb5eb07c5de8089d713f4f32f31c10e790e0c9a2311e03f2b3f75623a60b8139"
+            }
+          },
+          "file": "media/ep006/videos/roughcut-507177b31d0492ff.mp4",
+          "format": "mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 20.0,
+          "bytes": 21702248,
+          "sha256": "c608480097371aefc355d085e675c7160473e626e9172492483d5fb58872d5b1",
+          "cost_usd": 0.0,
+          "created_at": "2026-12-19T04:03:39+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1lX2s9hU33N_NdBlUR8peuH1yKCaQRi4y",
+            "at": "2026-12-19T04:06:51+00:00"
+          }
+        }
+      ]
+    },
+    "final": {
+      "kind": "video",
+      "versions": [
+        {
+          "key": "sha256:9f84e79bc16e43e13a0524682b0f836285d82145cdd9ce2c7027a8d5220539c6",
+          "status": "complete",
+          "kind": "final",
+          "role": "final_candidate",
+          "conditions": {
+            "kind": "final",
+            "version": 1,
+            "source": {
+              "slot": "roughcut",
+              "sha256": "c608480097371aefc355d085e675c7160473e626e9172492483d5fb58872d5b1"
+            },
+            "crf": 17,
+            "preset": "slow",
+            "gop_sec": 1.0,
+            "fps": 30.0
+          },
+          "file": "media/ep006/videos/ep006-final-9f84e79bc16e43e1.mp4",
+          "format": "mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 20.0,
+          "bytes": 25896573,
+          "sha256": "c5fd4e9654eb3d8808b72fe55e34da5cd41a76dee9a283b30d67d18930525406",
+          "source_file": "media/ep006/videos/roughcut-507177b31d0492ff.mp4",
+          "checks": {
+            "ok": true,
+            "items": [
+              {
+                "item": "大きさ",
+                "value": "1080x1920",
+                "ok": true
+              },
+              {
+                "item": "フレームレート（一定）",
+                "value": "30fps",
+                "ok": true
+              },
+              {
+                "item": "映像",
+                "value": "h264 High yuv420p",
+                "ok": true
+              },
+              {
+                "item": "音声",
+                "value": "aac 48000Hz 2ch",
+                "ok": true
+              },
+              {
+                "item": "長さ",
+                "value": "20.000秒",
+                "ok": true
+              },
+              {
+                "item": "映像と音声の長さの差",
+                "value": "0ms",
+                "ok": true
+              },
+              {
+                "item": "音量（ラウドネス）",
+                "value": "-16.0 LUFS",
+                "ok": true
+              },
+              {
+                "item": "ピーク（音割れ）",
+                "value": "-2.0 dBTP",
+                "ok": true
+              },
+              {
+                "item": "キーフレーム間隔（最大）",
+                "value": "1.00秒",
+                "ok": true
+              },
+              {
+                "item": "faststart（先頭に目次）",
+                "value": "あり",
+                "ok": true
+              },
+              {
+                "item": "色の情報",
+                "value": "bt709/bt709/bt709",
+                "ok": true
+              }
+            ],
+            "loudness": {
+              "integrated_lufs": -16.0,
+              "lra_lu": 5.8,
+              "true_peak_dbfs": -2.0
+            }
+          },
+          "note": "",
+          "cost_usd": 0.0,
+          "created_at": "2026-12-19T04:04:28+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1aJaTEqkKXxlchDFFhNpKv0Q8bVZVm0Uv",
+            "at": "2026-12-19T04:06:57+00:00"
+          }
+        }
+      ]
+    },
+    "cover_EN-A-bell": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:0bd804d0b212752bf4f824f50485b4d17d9cb8e71cb98c25d8ebb371f572a039",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "c5fd4e9654eb3d8808b72fe55e34da5cd41a76dee9a283b30d67d18930525406",
+            "cover": {
+              "name": "EN-A-bell",
+              "label": "英語 A 鈴を鳴らすポコと糸巻きのモチ",
+              "time": 9.3,
+              "shade": {
+                "y": 0,
+                "top": 0.6,
+                "height": 0.42
+              },
+              "lines": [
+                {
+                  "text": "THE MIDNIGHT VENDING MACHINE",
+                  "size": 44,
+                  "y": 296,
+                  "color": "0xFFE7B8",
+                  "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+                },
+                {
+                  "text": "Ep. 6",
+                  "size": 54,
+                  "y": 364,
+                  "color": "white",
+                  "border": 4,
+                  "font": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
+                },
+                {
+                  "text": "The Echo Bell",
+                  "size": 74,
+                  "y": 432,
+                  "color": "white",
+                  "border": 5,
+                  "font": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
+                },
+                {
+                  "text": "Ring it twice. Listen.",
+                  "size": 38,
+                  "y": 542,
+                  "color": "0xFFE7B8",
+                  "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+                }
+              ]
+            },
+            "font": "InterDisplay-SemiBold.otf"
+          },
+          "file": "media/ep006/covers/cover-EN-A-bell-0bd804d0b212752b.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 3736454,
+          "sha256": "9d9dec1a9c08d1ad863114002ac019c49e9eb82ff9f0456b0471491dfe56623e",
+          "cost_usd": 0.0,
+          "source_file": "media/ep006/videos/ep006-final-9f84e79bc16e43e1.mp4",
+          "created_at": "2026-12-19T04:05:11+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1NUUrWztx8FWGZ2p8TWgFpWoDdsC1rqC4",
+            "at": "2026-12-19T04:07:00+00:00"
+          }
+        }
+      ]
+    },
+    "cover_EN-B-window": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:f24c167780c97cc12788db83f3882ab14d8de588b7706dc510ad78e064be8c3e",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "c5fd4e9654eb3d8808b72fe55e34da5cd41a76dee9a283b30d67d18930525406",
+            "cover": {
+              "name": "EN-B-window",
+              "label": "英語 B 返ってくる音と階段の上の窓",
+              "time": 11.7,
+              "shade": {
+                "y": 0,
+                "top": 0.6,
+                "height": 0.42
+              },
+              "lines": [
+                {
+                  "text": "THE MIDNIGHT VENDING MACHINE",
+                  "size": 44,
+                  "y": 296,
+                  "color": "0xFFE7B8",
+                  "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+                },
+                {
+                  "text": "Ep. 6",
+                  "size": 54,
+                  "y": 364,
+                  "color": "white",
+                  "border": 4,
+                  "font": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
+                },
+                {
+                  "text": "The Echo Bell",
+                  "size": 74,
+                  "y": 432,
+                  "color": "white",
+                  "border": 5,
+                  "font": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
+                },
+                {
+                  "text": "Something rings back.",
+                  "size": 38,
+                  "y": 542,
+                  "color": "0xFFE7B8",
+                  "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+                }
+              ]
+            },
+            "font": "InterDisplay-SemiBold.otf"
+          },
+          "file": "media/ep006/covers/cover-EN-B-window-f24c167780c97cc1.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4198069,
+          "sha256": "b3b4babb41a02002aa15e562a5046eb0e89228449232a21c3c2e901b119f8cee",
+          "cost_usd": 0.0,
+          "source_file": "media/ep006/videos/ep006-final-9f84e79bc16e43e1.mp4",
+          "created_at": "2026-12-19T04:05:12+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://19CQC67KvjdxGWlG13KA35GqCRZsqQ1Tp",
+            "at": "2026-12-19T04:07:03+00:00"
+          }
+        }
+      ]
+    },
+    "post": {
+      "kind": "video",
+      "versions": [
+        {
+          "key": "sha256:3ee9b83b41a5ccfd38832a4d5d8d024135f7851e4d4ca90cee19d483367c7ce2",
+          "status": "complete",
+          "kind": "post",
+          "conditions": {
+            "kind": "post",
+            "version": 1,
+            "master_sha256": "c5fd4e9654eb3d8808b72fe55e34da5cd41a76dee9a283b30d67d18930525406",
+            "logo": {
+              "text": "moyrr_s",
+              "font_size": 34,
+              "opacity": 0.7,
+              "position": {
+                "x": "W-w-36",
+                "y": "232"
+              }
+            },
+            "brand_status": "final"
+          },
+          "file": "media/ep006/videos/ep006-post-3ee9b83b41a5ccfd.mp4",
+          "format": "mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 20.0,
+          "bytes": 24577386,
+          "sha256": "03f0a32bbe5490a4506e9a417298801d6c2b6f88eeb186ca4a53b854510c8ad9",
+          "master_file": "media/ep006/videos/ep006-final-9f84e79bc16e43e1.mp4",
+          "checks": {
+            "ok": true,
+            "items": [
+              {
+                "item": "大きさ",
+                "value": "1080x1920",
+                "ok": true
+              },
+              {
+                "item": "フレームレート（一定）",
+                "value": "30fps",
+                "ok": true
+              },
+              {
+                "item": "映像",
+                "value": "h264 High yuv420p",
+                "ok": true
+              },
+              {
+                "item": "音声",
+                "value": "aac 48000Hz 2ch",
+                "ok": true
+              },
+              {
+                "item": "長さ",
+                "value": "20.000秒",
+                "ok": true
+              },
+              {
+                "item": "映像と音声の長さの差",
+                "value": "0ms",
+                "ok": true
+              },
+              {
+                "item": "音量（ラウドネス）",
+                "value": "-16.0 LUFS",
+                "ok": true
+              },
+              {
+                "item": "ピーク（音割れ）",
+                "value": "-2.0 dBTP",
+                "ok": true
+              },
+              {
+                "item": "キーフレーム間隔（最大）",
+                "value": "1.00秒",
+                "ok": true
+              },
+              {
+                "item": "faststart（先頭に目次）",
+                "value": "あり",
+                "ok": true
+              },
+              {
+                "item": "色の情報",
+                "value": "bt709/bt709/bt709",
+                "ok": true
+              }
+            ],
+            "loudness": {
+              "integrated_lufs": -16.0,
+              "lra_lu": 5.8,
+              "true_peak_dbfs": -2.0
+            }
+          },
+          "cost_usd": 0.0,
+          "created_at": "2026-12-19T04:05:39+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1TMl3v0xCem8f0qWRKiRvLnER0yi9l-1d",
+            "at": "2026-12-19T04:07:08+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-00.50s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:f31e508f0edcc086e6c07cf109453352a984e2413d007702b6ce4ace4324d1f0",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "c5fd4e9654eb3d8808b72fe55e34da5cd41a76dee9a283b30d67d18930525406",
+            "cover": {
+              "name": "still-00.50s",
+              "time": 0.5
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep006/covers/cover-still-00.50s-f31e508f0edcc086.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4397137,
+          "sha256": "c57571d2ba18ccf7bc3ab947f53308af77199aa65f5778ce2d0782fb3289031f",
+          "cost_usd": 0.0,
+          "source_file": "media/ep006/videos/ep006-final-9f84e79bc16e43e1.mp4",
+          "created_at": "2026-12-19T04:05:40+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1ndtAEx_6dDoifsPiEvaHpzcX6UEfghsd",
+            "at": "2026-12-19T04:07:11+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-04.00s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:f876ad44abad38da8db4a85118ec01d18837e44c3682211219a70861cee572a6",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "c5fd4e9654eb3d8808b72fe55e34da5cd41a76dee9a283b30d67d18930525406",
+            "cover": {
+              "name": "still-04.00s",
+              "time": 4.0
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep006/covers/cover-still-04.00s-f876ad44abad38da.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 3871125,
+          "sha256": "c6acba99208a90db8d624e003ba71f27fa7f3c058ae8715b993fdee2b8cd59fb",
+          "cost_usd": 0.0,
+          "source_file": "media/ep006/videos/ep006-final-9f84e79bc16e43e1.mp4",
+          "created_at": "2026-12-19T04:05:40+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1qIvlsSbWdSgXgJkvLKKZNYO_NGBKj_Uw",
+            "at": "2026-12-19T04:07:14+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-06.60s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:44afc597acdef0ee177beaae990e5b2ce359e38ad277f5d0290bdef74109687d",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "c5fd4e9654eb3d8808b72fe55e34da5cd41a76dee9a283b30d67d18930525406",
+            "cover": {
+              "name": "still-06.60s",
+              "time": 6.6
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep006/covers/cover-still-06.60s-44afc597acdef0ee.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4211572,
+          "sha256": "94789f15eec7b9aae5245293deb68fd6656bb025d3d66cd9dfd0396401eb8482",
+          "cost_usd": 0.0,
+          "source_file": "media/ep006/videos/ep006-final-9f84e79bc16e43e1.mp4",
+          "created_at": "2026-12-19T04:05:41+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1310WpkvxLik3m-3gOFinPbtQRhWtkbX0",
+            "at": "2026-12-19T04:07:17+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-09.30s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:459b4b2f405a0a0e75fe304d703f0821e89b43fa9f9f7a17091905d842a3d326",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "c5fd4e9654eb3d8808b72fe55e34da5cd41a76dee9a283b30d67d18930525406",
+            "cover": {
+              "name": "still-09.30s",
+              "time": 9.3
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep006/covers/cover-still-09.30s-459b4b2f405a0a0e.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4048994,
+          "sha256": "5fcaa0082e8191c54da3b6e25dd0e804a6de9239a77c620e303da6a16cc5cc67",
+          "cost_usd": 0.0,
+          "source_file": "media/ep006/videos/ep006-final-9f84e79bc16e43e1.mp4",
+          "created_at": "2026-12-19T04:05:41+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1iq9bBHrMK3RUd2JFIYv5HfrD9ERt08LJ",
+            "at": "2026-12-19T04:07:20+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-11.70s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:f18b309058b96607e66f080237d86f94a1a285fa6d795354c31eb248bf802d6b",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "c5fd4e9654eb3d8808b72fe55e34da5cd41a76dee9a283b30d67d18930525406",
+            "cover": {
+              "name": "still-11.70s",
+              "time": 11.7
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep006/covers/cover-still-11.70s-f18b309058b96607.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4548645,
+          "sha256": "a7c457b1baad89fd74290eea14a64926f7679bfc39dbcc554477eca2fadb3f5b",
+          "cost_usd": 0.0,
+          "source_file": "media/ep006/videos/ep006-final-9f84e79bc16e43e1.mp4",
+          "created_at": "2026-12-19T04:05:41+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1_WYCwsvxdFAEQ-NxhdbrIE5_2grQzYQz",
+            "at": "2026-12-19T04:07:23+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-19.70s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:aa07dce06ddb092ec71e0547ec9d95a66a1ec4279251b6922ccabd3fe5b3d3cf",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "c5fd4e9654eb3d8808b72fe55e34da5cd41a76dee9a283b30d67d18930525406",
+            "cover": {
+              "name": "still-19.70s",
+              "time": 19.7
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep006/covers/cover-still-19.70s-aa07dce06ddb092e.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4327630,
+          "sha256": "4a698bb3b895a6c8fc5be15638b155a28b16fa3878db1f1ee998ef04379acc57",
+          "cost_usd": 0.0,
+          "source_file": "media/ep006/videos/ep006-final-9f84e79bc16e43e1.mp4",
+          "created_at": "2026-12-19T04:05:42+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1qsvGpAcWmBZjySyR0Dm6SBWfs_Ii5tY_",
+            "at": "2026-12-19T04:07:26+00:00"
+          }
+        }
+      ]
     }
   }
 }
