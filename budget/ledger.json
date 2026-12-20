@@ -151,6 +151,20 @@
    "note": "予約 544a47e796aec31d。残高 669→644。task 2e381aa4-a4eb-493c-b39e-63e8eef5f22a。品質確認で不合格（動き・衣装の一貫性・顔）。記録 works/ai-model/records.json",
    "funding": "reserve",
    "funding_note": "承認 aimodel-look03-redsequin-20261219"
+  },
+  {
+   "month": "2026-12",
+   "date": "2026-12-20",
+   "series": "ai-model",
+   "episode": 5,
+   "provider": "runway",
+   "item": "LOOK 03 再制作の静止画1枚（gen4_image 1080p、参照2枚: 7面図の全身・顔のアップ）",
+   "credits": 8,
+   "usd": 0.08,
+   "status": "succeeded",
+   "note": "利用者の指示（12/20）。予約 914b320e2379bcae。残高 644→636。task 9dd27957-1d7e-4ade-866d-1eff36de8450。直前の1回は入力検証で拒否（課金0）のため計上しない。静止画の段階で不合格（手が3本・腰の切り抜き・ブーツの丈）。動画は作らない",
+   "funding": "reserve",
+   "funding_note": "承認 aimodel-look03b-redo-20261220"
   }
  ]
 }

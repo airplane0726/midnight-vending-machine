@@ -186,6 +186,21 @@
       "approval_id": "aimodel-look03-redsequin-20261219",
       "note": "LOOK 03 動画2回目（1回目が鏡像・動き・画角のQAで不合格と確認。承認条件どおり最後の1回。de80f8df は未送信で解放済み）",
       "closed_note": "実費 25クレジット＝$0.25（669→644）"
+    },
+    {
+      "id": "914b320e2379bcae",
+      "month": "2026-12",
+      "series": "ai-model",
+      "episode": 5,
+      "jpy": 14.72,
+      "usd": 0.08,
+      "holder": "ai-model-session_01Jd9Qi751eo3t8AEfwAq1Fb",
+      "status": "settled",
+      "at": "2026-12-20T13:13:51+00:00",
+      "funding": "reserve",
+      "approval_id": "aimodel-look03b-redo-20261220",
+      "note": "LOOK 03 再制作 静止画 gen4_image 1080p 1枚（参照2枚: 全身・顔）",
+      "closed_note": "実費 8クレジット＝$0.08（644→636）。1回目の入力検証の拒否は課金0"
     }
   ]
 }
