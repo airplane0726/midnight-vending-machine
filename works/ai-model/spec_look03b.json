@@ -1,0 +1,27 @@
+{
+ "_group": "look03b",
+ "promptText": "Photorealistic full-length fashion photo of a mirror reflection in a warm-lit bedroom, fixed camera, head-to-toe framing. Only the reflection in a tall standing mirror is visible: exactly one woman, no second person. She is the same fictional adult woman as @model and @face: late twenties, soft oval face, long straight dark brown hair (not black) with thin see-through wispy bangs, same body shape and proportions as @model. Her right hand holds a pink smartphone in front of her face, hiding most of her face. Her other arm hangs relaxed at her side, hand resting naturally against her thigh. She wears a well-tailored, fully lined, opaque red sequin mini dress with a V neckline, long sleeves, clean structured facings that stay in place, hem at mid-thigh, and black knee-high leather boots. Warm table lamp, wooden floor, neat bed with white sheets behind. Relaxed natural stance. Five fingers per hand. No see-through fabric, no lingerie, no text.",
+ "ratio": "1080:1920",
+ "references": [
+  {
+   "path": "references/ref_7view.png",
+   "crop": [
+    0,
+    0,
+    1312,
+    657
+   ],
+   "tag": "model"
+  },
+  {
+   "path": "references/ref_7view.png",
+   "crop": [
+    0,
+    660,
+    1312,
+    1199
+   ],
+   "tag": "face"
+  }
+ ]
+}
