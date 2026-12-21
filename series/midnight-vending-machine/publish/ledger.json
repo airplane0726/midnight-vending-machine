@@ -537,6 +537,18 @@
           "platform": "youtube_midnight",
           "publish_at": "2026-12-21T10:00:00Z",
           "verification": "actions_result:28100ab2f0c5c6cca9e7735f6cbd2df9"
+        },
+        {
+          "at": "2026-12-21T17:10:23+00:00",
+          "event": "posted",
+          "platform": "youtube_midnight"
+        },
+        {
+          "at": "2026-12-21T17:10:23+00:00",
+          "event": "published_by_schedule",
+          "platform": "youtube_midnight",
+          "publish_at": "2026-12-21T10:00:00Z",
+          "request_id": "dc2c1525355fee66b69f810396f695b3"
         }
       ],
       "package_sha256": "sha256:f578866032d06648f20c9baab09e208bebb4ada25de8302d17268c005cb12c48",
@@ -557,6 +569,15 @@
           "request_id": "6680846a955c192ecaac91c6d1581267",
           "publish_at": "2026-12-21T10:00:00Z",
           "scheduled_verification": "actions_result:28100ab2f0c5c6cca9e7735f6cbd2df9"
+        }
+      },
+      "posts": {
+        "youtube_midnight": {
+          "at": "2026-12-21T17:10:23+00:00",
+          "url": "https://youtube.com/shorts/LhUKFKXbo6o",
+          "post_id": "LhUKFKXbo6o",
+          "post_sha256": "03f0a32bbe5490a4506e9a417298801d6c2b6f88eeb186ca4a53b854510c8ad9",
+          "verification": "scheduled_publish:dc2c1525355fee66b69f810396f695b3"
         }
       }
     }
