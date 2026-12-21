@@ -549,6 +549,15 @@
           "platform": "youtube_midnight",
           "publish_at": "2026-12-21T10:00:00Z",
           "request_id": "dc2c1525355fee66b69f810396f695b3"
+        },
+        {
+          "at": "2026-12-21T23:47:22+00:00",
+          "event": "playlist_added",
+          "step": "playlist",
+          "request_id": "1c3d143258dc37e80fff3893b6ebc619",
+          "platform": "youtube_midnight",
+          "playlist_id": "PLVK70r-WHOhQ",
+          "added": true
         }
       ],
       "package_sha256": "sha256:f578866032d06648f20c9baab09e208bebb4ada25de8302d17268c005cb12c48",
