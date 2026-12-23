@@ -100,6 +100,11 @@
           "verification": "actions_result:d6a7519bb385eaf048bf314c2b945581"
         },
         {
+          "at": "2026-12-19T12:03:22.918Z",
+          "event": "instagram_published_buffer",
+          "verification": "buffer:6b26053df9eb5a7697c55125"
+        },
+        {
           "at": "2026-12-19T15:36:47+00:00",
           "event": "found_public",
           "verification": "scheduled_publish:7af8efe7af66f634a1b3cb481bc4af06"
@@ -120,6 +125,15 @@
           "post_id": "aHH8zoikjsg",
           "url": "https://youtube.com/shorts/aHH8zoikjsg",
           "verification": "scheduled_publish:7af8efe7af66f634a1b3cb481bc4af06"
+        },
+        "instagram_ailab": {
+          "at": "2026-12-19T12:03:22.918Z",
+          "post_id": "DhISGEmRmqz",
+          "url": "https://www.instagram.com/reel/DhISGEmRmqz/",
+          "published_at_jst": "2026-12-19 21:03",
+          "account": "@moyrr_ailab",
+          "method": "Buffer 自動送信",
+          "verification": "Buffer 6b26053df9eb5a7697c55125 の sent・送信時刻・Instagram Reel URLを照合"
         }
       }
     }
