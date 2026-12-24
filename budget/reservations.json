@@ -138,6 +138,18 @@
       "status": "settled",
       "at": "2026-12-24T04:42:20+00:00",
       "closed_note": ""
+    },
+    {
+      "id": "b5c7efeaa0626cf0",
+      "month": "2026-12",
+      "series": "midnight-vending-machine",
+      "episode": 7,
+      "jpy": 127.48,
+      "usd": 0.6928,
+      "holder": "session_01Jd9Qi6k58QxRdMXmfm8Lfn",
+      "status": "settled",
+      "at": "2026-12-24T10:05:51+00:00",
+      "closed_note": ""
     }
   ]
 }

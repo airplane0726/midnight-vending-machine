@@ -589,6 +589,18 @@
           "verification": "scheduled_publish:dc2c1525355fee66b69f810396f695b3"
         }
       }
+    },
+    "7": {
+      "status": "awaiting_review",
+      "history": [
+        {
+          "at": "2026-12-24T10:22:12+00:00",
+          "event": "review_requested",
+          "package_sha256": "sha256:3c0e0d755d90b4af5a15b11888526f47c5d3a4b072a17ed85109630352fd1d43"
+        }
+      ],
+      "package_sha256": "sha256:3c0e0d755d90b4af5a15b11888526f47c5d3a4b072a17ed85109630352fd1d43",
+      "post_sha256": "f486eb81ec0551ac97402fc79d8ed2c98daf32d2f92f03c92f7f1a3537795ea5"
     }
   }
 }

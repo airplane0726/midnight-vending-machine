@@ -1,0 +1,6300 @@
+{
+  "schema_version": 1,
+  "_note": "生成記録（自動生成）。パスは連載ディレクトリからの相対パス。",
+  "episode_number": 7,
+  "slots": {
+    "cut01_start": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:92bc28bd7718350a8afda0326985fcbc8f59ef6b9bd6b5d533822cceded472c6",
+          "cut_number": 1,
+          "conditions": {
+            "kind": "image",
+            "prompt_sha256": "e121389996d65a9f2491670c43a28938d70dac9684e097f4c93385b98c6aa247",
+            "negative_prompt_sha256": "0180d525fd0ea0b62bff9af7ecdfcee911fcd2365c34d035d8eb30e377191741",
+            "model": {
+              "provider": "openai",
+              "model": "gpt-image-2.6-sunburst",
+              "params": {
+                "size": "1152x2048",
+                "quality": "high",
+                "output_format": "png"
+              }
+            },
+            "aspect_ratio": "9:16",
+            "resolution": "1080x1920",
+            "references": [
+              {
+                "subject": "poco",
+                "view": "turnaround: front / side / back",
+                "path": "references/characters/poco/poco_reference.png",
+                "sha256": "0cfb9f9a03b6b3039800fd83cffc7469d20ef0dc5c352e77306e9d3579969e06"
+              },
+              {
+                "subject": "mochi",
+                "view": "turnaround: front / three-quarter / side",
+                "path": "references/characters/mochi/mochi_reference.png",
+                "sha256": "f8cdd2c97c4fce63e1777d8e3cdeb9c022b254bd371f4049e29a0db4845fe5dd"
+              },
+              {
+                "subject": "vending-corner",
+                "view": "front, night",
+                "path": "references/locations/vending-corner/vending_corner_reference.png",
+                "sha256": "28caa9124e45c69733f005efbaf79edc3e11c5c02ea732ba305bb5dd245ecd52"
+              }
+            ]
+          },
+          "seed": null,
+          "created_at": "2026-12-24T10:06:08+00:00",
+          "request": {
+            "endpoint": "/images/edits",
+            "model": "gpt-image-2.6-sunburst",
+            "size": "1152x2048",
+            "quality": "high",
+            "reference_images": 3
+          },
+          "usage": {
+            "input_tokens": 5512,
+            "input_tokens_details": {
+              "image_tokens": 4514,
+              "text_tokens": 998
+            },
+            "output_tokens": 1413,
+            "output_tokens_details": {
+              "image_tokens": 1413,
+              "text_tokens": 0
+            },
+            "total_tokens": 6925
+          },
+          "cost_usd": 0.083492,
+          "status": "complete",
+          "file": "media/ep007/images/cut01_start-92bc28bd7718350a.png",
+          "format": "png",
+          "width": 1152,
+          "height": 2048,
+          "bytes": 3849078,
+          "sha256": "ede9126046339036e8c551dcabb65a635b7ec95a25ec44ad11ba84850badbf48",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://18F4rZh54dk5CBCBhh_jKGWpfZ_BWOQK_",
+            "at": "2026-12-24T10:06:51+00:00"
+          }
+        }
+      ]
+    },
+    "cut02_start": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:0bf0428fb427589e8389807447d8a99620380c491e78054e4c2b121875a95a7e",
+          "cut_number": 2,
+          "conditions": {
+            "kind": "image",
+            "prompt_sha256": "3bfa30a2c8ec317ac44c18f53b4a9631ebe68cc01af571e1d4cacec8c7ae9b54",
+            "negative_prompt_sha256": "0180d525fd0ea0b62bff9af7ecdfcee911fcd2365c34d035d8eb30e377191741",
+            "model": {
+              "provider": "openai",
+              "model": "gpt-image-2.6-sunburst",
+              "params": {
+                "size": "1152x2048",
+                "quality": "high",
+                "output_format": "png"
+              }
+            },
+            "aspect_ratio": "9:16",
+            "resolution": "1080x1920",
+            "references": [
+              {
+                "subject": "poco",
+                "view": "turnaround: front / side / back",
+                "path": "references/characters/poco/poco_reference.png",
+                "sha256": "0cfb9f9a03b6b3039800fd83cffc7469d20ef0dc5c352e77306e9d3579969e06"
+              },
+              {
+                "subject": "mochi",
+                "view": "turnaround: front / three-quarter / side",
+                "path": "references/characters/mochi/mochi_reference.png",
+                "sha256": "f8cdd2c97c4fce63e1777d8e3cdeb9c022b254bd371f4049e29a0db4845fe5dd"
+              },
+              {
+                "subject": "vending-corner",
+                "view": "front, night",
+                "path": "references/locations/vending-corner/vending_corner_reference.png",
+                "sha256": "28caa9124e45c69733f005efbaf79edc3e11c5c02ea732ba305bb5dd245ecd52"
+              }
+            ]
+          },
+          "seed": null,
+          "created_at": "2026-12-24T10:06:52+00:00",
+          "request": {
+            "endpoint": "/images/edits",
+            "model": "gpt-image-2.6-sunburst",
+            "size": "1152x2048",
+            "quality": "high",
+            "reference_images": 3
+          },
+          "usage": {
+            "input_tokens": 5502,
+            "input_tokens_details": {
+              "image_tokens": 4514,
+              "text_tokens": 988
+            },
+            "output_tokens": 1413,
+            "output_tokens_details": {
+              "image_tokens": 1413,
+              "text_tokens": 0
+            },
+            "total_tokens": 6915
+          },
+          "cost_usd": 0.083442,
+          "status": "complete",
+          "file": "media/ep007/images/cut02_start-0bf0428fb427589e.png",
+          "format": "png",
+          "width": 1152,
+          "height": 2048,
+          "bytes": 3834670,
+          "sha256": "b0094d5c6f486901253e838ae91db98e2af4c27fe80019ef61ce7a8180208ace",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1sNy2mDQBufHqcwNLFemmav2VW71DBNm4",
+            "at": "2026-12-24T10:07:32+00:00"
+          }
+        }
+      ]
+    },
+    "cut03_start": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:d4b66faa8bd49457db1c88b944c0473d3ff4259b6c3943d2d34a32d041769cd5",
+          "cut_number": 3,
+          "conditions": {
+            "kind": "image",
+            "prompt_sha256": "cfca49350ed9ecca9096c4194e10ea0c8beefde4a4ae761f316e0af0f0c17823",
+            "negative_prompt_sha256": "0180d525fd0ea0b62bff9af7ecdfcee911fcd2365c34d035d8eb30e377191741",
+            "model": {
+              "provider": "openai",
+              "model": "gpt-image-2.6-sunburst",
+              "params": {
+                "size": "1152x2048",
+                "quality": "high",
+                "output_format": "png"
+              }
+            },
+            "aspect_ratio": "9:16",
+            "resolution": "1080x1920",
+            "references": [
+              {
+                "subject": "poco",
+                "view": "turnaround: front / side / back",
+                "path": "references/characters/poco/poco_reference.png",
+                "sha256": "0cfb9f9a03b6b3039800fd83cffc7469d20ef0dc5c352e77306e9d3579969e06"
+              },
+              {
+                "subject": "mochi",
+                "view": "turnaround: front / three-quarter / side",
+                "path": "references/characters/mochi/mochi_reference.png",
+                "sha256": "f8cdd2c97c4fce63e1777d8e3cdeb9c022b254bd371f4049e29a0db4845fe5dd"
+              },
+              {
+                "subject": "vending-corner",
+                "view": "front, night",
+                "path": "references/locations/vending-corner/vending_corner_reference.png",
+                "sha256": "28caa9124e45c69733f005efbaf79edc3e11c5c02ea732ba305bb5dd245ecd52"
+              }
+            ]
+          },
+          "seed": null,
+          "created_at": "2026-12-24T10:07:32+00:00",
+          "request": {
+            "endpoint": "/images/edits",
+            "model": "gpt-image-2.6-sunburst",
+            "size": "1152x2048",
+            "quality": "high",
+            "reference_images": 3
+          },
+          "usage": {
+            "input_tokens": 5536,
+            "input_tokens_details": {
+              "image_tokens": 4514,
+              "text_tokens": 1022
+            },
+            "output_tokens": 1413,
+            "output_tokens_details": {
+              "image_tokens": 1413,
+              "text_tokens": 0
+            },
+            "total_tokens": 6949
+          },
+          "cost_usd": 0.083612,
+          "status": "complete",
+          "file": "media/ep007/images/cut03_start-d4b66faa8bd49457.png",
+          "format": "png",
+          "width": 1152,
+          "height": 2048,
+          "bytes": 3757887,
+          "sha256": "70e9459e3cadf9af74219818bd233a02533018b12bedd3df1b3e439c0ea152c6",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1X52uo6F0XTIyNc-zdM7n1rI3wrVOSCbS",
+            "at": "2026-12-24T10:08:16+00:00"
+          }
+        }
+      ]
+    },
+    "cut04_start": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:2aba531bcd58437cd14139c1ada1d63795a08a5566d0469faa0a1460cd414210",
+          "cut_number": 4,
+          "conditions": {
+            "kind": "image",
+            "prompt_sha256": "0b5d499d3b228c522d6afcfa7892b1eddadcd3ef328e9209722560577196a921",
+            "negative_prompt_sha256": "0180d525fd0ea0b62bff9af7ecdfcee911fcd2365c34d035d8eb30e377191741",
+            "model": {
+              "provider": "openai",
+              "model": "gpt-image-2.6-sunburst",
+              "params": {
+                "size": "1152x2048",
+                "quality": "high",
+                "output_format": "png"
+              }
+            },
+            "aspect_ratio": "9:16",
+            "resolution": "1080x1920",
+            "references": [
+              {
+                "subject": "poco",
+                "view": "turnaround: front / side / back",
+                "path": "references/characters/poco/poco_reference.png",
+                "sha256": "0cfb9f9a03b6b3039800fd83cffc7469d20ef0dc5c352e77306e9d3579969e06"
+              },
+              {
+                "subject": "mochi",
+                "view": "turnaround: front / three-quarter / side",
+                "path": "references/characters/mochi/mochi_reference.png",
+                "sha256": "f8cdd2c97c4fce63e1777d8e3cdeb9c022b254bd371f4049e29a0db4845fe5dd"
+              },
+              {
+                "subject": "vending-corner",
+                "view": "front, night",
+                "path": "references/locations/vending-corner/vending_corner_reference.png",
+                "sha256": "28caa9124e45c69733f005efbaf79edc3e11c5c02ea732ba305bb5dd245ecd52"
+              }
+            ]
+          },
+          "seed": null,
+          "created_at": "2026-12-24T10:08:16+00:00",
+          "request": {
+            "endpoint": "/images/edits",
+            "model": "gpt-image-2.6-sunburst",
+            "size": "1152x2048",
+            "quality": "high",
+            "reference_images": 3
+          },
+          "usage": {
+            "input_tokens": 5576,
+            "input_tokens_details": {
+              "image_tokens": 4514,
+              "text_tokens": 1062
+            },
+            "output_tokens": 1413,
+            "output_tokens_details": {
+              "image_tokens": 1413,
+              "text_tokens": 0
+            },
+            "total_tokens": 6989
+          },
+          "cost_usd": 0.083812,
+          "status": "complete",
+          "file": "media/ep007/images/cut04_start-2aba531bcd58437c.png",
+          "format": "png",
+          "width": 1152,
+          "height": 2048,
+          "bytes": 3791437,
+          "sha256": "694ea2a957d826eb5d515091e5c1afb42401e1e360fcedbdc1f3b464379eb839",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1f0rFW8Sn3CwGCXt82wDsJSqHkxFqg0-e",
+            "at": "2026-12-24T10:09:05+00:00"
+          }
+        }
+      ]
+    },
+    "cut05_start": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:e852f68caabeaba2224515fb3b7b2c92d7f544b5ba99d2d18f58597e4dc24ee1",
+          "cut_number": 5,
+          "conditions": {
+            "kind": "image",
+            "prompt_sha256": "d942ada0ab6dace7103d3954ae1ca52f415d087f5304441fe45274e808e0bc87",
+            "negative_prompt_sha256": "0180d525fd0ea0b62bff9af7ecdfcee911fcd2365c34d035d8eb30e377191741",
+            "model": {
+              "provider": "openai",
+              "model": "gpt-image-2.6-sunburst",
+              "params": {
+                "size": "1152x2048",
+                "quality": "high",
+                "output_format": "png"
+              }
+            },
+            "aspect_ratio": "9:16",
+            "resolution": "1080x1920",
+            "references": [
+              {
+                "subject": "poco",
+                "view": "turnaround: front / side / back",
+                "path": "references/characters/poco/poco_reference.png",
+                "sha256": "0cfb9f9a03b6b3039800fd83cffc7469d20ef0dc5c352e77306e9d3579969e06"
+              },
+              {
+                "subject": "mochi",
+                "view": "turnaround: front / three-quarter / side",
+                "path": "references/characters/mochi/mochi_reference.png",
+                "sha256": "f8cdd2c97c4fce63e1777d8e3cdeb9c022b254bd371f4049e29a0db4845fe5dd"
+              },
+              {
+                "subject": "vending-corner",
+                "view": "front, night",
+                "path": "references/locations/vending-corner/vending_corner_reference.png",
+                "sha256": "28caa9124e45c69733f005efbaf79edc3e11c5c02ea732ba305bb5dd245ecd52"
+              },
+              {
+                "subject": "cut04_start",
+                "view": "previous adopted shot",
+                "path": "media/ep007/images/cut04_start-2aba531bcd58437c.png",
+                "sha256": "694ea2a957d826eb5d515091e5c1afb42401e1e360fcedbdc1f3b464379eb839"
+              }
+            ]
+          },
+          "seed": null,
+          "created_at": "2026-12-24T10:09:05+00:00",
+          "request": {
+            "endpoint": "/images/edits",
+            "model": "gpt-image-2.6-sunburst",
+            "size": "1152x2048",
+            "quality": "high",
+            "reference_images": 4
+          },
+          "usage": {
+            "input_tokens": 7111,
+            "input_tokens_details": {
+              "image_tokens": 6022,
+              "text_tokens": 1089
+            },
+            "output_tokens": 1413,
+            "output_tokens_details": {
+              "image_tokens": 1413,
+              "text_tokens": 0
+            },
+            "total_tokens": 8524
+          },
+          "cost_usd": 0.096011,
+          "status": "complete",
+          "file": "media/ep007/images/cut05_start-e852f68caabeaba2.png",
+          "format": "png",
+          "width": 1152,
+          "height": 2048,
+          "bytes": 3790944,
+          "sha256": "813befe1dbcbd5bb833298daa17062e1b32f9ece8087af0ac8a6e9c44c4d7479",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1ESRefmwlO-gFV33hLlzqGh7_GXtj_6bx",
+            "at": "2026-12-24T10:09:53+00:00"
+          }
+        }
+      ]
+    },
+    "roughcut": {
+      "kind": "video",
+      "versions": [
+        {
+          "key": "sha256:87d8973b628eadb9982e8031f53c1b69ebd8c445ad78abceb4a534edc16c45f2",
+          "status": "complete",
+          "kind": "roughcut",
+          "conditions": {
+            "kind": "roughcut",
+            "version": 1,
+            "episode": 7,
+            "spec": {
+              "episode": 7,
+              "purpose": "仮編集（既存素材だけ・追加課金なし）",
+              "notes": [
+                "カット1：消灯した絵に街灯の灯りを重ね、0.4秒で消す。下段・画面右端のボタンは1.2秒で光る",
+                "カット2：鈴を、カット3の鈴（登録どおりの形）の切り抜きに差し替え。種は光るボタンの円の切り抜き＋光。置いた種が花になる",
+                "カット3：画像の花は1つ。2つ目・3つ目は同じ花の切り抜き",
+                "カット4：画像の花は8つ。奥の2つを消して台本どおり6つにし、4〜6つ目を順に現す。糸はモチの糸巻きからポコの体の陰へ描き足す",
+                "カット5：手前の花へ伸びた余分な糸を、カット4の同じ場所で差し替え。丸い窓に小さな影を合成",
+                "音：すべて合成音"
+              ],
+              "output": {
+                "width": 1080,
+                "height": 1920,
+                "fps": 30
+              },
+              "assets": {
+                "lamp_core": {
+                  "op": "glow",
+                  "radius": 34,
+                  "color": [
+                    255,
+                    232,
+                    170
+                  ],
+                  "alpha": 1.0
+                },
+                "lamp_halo": {
+                  "op": "glow",
+                  "radius": 190,
+                  "color": [
+                    255,
+                    180,
+                    80
+                  ],
+                  "alpha": 0.75
+                },
+                "lamp_ground": {
+                  "op": "glow",
+                  "radius": 330,
+                  "color": [
+                    255,
+                    170,
+                    80
+                  ],
+                  "alpha": 0.32
+                },
+                "btn_glow": {
+                  "op": "glow",
+                  "radius": 40,
+                  "color": [
+                    255,
+                    186,
+                    90
+                  ],
+                  "alpha": 1.0
+                },
+                "touch": {
+                  "op": "glow",
+                  "radius": 64,
+                  "color": [
+                    255,
+                    214,
+                    140
+                  ],
+                  "alpha": 0.9
+                },
+                "pulse": {
+                  "op": "glow",
+                  "radius": 26,
+                  "color": [
+                    255,
+                    226,
+                    150
+                  ],
+                  "alpha": 0.95
+                },
+                "seed_halo": {
+                  "op": "glow",
+                  "radius": 60,
+                  "color": [
+                    255,
+                    190,
+                    90
+                  ],
+                  "alpha": 0.75
+                },
+                "bloom": {
+                  "op": "glow",
+                  "radius": 150,
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "alpha": 0.6,
+                  "ry": 110
+                },
+                "bloom_s": {
+                  "op": "glow",
+                  "radius": 80,
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "alpha": 0.6,
+                  "ry": 60
+                },
+                "step": {
+                  "op": "glow",
+                  "radius": 120,
+                  "color": [
+                    255,
+                    180,
+                    90
+                  ],
+                  "alpha": 0.34,
+                  "ry": 50
+                },
+                "win": {
+                  "op": "glow",
+                  "radius": 70,
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "alpha": 0.55
+                },
+                "seed_r": {
+                  "op": "crop",
+                  "src": "media/ep007/images/cut02_start-0bf0428fb427589e.png",
+                  "rect": [
+                    872,
+                    919,
+                    48,
+                    48
+                  ]
+                },
+                "seed_m": {
+                  "op": "mask",
+                  "size": [
+                    48,
+                    48
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        24,
+                        24,
+                        15,
+                        17
+                      ]
+                    }
+                  ],
+                  "feather": 1
+                },
+                "seed_c": {
+                  "op": "cutout",
+                  "src": "@seed_r",
+                  "mask": "@seed_m"
+                },
+                "seed": {
+                  "op": "crop",
+                  "src": "@seed_c",
+                  "rect": [
+                    0,
+                    0,
+                    48,
+                    48
+                  ],
+                  "height": 34
+                },
+                "fl_a_r": {
+                  "op": "crop",
+                  "src": "media/ep007/images/cut03_start-d4b66faa8bd49457.png",
+                  "rect": [
+                    348,
+                    1590,
+                    280,
+                    260
+                  ]
+                },
+                "fl_a_m": {
+                  "op": "mask",
+                  "size": [
+                    280,
+                    260
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        140,
+                        120,
+                        108,
+                        98
+                      ]
+                    }
+                  ],
+                  "feather": 16
+                },
+                "fl_a_c": {
+                  "op": "cutout",
+                  "src": "@fl_a_r",
+                  "mask": "@fl_a_m"
+                },
+                "fl_a": {
+                  "op": "crop",
+                  "src": "@fl_a_c",
+                  "rect": [
+                    0,
+                    0,
+                    280,
+                    260
+                  ],
+                  "height": 260
+                },
+                "fl_b_r": {
+                  "op": "crop",
+                  "src": "media/ep007/images/cut03_start-d4b66faa8bd49457.png",
+                  "rect": [
+                    348,
+                    1590,
+                    280,
+                    260
+                  ]
+                },
+                "fl_b_m": {
+                  "op": "mask",
+                  "size": [
+                    280,
+                    260
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        140,
+                        120,
+                        108,
+                        98
+                      ]
+                    }
+                  ],
+                  "feather": 16
+                },
+                "fl_b_c": {
+                  "op": "cutout",
+                  "src": "@fl_b_r",
+                  "mask": "@fl_b_m"
+                },
+                "fl_b": {
+                  "op": "crop",
+                  "src": "@fl_b_c",
+                  "rect": [
+                    0,
+                    0,
+                    280,
+                    260
+                  ],
+                  "height": 218
+                },
+                "fl_c_r": {
+                  "op": "crop",
+                  "src": "media/ep007/images/cut03_start-d4b66faa8bd49457.png",
+                  "rect": [
+                    348,
+                    1590,
+                    280,
+                    260
+                  ]
+                },
+                "fl_c_m": {
+                  "op": "mask",
+                  "size": [
+                    280,
+                    260
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        140,
+                        120,
+                        108,
+                        98
+                      ]
+                    }
+                  ],
+                  "feather": 16
+                },
+                "fl_c_c": {
+                  "op": "cutout",
+                  "src": "@fl_c_r",
+                  "mask": "@fl_c_m"
+                },
+                "fl_c": {
+                  "op": "crop",
+                  "src": "@fl_c_c",
+                  "rect": [
+                    0,
+                    0,
+                    280,
+                    260
+                  ],
+                  "height": 180
+                },
+                "bell_r": {
+                  "op": "crop",
+                  "src": "media/ep007/images/cut03_start-d4b66faa8bd49457.png",
+                  "rect": [
+                    530,
+                    1480,
+                    110,
+                    170
+                  ]
+                },
+                "bell_m": {
+                  "op": "mask",
+                  "size": [
+                    110,
+                    170
+                  ],
+                  "shapes": [
+                    {
+                      "rect": [
+                        46,
+                        22,
+                        18,
+                        44
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        55,
+                        92,
+                        27,
+                        34
+                      ]
+                    },
+                    {
+                      "rect": [
+                        21,
+                        100,
+                        68,
+                        26
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        55,
+                        134,
+                        9,
+                        9
+                      ]
+                    }
+                  ],
+                  "feather": 2
+                },
+                "bell_c": {
+                  "op": "cutout",
+                  "src": "@bell_r",
+                  "mask": "@bell_m"
+                },
+                "bell": {
+                  "op": "crop",
+                  "src": "@bell_c",
+                  "rect": [
+                    0,
+                    0,
+                    110,
+                    170
+                  ],
+                  "height": 150
+                },
+                "mb": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        896,
+                        943,
+                        23,
+                        23
+                      ]
+                    }
+                  ],
+                  "feather": 4
+                },
+                "k2": {
+                  "op": "fill",
+                  "src": "media/ep007/images/cut02_start-0bf0428fb427589e.png",
+                  "mask": "@mb",
+                  "sigma": 9,
+                  "patches": [
+                    {
+                      "from": [
+                        836,
+                        921,
+                        44,
+                        44
+                      ],
+                      "to": [
+                        874,
+                        921
+                      ],
+                      "feather": 8
+                    }
+                  ]
+                },
+                "m78": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        133,
+                        1236.0,
+                        36,
+                        40
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        159,
+                        1177.5,
+                        34,
+                        38
+                      ]
+                    }
+                  ],
+                  "feather": 5
+                },
+                "p78": {
+                  "op": "fill",
+                  "src": "media/ep007/images/cut04_start-2aba531bcd58437c.png",
+                  "mask": "@m78",
+                  "sigma": 16
+                },
+                "m456": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        124,
+                        1475.0,
+                        72,
+                        80
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        78,
+                        1375.5,
+                        56,
+                        62
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        98,
+                        1292.0,
+                        44,
+                        48
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        133,
+                        1236.0,
+                        36,
+                        40
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        159,
+                        1177.5,
+                        34,
+                        38
+                      ]
+                    }
+                  ],
+                  "feather": 6
+                },
+                "p4": {
+                  "op": "fill",
+                  "src": "media/ep007/images/cut04_start-2aba531bcd58437c.png",
+                  "mask": "@m456",
+                  "sigma": 26
+                },
+                "mf4": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        124,
+                        1475.0,
+                        75.60000000000001,
+                        84.0
+                      ]
+                    }
+                  ],
+                  "feather": 9
+                },
+                "f4": {
+                  "op": "cutout",
+                  "src": "@p78",
+                  "mask": "@mf4"
+                },
+                "mf5": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        78,
+                        1375.5,
+                        58.800000000000004,
+                        65.10000000000001
+                      ]
+                    }
+                  ],
+                  "feather": 9
+                },
+                "f5": {
+                  "op": "cutout",
+                  "src": "@p78",
+                  "mask": "@mf5"
+                },
+                "mf6": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        98,
+                        1292.0,
+                        46.2,
+                        50.400000000000006
+                      ]
+                    }
+                  ],
+                  "feather": 9
+                },
+                "f6": {
+                  "op": "cutout",
+                  "src": "@p78",
+                  "mask": "@mf6"
+                },
+                "m5": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "rect": [
+                        262,
+                        1580,
+                        330,
+                        150
+                      ]
+                    },
+                    {
+                      "rect": [
+                        440,
+                        1715,
+                        330,
+                        333
+                      ]
+                    }
+                  ],
+                  "feather": 10
+                },
+                "x5": {
+                  "op": "cutout",
+                  "src": "media/ep007/images/cut04_start-2aba531bcd58437c.png",
+                  "mask": "@m5"
+                },
+                "shadow_m": {
+                  "op": "mask",
+                  "size": [
+                    40,
+                    40
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        20,
+                        20,
+                        7,
+                        8
+                      ]
+                    },
+                    {
+                      "rect": [
+                        12,
+                        25,
+                        16,
+                        11
+                      ]
+                    }
+                  ],
+                  "feather": 1
+                },
+                "shadow_r": {
+                  "op": "crop",
+                  "src": "media/ep007/images/cut05_start-e852f68caabeaba2.png",
+                  "rect": [
+                    60,
+                    120,
+                    40,
+                    40
+                  ]
+                },
+                "shadow": {
+                  "op": "cutout",
+                  "src": "@shadow_r",
+                  "mask": "@shadow_m"
+                },
+                "t4": {
+                  "op": "glassbox",
+                  "size": [
+                    237,
+                    3
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "fill_alpha": 255,
+                  "edge_alpha": 255,
+                  "top_alpha": 255,
+                  "border": 1
+                },
+                "t4_g": {
+                  "op": "glassbox",
+                  "size": [
+                    237,
+                    12
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "fill_alpha": 60,
+                  "edge_alpha": 60,
+                  "top_alpha": 60,
+                  "border": 1
+                }
+              },
+              "shots": [
+                {
+                  "name": "きえた街灯",
+                  "duration": 3.0,
+                  "base": "media/ep007/images/cut01_start-92bc28bd7718350a.png",
+                  "camera": [
+                    [
+                      0,
+                      1.32,
+                      0.3,
+                      0.3
+                    ],
+                    [
+                      0.9,
+                      1.28,
+                      0.32,
+                      0.36
+                    ],
+                    [
+                      1.5,
+                      1.08,
+                      0.5,
+                      0.5
+                    ],
+                    [
+                      3,
+                      2.3,
+                      0.8,
+                      0.4
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "lamp_ground",
+                      "x": 190,
+                      "y": 980,
+                      "anchor": "center",
+                      "fade_out": [
+                        0.45,
+                        0.12
+                      ]
+                    },
+                    {
+                      "asset": "lamp_halo",
+                      "x": 204,
+                      "y": 372,
+                      "anchor": "center",
+                      "fade_out": [
+                        0.42,
+                        0.1
+                      ]
+                    },
+                    {
+                      "asset": "lamp_core",
+                      "x": 204,
+                      "y": 372,
+                      "anchor": "center",
+                      "fade_out": [
+                        0.4,
+                        0.1
+                      ]
+                    },
+                    {
+                      "asset": "lamp_halo",
+                      "x": 204,
+                      "y": 372,
+                      "anchor": "center",
+                      "fade_in": [
+                        0.6,
+                        0.03
+                      ],
+                      "fade_out": [
+                        0.68,
+                        0.08
+                      ],
+                      "opacity": 0.7
+                    },
+                    {
+                      "asset": "lamp_core",
+                      "x": 204,
+                      "y": 372,
+                      "anchor": "center",
+                      "fade_in": [
+                        0.6,
+                        0.03
+                      ],
+                      "fade_out": [
+                        0.68,
+                        0.1
+                      ],
+                      "opacity": 0.8
+                    },
+                    {
+                      "asset": "btn_glow",
+                      "x": 956,
+                      "y": 810,
+                      "anchor": "center",
+                      "fade_in": [
+                        1.2,
+                        0.12
+                      ]
+                    },
+                    {
+                      "asset": "pulse",
+                      "x": 765,
+                      "y": 1280,
+                      "anchor": "center",
+                      "fade_in": [
+                        1.6,
+                        0.06
+                      ],
+                      "fade_out": [
+                        1.7,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "pulse",
+                      "x": 372,
+                      "y": 1290,
+                      "anchor": "center",
+                      "fade_in": [
+                        1.72,
+                        0.06
+                      ],
+                      "fade_out": [
+                        1.82,
+                        0.3
+                      ]
+                    }
+                  ],
+                  "shake": [
+                    {
+                      "at": 1.72,
+                      "dur": 0.2,
+                      "amp": 1.5
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.15
+                  }
+                },
+                {
+                  "name": "あかりのたね",
+                  "duration": 4.0,
+                  "base": "media/ep007/images/cut02_start-0bf0428fb427589e.png",
+                  "camera": [
+                    [
+                      0,
+                      2.4,
+                      0.76,
+                      0.47
+                    ],
+                    [
+                      0.9,
+                      2.3,
+                      0.76,
+                      0.48
+                    ],
+                    [
+                      1.6,
+                      1.35,
+                      0.5,
+                      0.73
+                    ],
+                    [
+                      2.8,
+                      1.35,
+                      0.5,
+                      0.76
+                    ],
+                    [
+                      4,
+                      1.7,
+                      0.42,
+                      0.84
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "bell",
+                      "x": 591,
+                      "y": 1622,
+                      "anchor": "center"
+                    },
+                    {
+                      "asset": "k2",
+                      "x": 0,
+                      "y": 0,
+                      "fade_in": [
+                        2.4,
+                        0.15
+                      ]
+                    },
+                    {
+                      "asset": "touch",
+                      "x": 896,
+                      "y": 943,
+                      "anchor": "center",
+                      "fade_in": [
+                        0.75,
+                        0.1
+                      ],
+                      "fade_out": [
+                        1.1,
+                        0.5
+                      ]
+                    },
+                    {
+                      "asset": "seed_halo",
+                      "x": [
+                        [
+                          1.3,
+                          470
+                        ],
+                        [
+                          1.7,
+                          500
+                        ],
+                        [
+                          2.4,
+                          585
+                        ],
+                        [
+                          2.7,
+                          585
+                        ],
+                        [
+                          3.3,
+                          430
+                        ]
+                      ],
+                      "y": [
+                        [
+                          1.3,
+                          1520
+                        ],
+                        [
+                          1.7,
+                          1590
+                        ],
+                        [
+                          2.4,
+                          1560
+                        ],
+                        [
+                          2.7,
+                          1560
+                        ],
+                        [
+                          3.3,
+                          1790
+                        ]
+                      ],
+                      "anchor": "center",
+                      "fade_in": [
+                        1.3,
+                        0.15
+                      ],
+                      "fade_out": [
+                        3.35,
+                        0.2
+                      ]
+                    },
+                    {
+                      "asset": "seed",
+                      "x": [
+                        [
+                          1.3,
+                          470
+                        ],
+                        [
+                          1.7,
+                          500
+                        ],
+                        [
+                          2.4,
+                          585
+                        ],
+                        [
+                          2.7,
+                          585
+                        ],
+                        [
+                          3.3,
+                          430
+                        ]
+                      ],
+                      "y": [
+                        [
+                          1.3,
+                          1520
+                        ],
+                        [
+                          1.7,
+                          1590
+                        ],
+                        [
+                          2.4,
+                          1560
+                        ],
+                        [
+                          2.7,
+                          1560
+                        ],
+                        [
+                          3.3,
+                          1790
+                        ]
+                      ],
+                      "anchor": "center",
+                      "fade_in": [
+                        1.3,
+                        0.12
+                      ],
+                      "fade_out": [
+                        3.4,
+                        0.15
+                      ]
+                    },
+                    {
+                      "asset": "bloom",
+                      "x": 430,
+                      "y": 1790,
+                      "anchor": "center",
+                      "fade_in": [
+                        3.35,
+                        0.12
+                      ],
+                      "fade_out": [
+                        3.55,
+                        0.4
+                      ]
+                    },
+                    {
+                      "asset": "fl_a",
+                      "x": 430,
+                      "y": 1790,
+                      "anchor": "center",
+                      "fade_in": [
+                        3.4,
+                        0.25
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.25
+                  }
+                },
+                {
+                  "name": "ひとつめ、ふたつめ",
+                  "duration": 4.0,
+                  "base": "media/ep007/images/cut03_start-d4b66faa8bd49457.png",
+                  "camera": [
+                    [
+                      0,
+                      1.75,
+                      0.44,
+                      0.84
+                    ],
+                    [
+                      1,
+                      1.6,
+                      0.4,
+                      0.82
+                    ],
+                    [
+                      2.6,
+                      1.45,
+                      0.33,
+                      0.78
+                    ],
+                    [
+                      4,
+                      1.2,
+                      0.42,
+                      0.72
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "bloom",
+                      "x": 488,
+                      "y": 1710,
+                      "anchor": "center",
+                      "fade_in": [
+                        0.2,
+                        0.15
+                      ],
+                      "fade_out": [
+                        0.45,
+                        0.5
+                      ]
+                    },
+                    {
+                      "asset": "bloom",
+                      "x": 318,
+                      "y": 1668,
+                      "anchor": "center",
+                      "fade_in": [
+                        1.15,
+                        0.1
+                      ],
+                      "fade_out": [
+                        1.35,
+                        0.5
+                      ]
+                    },
+                    {
+                      "asset": "fl_b",
+                      "x": 318,
+                      "y": 1655,
+                      "anchor": "center",
+                      "fade_in": [
+                        1.2,
+                        0.2
+                      ]
+                    },
+                    {
+                      "asset": "bloom_s",
+                      "x": 186,
+                      "y": 1600,
+                      "anchor": "center",
+                      "fade_in": [
+                        2.15,
+                        0.1
+                      ],
+                      "fade_out": [
+                        2.35,
+                        0.5
+                      ]
+                    },
+                    {
+                      "asset": "fl_c",
+                      "x": 186,
+                      "y": 1595,
+                      "anchor": "center",
+                      "fade_in": [
+                        2.2,
+                        0.2
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.3
+                  }
+                },
+                {
+                  "name": "花の道",
+                  "duration": 5.0,
+                  "base": "@p4",
+                  "camera": [
+                    [
+                      0,
+                      1.3,
+                      0.4,
+                      0.8
+                    ],
+                    [
+                      2.4,
+                      1.55,
+                      0.2,
+                      0.68
+                    ],
+                    [
+                      3.2,
+                      1.5,
+                      0.2,
+                      0.66
+                    ],
+                    [
+                      5,
+                      1.05,
+                      0.48,
+                      0.55
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "t4_g",
+                      "x": 529.0,
+                      "y": 1389.0,
+                      "anchor": "center",
+                      "angle": 20.272685613309864
+                    },
+                    {
+                      "asset": "t4",
+                      "x": 529.0,
+                      "y": 1389.0,
+                      "anchor": "center",
+                      "angle": 20.272685613309864
+                    },
+                    {
+                      "asset": "f4",
+                      "x": 0,
+                      "y": 0,
+                      "fade_in": [
+                        0.6,
+                        0.2
+                      ]
+                    },
+                    {
+                      "asset": "f5",
+                      "x": 0,
+                      "y": 0,
+                      "fade_in": [
+                        1.4,
+                        0.2
+                      ]
+                    },
+                    {
+                      "asset": "f6",
+                      "x": 0,
+                      "y": 0,
+                      "fade_in": [
+                        2.2,
+                        0.2
+                      ]
+                    },
+                    {
+                      "asset": "bloom_s",
+                      "x": 124,
+                      "y": 1455,
+                      "anchor": "center",
+                      "fade_in": [
+                        0.5499999999999999,
+                        0.1
+                      ],
+                      "fade_out": [
+                        0.75,
+                        0.5
+                      ]
+                    },
+                    {
+                      "asset": "bloom_s",
+                      "x": 78,
+                      "y": 1360,
+                      "anchor": "center",
+                      "fade_in": [
+                        1.3499999999999999,
+                        0.1
+                      ],
+                      "fade_out": [
+                        1.5499999999999998,
+                        0.5
+                      ]
+                    },
+                    {
+                      "asset": "bloom_s",
+                      "x": 98,
+                      "y": 1280,
+                      "anchor": "center",
+                      "fade_in": [
+                        2.1500000000000004,
+                        0.1
+                      ],
+                      "fade_out": [
+                        2.35,
+                        0.5
+                      ]
+                    },
+                    {
+                      "asset": "step",
+                      "x": 160,
+                      "y": 1190,
+                      "anchor": "center",
+                      "fade_in": [
+                        2.3,
+                        0.5
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.4
+                  }
+                },
+                {
+                  "name": "だれかいる",
+                  "duration": 4.0,
+                  "base": "media/ep007/images/cut05_start-e852f68caabeaba2.png",
+                  "camera": [
+                    [
+                      0,
+                      1.08,
+                      0.48,
+                      0.6
+                    ],
+                    [
+                      1.0,
+                      1.15,
+                      0.4,
+                      0.58
+                    ],
+                    [
+                      2.6,
+                      3.0,
+                      0.2170486111111111,
+                      0.41232421875
+                    ],
+                    [
+                      4,
+                      3.3,
+                      0.2070486111111111,
+                      0.39232421875
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "x5",
+                      "x": 0,
+                      "y": 0
+                    },
+                    {
+                      "asset": "step",
+                      "x": 160,
+                      "y": 1190,
+                      "anchor": "center"
+                    },
+                    {
+                      "asset": "pulse",
+                      "x": 395,
+                      "y": 1535,
+                      "anchor": "center",
+                      "fade_in": [
+                        0.4,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.5,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "pulse",
+                      "x": 220,
+                      "y": 1262,
+                      "anchor": "center",
+                      "fade_in": [
+                        0.5,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.6,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "shadow",
+                      "x": [
+                        [
+                          1.9,
+                          207
+                        ],
+                        [
+                          2.7,
+                          227
+                        ]
+                      ],
+                      "y": 787,
+                      "anchor": "center",
+                      "fade_in": [
+                        1.9,
+                        0.5
+                      ]
+                    }
+                  ],
+                  "shake": [
+                    {
+                      "at": 0.5,
+                      "dur": 0.2,
+                      "amp": 1.2
+                    }
+                  ]
+                }
+              ],
+              "sound": {
+                "seed": 17,
+                "ambience": [
+                  {
+                    "type": "hum",
+                    "freq": 50,
+                    "gain_db": -34,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 0.6
+                  },
+                  {
+                    "type": "wind",
+                    "gain_db": -40,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 1.0
+                  },
+                  {
+                    "type": "rain",
+                    "gain_db": -42,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 0.8
+                  }
+                ],
+                "events": [
+                  {
+                    "t": 0.4,
+                    "type": "click",
+                    "gain_db": -20,
+                    "freq": 3200
+                  },
+                  {
+                    "t": 0.5,
+                    "type": "rattle",
+                    "gain_db": -26,
+                    "count": 2
+                  },
+                  {
+                    "t": 0.65,
+                    "type": "whoosh",
+                    "gain_db": -26,
+                    "dur": 0.5,
+                    "up": false
+                  },
+                  {
+                    "t": 1.2,
+                    "type": "click",
+                    "gain_db": -14
+                  },
+                  {
+                    "t": 1.7,
+                    "type": "click",
+                    "gain_db": -20,
+                    "freq": 2600
+                  },
+                  {
+                    "t": 2.2,
+                    "type": "knock",
+                    "gain_db": -23,
+                    "freq": 420,
+                    "dur": 0.08
+                  },
+                  {
+                    "t": 2.7,
+                    "type": "knock",
+                    "gain_db": -23,
+                    "freq": 400,
+                    "dur": 0.08
+                  },
+                  {
+                    "t": 3.8,
+                    "type": "click",
+                    "gain_db": -14,
+                    "freq": 1800,
+                    "pan": 0.2
+                  },
+                  {
+                    "t": 4.4,
+                    "type": "rattle",
+                    "gain_db": -24,
+                    "count": 1
+                  },
+                  {
+                    "t": 5.4,
+                    "type": "whoosh",
+                    "gain_db": -32,
+                    "dur": 0.4,
+                    "up": false
+                  },
+                  {
+                    "t": 6.3,
+                    "type": "knock",
+                    "gain_db": -22,
+                    "freq": 700,
+                    "dur": 0.06
+                  },
+                  {
+                    "t": 6.4,
+                    "type": "pop",
+                    "gain_db": -18
+                  },
+                  {
+                    "t": 8.2,
+                    "type": "pop",
+                    "gain_db": -19,
+                    "pan": -0.15
+                  },
+                  {
+                    "t": 9.2,
+                    "type": "pop",
+                    "gain_db": -20,
+                    "pan": -0.3
+                  },
+                  {
+                    "t": 11.6,
+                    "type": "pop",
+                    "gain_db": -20,
+                    "pan": -0.4
+                  },
+                  {
+                    "t": 12.4,
+                    "type": "pop",
+                    "gain_db": -21,
+                    "pan": -0.45
+                  },
+                  {
+                    "t": 13.2,
+                    "type": "pop",
+                    "gain_db": -22,
+                    "pan": -0.45
+                  },
+                  {
+                    "t": 14.6,
+                    "type": "knock",
+                    "gain_db": -24,
+                    "freq": 420,
+                    "dur": 0.08,
+                    "pan": -0.2
+                  },
+                  {
+                    "t": 15.3,
+                    "type": "knock",
+                    "gain_db": -26,
+                    "freq": 400,
+                    "dur": 0.08,
+                    "pan": -0.35
+                  },
+                  {
+                    "t": 16.4,
+                    "type": "click",
+                    "gain_db": -20,
+                    "freq": 2600
+                  },
+                  {
+                    "t": 18.0,
+                    "type": "knock",
+                    "gain_db": -27,
+                    "freq": 300,
+                    "dur": 0.1,
+                    "pan": -0.5
+                  }
+                ],
+                "music": {
+                  "gain_db": -16,
+                  "notes": [
+                    [
+                      1.25,
+                      "glass",
+                      "A3",
+                      1.6,
+                      {
+                        "gain_db": -6
+                      }
+                    ],
+                    [
+                      3.8,
+                      "celesta",
+                      "C6",
+                      0.6
+                    ],
+                    [
+                      4.3,
+                      "celesta",
+                      "D6",
+                      0.6
+                    ],
+                    [
+                      4.8,
+                      "celesta",
+                      "E6",
+                      0.6
+                    ],
+                    [
+                      5.4,
+                      "celesta",
+                      "G6",
+                      0.8
+                    ],
+                    [
+                      6.45,
+                      "musicbox",
+                      "C5",
+                      1.6,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      8.2,
+                      "musicbox",
+                      "D5",
+                      1.6,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      9.2,
+                      "musicbox",
+                      "E5",
+                      1.8,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      9.2,
+                      "glass",
+                      "C4",
+                      2.2,
+                      {
+                        "gain_db": -8
+                      }
+                    ],
+                    [
+                      11.6,
+                      "musicbox",
+                      "G5",
+                      1.4,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      12.4,
+                      "musicbox",
+                      "A5",
+                      1.4,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      13.2,
+                      "musicbox",
+                      "C6",
+                      2.2,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      13.3,
+                      "musicbox",
+                      "E6",
+                      2.2,
+                      {
+                        "gain_db": -3
+                      }
+                    ],
+                    [
+                      13.4,
+                      "musicbox",
+                      "G5",
+                      2.2,
+                      {
+                        "gain_db": -3
+                      }
+                    ],
+                    [
+                      13.2,
+                      "glass",
+                      "C4",
+                      2.8,
+                      {
+                        "gain_db": -6
+                      }
+                    ],
+                    [
+                      14.9,
+                      "celesta",
+                      "E6",
+                      0.8
+                    ],
+                    [
+                      16.5,
+                      "musicbox",
+                      "G5",
+                      0.9,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      17.2,
+                      "musicbox",
+                      "A5",
+                      0.9,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      18.0,
+                      "glass",
+                      "F4",
+                      2.0,
+                      {
+                        "gain_db": -5
+                      }
+                    ],
+                    [
+                      18.4,
+                      "musicbox",
+                      "D6",
+                      1.5,
+                      {
+                        "gain_db": -2
+                      }
+                    ]
+                  ]
+                }
+              }
+            },
+            "inputs": {
+              "media/ep007/images/cut02_start-0bf0428fb427589e.png": "b0094d5c6f486901253e838ae91db98e2af4c27fe80019ef61ce7a8180208ace",
+              "media/ep007/images/cut03_start-d4b66faa8bd49457.png": "70e9459e3cadf9af74219818bd233a02533018b12bedd3df1b3e439c0ea152c6",
+              "media/ep007/images/cut04_start-2aba531bcd58437c.png": "694ea2a957d826eb5d515091e5c1afb42401e1e360fcedbdc1f3b464379eb839",
+              "media/ep007/images/cut05_start-e852f68caabeaba2.png": "813befe1dbcbd5bb833298daa17062e1b32f9ece8087af0ac8a6e9c44c4d7479",
+              "media/ep007/images/cut01_start-92bc28bd7718350a.png": "ede9126046339036e8c551dcabb65a635b7ec95a25ec44ad11ba84850badbf48"
+            }
+          },
+          "file": "media/ep007/videos/roughcut-87d8973b628eadb9.mp4",
+          "format": "mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 20.0,
+          "bytes": 24864680,
+          "sha256": "004ce13fdf6f854ee69e364bf636a2d9c6a5d2c93760d828b80861bfab02c9ac",
+          "cost_usd": 0.0,
+          "created_at": "2026-12-24T10:12:54+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1dLUwXGRbXL82q4s3OBNLrFad71vRKb9A",
+            "at": "2026-12-24T10:19:46+00:00"
+          }
+        },
+        {
+          "key": "sha256:a38066a463455051fa59672abd2e2bcb227a09dd67b267182a249fb5d316ee21",
+          "status": "complete",
+          "kind": "roughcut",
+          "conditions": {
+            "kind": "roughcut",
+            "version": 1,
+            "episode": 7,
+            "spec": {
+              "episode": 7,
+              "purpose": "仮編集（既存素材だけ・追加課金なし）",
+              "notes": [
+                "カット1：消灯した絵に街灯の灯りを重ね、0.4秒で消す。下段・画面右端のボタンは1.2秒で光る",
+                "カット2：鈴を、カット3の鈴（登録どおりの形）の切り抜きに差し替え。種は光るボタンの円の切り抜き＋光。置いた種が花になる",
+                "カット3：画像の花は1つ。2つ目・3つ目は同じ花の切り抜き",
+                "カット4：画像の花は8つ。奥の2つを消して台本どおり6つにし、4〜6つ目を順に現す。糸はモチの糸巻きからポコの体の陰へ描き足す",
+                "カット5：手前の花へ伸びた余分な糸を、カット4の同じ場所で差し替え。丸い窓に小さな影を合成",
+                "音：すべて合成音"
+              ],
+              "output": {
+                "width": 1080,
+                "height": 1920,
+                "fps": 30
+              },
+              "assets": {
+                "lamp_core": {
+                  "op": "glow",
+                  "radius": 34,
+                  "color": [
+                    255,
+                    232,
+                    170
+                  ],
+                  "alpha": 1.0
+                },
+                "lamp_halo": {
+                  "op": "glow",
+                  "radius": 190,
+                  "color": [
+                    255,
+                    180,
+                    80
+                  ],
+                  "alpha": 0.75
+                },
+                "lamp_ground": {
+                  "op": "glow",
+                  "radius": 330,
+                  "color": [
+                    255,
+                    170,
+                    80
+                  ],
+                  "alpha": 0.32
+                },
+                "btn_glow": {
+                  "op": "glow",
+                  "radius": 40,
+                  "color": [
+                    255,
+                    186,
+                    90
+                  ],
+                  "alpha": 1.0
+                },
+                "touch": {
+                  "op": "glow",
+                  "radius": 64,
+                  "color": [
+                    255,
+                    214,
+                    140
+                  ],
+                  "alpha": 0.9
+                },
+                "pulse": {
+                  "op": "glow",
+                  "radius": 26,
+                  "color": [
+                    255,
+                    226,
+                    150
+                  ],
+                  "alpha": 0.95
+                },
+                "seed_halo": {
+                  "op": "glow",
+                  "radius": 60,
+                  "color": [
+                    255,
+                    190,
+                    90
+                  ],
+                  "alpha": 0.75
+                },
+                "bloom": {
+                  "op": "glow",
+                  "radius": 150,
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "alpha": 0.6,
+                  "ry": 110
+                },
+                "bloom_s": {
+                  "op": "glow",
+                  "radius": 80,
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "alpha": 0.6,
+                  "ry": 60
+                },
+                "step": {
+                  "op": "glow",
+                  "radius": 150,
+                  "color": [
+                    255,
+                    180,
+                    90
+                  ],
+                  "alpha": 0.2,
+                  "ry": 46
+                },
+                "win": {
+                  "op": "glow",
+                  "radius": 70,
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "alpha": 0.55
+                },
+                "seed_r": {
+                  "op": "crop",
+                  "src": "media/ep007/images/cut02_start-0bf0428fb427589e.png",
+                  "rect": [
+                    872,
+                    919,
+                    48,
+                    48
+                  ]
+                },
+                "seed_m": {
+                  "op": "mask",
+                  "size": [
+                    48,
+                    48
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        24,
+                        24,
+                        15,
+                        17
+                      ]
+                    }
+                  ],
+                  "feather": 1
+                },
+                "seed_c": {
+                  "op": "cutout",
+                  "src": "@seed_r",
+                  "mask": "@seed_m"
+                },
+                "seed": {
+                  "op": "crop",
+                  "src": "@seed_c",
+                  "rect": [
+                    0,
+                    0,
+                    48,
+                    48
+                  ],
+                  "height": 46
+                },
+                "fl_a_r": {
+                  "op": "crop",
+                  "src": "media/ep007/images/cut03_start-d4b66faa8bd49457.png",
+                  "rect": [
+                    348,
+                    1590,
+                    280,
+                    260
+                  ]
+                },
+                "fl_a_m": {
+                  "op": "mask",
+                  "size": [
+                    280,
+                    260
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        140,
+                        112,
+                        84,
+                        80
+                      ]
+                    }
+                  ],
+                  "feather": 24
+                },
+                "fl_a_c": {
+                  "op": "cutout",
+                  "src": "@fl_a_r",
+                  "mask": "@fl_a_m"
+                },
+                "fl_a": {
+                  "op": "crop",
+                  "src": "@fl_a_c",
+                  "rect": [
+                    0,
+                    0,
+                    280,
+                    260
+                  ],
+                  "height": 260
+                },
+                "fl_b_r": {
+                  "op": "crop",
+                  "src": "media/ep007/images/cut03_start-d4b66faa8bd49457.png",
+                  "rect": [
+                    348,
+                    1590,
+                    280,
+                    260
+                  ]
+                },
+                "fl_b_m": {
+                  "op": "mask",
+                  "size": [
+                    280,
+                    260
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        140,
+                        112,
+                        84,
+                        80
+                      ]
+                    }
+                  ],
+                  "feather": 24
+                },
+                "fl_b_c": {
+                  "op": "cutout",
+                  "src": "@fl_b_r",
+                  "mask": "@fl_b_m"
+                },
+                "fl_b": {
+                  "op": "crop",
+                  "src": "@fl_b_c",
+                  "rect": [
+                    0,
+                    0,
+                    280,
+                    260
+                  ],
+                  "height": 218
+                },
+                "fl_c_r": {
+                  "op": "crop",
+                  "src": "media/ep007/images/cut03_start-d4b66faa8bd49457.png",
+                  "rect": [
+                    348,
+                    1590,
+                    280,
+                    260
+                  ]
+                },
+                "fl_c_m": {
+                  "op": "mask",
+                  "size": [
+                    280,
+                    260
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        140,
+                        112,
+                        84,
+                        80
+                      ]
+                    }
+                  ],
+                  "feather": 24
+                },
+                "fl_c_c": {
+                  "op": "cutout",
+                  "src": "@fl_c_r",
+                  "mask": "@fl_c_m"
+                },
+                "fl_c": {
+                  "op": "crop",
+                  "src": "@fl_c_c",
+                  "rect": [
+                    0,
+                    0,
+                    280,
+                    260
+                  ],
+                  "height": 180
+                },
+                "bell_r": {
+                  "op": "crop",
+                  "src": "media/ep007/images/cut03_start-d4b66faa8bd49457.png",
+                  "rect": [
+                    545,
+                    1540,
+                    80,
+                    104
+                  ]
+                },
+                "bell_m": {
+                  "op": "mask",
+                  "size": [
+                    80,
+                    104
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        38,
+                        15,
+                        13,
+                        12
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        39,
+                        46,
+                        26,
+                        22
+                      ]
+                    },
+                    {
+                      "rect": [
+                        11,
+                        50,
+                        57,
+                        22
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        40,
+                        78,
+                        37,
+                        12
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        39,
+                        90,
+                        10,
+                        10
+                      ]
+                    }
+                  ],
+                  "feather": 1.2
+                },
+                "bell_c": {
+                  "op": "cutout",
+                  "src": "@bell_r",
+                  "mask": "@bell_m"
+                },
+                "bell": {
+                  "op": "crop",
+                  "src": "@bell_c",
+                  "rect": [
+                    0,
+                    0,
+                    80,
+                    104
+                  ],
+                  "height": 112
+                },
+                "mb": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        896,
+                        943,
+                        23,
+                        23
+                      ]
+                    }
+                  ],
+                  "feather": 4
+                },
+                "k2": {
+                  "op": "fill",
+                  "src": "media/ep007/images/cut02_start-0bf0428fb427589e.png",
+                  "mask": "@mb",
+                  "sigma": 9,
+                  "patches": [
+                    {
+                      "from": [
+                        836,
+                        921,
+                        44,
+                        44
+                      ],
+                      "to": [
+                        874,
+                        921
+                      ],
+                      "feather": 8
+                    }
+                  ]
+                },
+                "m78": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        133,
+                        1236.0,
+                        36,
+                        40
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        159,
+                        1177.5,
+                        34,
+                        38
+                      ]
+                    }
+                  ],
+                  "feather": 5
+                },
+                "p78": {
+                  "op": "fill",
+                  "src": "media/ep007/images/cut04_start-2aba531bcd58437c.png",
+                  "mask": "@m78",
+                  "sigma": 16
+                },
+                "m456": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        124,
+                        1475.0,
+                        72,
+                        80
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        78,
+                        1375.5,
+                        56,
+                        62
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        98,
+                        1292.0,
+                        44,
+                        48
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        133,
+                        1236.0,
+                        36,
+                        40
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        159,
+                        1177.5,
+                        34,
+                        38
+                      ]
+                    }
+                  ],
+                  "feather": 6
+                },
+                "p4": {
+                  "op": "fill",
+                  "src": "media/ep007/images/cut04_start-2aba531bcd58437c.png",
+                  "mask": "@m456",
+                  "sigma": 26
+                },
+                "mf4": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        124,
+                        1475.0,
+                        75.60000000000001,
+                        84.0
+                      ]
+                    }
+                  ],
+                  "feather": 9
+                },
+                "f4": {
+                  "op": "cutout",
+                  "src": "@p78",
+                  "mask": "@mf4"
+                },
+                "mf5": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        78,
+                        1375.5,
+                        58.800000000000004,
+                        65.10000000000001
+                      ]
+                    }
+                  ],
+                  "feather": 9
+                },
+                "f5": {
+                  "op": "cutout",
+                  "src": "@p78",
+                  "mask": "@mf5"
+                },
+                "mf6": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        98,
+                        1292.0,
+                        46.2,
+                        50.400000000000006
+                      ]
+                    }
+                  ],
+                  "feather": 9
+                },
+                "f6": {
+                  "op": "cutout",
+                  "src": "@p78",
+                  "mask": "@mf6"
+                },
+                "m5": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "rect": [
+                        262,
+                        1580,
+                        330,
+                        150
+                      ]
+                    },
+                    {
+                      "rect": [
+                        440,
+                        1715,
+                        330,
+                        333
+                      ]
+                    }
+                  ],
+                  "feather": 10
+                },
+                "x5": {
+                  "op": "cutout",
+                  "src": "media/ep007/images/cut04_start-2aba531bcd58437c.png",
+                  "mask": "@m5"
+                },
+                "shadow_m": {
+                  "op": "mask",
+                  "size": [
+                    40,
+                    40
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        20,
+                        20,
+                        8.5,
+                        9
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        20,
+                        34,
+                        11,
+                        9
+                      ]
+                    }
+                  ],
+                  "feather": 1
+                },
+                "shadow_r": {
+                  "op": "crop",
+                  "src": "media/ep007/images/cut05_start-e852f68caabeaba2.png",
+                  "rect": [
+                    60,
+                    120,
+                    40,
+                    40
+                  ]
+                },
+                "shadow": {
+                  "op": "cutout",
+                  "src": "@shadow_r",
+                  "mask": "@shadow_m"
+                },
+                "t4": {
+                  "op": "glassbox",
+                  "size": [
+                    175,
+                    3
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "fill_alpha": 255,
+                  "edge_alpha": 255,
+                  "top_alpha": 255,
+                  "border": 1
+                },
+                "t4_g": {
+                  "op": "glassbox",
+                  "size": [
+                    175,
+                    12
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "fill_alpha": 60,
+                  "edge_alpha": 60,
+                  "top_alpha": 60,
+                  "border": 1
+                }
+              },
+              "shots": [
+                {
+                  "name": "きえた街灯",
+                  "duration": 3.0,
+                  "base": "media/ep007/images/cut01_start-92bc28bd7718350a.png",
+                  "camera": [
+                    [
+                      0,
+                      1.32,
+                      0.3,
+                      0.3
+                    ],
+                    [
+                      0.9,
+                      1.28,
+                      0.32,
+                      0.36
+                    ],
+                    [
+                      1.5,
+                      1.08,
+                      0.5,
+                      0.5
+                    ],
+                    [
+                      3,
+                      2.3,
+                      0.8,
+                      0.4
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "lamp_ground",
+                      "x": 190,
+                      "y": 980,
+                      "anchor": "center",
+                      "fade_out": [
+                        0.45,
+                        0.12
+                      ]
+                    },
+                    {
+                      "asset": "lamp_halo",
+                      "x": 204,
+                      "y": 372,
+                      "anchor": "center",
+                      "fade_out": [
+                        0.42,
+                        0.1
+                      ]
+                    },
+                    {
+                      "asset": "lamp_core",
+                      "x": 204,
+                      "y": 372,
+                      "anchor": "center",
+                      "fade_out": [
+                        0.4,
+                        0.1
+                      ]
+                    },
+                    {
+                      "asset": "lamp_halo",
+                      "x": 204,
+                      "y": 372,
+                      "anchor": "center",
+                      "fade_in": [
+                        0.6,
+                        0.03
+                      ],
+                      "fade_out": [
+                        0.68,
+                        0.08
+                      ],
+                      "opacity": 0.7
+                    },
+                    {
+                      "asset": "lamp_core",
+                      "x": 204,
+                      "y": 372,
+                      "anchor": "center",
+                      "fade_in": [
+                        0.6,
+                        0.03
+                      ],
+                      "fade_out": [
+                        0.68,
+                        0.1
+                      ],
+                      "opacity": 0.8
+                    },
+                    {
+                      "asset": "btn_glow",
+                      "x": 956,
+                      "y": 810,
+                      "anchor": "center",
+                      "fade_in": [
+                        1.2,
+                        0.12
+                      ]
+                    },
+                    {
+                      "asset": "pulse",
+                      "x": 765,
+                      "y": 1280,
+                      "anchor": "center",
+                      "fade_in": [
+                        1.6,
+                        0.06
+                      ],
+                      "fade_out": [
+                        1.7,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "pulse",
+                      "x": 372,
+                      "y": 1290,
+                      "anchor": "center",
+                      "fade_in": [
+                        1.72,
+                        0.06
+                      ],
+                      "fade_out": [
+                        1.82,
+                        0.3
+                      ]
+                    }
+                  ],
+                  "shake": [
+                    {
+                      "at": 1.72,
+                      "dur": 0.2,
+                      "amp": 1.5
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.15
+                  }
+                },
+                {
+                  "name": "あかりのたね",
+                  "duration": 4.0,
+                  "base": "media/ep007/images/cut02_start-0bf0428fb427589e.png",
+                  "camera": [
+                    [
+                      0,
+                      2.4,
+                      0.76,
+                      0.47
+                    ],
+                    [
+                      0.9,
+                      2.3,
+                      0.76,
+                      0.48
+                    ],
+                    [
+                      1.6,
+                      1.35,
+                      0.5,
+                      0.73
+                    ],
+                    [
+                      2.8,
+                      1.35,
+                      0.5,
+                      0.76
+                    ],
+                    [
+                      4,
+                      1.7,
+                      0.42,
+                      0.84
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "bell",
+                      "x": 551,
+                      "y": 1592
+                    },
+                    {
+                      "asset": "k2",
+                      "x": 0,
+                      "y": 0,
+                      "fade_in": [
+                        2.4,
+                        0.15
+                      ]
+                    },
+                    {
+                      "asset": "touch",
+                      "x": 896,
+                      "y": 943,
+                      "anchor": "center",
+                      "fade_in": [
+                        0.75,
+                        0.1
+                      ],
+                      "fade_out": [
+                        1.1,
+                        0.5
+                      ]
+                    },
+                    {
+                      "asset": "seed_halo",
+                      "x": [
+                        [
+                          1.3,
+                          470
+                        ],
+                        [
+                          1.7,
+                          500
+                        ],
+                        [
+                          2.4,
+                          585
+                        ],
+                        [
+                          2.7,
+                          585
+                        ],
+                        [
+                          3.3,
+                          430
+                        ]
+                      ],
+                      "y": [
+                        [
+                          1.3,
+                          1520
+                        ],
+                        [
+                          1.7,
+                          1590
+                        ],
+                        [
+                          2.4,
+                          1560
+                        ],
+                        [
+                          2.7,
+                          1560
+                        ],
+                        [
+                          3.3,
+                          1790
+                        ]
+                      ],
+                      "anchor": "center",
+                      "fade_in": [
+                        1.3,
+                        0.15
+                      ],
+                      "fade_out": [
+                        3.35,
+                        0.2
+                      ]
+                    },
+                    {
+                      "asset": "seed",
+                      "x": [
+                        [
+                          1.3,
+                          470
+                        ],
+                        [
+                          1.7,
+                          500
+                        ],
+                        [
+                          2.4,
+                          585
+                        ],
+                        [
+                          2.7,
+                          585
+                        ],
+                        [
+                          3.3,
+                          430
+                        ]
+                      ],
+                      "y": [
+                        [
+                          1.3,
+                          1520
+                        ],
+                        [
+                          1.7,
+                          1590
+                        ],
+                        [
+                          2.4,
+                          1560
+                        ],
+                        [
+                          2.7,
+                          1560
+                        ],
+                        [
+                          3.3,
+                          1790
+                        ]
+                      ],
+                      "anchor": "center",
+                      "fade_in": [
+                        1.3,
+                        0.12
+                      ],
+                      "fade_out": [
+                        3.4,
+                        0.15
+                      ]
+                    },
+                    {
+                      "asset": "bloom",
+                      "x": 430,
+                      "y": 1790,
+                      "anchor": "center",
+                      "fade_in": [
+                        3.35,
+                        0.12
+                      ],
+                      "fade_out": [
+                        3.55,
+                        0.4
+                      ]
+                    },
+                    {
+                      "asset": "fl_a",
+                      "x": 430,
+                      "y": 1790,
+                      "anchor": "center",
+                      "fade_in": [
+                        3.4,
+                        0.25
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.25
+                  }
+                },
+                {
+                  "name": "ひとつめ、ふたつめ",
+                  "duration": 4.0,
+                  "base": "media/ep007/images/cut03_start-d4b66faa8bd49457.png",
+                  "camera": [
+                    [
+                      0,
+                      1.75,
+                      0.44,
+                      0.84
+                    ],
+                    [
+                      1,
+                      1.6,
+                      0.4,
+                      0.82
+                    ],
+                    [
+                      2.6,
+                      1.45,
+                      0.33,
+                      0.78
+                    ],
+                    [
+                      4,
+                      1.2,
+                      0.42,
+                      0.72
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "bloom",
+                      "x": 488,
+                      "y": 1710,
+                      "anchor": "center",
+                      "fade_in": [
+                        0.2,
+                        0.15
+                      ],
+                      "fade_out": [
+                        0.45,
+                        0.5
+                      ]
+                    },
+                    {
+                      "asset": "bloom",
+                      "x": 318,
+                      "y": 1668,
+                      "anchor": "center",
+                      "fade_in": [
+                        1.15,
+                        0.1
+                      ],
+                      "fade_out": [
+                        1.35,
+                        0.5
+                      ]
+                    },
+                    {
+                      "asset": "fl_b",
+                      "x": 318,
+                      "y": 1655,
+                      "anchor": "center",
+                      "fade_in": [
+                        1.2,
+                        0.2
+                      ]
+                    },
+                    {
+                      "asset": "bloom_s",
+                      "x": 186,
+                      "y": 1600,
+                      "anchor": "center",
+                      "fade_in": [
+                        2.15,
+                        0.1
+                      ],
+                      "fade_out": [
+                        2.35,
+                        0.5
+                      ]
+                    },
+                    {
+                      "asset": "fl_c",
+                      "x": 186,
+                      "y": 1595,
+                      "anchor": "center",
+                      "fade_in": [
+                        2.2,
+                        0.2
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.3
+                  }
+                },
+                {
+                  "name": "花の道",
+                  "duration": 5.0,
+                  "base": "@p4",
+                  "camera": [
+                    [
+                      0,
+                      1.3,
+                      0.4,
+                      0.8
+                    ],
+                    [
+                      2.4,
+                      1.55,
+                      0.2,
+                      0.68
+                    ],
+                    [
+                      3.2,
+                      1.5,
+                      0.2,
+                      0.66
+                    ],
+                    [
+                      5,
+                      1.05,
+                      0.48,
+                      0.55
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "t4_g",
+                      "x": 505.0,
+                      "y": 1371.0,
+                      "anchor": "center",
+                      "angle": 13.877529803208008
+                    },
+                    {
+                      "asset": "t4",
+                      "x": 505.0,
+                      "y": 1371.0,
+                      "anchor": "center",
+                      "angle": 13.877529803208008
+                    },
+                    {
+                      "asset": "f4",
+                      "x": 0,
+                      "y": 0,
+                      "fade_in": [
+                        0.6,
+                        0.2
+                      ]
+                    },
+                    {
+                      "asset": "f5",
+                      "x": 0,
+                      "y": 0,
+                      "fade_in": [
+                        1.4,
+                        0.2
+                      ]
+                    },
+                    {
+                      "asset": "f6",
+                      "x": 0,
+                      "y": 0,
+                      "fade_in": [
+                        2.2,
+                        0.2
+                      ]
+                    },
+                    {
+                      "asset": "bloom_s",
+                      "x": 124,
+                      "y": 1455,
+                      "anchor": "center",
+                      "fade_in": [
+                        0.5499999999999999,
+                        0.1
+                      ],
+                      "fade_out": [
+                        0.75,
+                        0.5
+                      ]
+                    },
+                    {
+                      "asset": "bloom_s",
+                      "x": 78,
+                      "y": 1360,
+                      "anchor": "center",
+                      "fade_in": [
+                        1.3499999999999999,
+                        0.1
+                      ],
+                      "fade_out": [
+                        1.5499999999999998,
+                        0.5
+                      ]
+                    },
+                    {
+                      "asset": "bloom_s",
+                      "x": 98,
+                      "y": 1280,
+                      "anchor": "center",
+                      "fade_in": [
+                        2.1500000000000004,
+                        0.1
+                      ],
+                      "fade_out": [
+                        2.35,
+                        0.5
+                      ]
+                    },
+                    {
+                      "asset": "step",
+                      "x": 165,
+                      "y": 1178,
+                      "anchor": "center",
+                      "fade_in": [
+                        2.3,
+                        0.5
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.4
+                  }
+                },
+                {
+                  "name": "だれかいる",
+                  "duration": 4.0,
+                  "base": "media/ep007/images/cut05_start-e852f68caabeaba2.png",
+                  "camera": [
+                    [
+                      0,
+                      1.08,
+                      0.48,
+                      0.6
+                    ],
+                    [
+                      1.0,
+                      1.15,
+                      0.4,
+                      0.58
+                    ],
+                    [
+                      2.6,
+                      3.0,
+                      0.2170486111111111,
+                      0.41232421875
+                    ],
+                    [
+                      4,
+                      3.3,
+                      0.2070486111111111,
+                      0.39232421875
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "x5",
+                      "x": 0,
+                      "y": 0
+                    },
+                    {
+                      "asset": "step",
+                      "x": 165,
+                      "y": 1178,
+                      "anchor": "center"
+                    },
+                    {
+                      "asset": "pulse",
+                      "x": 395,
+                      "y": 1535,
+                      "anchor": "center",
+                      "fade_in": [
+                        0.4,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.5,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "pulse",
+                      "x": 220,
+                      "y": 1262,
+                      "anchor": "center",
+                      "fade_in": [
+                        0.5,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.6,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "shadow",
+                      "x": [
+                        [
+                          1.9,
+                          207
+                        ],
+                        [
+                          2.7,
+                          227
+                        ]
+                      ],
+                      "y": 787,
+                      "anchor": "center",
+                      "fade_in": [
+                        1.9,
+                        0.5
+                      ]
+                    }
+                  ],
+                  "shake": [
+                    {
+                      "at": 0.5,
+                      "dur": 0.2,
+                      "amp": 1.2
+                    }
+                  ]
+                }
+              ],
+              "sound": {
+                "seed": 17,
+                "ambience": [
+                  {
+                    "type": "hum",
+                    "freq": 50,
+                    "gain_db": -34,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 0.6
+                  },
+                  {
+                    "type": "wind",
+                    "gain_db": -40,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 1.0
+                  },
+                  {
+                    "type": "rain",
+                    "gain_db": -42,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 0.8
+                  }
+                ],
+                "events": [
+                  {
+                    "t": 0.4,
+                    "type": "click",
+                    "gain_db": -20,
+                    "freq": 3200
+                  },
+                  {
+                    "t": 0.5,
+                    "type": "rattle",
+                    "gain_db": -26,
+                    "count": 2
+                  },
+                  {
+                    "t": 0.65,
+                    "type": "whoosh",
+                    "gain_db": -26,
+                    "dur": 0.5,
+                    "up": false
+                  },
+                  {
+                    "t": 1.2,
+                    "type": "click",
+                    "gain_db": -14
+                  },
+                  {
+                    "t": 1.7,
+                    "type": "click",
+                    "gain_db": -20,
+                    "freq": 2600
+                  },
+                  {
+                    "t": 2.2,
+                    "type": "knock",
+                    "gain_db": -23,
+                    "freq": 420,
+                    "dur": 0.08
+                  },
+                  {
+                    "t": 2.7,
+                    "type": "knock",
+                    "gain_db": -23,
+                    "freq": 400,
+                    "dur": 0.08
+                  },
+                  {
+                    "t": 3.8,
+                    "type": "click",
+                    "gain_db": -14,
+                    "freq": 1800,
+                    "pan": 0.2
+                  },
+                  {
+                    "t": 4.4,
+                    "type": "rattle",
+                    "gain_db": -24,
+                    "count": 1
+                  },
+                  {
+                    "t": 5.4,
+                    "type": "whoosh",
+                    "gain_db": -32,
+                    "dur": 0.4,
+                    "up": false
+                  },
+                  {
+                    "t": 6.3,
+                    "type": "knock",
+                    "gain_db": -22,
+                    "freq": 700,
+                    "dur": 0.06
+                  },
+                  {
+                    "t": 6.4,
+                    "type": "pop",
+                    "gain_db": -18
+                  },
+                  {
+                    "t": 8.2,
+                    "type": "pop",
+                    "gain_db": -19,
+                    "pan": -0.15
+                  },
+                  {
+                    "t": 9.2,
+                    "type": "pop",
+                    "gain_db": -20,
+                    "pan": -0.3
+                  },
+                  {
+                    "t": 11.6,
+                    "type": "pop",
+                    "gain_db": -20,
+                    "pan": -0.4
+                  },
+                  {
+                    "t": 12.4,
+                    "type": "pop",
+                    "gain_db": -21,
+                    "pan": -0.45
+                  },
+                  {
+                    "t": 13.2,
+                    "type": "pop",
+                    "gain_db": -22,
+                    "pan": -0.45
+                  },
+                  {
+                    "t": 14.6,
+                    "type": "knock",
+                    "gain_db": -24,
+                    "freq": 420,
+                    "dur": 0.08,
+                    "pan": -0.2
+                  },
+                  {
+                    "t": 15.3,
+                    "type": "knock",
+                    "gain_db": -26,
+                    "freq": 400,
+                    "dur": 0.08,
+                    "pan": -0.35
+                  },
+                  {
+                    "t": 16.4,
+                    "type": "click",
+                    "gain_db": -20,
+                    "freq": 2600
+                  },
+                  {
+                    "t": 18.0,
+                    "type": "knock",
+                    "gain_db": -27,
+                    "freq": 300,
+                    "dur": 0.1,
+                    "pan": -0.5
+                  }
+                ],
+                "music": {
+                  "gain_db": -16,
+                  "notes": [
+                    [
+                      1.25,
+                      "glass",
+                      "A3",
+                      1.6,
+                      {
+                        "gain_db": -6
+                      }
+                    ],
+                    [
+                      3.8,
+                      "celesta",
+                      "C6",
+                      0.6
+                    ],
+                    [
+                      4.3,
+                      "celesta",
+                      "D6",
+                      0.6
+                    ],
+                    [
+                      4.8,
+                      "celesta",
+                      "E6",
+                      0.6
+                    ],
+                    [
+                      5.4,
+                      "celesta",
+                      "G6",
+                      0.8
+                    ],
+                    [
+                      6.45,
+                      "musicbox",
+                      "C5",
+                      1.6,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      8.2,
+                      "musicbox",
+                      "D5",
+                      1.6,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      9.2,
+                      "musicbox",
+                      "E5",
+                      1.8,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      9.2,
+                      "glass",
+                      "C4",
+                      2.2,
+                      {
+                        "gain_db": -8
+                      }
+                    ],
+                    [
+                      11.6,
+                      "musicbox",
+                      "G5",
+                      1.4,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      12.4,
+                      "musicbox",
+                      "A5",
+                      1.4,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      13.2,
+                      "musicbox",
+                      "C6",
+                      2.2,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      13.3,
+                      "musicbox",
+                      "E6",
+                      2.2,
+                      {
+                        "gain_db": -3
+                      }
+                    ],
+                    [
+                      13.4,
+                      "musicbox",
+                      "G5",
+                      2.2,
+                      {
+                        "gain_db": -3
+                      }
+                    ],
+                    [
+                      13.2,
+                      "glass",
+                      "C4",
+                      2.8,
+                      {
+                        "gain_db": -6
+                      }
+                    ],
+                    [
+                      14.9,
+                      "celesta",
+                      "E6",
+                      0.8
+                    ],
+                    [
+                      16.5,
+                      "musicbox",
+                      "G5",
+                      0.9,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      17.2,
+                      "musicbox",
+                      "A5",
+                      0.9,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      18.0,
+                      "glass",
+                      "F4",
+                      2.0,
+                      {
+                        "gain_db": -5
+                      }
+                    ],
+                    [
+                      18.4,
+                      "musicbox",
+                      "D6",
+                      1.5,
+                      {
+                        "gain_db": -2
+                      }
+                    ]
+                  ]
+                }
+              }
+            },
+            "inputs": {
+              "media/ep007/images/cut02_start-0bf0428fb427589e.png": "b0094d5c6f486901253e838ae91db98e2af4c27fe80019ef61ce7a8180208ace",
+              "media/ep007/images/cut03_start-d4b66faa8bd49457.png": "70e9459e3cadf9af74219818bd233a02533018b12bedd3df1b3e439c0ea152c6",
+              "media/ep007/images/cut04_start-2aba531bcd58437c.png": "694ea2a957d826eb5d515091e5c1afb42401e1e360fcedbdc1f3b464379eb839",
+              "media/ep007/images/cut05_start-e852f68caabeaba2.png": "813befe1dbcbd5bb833298daa17062e1b32f9ece8087af0ac8a6e9c44c4d7479",
+              "media/ep007/images/cut01_start-92bc28bd7718350a.png": "ede9126046339036e8c551dcabb65a635b7ec95a25ec44ad11ba84850badbf48"
+            }
+          },
+          "file": "media/ep007/videos/roughcut-a38066a463455051.mp4",
+          "format": "mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 20.0,
+          "bytes": 24794094,
+          "sha256": "8d0e28cd5c004e9910277bc0909a97d58d7775c1c66429b125d3a4241998ff10",
+          "cost_usd": 0.0,
+          "created_at": "2026-12-24T10:14:55+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1aV_i7f76zFJvR4pS80ozjGwnsV9yv9xP",
+            "at": "2026-12-24T10:19:51+00:00"
+          }
+        },
+        {
+          "key": "sha256:ac19cca66d6c659fb7d9bf1bea3c139abfaaee10b2e891b599a1e1e2e79cad24",
+          "status": "complete",
+          "kind": "roughcut",
+          "conditions": {
+            "kind": "roughcut",
+            "version": 1,
+            "episode": 7,
+            "spec": {
+              "episode": 7,
+              "purpose": "仮編集（既存素材だけ・追加課金なし）",
+              "notes": [
+                "カット1：消灯した絵に街灯の灯りを重ね、0.4秒で消す。下段・画面右端のボタンは1.2秒で光る",
+                "カット2：鈴を、カット3の鈴（登録どおりの形）の切り抜きに差し替え。種は光るボタンの円の切り抜き＋光。置いた種が花になる",
+                "カット3：画像の花は1つ。2つ目・3つ目は同じ花の切り抜き",
+                "カット4：画像の花は8つ。奥の2つを消して台本どおり6つにし、4〜6つ目を順に現す。糸はモチの糸巻きからポコの体の陰へ描き足す",
+                "カット5：手前の花へ伸びた余分な糸を、カット4の同じ場所で差し替え。丸い窓に小さな影を合成",
+                "音：すべて合成音"
+              ],
+              "output": {
+                "width": 1080,
+                "height": 1920,
+                "fps": 30
+              },
+              "assets": {
+                "lamp_core": {
+                  "op": "glow",
+                  "radius": 34,
+                  "color": [
+                    255,
+                    232,
+                    170
+                  ],
+                  "alpha": 1.0
+                },
+                "lamp_halo": {
+                  "op": "glow",
+                  "radius": 190,
+                  "color": [
+                    255,
+                    180,
+                    80
+                  ],
+                  "alpha": 0.75
+                },
+                "lamp_ground": {
+                  "op": "glow",
+                  "radius": 330,
+                  "color": [
+                    255,
+                    170,
+                    80
+                  ],
+                  "alpha": 0.32
+                },
+                "btn_glow": {
+                  "op": "glow",
+                  "radius": 40,
+                  "color": [
+                    255,
+                    186,
+                    90
+                  ],
+                  "alpha": 1.0
+                },
+                "touch": {
+                  "op": "glow",
+                  "radius": 64,
+                  "color": [
+                    255,
+                    214,
+                    140
+                  ],
+                  "alpha": 0.9
+                },
+                "pulse": {
+                  "op": "glow",
+                  "radius": 26,
+                  "color": [
+                    255,
+                    226,
+                    150
+                  ],
+                  "alpha": 0.95
+                },
+                "seed_halo": {
+                  "op": "glow",
+                  "radius": 60,
+                  "color": [
+                    255,
+                    190,
+                    90
+                  ],
+                  "alpha": 0.75
+                },
+                "bloom": {
+                  "op": "glow",
+                  "radius": 150,
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "alpha": 0.6,
+                  "ry": 110
+                },
+                "bloom_s": {
+                  "op": "glow",
+                  "radius": 80,
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "alpha": 0.6,
+                  "ry": 60
+                },
+                "step": {
+                  "op": "glow",
+                  "radius": 150,
+                  "color": [
+                    255,
+                    180,
+                    90
+                  ],
+                  "alpha": 0.2,
+                  "ry": 46
+                },
+                "win": {
+                  "op": "glow",
+                  "radius": 70,
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "alpha": 0.55
+                },
+                "seed_r": {
+                  "op": "crop",
+                  "src": "media/ep007/images/cut02_start-0bf0428fb427589e.png",
+                  "rect": [
+                    872,
+                    919,
+                    48,
+                    48
+                  ]
+                },
+                "seed_m": {
+                  "op": "mask",
+                  "size": [
+                    48,
+                    48
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        24,
+                        24,
+                        15,
+                        17
+                      ]
+                    }
+                  ],
+                  "feather": 1
+                },
+                "seed_c": {
+                  "op": "cutout",
+                  "src": "@seed_r",
+                  "mask": "@seed_m"
+                },
+                "seed": {
+                  "op": "crop",
+                  "src": "@seed_c",
+                  "rect": [
+                    0,
+                    0,
+                    48,
+                    48
+                  ],
+                  "height": 46
+                },
+                "fl_a_r": {
+                  "op": "crop",
+                  "src": "media/ep007/images/cut03_start-d4b66faa8bd49457.png",
+                  "rect": [
+                    348,
+                    1590,
+                    280,
+                    260
+                  ]
+                },
+                "fl_a_m": {
+                  "op": "mask",
+                  "size": [
+                    280,
+                    260
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        140,
+                        112,
+                        84,
+                        80
+                      ]
+                    }
+                  ],
+                  "feather": 24
+                },
+                "fl_a_c": {
+                  "op": "cutout",
+                  "src": "@fl_a_r",
+                  "mask": "@fl_a_m"
+                },
+                "fl_a": {
+                  "op": "crop",
+                  "src": "@fl_a_c",
+                  "rect": [
+                    0,
+                    0,
+                    280,
+                    260
+                  ],
+                  "height": 260
+                },
+                "fl_b_r": {
+                  "op": "crop",
+                  "src": "media/ep007/images/cut03_start-d4b66faa8bd49457.png",
+                  "rect": [
+                    348,
+                    1590,
+                    280,
+                    260
+                  ]
+                },
+                "fl_b_m": {
+                  "op": "mask",
+                  "size": [
+                    280,
+                    260
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        140,
+                        112,
+                        84,
+                        80
+                      ]
+                    }
+                  ],
+                  "feather": 24
+                },
+                "fl_b_c": {
+                  "op": "cutout",
+                  "src": "@fl_b_r",
+                  "mask": "@fl_b_m"
+                },
+                "fl_b": {
+                  "op": "crop",
+                  "src": "@fl_b_c",
+                  "rect": [
+                    0,
+                    0,
+                    280,
+                    260
+                  ],
+                  "height": 218
+                },
+                "fl_c_r": {
+                  "op": "crop",
+                  "src": "media/ep007/images/cut03_start-d4b66faa8bd49457.png",
+                  "rect": [
+                    348,
+                    1590,
+                    280,
+                    260
+                  ]
+                },
+                "fl_c_m": {
+                  "op": "mask",
+                  "size": [
+                    280,
+                    260
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        140,
+                        112,
+                        84,
+                        80
+                      ]
+                    }
+                  ],
+                  "feather": 24
+                },
+                "fl_c_c": {
+                  "op": "cutout",
+                  "src": "@fl_c_r",
+                  "mask": "@fl_c_m"
+                },
+                "fl_c": {
+                  "op": "crop",
+                  "src": "@fl_c_c",
+                  "rect": [
+                    0,
+                    0,
+                    280,
+                    260
+                  ],
+                  "height": 180
+                },
+                "bell_r": {
+                  "op": "crop",
+                  "src": "media/ep007/images/cut03_start-d4b66faa8bd49457.png",
+                  "rect": [
+                    545,
+                    1540,
+                    80,
+                    104
+                  ]
+                },
+                "bell_m": {
+                  "op": "mask",
+                  "size": [
+                    80,
+                    104
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        38,
+                        15,
+                        13,
+                        12
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        39,
+                        46,
+                        26,
+                        22
+                      ]
+                    },
+                    {
+                      "rect": [
+                        11,
+                        50,
+                        57,
+                        22
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        40,
+                        78,
+                        37,
+                        12
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        39,
+                        90,
+                        10,
+                        10
+                      ]
+                    }
+                  ],
+                  "feather": 1.2
+                },
+                "bell_c": {
+                  "op": "cutout",
+                  "src": "@bell_r",
+                  "mask": "@bell_m"
+                },
+                "bell": {
+                  "op": "crop",
+                  "src": "@bell_c",
+                  "rect": [
+                    0,
+                    0,
+                    80,
+                    104
+                  ],
+                  "height": 112
+                },
+                "mb": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        896,
+                        943,
+                        23,
+                        23
+                      ]
+                    }
+                  ],
+                  "feather": 4
+                },
+                "k2": {
+                  "op": "fill",
+                  "src": "media/ep007/images/cut02_start-0bf0428fb427589e.png",
+                  "mask": "@mb",
+                  "sigma": 9,
+                  "patches": [
+                    {
+                      "from": [
+                        836,
+                        921,
+                        44,
+                        44
+                      ],
+                      "to": [
+                        874,
+                        921
+                      ],
+                      "feather": 8
+                    }
+                  ]
+                },
+                "m78": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        133,
+                        1236.0,
+                        36,
+                        40
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        159,
+                        1177.5,
+                        34,
+                        38
+                      ]
+                    }
+                  ],
+                  "feather": 5
+                },
+                "p78": {
+                  "op": "fill",
+                  "src": "media/ep007/images/cut04_start-2aba531bcd58437c.png",
+                  "mask": "@m78",
+                  "sigma": 16
+                },
+                "m456": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        124,
+                        1475.0,
+                        72,
+                        80
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        78,
+                        1375.5,
+                        56,
+                        62
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        98,
+                        1292.0,
+                        44,
+                        48
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        133,
+                        1236.0,
+                        36,
+                        40
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        159,
+                        1177.5,
+                        34,
+                        38
+                      ]
+                    }
+                  ],
+                  "feather": 6
+                },
+                "p4": {
+                  "op": "fill",
+                  "src": "media/ep007/images/cut04_start-2aba531bcd58437c.png",
+                  "mask": "@m456",
+                  "sigma": 26
+                },
+                "mf4": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        124,
+                        1475.0,
+                        75.60000000000001,
+                        84.0
+                      ]
+                    }
+                  ],
+                  "feather": 9
+                },
+                "f4": {
+                  "op": "cutout",
+                  "src": "@p78",
+                  "mask": "@mf4"
+                },
+                "mf5": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        78,
+                        1375.5,
+                        58.800000000000004,
+                        65.10000000000001
+                      ]
+                    }
+                  ],
+                  "feather": 9
+                },
+                "f5": {
+                  "op": "cutout",
+                  "src": "@p78",
+                  "mask": "@mf5"
+                },
+                "mf6": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        98,
+                        1292.0,
+                        46.2,
+                        50.400000000000006
+                      ]
+                    }
+                  ],
+                  "feather": 9
+                },
+                "f6": {
+                  "op": "cutout",
+                  "src": "@p78",
+                  "mask": "@mf6"
+                },
+                "m5": {
+                  "op": "mask",
+                  "size": [
+                    1152,
+                    2048
+                  ],
+                  "shapes": [
+                    {
+                      "rect": [
+                        262,
+                        1580,
+                        330,
+                        150
+                      ]
+                    },
+                    {
+                      "rect": [
+                        440,
+                        1715,
+                        330,
+                        333
+                      ]
+                    }
+                  ],
+                  "feather": 10
+                },
+                "x5": {
+                  "op": "cutout",
+                  "src": "media/ep007/images/cut04_start-2aba531bcd58437c.png",
+                  "mask": "@m5"
+                },
+                "shadow_m": {
+                  "op": "mask",
+                  "size": [
+                    40,
+                    40
+                  ],
+                  "shapes": [
+                    {
+                      "ellipse": [
+                        20,
+                        20,
+                        8.5,
+                        9
+                      ]
+                    },
+                    {
+                      "ellipse": [
+                        20,
+                        34,
+                        11,
+                        9
+                      ]
+                    }
+                  ],
+                  "feather": 1
+                },
+                "shadow_r": {
+                  "op": "crop",
+                  "src": "media/ep007/images/cut05_start-e852f68caabeaba2.png",
+                  "rect": [
+                    60,
+                    120,
+                    40,
+                    40
+                  ]
+                },
+                "shadow": {
+                  "op": "cutout",
+                  "src": "@shadow_r",
+                  "mask": "@shadow_m"
+                },
+                "t4": {
+                  "op": "glassbox",
+                  "size": [
+                    175,
+                    3
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "fill_alpha": 255,
+                  "edge_alpha": 255,
+                  "top_alpha": 255,
+                  "border": 1
+                },
+                "t4_g": {
+                  "op": "glassbox",
+                  "size": [
+                    175,
+                    12
+                  ],
+                  "depth": [
+                    0,
+                    0
+                  ],
+                  "color": [
+                    255,
+                    196,
+                    100
+                  ],
+                  "fill_alpha": 60,
+                  "edge_alpha": 60,
+                  "top_alpha": 60,
+                  "border": 1
+                }
+              },
+              "shots": [
+                {
+                  "name": "きえた街灯",
+                  "duration": 3.0,
+                  "base": "media/ep007/images/cut01_start-92bc28bd7718350a.png",
+                  "camera": [
+                    [
+                      0,
+                      1.32,
+                      0.3,
+                      0.3
+                    ],
+                    [
+                      0.9,
+                      1.28,
+                      0.32,
+                      0.36
+                    ],
+                    [
+                      1.5,
+                      1.08,
+                      0.5,
+                      0.5
+                    ],
+                    [
+                      3,
+                      2.3,
+                      0.8,
+                      0.4
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "lamp_ground",
+                      "x": 190,
+                      "y": 980,
+                      "anchor": "center",
+                      "fade_out": [
+                        0.45,
+                        0.12
+                      ]
+                    },
+                    {
+                      "asset": "lamp_halo",
+                      "x": 204,
+                      "y": 372,
+                      "anchor": "center",
+                      "fade_out": [
+                        0.42,
+                        0.1
+                      ]
+                    },
+                    {
+                      "asset": "lamp_core",
+                      "x": 204,
+                      "y": 372,
+                      "anchor": "center",
+                      "fade_out": [
+                        0.4,
+                        0.1
+                      ]
+                    },
+                    {
+                      "asset": "lamp_halo",
+                      "x": 204,
+                      "y": 372,
+                      "anchor": "center",
+                      "fade_in": [
+                        0.6,
+                        0.03
+                      ],
+                      "fade_out": [
+                        0.68,
+                        0.08
+                      ],
+                      "opacity": 0.7
+                    },
+                    {
+                      "asset": "lamp_core",
+                      "x": 204,
+                      "y": 372,
+                      "anchor": "center",
+                      "fade_in": [
+                        0.6,
+                        0.03
+                      ],
+                      "fade_out": [
+                        0.68,
+                        0.1
+                      ],
+                      "opacity": 0.8
+                    },
+                    {
+                      "asset": "btn_glow",
+                      "x": 956,
+                      "y": 810,
+                      "anchor": "center",
+                      "fade_in": [
+                        1.2,
+                        0.12
+                      ]
+                    },
+                    {
+                      "asset": "pulse",
+                      "x": 765,
+                      "y": 1280,
+                      "anchor": "center",
+                      "fade_in": [
+                        1.6,
+                        0.06
+                      ],
+                      "fade_out": [
+                        1.7,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "pulse",
+                      "x": 372,
+                      "y": 1290,
+                      "anchor": "center",
+                      "fade_in": [
+                        1.72,
+                        0.06
+                      ],
+                      "fade_out": [
+                        1.82,
+                        0.3
+                      ]
+                    }
+                  ],
+                  "shake": [
+                    {
+                      "at": 1.72,
+                      "dur": 0.2,
+                      "amp": 1.5
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.15
+                  }
+                },
+                {
+                  "name": "あかりのたね",
+                  "duration": 4.0,
+                  "base": "media/ep007/images/cut02_start-0bf0428fb427589e.png",
+                  "camera": [
+                    [
+                      0,
+                      2.4,
+                      0.76,
+                      0.47
+                    ],
+                    [
+                      0.9,
+                      2.3,
+                      0.76,
+                      0.48
+                    ],
+                    [
+                      1.6,
+                      1.35,
+                      0.5,
+                      0.73
+                    ],
+                    [
+                      2.8,
+                      1.35,
+                      0.5,
+                      0.76
+                    ],
+                    [
+                      4,
+                      1.7,
+                      0.42,
+                      0.84
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "k2",
+                      "x": 0,
+                      "y": 0,
+                      "fade_in": [
+                        2.4,
+                        0.15
+                      ]
+                    },
+                    {
+                      "asset": "bell",
+                      "x": 551,
+                      "y": 1592
+                    },
+                    {
+                      "asset": "touch",
+                      "x": 896,
+                      "y": 943,
+                      "anchor": "center",
+                      "fade_in": [
+                        0.75,
+                        0.1
+                      ],
+                      "fade_out": [
+                        1.1,
+                        0.5
+                      ]
+                    },
+                    {
+                      "asset": "seed_halo",
+                      "x": [
+                        [
+                          1.3,
+                          470
+                        ],
+                        [
+                          1.7,
+                          500
+                        ],
+                        [
+                          2.4,
+                          585
+                        ],
+                        [
+                          2.7,
+                          585
+                        ],
+                        [
+                          3.3,
+                          430
+                        ]
+                      ],
+                      "y": [
+                        [
+                          1.3,
+                          1520
+                        ],
+                        [
+                          1.7,
+                          1590
+                        ],
+                        [
+                          2.4,
+                          1560
+                        ],
+                        [
+                          2.7,
+                          1560
+                        ],
+                        [
+                          3.3,
+                          1790
+                        ]
+                      ],
+                      "anchor": "center",
+                      "fade_in": [
+                        1.3,
+                        0.15
+                      ],
+                      "fade_out": [
+                        3.35,
+                        0.2
+                      ]
+                    },
+                    {
+                      "asset": "seed",
+                      "x": [
+                        [
+                          1.3,
+                          470
+                        ],
+                        [
+                          1.7,
+                          500
+                        ],
+                        [
+                          2.4,
+                          585
+                        ],
+                        [
+                          2.7,
+                          585
+                        ],
+                        [
+                          3.3,
+                          430
+                        ]
+                      ],
+                      "y": [
+                        [
+                          1.3,
+                          1520
+                        ],
+                        [
+                          1.7,
+                          1590
+                        ],
+                        [
+                          2.4,
+                          1560
+                        ],
+                        [
+                          2.7,
+                          1560
+                        ],
+                        [
+                          3.3,
+                          1790
+                        ]
+                      ],
+                      "anchor": "center",
+                      "fade_in": [
+                        1.3,
+                        0.12
+                      ],
+                      "fade_out": [
+                        3.4,
+                        0.15
+                      ]
+                    },
+                    {
+                      "asset": "bloom",
+                      "x": 430,
+                      "y": 1790,
+                      "anchor": "center",
+                      "fade_in": [
+                        3.35,
+                        0.12
+                      ],
+                      "fade_out": [
+                        3.55,
+                        0.4
+                      ]
+                    },
+                    {
+                      "asset": "fl_a",
+                      "x": 430,
+                      "y": 1790,
+                      "anchor": "center",
+                      "fade_in": [
+                        3.4,
+                        0.25
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.25
+                  }
+                },
+                {
+                  "name": "ひとつめ、ふたつめ",
+                  "duration": 4.0,
+                  "base": "media/ep007/images/cut03_start-d4b66faa8bd49457.png",
+                  "camera": [
+                    [
+                      0,
+                      1.75,
+                      0.44,
+                      0.84
+                    ],
+                    [
+                      1,
+                      1.6,
+                      0.4,
+                      0.82
+                    ],
+                    [
+                      2.6,
+                      1.45,
+                      0.33,
+                      0.78
+                    ],
+                    [
+                      4,
+                      1.2,
+                      0.42,
+                      0.72
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "bloom",
+                      "x": 488,
+                      "y": 1710,
+                      "anchor": "center",
+                      "fade_in": [
+                        0.2,
+                        0.15
+                      ],
+                      "fade_out": [
+                        0.45,
+                        0.5
+                      ]
+                    },
+                    {
+                      "asset": "bloom",
+                      "x": 318,
+                      "y": 1668,
+                      "anchor": "center",
+                      "fade_in": [
+                        1.15,
+                        0.1
+                      ],
+                      "fade_out": [
+                        1.35,
+                        0.5
+                      ]
+                    },
+                    {
+                      "asset": "fl_b",
+                      "x": 318,
+                      "y": 1655,
+                      "anchor": "center",
+                      "fade_in": [
+                        1.2,
+                        0.2
+                      ]
+                    },
+                    {
+                      "asset": "bloom_s",
+                      "x": 186,
+                      "y": 1600,
+                      "anchor": "center",
+                      "fade_in": [
+                        2.15,
+                        0.1
+                      ],
+                      "fade_out": [
+                        2.35,
+                        0.5
+                      ]
+                    },
+                    {
+                      "asset": "fl_c",
+                      "x": 186,
+                      "y": 1595,
+                      "anchor": "center",
+                      "fade_in": [
+                        2.2,
+                        0.2
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.3
+                  }
+                },
+                {
+                  "name": "花の道",
+                  "duration": 5.0,
+                  "base": "@p4",
+                  "camera": [
+                    [
+                      0,
+                      1.3,
+                      0.4,
+                      0.8
+                    ],
+                    [
+                      2.4,
+                      1.55,
+                      0.2,
+                      0.68
+                    ],
+                    [
+                      3.2,
+                      1.5,
+                      0.2,
+                      0.66
+                    ],
+                    [
+                      5,
+                      1.05,
+                      0.48,
+                      0.55
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "t4_g",
+                      "x": 505.0,
+                      "y": 1371.0,
+                      "anchor": "center",
+                      "angle": 13.877529803208008
+                    },
+                    {
+                      "asset": "t4",
+                      "x": 505.0,
+                      "y": 1371.0,
+                      "anchor": "center",
+                      "angle": 13.877529803208008
+                    },
+                    {
+                      "asset": "f4",
+                      "x": 0,
+                      "y": 0,
+                      "fade_in": [
+                        0.6,
+                        0.2
+                      ]
+                    },
+                    {
+                      "asset": "f5",
+                      "x": 0,
+                      "y": 0,
+                      "fade_in": [
+                        1.4,
+                        0.2
+                      ]
+                    },
+                    {
+                      "asset": "f6",
+                      "x": 0,
+                      "y": 0,
+                      "fade_in": [
+                        2.2,
+                        0.2
+                      ]
+                    },
+                    {
+                      "asset": "bloom_s",
+                      "x": 124,
+                      "y": 1455,
+                      "anchor": "center",
+                      "fade_in": [
+                        0.5499999999999999,
+                        0.1
+                      ],
+                      "fade_out": [
+                        0.75,
+                        0.5
+                      ]
+                    },
+                    {
+                      "asset": "bloom_s",
+                      "x": 78,
+                      "y": 1360,
+                      "anchor": "center",
+                      "fade_in": [
+                        1.3499999999999999,
+                        0.1
+                      ],
+                      "fade_out": [
+                        1.5499999999999998,
+                        0.5
+                      ]
+                    },
+                    {
+                      "asset": "bloom_s",
+                      "x": 98,
+                      "y": 1280,
+                      "anchor": "center",
+                      "fade_in": [
+                        2.1500000000000004,
+                        0.1
+                      ],
+                      "fade_out": [
+                        2.35,
+                        0.5
+                      ]
+                    },
+                    {
+                      "asset": "step",
+                      "x": 165,
+                      "y": 1178,
+                      "anchor": "center",
+                      "fade_in": [
+                        2.3,
+                        0.5
+                      ]
+                    }
+                  ],
+                  "transition": {
+                    "type": "fade",
+                    "duration": 0.4
+                  }
+                },
+                {
+                  "name": "だれかいる",
+                  "duration": 4.0,
+                  "base": "media/ep007/images/cut05_start-e852f68caabeaba2.png",
+                  "camera": [
+                    [
+                      0,
+                      1.08,
+                      0.48,
+                      0.6
+                    ],
+                    [
+                      1.0,
+                      1.15,
+                      0.4,
+                      0.58
+                    ],
+                    [
+                      2.6,
+                      3.0,
+                      0.2170486111111111,
+                      0.41232421875
+                    ],
+                    [
+                      4,
+                      3.3,
+                      0.2070486111111111,
+                      0.39232421875
+                    ]
+                  ],
+                  "layers": [
+                    {
+                      "asset": "x5",
+                      "x": 0,
+                      "y": 0
+                    },
+                    {
+                      "asset": "step",
+                      "x": 165,
+                      "y": 1178,
+                      "anchor": "center"
+                    },
+                    {
+                      "asset": "pulse",
+                      "x": 395,
+                      "y": 1535,
+                      "anchor": "center",
+                      "fade_in": [
+                        0.4,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.5,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "pulse",
+                      "x": 220,
+                      "y": 1262,
+                      "anchor": "center",
+                      "fade_in": [
+                        0.5,
+                        0.06
+                      ],
+                      "fade_out": [
+                        0.6,
+                        0.3
+                      ]
+                    },
+                    {
+                      "asset": "shadow",
+                      "x": [
+                        [
+                          1.9,
+                          207
+                        ],
+                        [
+                          2.7,
+                          227
+                        ]
+                      ],
+                      "y": 787,
+                      "anchor": "center",
+                      "fade_in": [
+                        1.9,
+                        0.5
+                      ]
+                    }
+                  ],
+                  "shake": [
+                    {
+                      "at": 0.5,
+                      "dur": 0.2,
+                      "amp": 1.2
+                    }
+                  ]
+                }
+              ],
+              "sound": {
+                "seed": 17,
+                "ambience": [
+                  {
+                    "type": "hum",
+                    "freq": 50,
+                    "gain_db": -34,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 0.6
+                  },
+                  {
+                    "type": "wind",
+                    "gain_db": -40,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 1.0
+                  },
+                  {
+                    "type": "rain",
+                    "gain_db": -42,
+                    "start": 0,
+                    "end": 20,
+                    "fade": 0.8
+                  }
+                ],
+                "events": [
+                  {
+                    "t": 0.4,
+                    "type": "click",
+                    "gain_db": -20,
+                    "freq": 3200
+                  },
+                  {
+                    "t": 0.5,
+                    "type": "rattle",
+                    "gain_db": -26,
+                    "count": 2
+                  },
+                  {
+                    "t": 0.65,
+                    "type": "whoosh",
+                    "gain_db": -26,
+                    "dur": 0.5,
+                    "up": false
+                  },
+                  {
+                    "t": 1.2,
+                    "type": "click",
+                    "gain_db": -14
+                  },
+                  {
+                    "t": 1.7,
+                    "type": "click",
+                    "gain_db": -20,
+                    "freq": 2600
+                  },
+                  {
+                    "t": 2.2,
+                    "type": "knock",
+                    "gain_db": -23,
+                    "freq": 420,
+                    "dur": 0.08
+                  },
+                  {
+                    "t": 2.7,
+                    "type": "knock",
+                    "gain_db": -23,
+                    "freq": 400,
+                    "dur": 0.08
+                  },
+                  {
+                    "t": 3.8,
+                    "type": "click",
+                    "gain_db": -14,
+                    "freq": 1800,
+                    "pan": 0.2
+                  },
+                  {
+                    "t": 4.4,
+                    "type": "rattle",
+                    "gain_db": -24,
+                    "count": 1
+                  },
+                  {
+                    "t": 5.4,
+                    "type": "whoosh",
+                    "gain_db": -32,
+                    "dur": 0.4,
+                    "up": false
+                  },
+                  {
+                    "t": 6.3,
+                    "type": "knock",
+                    "gain_db": -22,
+                    "freq": 700,
+                    "dur": 0.06
+                  },
+                  {
+                    "t": 6.4,
+                    "type": "pop",
+                    "gain_db": -18
+                  },
+                  {
+                    "t": 8.2,
+                    "type": "pop",
+                    "gain_db": -19,
+                    "pan": -0.15
+                  },
+                  {
+                    "t": 9.2,
+                    "type": "pop",
+                    "gain_db": -20,
+                    "pan": -0.3
+                  },
+                  {
+                    "t": 11.6,
+                    "type": "pop",
+                    "gain_db": -20,
+                    "pan": -0.4
+                  },
+                  {
+                    "t": 12.4,
+                    "type": "pop",
+                    "gain_db": -21,
+                    "pan": -0.45
+                  },
+                  {
+                    "t": 13.2,
+                    "type": "pop",
+                    "gain_db": -22,
+                    "pan": -0.45
+                  },
+                  {
+                    "t": 14.6,
+                    "type": "knock",
+                    "gain_db": -24,
+                    "freq": 420,
+                    "dur": 0.08,
+                    "pan": -0.2
+                  },
+                  {
+                    "t": 15.3,
+                    "type": "knock",
+                    "gain_db": -26,
+                    "freq": 400,
+                    "dur": 0.08,
+                    "pan": -0.35
+                  },
+                  {
+                    "t": 16.4,
+                    "type": "click",
+                    "gain_db": -20,
+                    "freq": 2600
+                  },
+                  {
+                    "t": 18.0,
+                    "type": "knock",
+                    "gain_db": -27,
+                    "freq": 300,
+                    "dur": 0.1,
+                    "pan": -0.5
+                  }
+                ],
+                "music": {
+                  "gain_db": -16,
+                  "notes": [
+                    [
+                      1.25,
+                      "glass",
+                      "A3",
+                      1.6,
+                      {
+                        "gain_db": -6
+                      }
+                    ],
+                    [
+                      3.8,
+                      "celesta",
+                      "C6",
+                      0.6
+                    ],
+                    [
+                      4.3,
+                      "celesta",
+                      "D6",
+                      0.6
+                    ],
+                    [
+                      4.8,
+                      "celesta",
+                      "E6",
+                      0.6
+                    ],
+                    [
+                      5.4,
+                      "celesta",
+                      "G6",
+                      0.8
+                    ],
+                    [
+                      6.45,
+                      "musicbox",
+                      "C5",
+                      1.6,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      8.2,
+                      "musicbox",
+                      "D5",
+                      1.6,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      9.2,
+                      "musicbox",
+                      "E5",
+                      1.8,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      9.2,
+                      "glass",
+                      "C4",
+                      2.2,
+                      {
+                        "gain_db": -8
+                      }
+                    ],
+                    [
+                      11.6,
+                      "musicbox",
+                      "G5",
+                      1.4,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      12.4,
+                      "musicbox",
+                      "A5",
+                      1.4,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      13.2,
+                      "musicbox",
+                      "C6",
+                      2.2,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      13.3,
+                      "musicbox",
+                      "E6",
+                      2.2,
+                      {
+                        "gain_db": -3
+                      }
+                    ],
+                    [
+                      13.4,
+                      "musicbox",
+                      "G5",
+                      2.2,
+                      {
+                        "gain_db": -3
+                      }
+                    ],
+                    [
+                      13.2,
+                      "glass",
+                      "C4",
+                      2.8,
+                      {
+                        "gain_db": -6
+                      }
+                    ],
+                    [
+                      14.9,
+                      "celesta",
+                      "E6",
+                      0.8
+                    ],
+                    [
+                      16.5,
+                      "musicbox",
+                      "G5",
+                      0.9,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      17.2,
+                      "musicbox",
+                      "A5",
+                      0.9,
+                      {
+                        "gain_db": 0
+                      }
+                    ],
+                    [
+                      18.0,
+                      "glass",
+                      "F4",
+                      2.0,
+                      {
+                        "gain_db": -5
+                      }
+                    ],
+                    [
+                      18.4,
+                      "musicbox",
+                      "D6",
+                      1.5,
+                      {
+                        "gain_db": -2
+                      }
+                    ]
+                  ]
+                }
+              }
+            },
+            "inputs": {
+              "media/ep007/images/cut02_start-0bf0428fb427589e.png": "b0094d5c6f486901253e838ae91db98e2af4c27fe80019ef61ce7a8180208ace",
+              "media/ep007/images/cut03_start-d4b66faa8bd49457.png": "70e9459e3cadf9af74219818bd233a02533018b12bedd3df1b3e439c0ea152c6",
+              "media/ep007/images/cut04_start-2aba531bcd58437c.png": "694ea2a957d826eb5d515091e5c1afb42401e1e360fcedbdc1f3b464379eb839",
+              "media/ep007/images/cut05_start-e852f68caabeaba2.png": "813befe1dbcbd5bb833298daa17062e1b32f9ece8087af0ac8a6e9c44c4d7479",
+              "media/ep007/images/cut01_start-92bc28bd7718350a.png": "ede9126046339036e8c551dcabb65a635b7ec95a25ec44ad11ba84850badbf48"
+            }
+          },
+          "file": "media/ep007/videos/roughcut-ac19cca66d6c659f.mp4",
+          "format": "mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 20.0,
+          "bytes": 24792139,
+          "sha256": "39fb166d9209d60d2d039fb4975f09201af6113bfbc7868cb67f2576f1e08676",
+          "cost_usd": 0.0,
+          "created_at": "2026-12-24T10:16:37+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1k4NrGtd7Iv1pcR3QpqX_3AnJv3P48a3M",
+            "at": "2026-12-24T10:19:55+00:00"
+          }
+        }
+      ]
+    },
+    "final": {
+      "kind": "video",
+      "versions": [
+        {
+          "key": "sha256:31309b4f440a3dc468ad4870d8aba686b98bf1c5434fef9896d50df2747ede44",
+          "status": "complete",
+          "kind": "final",
+          "role": "final_candidate",
+          "conditions": {
+            "kind": "final",
+            "version": 1,
+            "source": {
+              "slot": "roughcut",
+              "sha256": "39fb166d9209d60d2d039fb4975f09201af6113bfbc7868cb67f2576f1e08676"
+            },
+            "crf": 17,
+            "preset": "slow",
+            "gop_sec": 1.0,
+            "fps": 30.0
+          },
+          "file": "media/ep007/videos/ep007-final-31309b4f440a3dc4.mp4",
+          "format": "mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 20.0,
+          "bytes": 27673569,
+          "sha256": "e56bb9221e6d256fed4d12f5b7e11bd79764e10a34c13ee38bf4526347f03bf3",
+          "source_file": "media/ep007/videos/roughcut-ac19cca66d6c659f.mp4",
+          "checks": {
+            "ok": true,
+            "items": [
+              {
+                "item": "大きさ",
+                "value": "1080x1920",
+                "ok": true
+              },
+              {
+                "item": "フレームレート（一定）",
+                "value": "30fps",
+                "ok": true
+              },
+              {
+                "item": "映像",
+                "value": "h264 High yuv420p",
+                "ok": true
+              },
+              {
+                "item": "音声",
+                "value": "aac 48000Hz 2ch",
+                "ok": true
+              },
+              {
+                "item": "長さ",
+                "value": "20.000秒",
+                "ok": true
+              },
+              {
+                "item": "映像と音声の長さの差",
+                "value": "0ms",
+                "ok": true
+              },
+              {
+                "item": "音量（ラウドネス）",
+                "value": "-15.3 LUFS",
+                "ok": true
+              },
+              {
+                "item": "ピーク（音割れ）",
+                "value": "-1.4 dBTP",
+                "ok": true
+              },
+              {
+                "item": "キーフレーム間隔（最大）",
+                "value": "1.00秒",
+                "ok": true
+              },
+              {
+                "item": "faststart（先頭に目次）",
+                "value": "あり",
+                "ok": true
+              },
+              {
+                "item": "色の情報",
+                "value": "bt709/bt709/bt709",
+                "ok": true
+              }
+            ],
+            "loudness": {
+              "integrated_lufs": -15.3,
+              "lra_lu": 3.2,
+              "true_peak_dbfs": -1.4
+            }
+          },
+          "note": "",
+          "cost_usd": 0.0,
+          "created_at": "2026-12-24T10:17:12+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1g-o2P39gP3RoR4HAP9Z5lU7uK3VUG3x-",
+            "at": "2026-12-24T10:20:00+00:00"
+          }
+        }
+      ]
+    },
+    "cover_EN-A-flowers": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:a7ce9b486fbd7feb113406d39faedeb9079361dfaacf10dcfd05dd6e4ac06018",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "e56bb9221e6d256fed4d12f5b7e11bd79764e10a34c13ee38bf4526347f03bf3",
+            "cover": {
+              "name": "EN-A-flowers",
+              "label": "英語 A 階段へ続く灯りの花とポコ・モチ",
+              "time": 14.9,
+              "shade": {
+                "y": 0,
+                "top": 0.6,
+                "height": 0.42
+              },
+              "lines": [
+                {
+                  "text": "THE MIDNIGHT VENDING MACHINE",
+                  "size": 44,
+                  "y": 296,
+                  "color": "0xFFE7B8",
+                  "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+                },
+                {
+                  "text": "Ep. 7",
+                  "size": 54,
+                  "y": 364,
+                  "color": "white",
+                  "border": 4,
+                  "font": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
+                },
+                {
+                  "text": "The Light Seed",
+                  "size": 74,
+                  "y": 432,
+                  "color": "white",
+                  "border": 5,
+                  "font": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
+                },
+                {
+                  "text": "The street lamp went out.",
+                  "size": 38,
+                  "y": 542,
+                  "color": "0xFFE7B8",
+                  "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+                }
+              ]
+            },
+            "font": "InterDisplay-SemiBold.otf"
+          },
+          "file": "media/ep007/covers/cover-EN-A-flowers-a7ce9b486fbd7feb.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4029648,
+          "sha256": "089769d92d5a7d8eb2d01baae17419e39e9dae2d1bdc9f04a7c73ed7400bb9a1",
+          "cost_usd": 0.0,
+          "source_file": "media/ep007/videos/ep007-final-31309b4f440a3dc4.mp4",
+          "created_at": "2026-12-24T10:17:14+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1FVZSBRYxtqZgo_wtf0Xn5qGzFEDRsRhu",
+            "at": "2026-12-24T10:20:03+00:00"
+          }
+        }
+      ]
+    },
+    "cover_EN-B-bloom": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:5bb4ca15fbc9c4df0aa1b949ad99d31ae121e9799a634a0214b28cd80c3c676a",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "e56bb9221e6d256fed4d12f5b7e11bd79764e10a34c13ee38bf4526347f03bf3",
+            "cover": {
+              "name": "EN-B-bloom",
+              "label": "英語 B 足元に咲いた花を見るポコとモチ",
+              "time": 10.3,
+              "shade": {
+                "y": 0,
+                "top": 0.6,
+                "height": 0.42
+              },
+              "lines": [
+                {
+                  "text": "THE MIDNIGHT VENDING MACHINE",
+                  "size": 44,
+                  "y": 296,
+                  "color": "0xFFE7B8",
+                  "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+                },
+                {
+                  "text": "Ep. 7",
+                  "size": 54,
+                  "y": 364,
+                  "color": "white",
+                  "border": 4,
+                  "font": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
+                },
+                {
+                  "text": "The Light Seed",
+                  "size": 74,
+                  "y": 432,
+                  "color": "white",
+                  "border": 5,
+                  "font": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
+                },
+                {
+                  "text": "One seed. One small light.",
+                  "size": 38,
+                  "y": 542,
+                  "color": "0xFFE7B8",
+                  "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+                }
+              ]
+            },
+            "font": "InterDisplay-SemiBold.otf"
+          },
+          "file": "media/ep007/covers/cover-EN-B-bloom-5bb4ca15fbc9c4df.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 3585413,
+          "sha256": "0f69cb02b440eb7a37eb8e2dff1c3a1ac3f7637c9b8f7342926975e8c8a1117f",
+          "cost_usd": 0.0,
+          "source_file": "media/ep007/videos/ep007-final-31309b4f440a3dc4.mp4",
+          "created_at": "2026-12-24T10:17:15+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1pEM3oCaoVp_XaQSOhtT0-1iPqIvJ6r2N",
+            "at": "2026-12-24T10:20:06+00:00"
+          }
+        }
+      ]
+    },
+    "post": {
+      "kind": "video",
+      "versions": [
+        {
+          "key": "sha256:286f2cb94970701b3ba08d2b1bd2a8a418fff25c075e92935c0bf91dffadc0b2",
+          "status": "complete",
+          "kind": "post",
+          "conditions": {
+            "kind": "post",
+            "version": 1,
+            "master_sha256": "e56bb9221e6d256fed4d12f5b7e11bd79764e10a34c13ee38bf4526347f03bf3",
+            "logo": {
+              "text": "moyrr_s",
+              "font_size": 34,
+              "opacity": 0.7,
+              "position": {
+                "x": "W-w-36",
+                "y": "232"
+              }
+            },
+            "brand_status": "final"
+          },
+          "file": "media/ep007/videos/ep007-post-286f2cb94970701b.mp4",
+          "format": "mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 20.0,
+          "bytes": 26222681,
+          "sha256": "f486eb81ec0551ac97402fc79d8ed2c98daf32d2f92f03c92f7f1a3537795ea5",
+          "master_file": "media/ep007/videos/ep007-final-31309b4f440a3dc4.mp4",
+          "checks": {
+            "ok": true,
+            "items": [
+              {
+                "item": "大きさ",
+                "value": "1080x1920",
+                "ok": true
+              },
+              {
+                "item": "フレームレート（一定）",
+                "value": "30fps",
+                "ok": true
+              },
+              {
+                "item": "映像",
+                "value": "h264 High yuv420p",
+                "ok": true
+              },
+              {
+                "item": "音声",
+                "value": "aac 48000Hz 2ch",
+                "ok": true
+              },
+              {
+                "item": "長さ",
+                "value": "20.000秒",
+                "ok": true
+              },
+              {
+                "item": "映像と音声の長さの差",
+                "value": "0ms",
+                "ok": true
+              },
+              {
+                "item": "音量（ラウドネス）",
+                "value": "-15.3 LUFS",
+                "ok": true
+              },
+              {
+                "item": "ピーク（音割れ）",
+                "value": "-1.4 dBTP",
+                "ok": true
+              },
+              {
+                "item": "キーフレーム間隔（最大）",
+                "value": "1.00秒",
+                "ok": true
+              },
+              {
+                "item": "faststart（先頭に目次）",
+                "value": "あり",
+                "ok": true
+              },
+              {
+                "item": "色の情報",
+                "value": "bt709/bt709/bt709",
+                "ok": true
+              }
+            ],
+            "loudness": {
+              "integrated_lufs": -15.3,
+              "lra_lu": 3.2,
+              "true_peak_dbfs": -1.4
+            }
+          },
+          "cost_usd": 0.0,
+          "created_at": "2026-12-24T10:19:22+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1DNQVguvbD-5ARriZBez9X372nzKo5YxS",
+            "at": "2026-12-24T10:20:11+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-00.20s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:6189134c18c3e429466677aaf06535e89c77c0e714865e51334ab64bf550e7ec",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "e56bb9221e6d256fed4d12f5b7e11bd79764e10a34c13ee38bf4526347f03bf3",
+            "cover": {
+              "name": "still-00.20s",
+              "time": 0.2
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep007/covers/cover-still-00.20s-6189134c18c3e429.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4080374,
+          "sha256": "15b6fa29844aa3b3079ac6f8f1a0ca2e84a989d0696cba772a67f1d381bc2a99",
+          "cost_usd": 0.0,
+          "source_file": "media/ep007/videos/ep007-final-31309b4f440a3dc4.mp4",
+          "created_at": "2026-12-24T10:19:22+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1BK9nF95omifH8uWQF5Fz0tavYFAfzXQh",
+            "at": "2026-12-24T10:20:14+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-02.00s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:631766aa116aa9df6aefee05375c3259839f0b4a215d420391474ba653e3a13a",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "e56bb9221e6d256fed4d12f5b7e11bd79764e10a34c13ee38bf4526347f03bf3",
+            "cover": {
+              "name": "still-02.00s",
+              "time": 2.0
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep007/covers/cover-still-02.00s-631766aa116aa9df.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4384427,
+          "sha256": "cbae3aed6ed576bb1ab9a492d9a3fea5ee6909ca477c162b097d9ffa89156873",
+          "cost_usd": 0.0,
+          "source_file": "media/ep007/videos/ep007-final-31309b4f440a3dc4.mp4",
+          "created_at": "2026-12-24T10:19:22+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1swuFDrMcNaxW0shB3X7a65ZfOq48kGNv",
+            "at": "2026-12-24T10:20:17+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-06.80s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:6927e647e42c3777c8b287f56aa5ee391bcad46170e93cc215cb085e52bf6dd7",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "e56bb9221e6d256fed4d12f5b7e11bd79764e10a34c13ee38bf4526347f03bf3",
+            "cover": {
+              "name": "still-06.80s",
+              "time": 6.8
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep007/covers/cover-still-06.80s-6927e647e42c3777.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4303456,
+          "sha256": "34d7598314a4bccc87a19aa821fa2cdc547c93aca3512aa51e9f87d6b8be1db9",
+          "cost_usd": 0.0,
+          "source_file": "media/ep007/videos/ep007-final-31309b4f440a3dc4.mp4",
+          "created_at": "2026-12-24T10:19:23+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://18HHZtONMj_o0uVFwZb4g_zVRoL2fsKSZ",
+            "at": "2026-12-24T10:20:20+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-10.30s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:57567042632314007b5bbea7c75ef8d485e3c0ba503c8d5976bd6d4db46a16dc",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "e56bb9221e6d256fed4d12f5b7e11bd79764e10a34c13ee38bf4526347f03bf3",
+            "cover": {
+              "name": "still-10.30s",
+              "time": 10.3
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep007/covers/cover-still-10.30s-5756704263231400.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 3892036,
+          "sha256": "f37056ee36e0780bed1473f8b196d5b160c0d7bfa6d6dcafa58406e736a9cd03",
+          "cost_usd": 0.0,
+          "source_file": "media/ep007/videos/ep007-final-31309b4f440a3dc4.mp4",
+          "created_at": "2026-12-24T10:19:23+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1pMSuIRvuELH2XfWLugpLiHvqDrDfAbFD",
+            "at": "2026-12-24T10:20:23+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-14.90s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:879f09050611647453120ccfc844efa76dcf9f20542623bd1ba4383ab38b097d",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "e56bb9221e6d256fed4d12f5b7e11bd79764e10a34c13ee38bf4526347f03bf3",
+            "cover": {
+              "name": "still-14.90s",
+              "time": 14.9
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep007/covers/cover-still-14.90s-879f090506116474.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 4401440,
+          "sha256": "76012c5eb072477d592d41111771b4441fced9c1170a378d8154d18c0950536a",
+          "cost_usd": 0.0,
+          "source_file": "media/ep007/videos/ep007-final-31309b4f440a3dc4.mp4",
+          "created_at": "2026-12-24T10:19:24+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1ZPVaYdNSM0qIrZpW5wvKIXbquF1OP3gl",
+            "at": "2026-12-24T10:20:26+00:00"
+          }
+        }
+      ]
+    },
+    "cover_still-19.80s": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:1664ab0b17e9a25dbd07682c22965ceb1b6c442bc15e9c9d6d767c2a24159609",
+          "status": "complete",
+          "kind": "cover",
+          "conditions": {
+            "kind": "cover",
+            "version": 1,
+            "source_sha256": "e56bb9221e6d256fed4d12f5b7e11bd79764e10a34c13ee38bf4526347f03bf3",
+            "cover": {
+              "name": "still-19.80s",
+              "time": 19.8
+            },
+            "font": "ipag.ttf"
+          },
+          "file": "media/ep007/covers/cover-still-19.80s-1664ab0b17e9a25d.png",
+          "format": "png",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 2741394,
+          "sha256": "dac204c0e5b3a24475ffd69a33416eedb24f9ef502aeda8a4f412e5c9f8a866b",
+          "cost_usd": 0.0,
+          "source_file": "media/ep007/videos/ep007-final-31309b4f440a3dc4.mp4",
+          "created_at": "2026-12-24T10:19:24+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1QmyNBlbsMq67rHFJz2tgb8lZJnwAvC1c",
+            "at": "2026-12-24T10:20:29+00:00"
+          }
+        }
+      ]
+    },
+    "post_instagram": {
+      "kind": "video",
+      "versions": [
+        {
+          "key": "sha256:701cf69f8cf3229f2f8a31a93aa918ad614d969f87c554d09e148e71339f637c",
+          "status": "complete",
+          "kind": "post",
+          "conditions": {
+            "kind": "post_instagram",
+            "version": 1,
+            "master_sha256": "e56bb9221e6d256fed4d12f5b7e11bd79764e10a34c13ee38bf4526347f03bf3",
+            "logo": {
+              "text": "poco.midnight",
+              "font_size": 34,
+              "opacity": 0.7,
+              "position": {
+                "x": "W-w-36",
+                "y": "232"
+              }
+            },
+            "brand_status": "final"
+          },
+          "file": "media/ep007/videos/ep007-post-instagram-701cf69f8cf3229f.mp4",
+          "format": "mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 20.0,
+          "bytes": 26396593,
+          "sha256": "57b4d90a49796d90e03eaa873ad56a81144d7ecf5bbc58f05fff347822b22ff0",
+          "master_file": "media/ep007/videos/ep007-final-31309b4f440a3dc4.mp4",
+          "checks": {
+            "ok": true,
+            "items": [
+              {
+                "item": "大きさ",
+                "value": "1080x1920",
+                "ok": true
+              },
+              {
+                "item": "フレームレート（一定）",
+                "value": "30fps",
+                "ok": true
+              },
+              {
+                "item": "映像",
+                "value": "h264 High yuv420p",
+                "ok": true
+              },
+              {
+                "item": "音声",
+                "value": "aac 48000Hz 2ch",
+                "ok": true
+              },
+              {
+                "item": "長さ",
+                "value": "20.000秒",
+                "ok": true
+              },
+              {
+                "item": "映像と音声の長さの差",
+                "value": "0ms",
+                "ok": true
+              },
+              {
+                "item": "音量（ラウドネス）",
+                "value": "-15.3 LUFS",
+                "ok": true
+              },
+              {
+                "item": "ピーク（音割れ）",
+                "value": "-1.4 dBTP",
+                "ok": true
+              },
+              {
+                "item": "キーフレーム間隔（最大）",
+                "value": "1.00秒",
+                "ok": true
+              },
+              {
+                "item": "faststart（先頭に目次）",
+                "value": "あり",
+                "ok": true
+              },
+              {
+                "item": "色の情報",
+                "value": "bt709/bt709/bt709",
+                "ok": true
+              }
+            ],
+            "loudness": {
+              "integrated_lufs": -15.3,
+              "lra_lu": 3.2,
+              "true_peak_dbfs": -1.4
+            }
+          },
+          "cost_usd": 0.0,
+          "created_at": "2026-12-24T10:21:18+00:00",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://16twrXMHcTL_r7Xs5Jdu67jiGP6SYsmOX",
+            "at": "2026-12-24T10:23:20+00:00"
+          }
+        }
+      ]
+    }
+  }
+}
