@@ -365,6 +365,14 @@
           "at": "2026-12-19T04:11:21+00:00"
         }
       }
+    },
+    "7": {
+      "draft": {
+        "file": "plans/ep007.json",
+        "sha256": "5df1a9de763f3e60261f9c37791c2bca921cc411c67e3bc7228d9d0ccdfc7ab0",
+        "at": "2026-12-24T10:05:38+00:00",
+        "by": "standing_approval"
+      }
     }
   }
 }
