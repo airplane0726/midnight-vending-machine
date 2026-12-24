@@ -126,6 +126,18 @@
       "status": "settled",
       "at": "2026-12-18T10:05:04+00:00",
       "closed_note": ""
+    },
+    {
+      "id": "391d015e6877bb1c",
+      "month": "2026-12",
+      "series": "unscripted-ai",
+      "episode": 4,
+      "jpy": 224.48,
+      "usd": 1.22,
+      "holder": "ailab-session_01Jd9Qi7WgkAqGqdc7VV3kCK",
+      "status": "settled",
+      "at": "2026-12-24T04:42:20+00:00",
+      "closed_note": ""
     }
   ]
 }

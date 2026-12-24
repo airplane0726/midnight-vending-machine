@@ -109,6 +109,18 @@
    "usd": 0.66,
    "status": "succeeded",
    "note": "事前承認（1回240円・作品の月1,200円）の範囲。予約 c911e40d1bf4c852（$1.00）。残高の前後差で計測 768→702。記録 works/unscripted-ai/episodes/ep003/records.json"
+  },
+  {
+   "month": "2026-12",
+   "date": "2026-12-24",
+   "series": "unscripted-ai",
+   "episode": 4,
+   "provider": "runway",
+   "item": "第4回 A paper crane that unfolds itself（gen4_image 2枚＋kling3.0_standard 5秒1回）",
+   "credits": 61,
+   "usd": 0.61,
+   "status": "succeeded",
+   "note": "事前承認（1回240円・作品の月1,200円）の範囲。予約 391d015e6877bb1c（$1.22）。残高の前後差で計測 636→575。記録 works/unscripted-ai/episodes/ep004/records.json"
   }
  ]
 }

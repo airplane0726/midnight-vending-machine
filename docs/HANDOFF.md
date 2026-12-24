@@ -5,6 +5,15 @@
 主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
 
 ## 現在の状況
+- 2026-12-24 13:50 JST UNSCRIPTED AI 第4回「A paper crane that unfolds itself」を制作（定期実行 UNSCRIPTED AI（Code）、事前承認 standing_approval）:
+  - 接続確認: push 権限・lock-status --remote・Runway 200。**OpenAI は 401（認証エラー。プロキシの拒否ではない）**。今回は OpenAI を使わないため制作を続けた。自販機の画像生成は OpenAI を使うので、次の制作の前に確認が必要。
+  - 12月の上限（全体3,000・自販機1,400・UNSCRIPTED AI 1,200・chiharu 100・予備300円）が承認額と一致することを確認 → ロック取得（ailab-session_01Jd9Qi7WgkAqGqdc7VV3kCK）→ 予約 391d015e6877bb1c（$1.22、1.15倍で224.48円）。
+  - AI の選択: お題「折り鶴が自分でほどけて1枚の紙に戻る」、方法「始まりと終わりの静止画（gen4_image）を最初と最後のコマにして kling3.0_standard 5秒」。静止画2枚・動画1回とも1回目を採用、作り直しなし（鶴の足・紙に残った頭は画面と説明文で明示）。
+  - 品質確認 pass（22.42秒、-19.7 LUFS、video sha256 35592093…）。改善の試み（1つ）: 生成した動画を0秒目から見せる（experiments.json）。テストは全27ファイル合格。
+  - 実費 **Runway 61クレジット＝$0.61（98円）**（残高 636→575）、settle 済み。12月 UNSCRIPTED AI 消費437円・残り763円、全体 消費926円・残り2,074円。この全体額には未マージの PR #204（chiharu LOOK 03、66クレジット＝約106円）を含まない。
+  - 次: マージ後、Actions の auto tick が 12/26 21:00 JST の枠へ非公開＋publishAt で予約し、公開後に public を確認して記録。即時公開はしない。
+  - 分析: 第2回の公開7日後の指標は未取得（ailab に読み取りのコマンドがない）。第3回は 12/26 以降。
+  - chiharu: 試作済みのため見送り・追加費用0円（利用者の指示。生成 API・予約・PR なし）。
 - 2026-12-19 14:50 JST 第6話 Instagram の枠を **12/24 19:00 JST に採用**（佐々木さん経由・もゆ本人。@poco.midnight の第5話の次。第7話の YouTube と同時刻だが Instagram 側は第6話の順序を優先）。publish/instagram_queue.json に status=adopted で記録（Buffer 登録は Dot 側。Claude は予約しない）。受け渡し記録に全14ファイルの完全な sha256・バイト数を追加し、Drive を読み戻して全件一致（ファイル ID は前回と同じ・作り直しなし）。費用0円。PR #199 を main に反映。
 - 2026-12-19 14:10 JST 自販機 第6話の **Instagram（@poco.midnight・Buffer）用の素材を用意**（もゆ本人の依頼。費用0円。Buffer の登録・公開・既存リールの削除・旧 @moyrr_s・YouTube LhUKFKXbo6o には触れていない）: 新コマンド `publish instagram-pack`（docs/instagram_handoff.md）で、Drive 照合済みの原版 ep006-final-9f84e79bc16e43e1.mp4 から作者表記 poco.midnight の専用版 ep006-post-instagram-30329b2c74148918.mp4（sha256 d335f00aff2df37a…、20.000秒・静止イントロなし・自動確認合格）、表紙フレーム候補6つ（推奨 9.3秒＝フレーム279・00:00:09:09、鈴を鳴らすポコと糸巻きのモチ。3:4 の一覧切り抜きでも収まることを目視確認）、投稿文 publish/ep006/instagram_poco.txt（AI 明記・ハッシュタグ5個）、受け渡し記録 publish/ep006/instagram_handoff.json を作成。Drive「poco.midnight Instagram 受け渡し」に保存し読み戻しで全件一致。投稿候補は **split**（12/24 19:00 は第7話の YouTube 公開と同じ日時のため予約しない／12/25 19:00）。Buffer の既存予約（第1〜5話 12/19〜23 各19:00、Dot の読み取り報告）は publish/instagram_queue.json に写した。今後の各話は prompts/scheduled_auto.md の手順8で同じ素材を作る（PC 不要）。共有ロックは作業中だけ取得し、終了時に解除。
 - 2026-12-19 13:40 JST 照合と予約（費用0円）: 自販機 第6話は定期実行のセッションが無料修正・承認・ロック解除まで完了（#192・#193）。ロック保持中に失敗していた auto-tick（exit 3）を手動で2回起動し、**YouTube LhUKFKXbo6o を非公開アップロード → 12/21 19:00 JST（2026-12-21T10:00:00Z）に予約**（main 44fbbb7・77c2b72）。音楽 @s_moyur はパソコン上の会話の照合結果を docs/handoff/plan_2026-12-18.md 4章に反映（rhythmey は 12/18 20:00 公開済み、preflight 不合格＝公開用の認証が未登録、表紙3枚は適用記録なし、次は 04 thinking・最短 12/25 20:00）。この会話から moyu-music-automation は読めない（GitHub アプリ対象外）。
