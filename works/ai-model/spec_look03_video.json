@@ -1,0 +1,16 @@
+{
+ "_group": "look03",
+ "_max": 1,
+ "_cap_jpy": 60,
+ "_est": 25,
+ "model": "gen4_turbo",
+ "promptImage": [
+  {
+   "uri": "media/stills/look03_red_sequin.png",
+   "position": "first"
+  }
+ ],
+ "promptText": "Locked-off static camera, no zoom, no camera movement, full-length framing kept the whole time. In the mirror reflection, the woman calmly turns half a step to her side and back, shifting her weight gently; the red sequins on her well-fitted, opaque dress shimmer and sparkle in the warm lamp light. Her pink smartphone stays in front of her face. The dress and boots stay perfectly in place. The mirror frame, bed and lamp stay still. Natural hands with five fingers, smooth realistic motion. No close-up.",
+ "ratio": "720:1280",
+ "duration": 5
+}
