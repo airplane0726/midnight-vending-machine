@@ -1,0 +1,21 @@
+{
+ "episode": 7,
+ "note": "第7話の投稿パッケージの指示。表紙は edits/ep007_covers.json から選ぶ。追加生成なし：街灯の灯り・種・花の現れ方・窓の影は既存画像からの合成。AI 利用の表示は episode.json の ai_disclosure。",
+ "cover": "EN-A-flowers",
+ "stills": [
+  0.2,
+  2.0,
+  6.8,
+  10.3,
+  14.9,
+  19.8
+ ],
+ "hashtags_remove": [],
+ "en": {
+  "title": "The Light Seed",
+  "caption": "Midnight, the same night. The street lamp by the stairs flickers out. Behind Poco, one more button lights up — and Mochi nudges out a tiny amber seed. Poco sets it down on the cobblestones, and waits for the dark to change.",
+  "short": "The street lamp went out. Something else lit up.",
+  "youtube_title": "The Light Seed｜あかりのたね｜The Midnight Vending Machine Ep. 7 #shorts",
+  "ai_disclosure": "Made from AI-generated images, then edited and composited."
+ }
+}
