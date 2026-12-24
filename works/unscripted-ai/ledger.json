@@ -136,6 +136,24 @@
           "verification": "Buffer 6b26053df9eb5a7697c55125 の sent・送信時刻・Instagram Reel URLを照合"
         }
       }
+    },
+    "4": {
+      "history": [
+        {
+          "at": "2026-12-24T07:50:07+00:00",
+          "event": "scheduled",
+          "verification": "actions_result:5532a5800e6091dca35c1cb46f6688f0"
+        }
+      ],
+      "uploads": {
+        "youtube_ailab": {
+          "at": "2026-12-24T07:50:07+00:00",
+          "video_id": "eBINv1rGzkc",
+          "url": "https://youtube.com/shorts/eBINv1rGzkc",
+          "video_sha256": "35592093d8e6b0be25cbf1d2970d9c6fe41923803b6a855651f5f00cba8253b2",
+          "publish_at": "2026-12-26T12:00:00Z"
+        }
+      }
     }
   }
 }
