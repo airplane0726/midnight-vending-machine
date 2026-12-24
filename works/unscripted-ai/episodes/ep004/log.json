@@ -1,0 +1,100 @@
+{
+ "_note": "第4回の行動記録。制作と同じ実行の中で、生成と編集のあとにまとめて記入した。生成の時刻・費用は生成のたびに自動で書かれた records.json のもの。actor: human=利用者の指示 / ai=Claude の選択 / system=外部サービスの結果。reason は選んだ理由を短く書いたもの（内部の思考ではない）。",
+ "reconstructed": false,
+ "entries": [
+  {
+   "at": "2026-12-04",
+   "actor": "human",
+   "type": "approval",
+   "what": "事前承認: 予算（1回240円・作品の月1,200円）と品質確認に合格した回は、企画・生成・編集・品質確認・公開・記録を毎回の許可なしで進める。第2回から題材と制作方法は AI が選ぶ",
+   "evidence": "works/unscripted-ai/config.json standing_approval"
+  },
+  {
+   "at": "2026-12-24",
+   "actor": "ai",
+   "type": "choice",
+   "what": "お題: 折り鶴が自分でほどけて1枚の紙に戻る",
+   "reason": "折る・ほどくは誰でも知っている動きで、うまくいったかどうかが見てすぐ分かる。docs/handoff/plan_2026-12-18.md の候補 4-A を採用"
+  },
+  {
+   "at": "2026-12-24",
+   "actor": "ai",
+   "type": "choice",
+   "what": "方法: 始まりと終わりの静止画を gen4_image で各1枚 → kling3.0_standard の5秒動画に最初と最後のコマとして渡す。作り直しは各1回まで",
+   "reason": "第3回は終わりを文章だけで指示して2回とも指示どおりにならなかった。今回は終わりも画像で渡す。候補案の gen4_turbo ではなく、第2回で最初と最後の2枚を渡せた kling3.0_standard を使う"
+  },
+  {
+   "at": "2026-12-24T04:42:20Z",
+   "actor": "system",
+   "type": "budget",
+   "what": "予算の予約 $1.22（122クレジット、見積もり1.15倍で224.48円）。1回240円・作品の月1,200円・全体の上限内",
+   "evidence": "budget/reservations.json 391d015e6877bb1c"
+  },
+  {
+   "at": "2026-12-24T04:42:21Z",
+   "actor": "system",
+   "type": "generation",
+   "what": "静止画 start（gen4_image）",
+   "result": "成功（課金8クレジット）",
+   "evidence": "records.json task a0ef2e09",
+   "cost_usd": 0.08
+  },
+  {
+   "at": "2026-12-24",
+   "actor": "ai",
+   "type": "keep",
+   "what": "start を採用（頼んでいない足が生えている）",
+   "reason": "折り鶴としてはっきり読め、机と光もよい。足は依頼にないが、そのまま使い、画面で示す",
+   "evidence": "src/start.png"
+  },
+  {
+   "at": "2026-12-24T04:42:57Z",
+   "actor": "system",
+   "type": "generation",
+   "what": "静止画 end（gen4_image、start を参照）",
+   "result": "成功（課金8クレジット）",
+   "evidence": "records.json task 2cd72b82",
+   "cost_usd": 0.08
+  },
+  {
+   "at": "2026-12-24",
+   "actor": "ai",
+   "type": "keep",
+   "what": "end を採用（平らな紙を頼んだが、頭と角が残った）",
+   "reason": "机・窓・構図が start とそろっていて最後のコマに使える。平らになりきっていないことは画面で示す",
+   "evidence": "src/end.png"
+  },
+  {
+   "at": "2026-12-24T04:43:34Z",
+   "actor": "system",
+   "type": "generation",
+   "what": "5秒動画 unfold（kling3.0_standard、最初＝start・最後＝end）",
+   "result": "成功（課金45クレジット）",
+   "evidence": "records.json task 0a91f275",
+   "cost_usd": 0.45
+  },
+  {
+   "at": "2026-12-24",
+   "actor": "ai",
+   "type": "keep",
+   "what": "unfold を採用（作り直しなし）",
+   "reason": "0.25秒ごとのコマで、羽が開き、体がほどけ、紙が机に落ち着くまでつながっている。画面の外から何も入らない",
+   "evidence": "src/unfold.mp4"
+  },
+  {
+   "at": "2026-12-24",
+   "actor": "ai",
+   "type": "experiment",
+   "what": "改善の試み（1つ）: 生成した動画を0秒目から見せる（#3 は2.4秒目から）",
+   "reason": "最初のコマから動きを見せて、冒頭で離れる人を減らせるかを見る"
+  },
+  {
+   "at": "2026-12-24",
+   "actor": "ai",
+   "type": "choice",
+   "what": "編集: 動画（通常速度）→ 人間が決めたこと（予算だけ）と AI の選択 → 静止画2枚 → ほどける部分を半分の速さで再掲（表示あり）→ 実費。音は無料の合成（部屋の音・紙の音）",
+   "reason": "ほどける動きが速いので、もう一度ゆっくり見せる",
+   "evidence": "works/unscripted-ai/episodes/ep004/make_ep004.py"
+  }
+ ]
+}

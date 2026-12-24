@@ -1,0 +1,3 @@
+{"_est": 8, "model": "gen4_image", "ratio": "1080:1920", "seed": 4402,
+"referenceImages": [{"uri": "src/start.jpg", "tag": "scene"}],
+"promptText": "The exact same photograph as @scene: same camera position, same pale wooden table edge, same window at the top left, same dark background, same light. The origami bird is gone. In its place, one single flat square sheet of the same red-orange paper lies on the table, fully unfolded, with a visible grid of crisp diagonal and straight crease lines from having been folded, its corners slightly lifted, soft shadow. Nothing else on the table, no bird, no hands, no people, no text."}
