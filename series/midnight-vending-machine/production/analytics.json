@@ -108,6 +108,33 @@
       "judgement": "hold",
       "cost_jpy": 66,
       "request_id": "aab2b57dea2c1da596831a1363bf4396"
+    },
+    {
+      "episode": 5,
+      "kind": "day7",
+      "collected_at": "2026-12-25T10:02:48+00:00",
+      "channel_key": "midnight",
+      "video_id": "lxTNIeJ3W6E",
+      "format": "short",
+      "duration_sec": 21,
+      "days_since_publish": 7.97,
+      "metrics": {
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "commentCount": 0,
+        "comments": 0,
+        "likeCount": 0,
+        "likes": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "viewCount": 0,
+        "views": 0
+      },
+      "unavailable": {},
+      "analytics_state": "ok",
+      "judgement": "hold",
+      "cost_jpy": 66,
+      "request_id": "0926c07f1dc23ebd59e5d1ea899d0950"
     }
   ]
 }
