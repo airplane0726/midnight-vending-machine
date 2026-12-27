@@ -59,7 +59,11 @@
   "required_platforms": [
    "youtube_midnight"
   ],
-  "decided": "2026-12-02 利用者が A を選択（YouTube・Instagram の公開記録で次の話へ進む）。TikTok・X・note は未投稿のまま台帳で管理し、投稿したら publish record で記録する。2026-12-04 YouTube は新チャンネル（youtube_midnight）の公開記録で判定するよう利用者の指示で変更 / 2026-12-11 利用者の指示で YouTube（youtube_midnight）の公開記録だけで次の話へ進む（Instagram はロック中のため、確認できたら古い順に掲載。instagram_backlog）"
+  "decided": "2026-12-02 利用者が A を選択（YouTube・Instagram の公開記録で次の話へ進む）。TikTok・X・note は未投稿のまま台帳で管理し、投稿したら publish record で記録する。2026-12-04 YouTube は新チャンネル（youtube_midnight）の公開記録で判定するよう利用者の指示で変更 / 2026-12-11 利用者の指示で YouTube（youtube_midnight）の公開記録だけで次の話へ進む（Instagram はロック中のため、確認できたら古い順に掲載。instagram_backlog）",
+  "held_episodes": [
+   7
+  ],
+  "held_note": "2026-12-27 もゆ決定（方針 A）: 第7話「あかりのたね」は素材・台帳の記録をすべて保持したまま公開を保留し、次の話へ進む。保留中の話は承認・公開・予約の対象にしない（auto approve-publish・publish_due・tick が除外）。公開するときは本人の指示でこの一覧から外す。"
  },
  "instagram_target": {
   "username": "poco.midnight",
