@@ -3,7 +3,7 @@
 - 投稿版: `media/ep007/videos/ep007-post-286f2cb94970701b.mp4`（sha256 先頭 f486eb81ec05）
 - ダウンロード（Google ドライブ。利用者のアカウントで開く）: https://drive.google.com/file/d/1DNQVguvbD-5ARriZBez9X372nzKo5YxS/view
 - 表紙 EN-A-flowers: https://drive.google.com/file/d/1FVZSBRYxtqZgo_wtf0Xn5qGzFEDRsRhu/view
-- 承認台帳: awaiting_review（承認済みの投稿版だけを投稿する）
+- 承認台帳: approved（承認済みの投稿版だけを投稿する）
 
 ## tiktok（未投稿）
 
