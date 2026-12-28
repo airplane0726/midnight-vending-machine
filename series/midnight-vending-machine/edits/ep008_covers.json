@@ -1,0 +1,92 @@
+{
+ "episode": 8,
+ "purpose": "投稿用の表紙案（完成動画の1コマ＋文字。文字は表紙だけで、動画には入れない）。新チャンネル（youtube_midnight）向けは英語（ep002_covers_en.json と同じ形）",
+ "source_slot": "final",
+ "font": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf",
+ "covers": [
+  {
+   "name": "EN-A-spyglass",
+   "label": "英語 A 筒をのぞくポコとモチ",
+   "time": 7.4,
+   "shade": {
+    "y": 0,
+    "top": 0.6,
+    "height": 0.42
+   },
+   "lines": [
+    {
+     "text": "THE MIDNIGHT VENDING MACHINE",
+     "size": 44,
+     "y": 296,
+     "color": "0xFFE7B8",
+     "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+    },
+    {
+     "text": "Ep. 8",
+     "size": 54,
+     "y": 364,
+     "color": "white",
+     "border": 4,
+     "font": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
+    },
+    {
+     "text": "The Little Spyglass",
+     "size": 74,
+     "y": 432,
+     "color": "white",
+     "border": 5,
+     "font": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
+    },
+    {
+     "text": "What do you see?",
+     "size": 38,
+     "y": 542,
+     "color": "0xFFE7B8",
+     "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+    }
+   ]
+  },
+  {
+   "name": "EN-B-window",
+   "label": "英語 B 筒の中に見えた丸い窓",
+   "time": 12.8,
+   "shade": {
+    "y": 0,
+    "top": 0.6,
+    "height": 0.42
+   },
+   "lines": [
+    {
+     "text": "THE MIDNIGHT VENDING MACHINE",
+     "size": 44,
+     "y": 296,
+     "color": "0xFFE7B8",
+     "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+    },
+    {
+     "text": "Ep. 8",
+     "size": 54,
+     "y": 364,
+     "color": "white",
+     "border": 4,
+     "font": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
+    },
+    {
+     "text": "The Little Spyglass",
+     "size": 74,
+     "y": 432,
+     "color": "white",
+     "border": 5,
+     "font": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
+    },
+    {
+     "text": "What is in the window?",
+     "size": 38,
+     "y": 542,
+     "color": "0xFFE7B8",
+     "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+    }
+   ]
+  }
+ ]
+}

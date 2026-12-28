@@ -250,7 +250,7 @@ Poco lowers the spyglass and leans back in surprise; Mochi and Poco stare at the
 
 ```
 Poco looked through a tiny spyglass.
-Someone was already looking.
+Far away comes very near.
 Episode 8 — The Little Spyglass
 🔊 Sound on.
 

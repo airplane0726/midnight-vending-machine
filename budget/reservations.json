@@ -159,8 +159,9 @@
       "jpy": 127.48,
       "usd": 0.6928,
       "holder": "session_01Jd9Qi6mnoM5DRbafS59TjZ",
-      "status": "open",
-      "at": "2026-12-28T10:05:43+00:00"
+      "status": "settled",
+      "at": "2026-12-28T10:05:43+00:00",
+      "closed_note": ""
     }
   ]
 }
