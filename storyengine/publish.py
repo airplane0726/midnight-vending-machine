@@ -516,6 +516,13 @@ def assert_can_publish_upload(series: Series, n: int, platform: str) -> dict[str
     return up
 
 
+def held_episodes(series: Series) -> set[int]:
+    """公開を保留する話（publish/config.json の next_episode_gate.held_episodes。利用者が決める）。
+    保留中の話は素材・台帳をそのまま残し、承認・公開の対象にせず、次の話へ進む関門からも外す。"""
+    gate = publish_config(series).get("next_episode_gate") or {}
+    return {int(x) for x in (gate.get("held_episodes") or [])}
+
+
 def previous_pending(series: Series, n: int) -> list[str]:
     """n より前の話のうち、次の話へ進む条件を満たしていないものの説明（空なら進んでよい）。
     条件は publish/config.json の next_episode_gate.required_platforms（利用者が決める）。無ければ従来どおり
@@ -523,9 +530,10 @@ def previous_pending(series: Series, n: int) -> list[str]:
     led = load_ledger(series)
     req = (publish_config(series).get("next_episode_gate") or {}).get("required_platforms")
     out = []
+    held = held_episodes(series)
     for e in load_episodes(series):
         m = e["episode_number"]
-        if m >= n:
+        if m >= n or m in held:   # 保留中の話は関門から外す（台帳の status は変えない）
             continue
         le = led["episodes"].get(str(m)) or {}
         st = le.get("status", "preparing")

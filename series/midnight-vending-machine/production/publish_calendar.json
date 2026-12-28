@@ -3,7 +3,7 @@
  "enabled": true,
  "timezone": "Asia/Tokyo",
  "first_episode": 1,
- "first_date": "2026-12-06",
+ "first_date": "2026-12-09",
  "interval_days": 3,
  "publish_time": "19:00",
  "lead_days": 3,
@@ -36,5 +36,6 @@
  "date_overrides": {
   "5": "2026-12-17"
  },
- "date_overrides_note": "2026-12-17 利用者（もゆ）の指示: 第5話の YouTube（@moyrr_midnight）だけ公開を 12/17 19:00 JST にする（Instagram の同時予約は前提にしない。Instagram は別に追いつかせる）。第6話以降の日付は変えない。"
+ "date_overrides_note": "2026-12-17 利用者（もゆ）の指示: 第5話の YouTube（@moyrr_midnight）だけ公開を 12/17 19:00 JST にする（Instagram の同時予約は前提にしない。Instagram は別に追いつかせる）。第6話以降の日付は変えない。",
+ "first_date_note": "2026-12-27 もゆ承認: 第8話を 2026-12-30 19:00 JST（YouTube・Instagram @poco.midnight 同時）にするため 2026-12-06 → 2026-12-09（3日後ろへ）。第7話（保留中）12/27・第8話 12/30・第9話 2027-01-02。公開済みの第1〜6話は記録済みのため影響しない。第5話の date_overrides はそのまま。"
 }
