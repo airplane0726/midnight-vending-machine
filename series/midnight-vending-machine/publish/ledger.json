@@ -601,6 +601,29 @@
       ],
       "package_sha256": "sha256:3c0e0d755d90b4af5a15b11888526f47c5d3a4b072a17ed85109630352fd1d43",
       "post_sha256": "f486eb81ec0551ac97402fc79d8ed2c98daf32d2f92f03c92f7f1a3537795ea5"
+    },
+    "8": {
+      "status": "approved",
+      "history": [
+        {
+          "at": "2026-12-28T10:22:27+00:00",
+          "event": "review_requested",
+          "package_sha256": "sha256:03d44699cfb64f61cc196e55f006ed4cee439933d53e93ffabddb5c11a38067c"
+        },
+        {
+          "at": "2026-12-28T10:23:22+00:00",
+          "event": "approved",
+          "post_sha256": "1650dfc7537f14b152a6ae781a9f38b6972d4406cd359ead2d306feab053b26e"
+        }
+      ],
+      "package_sha256": "sha256:03d44699cfb64f61cc196e55f006ed4cee439933d53e93ffabddb5c11a38067c",
+      "post_sha256": "1650dfc7537f14b152a6ae781a9f38b6972d4406cd359ead2d306feab053b26e",
+      "approved": {
+        "post_sha256": "1650dfc7537f14b152a6ae781a9f38b6972d4406cd359ead2d306feab053b26e",
+        "package_sha256": "sha256:03d44699cfb64f61cc196e55f006ed4cee439933d53e93ffabddb5c11a38067c",
+        "at": "2026-12-28T10:23:22+00:00",
+        "note": "standing_approval e3a14a8be11e（品質確認 合格）"
+      }
     }
   }
 }
