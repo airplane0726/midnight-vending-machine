@@ -1,0 +1,23 @@
+{
+ "provider": "google-drive",
+ "folder_name": "AIモデル",
+ "folder_id": "1pGgy78yiegfY_9TSswMx3HTUDdv9TkQR",
+ "visibility": "private（共有・公開リンクなし）",
+ "saved_at": "2026-12-29T07:57:04+00:00",
+ "files": [
+  {
+   "path": "media/stills/look03c_still.png",
+   "bytes": 1893537,
+   "sha256": "238fbdd62af34fdfa569dd8f01869be5522ffd5ce904b3efa3e452f1f5a21b71",
+   "uri": "gdrive://1zFIShb29wU6cjp_rSSbCbJ3k0RSSk_Q3",
+   "verified": true
+  },
+  {
+   "path": "media/stills/look03c_compare.png",
+   "bytes": 1725558,
+   "sha256": "d06a0d7e81695a2f9ee8e410de827cbc32a8b99d690c3b1e77515535fdc76606",
+   "uri": "gdrive://1PtVu6r8LlICHpGK6u19RI7SQMij2WyLm",
+   "verified": true
+  }
+ ]
+}

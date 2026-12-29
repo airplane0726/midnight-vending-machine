@@ -237,6 +237,21 @@
       "approval_id": "aimodel-look03b-redo-20261220",
       "note": "LOOK 03 再制作 静止画 gen4_image 1080p 1枚（参照2枚: 全身・顔）",
       "closed_note": "実費 8クレジット＝$0.08（644→636）。1回目の入力検証の拒否は課金0"
+    },
+    {
+      "id": "50aff40c64d1d5b4",
+      "month": "2026-12",
+      "series": "ai-model",
+      "episode": 6,
+      "jpy": 14.72,
+      "usd": 0.08,
+      "holder": "ai-model-session_01Jd9Qi751eo3t8AEfwAq1Fb",
+      "status": "settled",
+      "at": "2026-12-29T07:55:37+00:00",
+      "funding": "reserve",
+      "approval_id": "aimodel-look03c-still-20261229",
+      "note": "LOOK 03 最小案 静止画 gen4_image 1080p 1枚（spec_look03c.json、記録名 look03c_still）",
+      "closed_note": "実費 8クレジット＝$0.08（575→567）"
     }
   ]
 }

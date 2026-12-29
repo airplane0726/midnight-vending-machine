@@ -177,6 +177,20 @@
    "note": "利用者の指示（12/20）。予約 914b320e2379bcae。残高 644→636。task 9dd27957-1d7e-4ade-866d-1eff36de8450。直前の1回は入力検証で拒否（課金0）のため計上しない。静止画の段階で不合格（手が3本・腰の切り抜き・ブーツの丈）。動画は作らない",
    "funding": "reserve",
    "funding_note": "承認 aimodel-look03b-redo-20261220"
+  },
+  {
+   "month": "2026-12",
+   "date": "2026-12-29",
+   "series": "ai-model",
+   "episode": 6,
+   "provider": "runway",
+   "item": "LOOK 03 最小案の静止画1枚（gen4_image 1080p、参照2枚: 7面図の全身・顔のアップ、spec_look03c.json）",
+   "credits": 8,
+   "usd": 0.08,
+   "status": "succeeded",
+   "note": "もゆ本人の承認（aimodel-look03c-still-20261229、上限15円）。予約 50aff40c64d1d5b4。残高 575→567。task 70419d27-9818-4fc6-bec8-6ed775ead088。品質確認で不合格（手が3本・ブーツの丈）。再生成・動画化なし",
+   "funding": "reserve",
+   "funding_note": "承認 aimodel-look03c-still-20261229"
   }
  ]
 }

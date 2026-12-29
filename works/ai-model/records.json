@@ -261,5 +261,57 @@
    ],
    "decision": "静止画の段階で不合格のため動画は作らない（案C の手順どおり）"
   }
+ },
+ {
+  "name": "look03c_still",
+  "model": "gen4_image",
+  "ratio": "1080:1920",
+  "at": "2026-12-29T07:55:37+00:00",
+  "reference": [
+   "references/ref_7view.png",
+   "references/ref_7view.png"
+  ],
+  "reference_crop": [
+   [
+    0,
+    0,
+    1312,
+    657
+   ],
+   [
+    22,
+    660,
+    1290,
+    1199
+   ]
+  ],
+  "reference_sent": "model=1312x657 JPEG, face=1268x539 JPEG",
+  "estimate_credits": 8,
+  "balance_before": 575,
+  "status": "succeeded",
+  "prompt": "Photorealistic full-length fashion photo of a mirror reflection in a warm-lit bedroom, fixed camera, head-to-toe framing. Only the reflection in a tall standing mirror is visible: exactly one woman. She is the same fictional adult woman as @model and @face: late twenties, soft oval face, long straight dark brown hair (not black) with thin see-through wispy bangs, same body as @model. Her right hand holds a pink smartphone in front of her face, hiding most of it. Her left hand holds a small black clutch at her side. Exactly two arms and two hands; nothing else touches her body. She wears a fully lined, opaque red sequin mini dress, V neckline, long sleeves, continuous fabric at the waist with no cutouts, hem at mid-thigh, and black leather boots ending just below the knee. Warm table lamp, wooden floor, neat bed with white sheets behind. Five fingers per hand. No see-through fabric, no text.",
+  "group": "look03c",
+  "task": "70419d27-9818-4fc6-bec8-6ed775ead088",
+  "task_status": "SUCCEEDED",
+  "balance_after": 567,
+  "credits": 8,
+  "file": "media/stills/look03c_still.png",
+  "sha256": "238fbdd62af34fdfa569dd8f01869be5522ffd5ce904b3efa3e452f1f5a21b71",
+  "qa": {
+   "result": "fail",
+   "at": "2026-12-29T08:00Z",
+   "method": "7面図と並べた比較シート＋上半身・腰・脚の拡大",
+   "reasons": [
+    "手: 手が3本（スマホを両手で持ち、さらに腰の横にクラッチを持つ手がある。両腕とも胸元へ上がっていて、クラッチの手につながる腕がない）",
+    "靴: ひざ下の指定が、ひざより上の丈になっている"
+   ],
+   "ok": [
+    "髪: 暗めのブラウン・薄く透ける前髪・長さは基準と一致",
+    "顔: 大部分がスマホで隠れている",
+    "衣装: 不透明・腰の切り抜きなし・V ネック・長袖・ひざ上丈は指定どおり",
+    "鏡: 1人だけ"
+   ],
+   "decision": "不合格。承認の条件（不合格でも作り直さない）どおり再生成・動画化はしない"
+  }
  }
 ]
