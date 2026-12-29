@@ -620,6 +620,13 @@
           "event": "uploaded",
           "platform": "youtube_midnight",
           "privacy": "private"
+        },
+        {
+          "at": "2026-12-29T03:37:41+00:00",
+          "event": "scheduled",
+          "platform": "youtube_midnight",
+          "publish_at": "2026-12-30T10:00:00Z",
+          "verification": "actions_result:8ece89d0cb5f13c1be273348948bd0a5"
         }
       ],
       "package_sha256": "sha256:03d44699cfb64f61cc196e55f006ed4cee439933d53e93ffabddb5c11a38067c",
@@ -637,7 +644,9 @@
           "url": "https://youtube.com/shorts/1ek3klnvBNU",
           "privacy": "private",
           "post_sha256": "1650dfc7537f14b152a6ae781a9f38b6972d4406cd359ead2d306feab053b26e",
-          "request_id": "8be383f189311742a6bd687d1a2b5494"
+          "request_id": "8be383f189311742a6bd687d1a2b5494",
+          "publish_at": "2026-12-30T10:00:00Z",
+          "scheduled_verification": "actions_result:8ece89d0cb5f13c1be273348948bd0a5"
         }
       }
     }
