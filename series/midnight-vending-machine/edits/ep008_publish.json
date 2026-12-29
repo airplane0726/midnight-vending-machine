@@ -1,0 +1,21 @@
+{
+ "episode": 8,
+ "note": "第8話の投稿パッケージの指示。表紙は edits/ep008_covers.json から選ぶ。追加生成なし：筒の動き・窓の影・きらめき・丸い視界は既存画像からの合成。AI 利用の表示は episode.json の ai_disclosure。",
+ "cover": "EN-A-spyglass",
+ "stills": [
+  0.6,
+  2.0,
+  5.2,
+  7.4,
+  12.8,
+  16.3
+ ],
+ "hashtags_remove": [],
+ "en": {
+  "title": "The Little Spyglass",
+  "caption": "Midnight, the same night. One more button lights up, and Mochi nudges out a tiny brass spyglass. Poco lifts it to one eye and points it at the little round window at the top of the stairs. It looks so close. And then something in the window moves.",
+  "short": "Poco looked through a tiny spyglass. Far away comes very near.",
+  "youtube_title": "The Little Spyglass｜とおみの筒｜The Midnight Vending Machine Ep. 8 #shorts",
+  "ai_disclosure": "Made from AI-generated images, then edited and composited."
+ }
+}

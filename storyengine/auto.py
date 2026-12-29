@@ -211,6 +211,8 @@ def qa_ok(series: Series, n: int, stage: str) -> bool:
 def approve_publish(series: Series, n: int) -> dict[str, Any]:
     """事前承認の範囲で投稿版を承認する。画像・完成動画の品質確認に合格し、全素材が保存・照合済みのときだけ。"""
     from .media import load_records
+    if n in publish.held_episodes(series):
+        raise AutoError(f"第{n}話は公開保留中（publish/config.json の next_episode_gate.held_episodes）。承認しない")
     ok, why = standing_active(series, n)
     if not ok:
         raise AutoError(why)
@@ -481,7 +483,10 @@ def publish_due(series: Series, now: _dt.datetime | None = None) -> dict[str, An
     led = publish.load_ledger(series)["episodes"]
     from .state import load_episodes
     eps = sorted({e["episode_number"] for e in load_episodes(series)} | {int(k) for k in led})
+    held = publish.held_episodes(series)
     for n in eps:
+        if n in held:   # 公開保留中の話は公開しない（次の話の公開を妨げない）
+            continue
         at = slot_at(series, n)
         if at is None:
             return None if slot_date(series, n) is None else {"episode": n, "blocked": "公開時刻が未設定"}
@@ -563,8 +568,9 @@ def next_action(series: Series, *, remote_branches=None, open_pr_titles=None,
     latest = max(eps, default=0)
     led = publish.load_ledger(series)["episodes"]
     req = set((pipeline.gate_policy(series).get("required_platforms")) or [])
+    held = publish.held_episodes(series)
     for n in (latest, latest + 1):
-        if n < 1:
+        if n < 1 or n in held:   # 公開保留中の話は再開しない（素材はそのまま）
             continue
         active, why = standing_active(series, n)
         posted = set(((led.get(str(n)) or {}).get("posts") or {}).keys())

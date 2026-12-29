@@ -537,6 +537,27 @@
           "platform": "youtube_midnight",
           "publish_at": "2026-12-21T10:00:00Z",
           "verification": "actions_result:28100ab2f0c5c6cca9e7735f6cbd2df9"
+        },
+        {
+          "at": "2026-12-21T17:10:23+00:00",
+          "event": "posted",
+          "platform": "youtube_midnight"
+        },
+        {
+          "at": "2026-12-21T17:10:23+00:00",
+          "event": "published_by_schedule",
+          "platform": "youtube_midnight",
+          "publish_at": "2026-12-21T10:00:00Z",
+          "request_id": "dc2c1525355fee66b69f810396f695b3"
+        },
+        {
+          "at": "2026-12-21T23:47:22+00:00",
+          "event": "playlist_added",
+          "step": "playlist",
+          "request_id": "1c3d143258dc37e80fff3893b6ebc619",
+          "platform": "youtube_midnight",
+          "playlist_id": "PLVK70r-WHOhQ",
+          "added": true
         }
       ],
       "package_sha256": "sha256:f578866032d06648f20c9baab09e208bebb4ada25de8302d17268c005cb12c48",
@@ -557,6 +578,75 @@
           "request_id": "6680846a955c192ecaac91c6d1581267",
           "publish_at": "2026-12-21T10:00:00Z",
           "scheduled_verification": "actions_result:28100ab2f0c5c6cca9e7735f6cbd2df9"
+        }
+      },
+      "posts": {
+        "youtube_midnight": {
+          "at": "2026-12-21T17:10:23+00:00",
+          "url": "https://youtube.com/shorts/LhUKFKXbo6o",
+          "post_id": "LhUKFKXbo6o",
+          "post_sha256": "03f0a32bbe5490a4506e9a417298801d6c2b6f88eeb186ca4a53b854510c8ad9",
+          "verification": "scheduled_publish:dc2c1525355fee66b69f810396f695b3"
+        }
+      }
+    },
+    "7": {
+      "status": "awaiting_review",
+      "history": [
+        {
+          "at": "2026-12-24T10:22:12+00:00",
+          "event": "review_requested",
+          "package_sha256": "sha256:3c0e0d755d90b4af5a15b11888526f47c5d3a4b072a17ed85109630352fd1d43"
+        }
+      ],
+      "package_sha256": "sha256:3c0e0d755d90b4af5a15b11888526f47c5d3a4b072a17ed85109630352fd1d43",
+      "post_sha256": "f486eb81ec0551ac97402fc79d8ed2c98daf32d2f92f03c92f7f1a3537795ea5"
+    },
+    "8": {
+      "status": "approved",
+      "history": [
+        {
+          "at": "2026-12-28T10:22:27+00:00",
+          "event": "review_requested",
+          "package_sha256": "sha256:03d44699cfb64f61cc196e55f006ed4cee439933d53e93ffabddb5c11a38067c"
+        },
+        {
+          "at": "2026-12-28T10:23:22+00:00",
+          "event": "approved",
+          "post_sha256": "1650dfc7537f14b152a6ae781a9f38b6972d4406cd359ead2d306feab053b26e"
+        },
+        {
+          "at": "2026-12-28T20:45:56+00:00",
+          "event": "uploaded",
+          "platform": "youtube_midnight",
+          "privacy": "private"
+        },
+        {
+          "at": "2026-12-29T03:37:41+00:00",
+          "event": "scheduled",
+          "platform": "youtube_midnight",
+          "publish_at": "2026-12-30T10:00:00Z",
+          "verification": "actions_result:8ece89d0cb5f13c1be273348948bd0a5"
+        }
+      ],
+      "package_sha256": "sha256:03d44699cfb64f61cc196e55f006ed4cee439933d53e93ffabddb5c11a38067c",
+      "post_sha256": "1650dfc7537f14b152a6ae781a9f38b6972d4406cd359ead2d306feab053b26e",
+      "approved": {
+        "post_sha256": "1650dfc7537f14b152a6ae781a9f38b6972d4406cd359ead2d306feab053b26e",
+        "package_sha256": "sha256:03d44699cfb64f61cc196e55f006ed4cee439933d53e93ffabddb5c11a38067c",
+        "at": "2026-12-28T10:23:22+00:00",
+        "note": "standing_approval e3a14a8be11e（品質確認 合格）"
+      },
+      "uploads": {
+        "youtube_midnight": {
+          "at": "2026-12-28T20:45:56+00:00",
+          "video_id": "1ek3klnvBNU",
+          "url": "https://youtube.com/shorts/1ek3klnvBNU",
+          "privacy": "private",
+          "post_sha256": "1650dfc7537f14b152a6ae781a9f38b6972d4406cd359ead2d306feab053b26e",
+          "request_id": "8be383f189311742a6bd687d1a2b5494",
+          "publish_at": "2026-12-30T10:00:00Z",
+          "scheduled_verification": "actions_result:8ece89d0cb5f13c1be273348948bd0a5"
         }
       }
     }

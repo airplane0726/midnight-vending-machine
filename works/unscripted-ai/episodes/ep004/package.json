@@ -1,0 +1,33 @@
+{
+ "episode": 4,
+ "version": "v1",
+ "status": "qa_passed",
+ "note": "事前承認の範囲で AI が制作（2026-12-24）。公開は Actions の auto tick が 2026-12-26 21:00 JST の公開枠へ予約（status.publishAt）",
+ "title": "I asked an AI to make a paper crane unfold itself. It has feet. #4 #shorts",
+ "description": "A log of letting an AI make a video with only a budget.\nThis time the AI picked the topic: a paper crane that unfolds itself back into a sheet of paper. Budget: $1.50. Actual cost: $0.61.\n\nThe human set only the budget. The AI chose the topic, the models and the method. In #3 the ending was described in words only and both tries failed, so this time the AI made two still images, a first frame and a last frame, and asked for one 5-second video between them. It unfolded on the first try, with no retries. The images were not exactly as requested: the crane came with feet nobody asked for, and the \"flat sheet\" kept the bird's head. Both were used as generated.\n\nWhat the $0.61 paid for (Runway, 61 credits):\n- 2 still images (gen4_image, 8 credits each), both used\n- 1 five-second video (kling3.0_standard, 45 credits), shown as generated, then partly repeated at half speed\nText, labels and sound were added by free local editing. The on-screen log comes from the log and generation records written during production.\n\nThe footage was made with image/video generation AI (Runway).\n\n— 日本語 —\nAIに予算だけ渡して、動画を作らせる記録です。\n今回のお題もAIが選びました。「折り鶴が自分でほどけて、1枚の紙に戻る」。予算 $1.50（240円）、実費 $0.61（98円）。\n人間が決めたのは予算だけです。お題、使うモデル、作り方をAIが選びました。第3回は終わりの形を文章だけで伝えて2回とも失敗したので、今回は始まりと終わりの画像を1枚ずつ作り、その間をつなぐ5秒の動画を頼みました。動画は1回でほどけ、作り直しはしていません。ただ画像は頼んだとおりではなく、鶴には頼んでいない足が生え、「平らな紙」には鳥の頭が残りました。どちらもそのまま使っています。\n内訳: Runway 61クレジット（静止画2枚 各8クレジット、5秒動画1本 45クレジット）。後半でほどける部分を半分の速さでもう一度見せています。文字・札・音は無料の編集です。画面の記録は、制作中に書いた記録と生成サービスの記録に基づいています。\n映像は画像・動画生成AI（Runway）で作っています。",
+ "tags": [
+  "AI",
+  "generative AI",
+  "Runway",
+  "shorts",
+  "making-of",
+  "origami",
+  "生成AI",
+  "制作記録"
+ ],
+ "category_id": "28",
+ "video": {
+  "file": "episodes/ep004/video.mp4",
+  "sha256": "35592093d8e6b0be25cbf1d2970d9c6fe41923803b6a855651f5f00cba8253b2",
+  "duration_sec": 22.417,
+  "format": "short",
+  "width": 1080,
+  "height": 1920
+ },
+ "made_for_kids": false,
+ "contains_synthetic_media": true,
+ "cost_jpy": 98,
+ "cost_usd": 0.61,
+ "cost_note": "Runway 61クレジット（8×2＋45）。残高 636→575。budget/ledger.json other_spends と records.json に一致",
+ "source": "episodes/ep004/src（Runway 生成物）。編集 works/unscripted-ai/episodes/ep004/make_ep004.py"
+}

@@ -82,7 +82,7 @@ def plan(series: Series, now: _dt.datetime | None = None, lock: dict[str, Any] |
             if now >= _parse(up["publish_at"]):
                 acts.append({"kind": "confirm", "episode": n})
             continue
-        if not (approved and allowed):
+        if not (approved and allowed) or n in publish.held_episodes(series):   # 公開保留中の話は送らない
             continue
         lead = slot - now
         if up and _dt.timedelta(seconds=youtube.SCHEDULE_MIN_LEAD) <= lead <= _dt.timedelta(days=youtube.SCHEDULE_MAX_AHEAD_DAYS):
@@ -116,10 +116,11 @@ def _next_unfinished(series: Series, led: dict[str, Any]) -> list[int]:
     """暦の上で次に公開する未完成の話（1つ）。"""
     from .state import load_episodes
     eps = {e["episode_number"] for e in load_episodes(series)} | {int(k) for k in led}
+    held = publish.held_episodes(series)
     n = 1
     while True:
         e = led.get(str(n)) or {}
-        if e.get("status") not in ("approved", "published") and auto.slot_at(series, n):
+        if n not in held and e.get("status") not in ("approved", "published") and auto.slot_at(series, n):
             return [n] if n >= 1 else []
         if n > max(eps, default=0) + 1:
             return []

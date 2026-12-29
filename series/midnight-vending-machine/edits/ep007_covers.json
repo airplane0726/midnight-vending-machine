@@ -1,0 +1,92 @@
+{
+ "episode": 7,
+ "purpose": "投稿用の表紙案（完成動画の1コマ＋文字。文字は表紙だけで、動画には入れない）。新チャンネル（youtube_midnight）向けは英語（ep002_covers_en.json と同じ形）",
+ "source_slot": "final",
+ "font": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf",
+ "covers": [
+  {
+   "name": "EN-A-flowers",
+   "label": "英語 A 階段へ続く灯りの花とポコ・モチ",
+   "time": 14.9,
+   "shade": {
+    "y": 0,
+    "top": 0.6,
+    "height": 0.42
+   },
+   "lines": [
+    {
+     "text": "THE MIDNIGHT VENDING MACHINE",
+     "size": 44,
+     "y": 296,
+     "color": "0xFFE7B8",
+     "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+    },
+    {
+     "text": "Ep. 7",
+     "size": 54,
+     "y": 364,
+     "color": "white",
+     "border": 4,
+     "font": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
+    },
+    {
+     "text": "The Light Seed",
+     "size": 74,
+     "y": 432,
+     "color": "white",
+     "border": 5,
+     "font": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
+    },
+    {
+     "text": "The street lamp went out.",
+     "size": 38,
+     "y": 542,
+     "color": "0xFFE7B8",
+     "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+    }
+   ]
+  },
+  {
+   "name": "EN-B-bloom",
+   "label": "英語 B 足元に咲いた花を見るポコとモチ",
+   "time": 10.3,
+   "shade": {
+    "y": 0,
+    "top": 0.6,
+    "height": 0.42
+   },
+   "lines": [
+    {
+     "text": "THE MIDNIGHT VENDING MACHINE",
+     "size": 44,
+     "y": 296,
+     "color": "0xFFE7B8",
+     "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+    },
+    {
+     "text": "Ep. 7",
+     "size": 54,
+     "y": 364,
+     "color": "white",
+     "border": 4,
+     "font": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
+    },
+    {
+     "text": "The Light Seed",
+     "size": 74,
+     "y": 432,
+     "color": "white",
+     "border": 5,
+     "font": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
+    },
+    {
+     "text": "One seed. One small light.",
+     "size": 38,
+     "y": 542,
+     "color": "0xFFE7B8",
+     "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+    }
+   ]
+  }
+ ]
+}

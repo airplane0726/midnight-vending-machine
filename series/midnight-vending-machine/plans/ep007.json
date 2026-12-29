@@ -1,0 +1,434 @@
+{
+ "schema_version": 1,
+ "series_id": "midnight-vending-machine",
+ "episode_number": 7,
+ "title": "あかりのたね",
+ "logline": "暗くなった道に、灯りの花がひとつずつ咲いていく。",
+ "summary": "第6話と同じ夜、階段の横の街灯がふっと消え、道が暗くなる。立ち止まったポコの後ろで、下段のボタンがまたひとつ光る。モチが押し出したのは、小さな琥珀色の種。石畳に置くと灯りの花がひとつ咲き、暗い階段の方へ、ひとつ、またひとつと咲いていく。花をたどって階段の上り口に着いたポコが振り返ったとき、丸い窓に小さな影がよぎる。",
+ "featured_object": {
+  "id": "light-seed",
+  "name": "あかりのたね",
+  "first_appearance": true,
+  "owner": "不明",
+  "description": "どんぐりほどの大きさの、丸い琥珀色の種。内側からほのかに光る。文字・数字はない。",
+  "properties": [
+   "石の上に置くと、小さな灯りの花がひとつ咲き、そこから暗い方へ、花がひとつずつ順に咲いていく。",
+   "灯りの花は熱くなく、まわりの石畳だけをやさしく照らす。"
+  ]
+ },
+ "music": {
+  "overall": "オルゴールと木琴。暗くなる→光る→種→ひとつずつ咲く→たどり着く。",
+  "bpm": 80,
+  "instrumentation": "オルゴール、柔らかな木琴、ガラスの音、薄い低音。声なし。",
+  "structure": "0〜3秒は街灯が消えて静か、3〜7秒は木琴の短い上昇、7〜16秒は花がひとつ咲くごとに1音ずつ上がる音階、16〜20秒は和音と問いかけの単音。"
+ },
+ "cuts": [
+  {
+   "cut_number": 1,
+   "duration_sec": 3,
+   "title": "きえた街灯",
+   "location": "vending-corner",
+   "characters_in_shot": [
+    "poco",
+    "mochi"
+   ],
+   "characters_in_start_image": [
+    "poco",
+    "mochi"
+   ],
+   "camera": "少し引いた低い正面。画面左のポコ・石畳の光る糸・画面右の自販機とモチ・雨のしかくと2つの虹・画面左奥の街灯と階段を収める。",
+   "camera_en": "Static wider low front view: Poco screen-left, the glowing thread across the cobblestones, the machine and Mochi screen-right, the rain cube and two small rainbows, the street lamp and stairs in the screen-left background.",
+   "start_image": "ポコは取り出し口から画面左奥の階段の方へ2歩離れた石畳の上に立っている。ポコ自身の右の腕先に鈴、ポコ自身の左の腕先にランタン（切手つき、火は階段の方を指す）と光る糸の端の輪。淡い金色に光る糸が、取り出し口のモチがあごの下に押さえる糸巻きまで石畳の上を張っている。画面左奥の階段の上の方で、小さな丸い窓に暖かな灯りがともっている。雨のしかくは2つの虹の画面左の石畳に正立で置かれたまま。ボタンはすべて消灯。モチは顔をほぼ全部出してポコを見送っている。両足は接地。画面左奥の街灯は、消えた瞬間（絵は消えた状態で作り、消える前の灯りは編集で重ねる）。 深い青の夜、暖かな陳列窓。赤いバッグはポコ自身の右肩から左腰、ふたは閉じたまま。モチの体は取り出し口の内側。",
+   "motion": [
+    {
+     "start_sec": 0,
+     "end_sec": 0.7,
+     "action": "画面左奥の街灯が、ちらっと瞬いてふっと消える。階段と路地が暗くなる。"
+    },
+    {
+     "start_sec": 0.7,
+     "end_sec": 1.5,
+     "action": "ポコが目を丸くして足を止める。下段・画面右端のボタンが、カチッと琥珀色に光る。"
+    },
+    {
+     "start_sec": 1.5,
+     "end_sec": 3,
+     "action": "モチが糸を小さく1回引き、ポコは体を自販機の方へ向けて歩いて戻り、光るボタンの真下で見上げる。"
+    }
+   ],
+   "continuity": {
+    "carry_in": "ポコは取り出し口から画面左奥の階段の方へ2歩離れた石畳の上に立っている。ポコ自身の右の腕先に鈴、ポコ自身の左の腕先にランタン（切手つき、火は階段の方を指す）と光る糸の端の輪。淡い金色に光る糸が、取り出し口のモチがあごの下に押さえる糸巻きまで石畳の上を張っている。画面左奥の階段の上の方で、小さな丸い窓に暖かな灯りがともっている。雨のしかくは2つの虹の画面左の石畳に正立で置かれたまま。ボタンはすべて消灯。モチは顔をほぼ全部出してポコを見送っている。両足は接地。",
+    "carry_out": "ポコは下段・画面右端の光るボタンの真下（取り出し口の画面右半分の前）に立ち、光るボタンを見上げている。ポコ自身の右の腕先に鈴、ポコ自身の左の腕先にランタン（切手つき、火は階段の方を指す）と光る糸の端の輪。糸はモチの糸巻きまで短くたるんでいる。モチは取り出し口の画面左寄りで糸巻きをあごの下に押さえ、顔をほぼ全部出して同じボタンを見上げている。画面左奥の街灯は消えている。両足は接地。",
+    "footing": "ポコは歩いて移動し、この話では浮かない。走る・跳ぶ・飛ぶ動きはない。モチの体は取り出し口内に残る。",
+    "props": "雨のしかく・まよいのランタン・ふるさとの切手・つなぎの糸巻き・こだまの鈴の性質は登録どおり（この話では鈴を振らないので、こだまは返らない）。雨のしかくと2つの小さな虹は元の位置のまま（写すのはカット1だけ。ほかは画面の外）。種・花には文字・数字がない。"
+   },
+   "sound": {
+    "ambience": "自販機の低い作動音、立方体の微かな雨音。",
+    "sfx": [
+     {
+      "at_sec": 0.4,
+      "sound": "ジジッ、フッ",
+      "description": "街灯が消える音"
+     },
+     {
+      "at_sec": 1.2,
+      "sound": "カチッ",
+      "description": "ボタンが光る音"
+     },
+     {
+      "at_sec": 1.7,
+      "sound": "ピン",
+      "description": "糸が弾む音"
+     },
+     {
+      "at_sec": 2.3,
+      "sound": "トコ",
+      "description": "木の足の足音"
+     }
+    ],
+    "music": "音楽なし。最後に低い単音。"
+   },
+   "image_prompt": "Wider low front view: Poco stands on the cobblestones screen-left, about two steps from the machine toward the stone stairs. Poco's body is seen in three-quarter front view, so Poco's own right arm is on the screen-left side of its body and Poco's own left arm is on the screen-right side. A small brass bell with a short red cord hangs from Poco's own right arm tip (screen-left side). A small round paper lantern with a stamp and the small loop of a softly glowing pale gold thread hang together from Poco's own left arm tip (screen-right side). The red bag rests at Poco's own left hip. The street lamp in the screen-left background is switched off: its bulb is dark grey and gives no light, so the lane and the stone stairs there are in deep blue shadow. Far up the stairs a small round window glows warm. The glowing thread runs across the cobblestones to the spool. Mochi's face is almost fully out of the open yellowed translucent flap, a small wooden spool of glowing pale gold thread held under its chin, screen-right, watching Poco. On the cobblestones between Poco and the flap: a clear glass cube about the size of Poco's head with fine rain falling inside, standing upright, and just screen-right of it two tiny rainbows on the stones. All buttons dark.",
+   "video_prompt": "The street lamp in the screen-left background flickers and goes out; the lane falls dark. Poco stops with round eyes. The bottom-row button at the screen-right end lights amber. Mochi gives one small tug on the thread; Poco turns and walks back to stand below the button. No running, jumping or floating, no text."
+  },
+  {
+   "cut_number": 2,
+   "duration_sec": 4,
+   "title": "あかりのたね",
+   "location": "vending-corner",
+   "characters_in_shot": [
+    "poco",
+    "mochi"
+   ],
+   "characters_in_start_image": [
+    "poco",
+    "mochi"
+   ],
+   "camera": "固定のやや寄りの低い正面。ボタン盤の下段・取り出し口・ポコの全身を収める（雨のしかくと虹は画面の外）。",
+   "camera_en": "Static closer low front view framing Poco's whole body, the bottom row of buttons and the retrieval flap; the rain cube and rainbows are out of frame.",
+   "start_image": "ポコは下段・画面右端の光るボタンの真下（取り出し口の画面右半分の前）に立ち、光るボタンを見上げている。ポコ自身の右の腕先に鈴、ポコ自身の左の腕先にランタン（切手つき、火は階段の方を指す）と光る糸の端の輪。糸はモチの糸巻きまで短くたるんでいる。モチは取り出し口の画面左寄りで糸巻きをあごの下に押さえ、顔をほぼ全部出して同じボタンを見上げている。画面左奥の街灯は消えている。両足は接地。 深い青の夜、暖かな陳列窓。赤いバッグはポコ自身の右肩から左腰、ふたは閉じたまま。モチの体は取り出し口の内側。",
+   "motion": [
+    {
+     "start_sec": 0,
+     "end_sec": 1.2,
+     "action": "つま先立ちでポコ自身の右の腕先を真上に伸ばし、光るボタンを押す。かかとを下ろす。"
+    },
+    {
+     "start_sec": 1.2,
+     "end_sec": 2.4,
+     "action": "モチが糸巻きを押さえたまま、額で小さな琥珀色の種をフラップの外へ押し出す。"
+    },
+    {
+     "start_sec": 2.4,
+     "end_sec": 4,
+     "action": "ポコが種を受け取り（ボタンの灯りが消える）、足元の石の上にそっと置く。小さな灯りの花がひとつ咲く。"
+    }
+   ],
+   "continuity": {
+    "carry_in": "ポコは下段・画面右端の光るボタンの真下（取り出し口の画面右半分の前）に立ち、光るボタンを見上げている。ポコ自身の右の腕先に鈴、ポコ自身の左の腕先にランタン（切手つき、火は階段の方を指す）と光る糸の端の輪。糸はモチの糸巻きまで短くたるんでいる。モチは取り出し口の画面左寄りで糸巻きをあごの下に押さえ、顔をほぼ全部出して同じボタンを見上げている。画面左奥の街灯は消えている。両足は接地。",
+    "carry_out": "ポコは取り出し口の画面右半分の前に立ち、足元の石畳を見下ろしている。すぐ前の石の上で、置いたばかりの種が小さな灯りの花になってひとつ咲いている。ポコ自身の右の腕先に鈴、ポコ自身の左の腕先にランタン（切手つき、火は階段の方を指す）と光る糸の端の輪。ボタンはすべて消灯、街灯も消えている。モチは糸巻きをあごの下に押さえ、顔をほぼ全部出して花を見ている。両足は接地。",
+    "footing": "ポコは歩いて移動し、この話では浮かない。走る・跳ぶ・飛ぶ動きはない。モチの体は取り出し口内に残る。",
+    "props": "雨のしかく・まよいのランタン・ふるさとの切手・つなぎの糸巻き・こだまの鈴の性質は登録どおり（この話では鈴を振らないので、こだまは返らない）。雨のしかくと2つの小さな虹は元の位置のまま（写すのはカット1だけ。ほかは画面の外）。種・花には文字・数字がない。"
+   },
+   "sound": {
+    "ambience": "作動音。",
+    "sfx": [
+     {
+      "at_sec": 0.9,
+      "sound": "ポチ",
+      "description": "ボタンを押す音"
+     },
+     {
+      "at_sec": 1.6,
+      "sound": "カタ",
+      "description": "フラップの音"
+     },
+     {
+      "at_sec": 2.4,
+      "sound": "コロン",
+      "description": "種が転がる音"
+     },
+     {
+      "at_sec": 3.5,
+      "sound": "ポッ",
+      "description": "花が咲く音"
+     }
+    ],
+    "music": "木琴の短い上昇。"
+   },
+   "image_prompt": "Closer low front view: Poco stands on the cobblestones in front of the screen-right half of the retrieval flap, right below the single glowing amber button at the screen-right end of the bottom row of round buttons, head tilted up toward the light. Poco's body is seen in three-quarter front view, so Poco's own right arm is on the screen-left side of its body and Poco's own left arm is on the screen-right side. A small brass bell with a short red cord hangs from Poco's own right arm tip (screen-left side). A small round paper lantern with a stamp and the small loop of a softly glowing pale gold thread hang together from Poco's own left arm tip (screen-right side). The red bag rests at Poco's own left hip. Mochi's face is almost fully out of the open yellowed translucent flap, a small wooden spool of glowing pale gold thread held under its chin, in the screen-left half of the opening, also looking up at the button; the thread hangs in a short slack curve between the spool and the loop. Only that one button glows; all other buttons are dark. The street lamp in the screen-left background is switched off: its bulb is dark grey and gives no light, so the lane and the stone stairs there are in deep blue shadow.",
+   "video_prompt": "Poco rises on tiptoe and presses the glowing button with Poco's own right arm tip, then lowers its heels. Mochi nudges a small round amber seed out of the flap with its forehead, body staying inside. Poco takes it, the button goes dark, and Poco sets the seed on the stone at its feet, where it opens into one tiny flower of light. No jumping or floating, no text."
+  },
+  {
+   "cut_number": 3,
+   "duration_sec": 4,
+   "title": "ひとつめ、ふたつめ",
+   "location": "vending-corner",
+   "characters_in_shot": [
+    "poco",
+    "mochi"
+   ],
+   "characters_in_start_image": [
+    "poco",
+    "mochi"
+   ],
+   "camera": "固定の寄りの低い正面。足元の灯りの花・ポコ・取り出し口のモチを収める（雨のしかくと虹は画面の外）。",
+   "camera_en": "Static close low front view on the flower on the cobblestones, Poco and Mochi at the flap; the rain cube and rainbows are out of frame.",
+   "start_image": "ポコは取り出し口の画面右半分の前に立ち、足元の石畳を見下ろしている。すぐ前の石の上で、置いたばかりの種が小さな灯りの花になってひとつ咲いている。ポコ自身の右の腕先に鈴、ポコ自身の左の腕先にランタン（切手つき、火は階段の方を指す）と光る糸の端の輪。ボタンはすべて消灯、街灯も消えている。モチは糸巻きをあごの下に押さえ、顔をほぼ全部出して花を見ている。両足は接地。 深い青の夜、暖かな陳列窓。赤いバッグはポコ自身の右肩から左腰、ふたは閉じたまま。モチの体は取り出し口の内側。",
+   "motion": [
+    {
+     "start_sec": 0,
+     "end_sec": 1,
+     "action": "灯りの花がふわりと開ききり、まわりの石がやさしく照らされる。ポコが体を傾けてのぞきこむ。"
+    },
+    {
+     "start_sec": 1,
+     "end_sec": 2.5,
+     "action": "花の画面左の石に、もうひとつ花が咲く。続けてもうひとつ咲く。"
+    },
+    {
+     "start_sec": 2.5,
+     "end_sec": 4,
+     "action": "ポコとモチが顔を見合わせ、花の並ぶ先（画面左奥の階段の方）を目で追う。"
+    }
+   ],
+   "continuity": {
+    "carry_in": "ポコは取り出し口の画面右半分の前に立ち、足元の石畳を見下ろしている。すぐ前の石の上で、置いたばかりの種が小さな灯りの花になってひとつ咲いている。ポコ自身の右の腕先に鈴、ポコ自身の左の腕先にランタン（切手つき、火は階段の方を指す）と光る糸の端の輪。ボタンはすべて消灯、街灯も消えている。モチは糸巻きをあごの下に押さえ、顔をほぼ全部出して花を見ている。両足は接地。",
+    "carry_out": "ポコは取り出し口の画面右半分の前に立ち、階段の方へならび始めた灯りの花を目で追っている。花は3つ咲いている。ポコ自身の右の腕先に鈴、ポコ自身の左の腕先にランタン（切手つき、火は階段の方を指す）と光る糸の端の輪。ボタンはすべて消灯、街灯も消えている。モチは糸巻きをあごの下に押さえ、顔をほぼ全部出して花を見ている。両足は接地。",
+    "footing": "ポコは歩いて移動し、この話では浮かない。走る・跳ぶ・飛ぶ動きはない。モチの体は取り出し口内に残る。",
+    "props": "雨のしかく・まよいのランタン・ふるさとの切手・つなぎの糸巻き・こだまの鈴の性質は登録どおり（この話では鈴を振らないので、こだまは返らない）。雨のしかくと2つの小さな虹は元の位置のまま（写すのはカット1だけ。ほかは画面の外）。種・花には文字・数字がない。"
+   },
+   "sound": {
+    "ambience": "作動音が静まる。",
+    "sfx": [
+     {
+      "at_sec": 0.3,
+      "sound": "ポッ",
+      "description": "花が開く音"
+     },
+     {
+      "at_sec": 1.2,
+      "sound": "ポッ",
+      "description": "2つ目の花が咲く音"
+     },
+     {
+      "at_sec": 2.2,
+      "sound": "ポッ",
+      "description": "3つ目の花が咲く音"
+     }
+    ],
+    "music": "花がひとつ咲くごとに、オルゴールが1音ずつ上がる。"
+   },
+   "image_prompt": "Close low front view: Poco stands in front of the screen-right half of the retrieval flap, body tilted slightly forward, looking down. On the cobblestones in the foreground, just screen-left of Poco's feet, exactly one tiny flower of light (five rounded translucent amber petals on a short stem, about as tall as Poco's foot, glowing warmly from inside and lighting only the stones around it). Poco's body is seen in three-quarter front view, so Poco's own right arm is on the screen-left side of its body and Poco's own left arm is on the screen-right side. A small brass bell with a short red cord hangs from Poco's own right arm tip (screen-left side). A small round paper lantern with a stamp and the small loop of a softly glowing pale gold thread hang together from Poco's own left arm tip (screen-right side). The red bag rests at Poco's own left hip. Mochi's face is almost fully out of the open yellowed translucent flap, a small wooden spool of glowing pale gold thread held under its chin, in the screen-left half of the opening, looking down at the flower; the thread hangs in a short slack curve between the spool and the loop. The cobblestones screen-left of the flower are empty and dim. All buttons are dark. The street lamp in the screen-left background is switched off: its bulb is dark grey and gives no light, so the lane and the stone stairs there are in deep blue shadow.",
+   "video_prompt": "The flower of light opens fully and warms the stones. A second flower opens on the next stone toward screen-left, then a third. Poco and Mochi look at each other, then follow the line of flowers with their eyes. No jumping or floating, no text."
+  },
+  {
+   "cut_number": 4,
+   "duration_sec": 5,
+   "title": "花の道",
+   "location": "vending-corner",
+   "characters_in_shot": [
+    "poco",
+    "mochi"
+   ],
+   "characters_in_start_image": [
+    "poco",
+    "mochi"
+   ],
+   "camera": "少し引いた低い正面。画面右のポコと取り出し口のモチ、画面左奥の階段の上り口まで続く石畳を収める（雨のしかくと虹は画面の外）。",
+   "camera_en": "Static wider low front view: Poco and Mochi at the flap screen-right, the cobblestones leading to the foot of the stone stairs in the screen-left background; the rain cube and rainbows are out of frame.",
+   "start_image": "ポコは取り出し口の画面右半分の前に立ち、階段の方へならび始めた灯りの花を目で追っている。花は3つ咲いている。ポコ自身の右の腕先に鈴、ポコ自身の左の腕先にランタン（切手つき、火は階段の方を指す）と光る糸の端の輪。ボタンはすべて消灯、街灯も消えている。モチは糸巻きをあごの下に押さえ、顔をほぼ全部出して花を見ている。両足は接地。（絵は6つ咲きそろった状態で作り、編集で4つ目からを隠して、手前から順に現す） 深い青の夜、暖かな陳列窓。赤いバッグはポコ自身の右肩から左腰、ふたは閉じたまま。モチの体は取り出し口の内側。",
+   "motion": [
+    {
+     "start_sec": 0,
+     "end_sec": 3,
+     "action": "4つ目、5つ目、6つ目の花が、画面左奥の暗い階段の方へひとつずつ順に咲く。最後の花が、階段のいちばん下の段を照らす。"
+    },
+    {
+     "start_sec": 3,
+     "end_sec": 5,
+     "action": "ポコがモチに小さくうなずき、花をたどって階段の上り口まで歩く。光る糸が切れずに伸びる。"
+    }
+   ],
+   "continuity": {
+    "carry_in": "ポコは取り出し口の画面右半分の前に立ち、階段の方へならび始めた灯りの花を目で追っている。花は3つ咲いている。ポコ自身の右の腕先に鈴、ポコ自身の左の腕先にランタン（切手つき、火は階段の方を指す）と光る糸の端の輪。ボタンはすべて消灯、街灯も消えている。モチは糸巻きをあごの下に押さえ、顔をほぼ全部出して花を見ている。両足は接地。",
+    "carry_out": "ポコは画面左奥の階段の上り口の前の石畳に、最後の花と並んで立ち、画面右のモチの方へ振り返っている。ポコ自身の右の腕先に鈴、ポコ自身の左の腕先にランタン（切手つき、火は階段の方を指す）と光る糸の端の輪。灯りの花が取り出し口の前から階段の上り口まで6つ、一列に咲いている。光る糸が石畳の上をモチの糸巻きまで伸びている。街灯は消え、階段の上の方の小さな丸い窓には暖かな灯り。ボタンはすべて消灯。モチは顔をほぼ全部出してポコを見送っている。両足は接地。",
+    "footing": "ポコは歩いて移動し、この話では浮かない。走る・跳ぶ・飛ぶ動きはない。モチの体は取り出し口内に残る。",
+    "props": "雨のしかく・まよいのランタン・ふるさとの切手・つなぎの糸巻き・こだまの鈴の性質は登録どおり（この話では鈴を振らないので、こだまは返らない）。雨のしかくと2つの小さな虹は元の位置のまま（写すのはカット1だけ。ほかは画面の外）。種・花には文字・数字がない。"
+   },
+   "sound": {
+    "ambience": "夜の静けさ。",
+    "sfx": [
+     {
+      "at_sec": 0.6,
+      "sound": "ポッ",
+      "description": "4つ目の花"
+     },
+     {
+      "at_sec": 1.4,
+      "sound": "ポッ",
+      "description": "5つ目の花"
+     },
+     {
+      "at_sec": 2.2,
+      "sound": "ポッ",
+      "description": "6つ目の花"
+     },
+     {
+      "at_sec": 3.4,
+      "sound": "トコ",
+      "description": "足音"
+     },
+     {
+      "at_sec": 4.2,
+      "sound": "トコ",
+      "description": "足音"
+     }
+    ],
+    "music": "1音ずつ上がる音階が、最後の花で和音に開く。"
+   },
+   "image_prompt": "Wider low front view: Poco stands in front of the screen-right half of the retrieval flap, head turned toward the stairs in the screen-left background. Poco's body is seen in three-quarter front view, so Poco's own right arm is on the screen-left side of its body and Poco's own left arm is on the screen-right side. A small brass bell with a short red cord hangs from Poco's own right arm tip (screen-left side). A small round paper lantern with a stamp and the small loop of a softly glowing pale gold thread hang together from Poco's own left arm tip (screen-right side). The red bag rests at Poco's own left hip. Mochi's face is almost fully out of the open yellowed translucent flap, a small wooden spool of glowing pale gold thread held under its chin, in the screen-left half of the opening, looking the same way. On the cobblestones, a single curved row of exactly six separate flowers of light, evenly spaced, starts in the foreground near Poco's feet and leads away to the foot of the stone stairs in the screen-left background, each flower smaller with distance; each is a tiny flower of light (five rounded translucent amber petals on a short stem, about as tall as Poco's foot, glowing warmly from inside and lighting only the stones around it). The last flower softly lights the lowest stair step. The street lamp in the screen-left background is switched off: its bulb is dark grey and gives no light, so the lane and the stone stairs there are in deep blue shadow. Far up the stairs a small round window glows warm. All buttons are dark. No glass cube and no rainbows in frame.",
+   "video_prompt": "The fourth, fifth and sixth flowers of light open one after another toward the dark stairs; the last one lights the lowest step. Poco gives Mochi a small nod and walks along the flowers to the foot of the stairs, the pale gold thread stretching without breaking. No running, jumping or floating, no text."
+  },
+  {
+   "cut_number": 5,
+   "duration_sec": 4,
+   "title": "だれかいる",
+   "location": "vending-corner",
+   "characters_in_shot": [
+    "poco",
+    "mochi"
+   ],
+   "characters_in_start_image": [
+    "poco",
+    "mochi"
+   ],
+   "camera": "カット4と同じ、少し引いた低い正面。階段の上り口のポコ、花の列、画面右のモチ、階段の上の方の丸い窓を収める（雨のしかくと虹は画面の外）。",
+   "camera_en": "Same static wider low front view as cut 4: Poco at the foot of the stairs screen-left, the row of flowers, Mochi at the flap screen-right, the small round window far up the stairs; the rain cube and rainbows are out of frame.",
+   "start_image": "ポコは画面左奥の階段の上り口の前の石畳に、最後の花と並んで立ち、画面右のモチの方へ振り返っている。ポコ自身の右の腕先に鈴、ポコ自身の左の腕先にランタン（切手つき、火は階段の方を指す）と光る糸の端の輪。灯りの花が取り出し口の前から階段の上り口まで6つ、一列に咲いている。光る糸が石畳の上をモチの糸巻きまで伸びている。街灯は消え、階段の上の方の小さな丸い窓には暖かな灯り。ボタンはすべて消灯。モチは顔をほぼ全部出してポコを見送っている。両足は接地。 深い青の夜、暖かな陳列窓。赤いバッグはポコ自身の右肩から左腰、ふたは閉じたまま。モチの体は取り出し口の内側。",
+   "motion": [
+    {
+     "start_sec": 0,
+     "end_sec": 1.4,
+     "action": "モチが糸を小さく1回引く。ポコの腕先の輪がぴくりと揺れ、ポコが体を小さく傾けてうなずく。"
+    },
+    {
+     "start_sec": 1.4,
+     "end_sec": 3,
+     "action": "ポコの後ろ、階段の上の方の丸い窓に、小さな丸い影がすっと現れて止まる。ポコは気づいていない。"
+    },
+    {
+     "start_sec": 3,
+     "end_sec": 4,
+     "action": "花の灯りが一度だけやわらかく明るくなり、影は窓に映ったまま。"
+    }
+   ],
+   "continuity": {
+    "carry_in": "ポコは画面左奥の階段の上り口の前の石畳に、最後の花と並んで立ち、画面右のモチの方へ振り返っている。ポコ自身の右の腕先に鈴、ポコ自身の左の腕先にランタン（切手つき、火は階段の方を指す）と光る糸の端の輪。灯りの花が取り出し口の前から階段の上り口まで6つ、一列に咲いている。光る糸が石畳の上をモチの糸巻きまで伸びている。街灯は消え、階段の上の方の小さな丸い窓には暖かな灯り。ボタンはすべて消灯。モチは顔をほぼ全部出してポコを見送っている。両足は接地。",
+    "carry_out": "ポコは画面左奥の階段の上り口の前の石畳に、最後の花と並んで立ち、画面右のモチの方を見ている。ポコ自身の右の腕先に鈴、ポコ自身の左の腕先にランタン（切手つき、火は階段の方を指す）と光る糸の端の輪。灯りの花が取り出し口の前から階段の上り口まで6つ、一列に咲いている。光る糸が石畳の上をモチの糸巻きまで伸びている。街灯は消え、階段の上の方の小さな丸い窓には暖かな灯りと、小さな丸い影がひとつ映っている（ポコはまだ気づいていない）。ボタンはすべて消灯。モチは顔をほぼ全部出してポコを見送っている。両足は接地。雨のしかくは2つの虹の画面左の石畳に正立で置かれたまま。",
+    "footing": "ポコは歩いて移動し、この話では浮かない。走る・跳ぶ・飛ぶ動きはない。モチの体は取り出し口内に残る。",
+    "props": "雨のしかく・まよいのランタン・ふるさとの切手・つなぎの糸巻き・こだまの鈴の性質は登録どおり（この話では鈴を振らないので、こだまは返らない）。雨のしかくと2つの小さな虹は元の位置のまま（写すのはカット1だけ。ほかは画面の外）。種・花には文字・数字がない。"
+   },
+   "sound": {
+    "ambience": "遠くの夜の気配。",
+    "sfx": [
+     {
+      "at_sec": 0.4,
+      "sound": "ピン",
+      "description": "糸が弾む音"
+     },
+     {
+      "at_sec": 1.8,
+      "sound": "コト",
+      "description": "遠くの小さな物音"
+     }
+    ],
+    "music": "和音のあと、問いかけで終わる単音。"
+   },
+   "image_prompt": "Same place, same camera and same row of six flowers of light as the last attached image (the previous shot); only Poco has moved. Poco now stands farther away on the cobblestones at the foot of the stone stairs in the screen-left background, beside the last flower, therefore drawn smaller, looking back toward Mochi at screen-right. No second Poco near the machine. Poco's body is seen in three-quarter front view, so Poco's own right arm is on the screen-left side of its body and Poco's own left arm is on the screen-right side. A small brass bell with a short red cord hangs from Poco's own right arm tip (screen-left side). A small round paper lantern with a stamp and the small loop of a softly glowing pale gold thread hang together from Poco's own left arm tip (screen-right side). The red bag rests at Poco's own left hip. The glowing thread runs from the loop along the cobblestones all the way to the spool. Mochi's face is almost fully out of the open yellowed translucent flap, a small wooden spool of glowing pale gold thread held under its chin, screen-right, looking toward Poco. Exactly six flowers of light in a row on the cobblestones from the front of the flap to the stairs. The street lamp in the screen-left background is switched off: its bulb is dark grey and gives no light, so the lane and the stone stairs there are in deep blue shadow. Far up the stairs, above Poco's head and clearly visible, a small round window glows warm. All buttons are dark. No glass cube and no rainbows in frame.",
+   "video_prompt": "Mochi gives one small tug on the thread; the loop at Poco's arm tip twitches and Poco nods with a small tilt. Behind Poco, a small round shadow slides into the glowing round window far up the stairs and stays there; Poco does not notice. The flowers glow a little brighter once. No running, jumping or floating, no text.",
+   "continuity_references": [
+    {
+     "slot": "cut04_start",
+     "view": "previous adopted shot",
+     "prompt_note": "Use for the same camera, machine, row of flowers and lighting; Poco has moved to the foot of the stairs as described."
+    }
+   ]
+  }
+ ],
+ "posts": {
+  "instagram": {
+   "caption": "The street lamp went out. Something else lit up.\nEpisode 7 — The Light Seed\n🔊 Sound on.\n\n道が暗くなったら、種をひとつ。\n第7話「あかりのたね」\n🔊 音ありでどうぞ",
+   "hashtags": [
+    "#午前0時の自販機",
+    "#ポコ",
+    "#モチ",
+    "#ショートアニメ",
+    "#ミニチュア",
+    "#shortanimation"
+   ]
+  },
+  "youtube": {
+   "title": "The Light Seed｜あかりのたね｜The Midnight Vending Machine Ep. 7 #shorts",
+   "description": "The street lamp went out. Something else lit up.\nThe Midnight Vending Machine — Episode 7: The Light Seed\nA wordless 20-second short. Sound on.\n\n道が暗くなったら、種をひとつ。\n第7話「あかりのたね」\n音ありでお楽しみください。\n\n#午前0時の自販機 #ショートアニメ #ミニチュア\n\nMade from AI-generated images, then edited and composited.\nこの作品は、画像生成AIで作った絵をもとに、編集・合成で制作しています。",
+   "tags": [
+    "午前0時の自販機",
+    "ポコ",
+    "モチ",
+    "ミニチュア",
+    "shortanimation",
+    "shorts"
+   ],
+   "made_for_kids": false
+  }
+ },
+ "continuity": {
+  "end_state": "ポコは画面左奥の階段の上り口の前の石畳に、最後の花と並んで立ち、画面右のモチの方を見ている。ポコ自身の右の腕先に鈴、ポコ自身の左の腕先にランタン（切手つき、火は階段の方を指す）と光る糸の端の輪。灯りの花が取り出し口の前から階段の上り口まで6つ、一列に咲いている。光る糸が石畳の上をモチの糸巻きまで伸びている。街灯は消え、階段の上の方の小さな丸い窓には暖かな灯りと、小さな丸い影がひとつ映っている（ポコはまだ気づいていない）。ボタンはすべて消灯。モチは顔をほぼ全部出してポコを見送っている。両足は接地。雨のしかくは2つの虹の画面左の石畳に正立で置かれたまま。",
+  "new_facts": [
+   "第6話と同じ夜、画面左奥の街灯が消え、階段と路地が暗くなった。",
+   "第1話と同じ下段・画面右端のボタンがもう一度光り、ポコは引き返してつま先立ちで押せた。",
+   "自販機は小さな琥珀色の種『あかりのたね』を出した。モチが額で取り出し口から押し出した。種を受け取ると、ボタンの灯りは消えた。",
+   "ポコが種を石畳に置くと灯りの花が咲き、画面左奥の暗い階段の方へひとつずつ、全部で6つ咲いた。最後の花が階段のいちばん下の段を照らした。",
+   "ポコは花をたどって階段の上り口まで歩き、モチの方へ振り返った。",
+   "階段の上の丸い窓に、小さな丸い影がひとつ現れた。ポコはまだ気づいていない。"
+  ],
+  "character_changes": [
+   {
+    "character": "poco",
+    "change": "灯りの花をたどって、階段の上り口まで来た。",
+    "status": "まよいのランタン（ふるさとの切手つき）と、つなぎの糸巻きの糸の端の輪を左の腕先に、こだまの鈴を右の腕先に下げ、階段の上り口に立っている。雨のしかくは自販機の前の石畳に置いている。"
+   },
+   {
+    "character": "mochi",
+    "change": "階段の上り口まで行ったポコを、糸を引いて見送った。",
+    "status": "取り出し口のフラップの縁で、つなぎの糸巻きをあごの下に押さえ、顔をほぼ全部出している。"
+   }
+  ],
+  "relationship_changes": [],
+  "mysteries_opened": [],
+  "mysteries_progressed": [
+   {
+    "id": "lantern-direction",
+    "note": "第7話: 灯りの花も暗い階段の方へ咲き、階段の上の丸い窓に小さな丸い影が現れた。誰かがいるらしい。"
+   }
+  ],
+  "mysteries_resolved": [],
+  "future_ideas": [
+   {
+    "id": "idea-window-shadow",
+    "text": "丸い窓に映った小さな丸い影が、ランタンの持ち主か、鈴に返事をした誰かである可能性。未確定。"
+   }
+  ],
+  "future_ideas_retired": []
+ },
+ "ai_disclosure": "この作品は、画像生成AIで作った絵をもとに、編集・合成で制作しています。",
+ "draft_notes": {
+  "status": "制作下書き。正史・state.jsonには未登録。",
+  "basis": "2026-12-11 利用者の指示と事前承認による定期実行（2026-12-24）で Claude が作成。",
+  "format_exception": "第6話と同じ夜の続き。新しい品物は1つ（あかりのたね）。既出の品物は登録済みの性質どおりで、新しい働きはさせない。",
+  "improvement": "今回試す改善は1つ：最初の1秒に異変を置く（街灯が消えて道が暗くなる）。見る指標は平均視聴率。第1〜3話の day7 は再生2〜3で判断保留のため断定しない。",
+  "review_points": "持ち物は全カットで『鈴＝ポコ自身の右の腕先（画面左側）、ランタンと糸の輪＝ポコ自身の左の腕先（画面右側）』、体は斜め前向きに固定。街灯は全カットで消灯。花の現れ方・種・窓の影・消える前の街灯の灯りは編集で合成する。カット5はカット4の画像を配置の参照にする。",
+  "production_status": "画像・動画・音楽の生成は未実行。",
+  "estimate": "第6話と同程度（画像5枚）。1本300円以内。"
+ }
+}

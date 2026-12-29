@@ -1,0 +1,81 @@
+{
+  "episode": 8,
+  "version": 1,
+  "created_at": "2026-12-28T10:19:09+00:00",
+  "brand": {
+    "status": "final",
+    "name_ja": "moyrr_s",
+    "name_en": "moyrr_s"
+  },
+  "video": {
+    "post": {
+      "file": "media/ep008/videos/ep008-post-bdf67b19c1a6f501.mp4",
+      "sha256": "1650dfc7537f14b152a6ae781a9f38b6972d4406cd359ead2d306feab053b26e",
+      "checks_ok": true
+    },
+    "master": {
+      "file": "media/ep008/videos/ep008-final-81078e7cc0e48f22.mp4",
+      "sha256": "6207a819fcbd5f52df0685e13b6fcd49b84f7c19b5e9eb9dece406f3d730f35f"
+    }
+  },
+  "covers": [
+    {
+      "name": "EN-A-spyglass",
+      "file": "media/ep008/covers/cover-EN-A-spyglass-8a71d784c405729a.png",
+      "sha256": "59fb601bca76fb86182cdb88f18aa2f39670ec39e37314975ab6849fcf075eed"
+    },
+    {
+      "name": "EN-B-window",
+      "file": "media/ep008/covers/cover-EN-B-window-5b8157797e835804.png",
+      "sha256": "c0e26f5d6c72814688aad66e138d8ba91007abe8a650db0e188dcbfa9b771a14"
+    }
+  ],
+  "cover_choice": "EN-A-spyglass",
+  "stills": [
+    {
+      "time": 0.6,
+      "file": "media/ep008/covers/cover-still-00.60s-7428639f5ba7c77e.png",
+      "sha256": "f2663121fc071420203aebd69556359c5dca79150fbd76b5402a94087febbc7a"
+    },
+    {
+      "time": 2.0,
+      "file": "media/ep008/covers/cover-still-02.00s-b64bd74eeac44939.png",
+      "sha256": "7556a7107a078e0c388672597310b5a8d887facb1d6ef2a9f0f5a0abd1af5dae"
+    },
+    {
+      "time": 5.2,
+      "file": "media/ep008/covers/cover-still-05.20s-0d9e41a956c455c4.png",
+      "sha256": "3dd6eb8c6b3f9e4d59d2bd65b01e75dbff7ef6957545dfc69765b43665cc7805"
+    },
+    {
+      "time": 7.4,
+      "file": "media/ep008/covers/cover-still-07.40s-bb44fad67efabe39.png",
+      "sha256": "0850c57c9a7c7b3f9db7c9af8bbdf8da4434456462b604b4f3115e769f6d57c4"
+    },
+    {
+      "time": 12.8,
+      "file": "media/ep008/covers/cover-still-12.80s-12f2250b8ceedf34.png",
+      "sha256": "7a07f4022d4996ff0b864c2364716d62f5a3edfbbbc6248831b6bb91e14d2a1e"
+    },
+    {
+      "time": 16.3,
+      "file": "media/ep008/covers/cover-still-16.30s-e9f241ec053001de.png",
+      "sha256": "bf150b90d4faac4dfa9d2bd846b2b4d30185ebcf86ceee47778734d937e6d7c3"
+    }
+  ],
+  "texts": {
+    "youtube": "publish/ep008/youtube.md",
+    "instagram": "publish/ep008/instagram.md",
+    "tiktok": "publish/ep008/tiktok.md",
+    "note": "publish/ep008/note.md",
+    "x": "publish/ep008/x.md"
+  },
+  "platforms": [
+    "youtube",
+    "instagram",
+    "tiktok",
+    "note",
+    "x"
+  ],
+  "package_sha256": "sha256:03d44699cfb64f61cc196e55f006ed4cee439933d53e93ffabddb5c11a38067c"
+}

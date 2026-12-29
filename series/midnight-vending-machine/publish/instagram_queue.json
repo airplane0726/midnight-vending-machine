@@ -8,49 +8,72 @@
    "episode": 1,
    "account": "poco.midnight",
    "at": "2026-12-19T19:00:00+09:00",
-   "status": "scheduled",
+   "status": "published",
    "mode": "Automatic",
-   "route": "buffer"
+   "route": "buffer",
+   "url": "https://www.instagram.com/reel/DhIEOC2ttZi/",
+   "verified": "2026-12-24 Claude: Buffer の Sent と @poco.midnight の公開リール一覧で確認"
   },
   {
    "episode": 2,
    "account": "poco.midnight",
    "at": "2026-12-20T19:00:00+09:00",
-   "status": "scheduled",
+   "status": "published",
    "mode": "Automatic",
-   "route": "buffer"
+   "route": "buffer",
+   "url": "https://www.instagram.com/reel/DhKpI18ukOM/",
+   "verified": "2026-12-24 Claude: Buffer の Sent と @poco.midnight の公開リール一覧で確認"
   },
   {
    "episode": 3,
    "account": "poco.midnight",
    "at": "2026-12-21T19:00:00+09:00",
-   "status": "scheduled",
+   "status": "published",
    "mode": "Automatic",
-   "route": "buffer"
+   "route": "buffer",
+   "url": "https://www.instagram.com/reel/DhNOMCFzmos/",
+   "verified": "2026-12-24 Claude: Buffer の Sent と @poco.midnight の公開リール一覧で確認"
   },
   {
    "episode": 4,
    "account": "poco.midnight",
    "at": "2026-12-22T19:00:00+09:00",
-   "status": "scheduled",
+   "status": "published",
    "mode": "Automatic",
-   "route": "buffer"
+   "route": "buffer",
+   "url": "https://www.instagram.com/reel/DhPy4eOBIHH/",
+   "verified": "2026-12-24 Claude: Buffer の Sent と @poco.midnight の公開リール一覧で確認",
+   "replaced": "旧版 DhAVxb4BR7t は 12/24 時点で公開ページが「利用できません」（削除済み）"
   },
   {
    "episode": 5,
    "account": "poco.midnight",
    "at": "2026-12-23T19:00:00+09:00",
-   "status": "scheduled",
+   "status": "published",
    "mode": "Automatic",
-   "route": "buffer"
+   "route": "buffer",
+   "url": "https://www.instagram.com/reel/DhSXsygzV8z/",
+   "verified": "2026-12-24 Claude: Buffer の Sent と @poco.midnight の公開リール一覧で確認"
   },
   {
    "episode": 6,
    "account": "poco.midnight",
    "at": "2026-12-24T19:00:00+09:00",
-   "status": "adopted",
+   "status": "scheduled",
    "route": "buffer",
-   "note": "2026-12-19 利用者（佐々木さん経由・もゆ本人）が採用: @poco.midnight の第5話の次。第7話の YouTube 公開（別プラットフォーム）と同時刻だが、Instagram 側は第6話の順序を優先。Buffer への登録は Dot 側（Claude は予約しない）"
+   "note": "2026-12-19 利用者（佐々木さん経由・もゆ本人）が採用: @poco.midnight の第5話の次。第7話の YouTube 公開（別プラットフォーム）と同時刻だが、Instagram 側は第6話の順序を優先。Buffer への登録は Dot 側（Claude は予約しない）",
+   "verified": "2026-12-24 Claude: Buffer キューに 12/24 19:00 で1件あり（Dot 側の登録）"
+  }
+ ],
+ "other_accounts": [
+  {
+   "account": "moyrr_ailab",
+   "work": "UNSCRIPTED AI",
+   "episode": 3,
+   "at": "2026-12-19T21:00:00+09:00",
+   "status": "published",
+   "url": "https://www.instagram.com/reel/DhISGEmRmqz/",
+   "route": "buffer"
   }
  ]
 }

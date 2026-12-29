@@ -1,0 +1,47 @@
+[
+ {
+  "kind": "image",
+  "name": "start",
+  "model": "gen4_image",
+  "spec": "spec_start.json",
+  "at": "2026-12-24T04:42:21.252647+00:00",
+  "balance_before": 636,
+  "estimate": 8,
+  "status": "succeeded",
+  "task": "a0ef2e09-10a2-4639-8258-0b11a3482ae3",
+  "task_status": "SUCCEEDED",
+  "balance_after": 628,
+  "credits": 8,
+  "file": "src/start.png"
+ },
+ {
+  "kind": "image",
+  "name": "end",
+  "model": "gen4_image",
+  "spec": "spec_end.json",
+  "at": "2026-12-24T04:42:57.134996+00:00",
+  "balance_before": 628,
+  "estimate": 8,
+  "status": "succeeded",
+  "task": "2cd72b82-0d10-4583-9461-629d9ce94d4a",
+  "task_status": "SUCCEEDED",
+  "balance_after": 620,
+  "credits": 8,
+  "file": "src/end.png"
+ },
+ {
+  "kind": "video",
+  "name": "unfold",
+  "model": "kling3.0_standard",
+  "spec": "spec_video.json",
+  "at": "2026-12-24T04:43:34.483488+00:00",
+  "balance_before": 620,
+  "estimate": 45,
+  "status": "succeeded",
+  "task": "0a91f275-9050-45d0-a3ab-6a009043c690",
+  "task_status": "SUCCEEDED",
+  "balance_after": 575,
+  "credits": 45,
+  "file": "src/unfold.mp4"
+ }
+]
