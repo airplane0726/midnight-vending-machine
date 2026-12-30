@@ -1,0 +1,28 @@
+{
+ "_group": "look03d",
+ "_status": "未承認・未送信（費用0円）。承認IDが budget/exceptions.json に記録されるまで送らない",
+ "promptText": "Photorealistic full-length fashion photo of a mirror reflection in a warm-lit bedroom, fixed camera, head-to-toe framing. Only the reflection in a tall standing mirror is visible: exactly one woman. She is the same fictional adult woman as @model and @face: late twenties, soft oval face, long straight dark brown hair (not black) with thin see-through wispy bangs, same body as @model. She holds one pink smartphone with both hands in front of her face, both elbows bent, hiding most of her face. She holds nothing else; no bag, no clutch. Exactly two arms and two hands, both on the phone. She wears a fully lined, opaque red sequin mini dress, V neckline, long sleeves, continuous fabric at the waist with no cutouts, hem at mid-thigh, and short black leather ankle boots. Warm table lamp, wooden floor, neat bed with white sheets behind. Five fingers per hand. No see-through fabric, no text.",
+ "ratio": "1080:1920",
+ "references": [
+  {
+   "path": "references/ref_7view.png",
+   "crop": [
+    0,
+    0,
+    1312,
+    657
+   ],
+   "tag": "model"
+  },
+  {
+   "path": "references/ref_7view.png",
+   "crop": [
+    22,
+    660,
+    1290,
+    1199
+   ],
+   "tag": "face"
+  }
+ ]
+}
