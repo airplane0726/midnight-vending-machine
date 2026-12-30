@@ -21,16 +21,23 @@ def main():
     if len(spec["promptText"]) > 1000: sys.exit("依頼文が1000文字を超える。送らない")
     jpy = EST_CREDITS / 100 * RATE * MARGIN
     if jpy > CAP_JPY: sys.exit(f"見積もり {jpy:.2f}円が上限 {CAP_JPY}円を超える")
-    im = Image.open(WORK / spec["reference"]).convert("RGB")
-    if spec.get("crop"): im = im.crop(tuple(spec["crop"]))
-    b = io.BytesIO(); im.save(b, "JPEG", quality=95)
-    body = {"model": "gen4_image", "ratio": spec["ratio"], "promptText": spec["promptText"],
-            "referenceImages": [{"uri": "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode(), "tag": "model"}]}
+    # 基準画像: spec["references"]=[{path, crop, tag}]（3枚まで）。なければ従来の reference/crop を tag "model" で1枚
+    refs = spec.get("references") or [{"path": spec["reference"], "crop": spec.get("crop"), "tag": "model"}]
+    if not 1 <= len(refs) <= 3: sys.exit("基準画像は1〜3枚")
+    images, sent = [], []
+    for r in refs:
+        im = Image.open(WORK / r["path"]).convert("RGB")
+        if r.get("crop"): im = im.crop(tuple(r["crop"]))
+        b = io.BytesIO(); im.save(b, "JPEG", quality=95)
+        images.append({"uri": "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode(), "tag": r["tag"]})
+        sent.append(f'{r["tag"]}={im.size[0]}x{im.size[1]} JPEG')
+    body = {"model": "gen4_image", "ratio": spec["ratio"], "promptText": spec["promptText"], "referenceImages": images}
     b0 = balance()
     if b0 < EST_CREDITS: sys.exit("残高不足")
     rec = {"name": name, "model": "gen4_image", "ratio": spec["ratio"], "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-           "reference": spec["reference"], "reference_crop": spec.get("crop"), "reference_sent": f"{im.size[0]}x{im.size[1]} JPEG",
+           "reference": spec.get("reference") or [r["path"] for r in refs], "reference_crop": spec.get("crop") or [r.get("crop") for r in refs], "reference_sent": ", ".join(sent),
            "estimate_credits": EST_CREDITS, "balance_before": b0, "status": "sent", "prompt": spec["promptText"]}
+    if spec.get("_group"): rec["group"] = spec["_group"]
     recs.append(rec); REC.write_text(json.dumps(recs, ensure_ascii=False, indent=1))
     def done():
         time.sleep(3); rec["balance_after"] = balance(); rec["credits"] = b0 - rec["balance_after"]

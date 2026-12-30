@@ -261,6 +261,18 @@ def _paid_approval_guard(series: Series, n: int, next_usd: float) -> None:
                                  f"（消費 ${spent:.4f} ＋ 次の見込み ${next_usd:.4f}）")
 
 
+def cmd_reserve_one_off(series, args) -> int:
+    from . import budget
+    try:
+        r = budget.reserve_one_off(args.usd, series=args.work_series, episode=args.episode, holder=args.holder,
+                                   approval_id=args.approval, note=args.note)
+    except budget.BudgetError as e:
+        print(f"送りません: {e}", file=sys.stderr)
+        return 2
+    print(json.dumps(r, ensure_ascii=False, indent=1))
+    return 0
+
+
 def cmd_budget(series: Series, args) -> int:
     from . import budget
 
@@ -1321,6 +1333,13 @@ def main(argv: list[str] | None = None) -> int:
     vtp.add_argument("--allow-over-episode-cap", action="store_true")
     vtp.add_argument("--review", help="点検結果の JSON（sha256・adopted・use・checks）を、完成した試作の記録に付ける。生成はしない")
     vtp.add_argument("--resume-task", help="記録済みのタスクの結果を取り直す（新しい生成依頼は送らない）")
+    ro = sub.add_parser("reserve-one-off", help="利用者が個別に承認した予備からの単発充当で1工程を予約（budget/exceptions.json の reserve_approvals）")
+    ro.add_argument("--approval", required=True)
+    ro.add_argument("--work-series", dest="work_series", required=True, help="作品（例 ai-model）")
+    ro.add_argument("--episode", type=int, required=True)
+    ro.add_argument("--usd", type=float, required=True, help="この工程の最大額（ドル）")
+    ro.add_argument("--holder", required=True)
+    ro.add_argument("--note", default="")
     bp = sub.add_parser("budget", help="今月の制作費（消費）と上限、前払いの入金を表示")
     bp.add_argument("--month", help="YYYY-MM（既定: 今月）")
     bp.add_argument("--episode", type=int)
@@ -1375,7 +1394,7 @@ def main(argv: list[str] | None = None) -> int:
                 "commit": cmd_commit, "render": cmd_render, "rebuild": cmd_rebuild, "status": cmd_status, "images": cmd_images, "persist": cmd_persist,
                 "restore": cmd_restore, "archive": cmd_archive, "archive-restore": cmd_archive_restore, "import-zip": cmd_import_zip,
                 "drive-token": cmd_drive_token, "animatic": cmd_animatic, "roughcut": cmd_roughcut, "finalize": cmd_finalize, "cover": cmd_cover, "brand": cmd_brand, "publish": cmd_publish, "site": cmd_site, "instagram": cmd_instagram, "youtube": cmd_youtube, "pipeline": cmd_pipeline, "auto": cmd_auto,
-                "video-trial": cmd_video_trial, "budget": cmd_budget}
+                "video-trial": cmd_video_trial, "budget": cmd_budget, "reserve-one-off": cmd_reserve_one_off}
     try:
         series = load_series(args.series)
         return handlers[args.cmd](series, args)

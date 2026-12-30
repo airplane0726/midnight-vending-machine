@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import datetime as _dt
+import json
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -225,3 +226,51 @@ def close_reservation(res_id: str, status: str, *, root: Path | None = None, not
                 atomic_write_json(reservations_path(root), d)
                 return r
     raise BudgetError(f"予約 {res_id} がありません")
+
+
+def reserve_one_off(max_usd: float, *, series: str, episode: int, holder: str, approval_id: str,
+                    root: Path | None = None, now: _dt.datetime | None = None, note: str = "") -> dict[str, Any]:
+    """利用者が個別に明示承認した「予備からの単発充当」で、1工程の最大額を予約する。
+    承認は budget/exceptions.json の reserve_approvals（id・作品・上限円・有効期限）に記録されたものだけ使う。
+    確かめること: 承認が有効・作品が一致・この承認での予約の合計（使わなかった分を除く）が上限以内・
+    予備の残り（予備からの充当済み＋予備からの予約中を引いた額）以内・全作品の月の上限（予備込み）以内。
+    作品の月の枠・1本の上限・予備の総額は変えない（予備は作品の枠の外にある別枠として数える）。"""
+    import secrets
+    from .storage import atomic_write_json, exclusive_lock
+    with exclusive_lock((root or REPO_ROOT) / "budget" / ".reservations.lock"):
+        now = (now or _dt.datetime.now(_dt.timezone.utc)).replace(microsecond=0)
+        ex_path = (root or REPO_ROOT) / "budget" / "exceptions.json"
+        ex = json.loads(ex_path.read_text(encoding="utf-8")) if ex_path.is_file() else {}
+        ap = next((a for a in ex.get("reserve_approvals", []) if a.get("id") == approval_id), None)
+        if not ap:
+            raise BudgetError(f"予備からの単発承認 {approval_id} の記録がないため送りません")
+        if ap.get("status") != "approved":
+            raise BudgetError(f"承認 {approval_id} は {ap.get('status')}（有効ではない）")
+        if _dt.datetime.fromisoformat(ap["expires_at"]) < now:
+            raise BudgetError(f"承認 {approval_id} は期限切れ")
+        policy, ledger = load(root, now=now)
+        if work_of(policy, series) != ap["work"]:
+            raise BudgetError(f"承認 {approval_id} の作品（{ap['work']}）と一致しない")
+        s = _summary(root, policy, ledger, series=series, episode=episode)
+        if ap.get("month") and ap["month"] != s["month"]:
+            raise BudgetError(f"承認 {approval_id} は {ap['month']} 分（今は {s['month']}）")
+        add = round(to_jpy(policy, max_usd) * float(policy.get("estimate_margin", 1.0)), 2)
+        items = load_reservations(root)["items"]
+        mine = sum(r["jpy"] for r in items if r.get("approval_id") == approval_id and r.get("status") != "released")
+        if mine + add > float(ap["max_jpy"]) + 1e-9:
+            raise BudgetError(f"承認 {approval_id} の上限 {ap['max_jpy']}円を超えるため送りません（予約済み {mine:.2f}円＋見積もり {add:.2f}円）")
+        opens = open_reservations(root, month=s["month"])
+        held_reserve = sum(r["jpy"] for r in opens if r.get("funding") == "reserve")
+        reserve_left = float(policy.get("reserve_jpy", 0)) - float(s.get("reserve_used_jpy") or 0) - held_reserve
+        if add > reserve_left + 1e-9:
+            raise BudgetError(f"予備の残り {reserve_left:.2f}円を超えるため送りません（見積もり {add:.2f}円）")
+        held = sum(r["jpy"] for r in opens)
+        if s["month_spent_jpy"] + held + add > float(policy["monthly_cap_jpy"]) + 1e-9:
+            raise BudgetError(f"全作品の月の上限 {policy['monthly_cap_jpy']}円（予備込み）を超えるため送りません")
+        item = {"id": secrets.token_hex(8), "month": s["month"], "series": series, "episode": episode,
+                "jpy": add, "usd": max_usd, "holder": holder, "status": "open", "at": now.isoformat(),
+                "funding": "reserve", "approval_id": approval_id, "note": note}
+        d = load_reservations(root)
+        d["items"].append(item)
+        atomic_write_json(reservations_path(root), d)
+    return item

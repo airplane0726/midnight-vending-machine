@@ -1,0 +1,37 @@
+{
+ "provider": "google-drive",
+ "folder_name": "AIモデル",
+ "folder_id": "1pGgy78yiegfY_9TSswMx3HTUDdv9TkQR",
+ "visibility": "private（共有・公開リンクなし）",
+ "saved_at": "2026-12-19T09:27:14+00:00",
+ "files": [
+  {
+   "path": "media/stills/look03_red_sequin.png",
+   "bytes": 2070085,
+   "sha256": "3808cc21290d85d9a59ac5b1c3983c4130a551c4f86497c837e3632cdea2445e",
+   "uri": "gdrive://14TK1hRzja4s7tiugUsMtr4Z5uPLy46kw",
+   "verified": true
+  },
+  {
+   "path": "media/look03/look03_video1.mp4",
+   "bytes": 1477665,
+   "sha256": "8cf61ab4c8f33a64039051cd2cf61f2afc3fb44a36c48b8174b40b9a5d33eb5f",
+   "uri": "gdrive://1QUTwQozC15RAzuKL-6H7Z65jC13nBQN7",
+   "verified": true
+  },
+  {
+   "path": "media/look03/look03_video2.mp4",
+   "bytes": 1157350,
+   "sha256": "0698aa9cecb9682b58cb18db27c1019d071852410d9d08716b925d76e3d88bf5",
+   "uri": "gdrive://1BZgYUXGJWQI4kYq6Ccm6oNuwAA0IIaSf",
+   "verified": true
+  },
+  {
+   "path": "media/look03/look03_result.json",
+   "bytes": 2445,
+   "sha256": "693b297a2e66206793e67a8532426fb002b94010da59a540ed57083eb3673f6c",
+   "uri": "gdrive://1u4JBJKo_bRtsJSXV6nG2PIvlEPhctUE8",
+   "verified": true
+  }
+ ]
+}
