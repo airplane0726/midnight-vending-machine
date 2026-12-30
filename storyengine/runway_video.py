@@ -28,8 +28,9 @@ from .integrations import VIDEO_GENERATORS, VideoGenerator
 API_BASE = "https://api.dev.runwayml.com"
 API_VERSION = "2024-11-06"
 PLACEHOLDER_KEY = "injected-by-environment-proxy"
-CREDITS_PER_SEC = {"gen4_turbo": 5}
-MIN_CREDITS = {"gen4_turbo": 10}
+# Runway 公式の料金表（docs.dev.runwayml.com/guides/pricing、2026-12-30 確認）。料金が変わったらここだけ直す
+CREDITS_PER_SEC = {"gen4_turbo": 5, "gen4.5": 12}
+MIN_CREDITS = {"gen4_turbo": 10, "gen4.5": 24}
 USD_PER_CREDIT = 0.01
 RATIOS = {"9:16": "720:1280"}
 
@@ -99,7 +100,7 @@ class RunwayVideoGenerator(VideoGenerator):
             raise RunwayError(f"見積もり ${est['usd']:.2f} が1回の上限 ${self.max_cost_usd:.2f} を超えるため送りません")
         dur = int(spec["duration_sec"])
         if not 2 <= dur <= 10:
-            raise RunwayError("Gen-4 Turbo の長さは 2〜10 秒です")
+            raise RunwayError(f"{self.model} の長さは 2〜10 秒です")
         return {"model": self.model, "promptText": spec["prompt"][:1000],
                 "promptImage": [{"uri": self._image_data_uri(init_image), "position": "first"}],
                 "ratio": RATIOS.get(spec.get("aspect_ratio", "9:16"), "720:1280"), "duration": dur}

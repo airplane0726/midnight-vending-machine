@@ -186,7 +186,9 @@ class TestPipelineWithOpenAI(unittest.TestCase):
         return code, buf.getvalue()
 
     def test_cli_requires_allow_paid_and_shows_estimate(self):
-        with mock.patch("urllib.request.urlopen", side_effect=AssertionError("network must not be used")):
+        # 公開の関門（前の話の公開記録）は実際の台帳に左右されるので、この試験では通す（関門自体は別の試験で確認）
+        with mock.patch("urllib.request.urlopen", side_effect=AssertionError("network must not be used")), \
+                mock.patch("storyengine.cli._publish_gate", return_value=True):
             code, out = self.run_cli("--dry-run", "--cuts", "1")
             self.assertEqual(code, 0)
             self.assertIn("gpt-image-2.6-sunburst 1152x2048 quality=high", out)
