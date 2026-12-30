@@ -68,6 +68,40 @@ def standing_paid(series: Series, n: int) -> dict[str, Any] | None:
     return {"max_usd": float(s["image_max_usd_per_episode"]), "source": "standing_approval"}
 
 
+def video_approval(series: Series, n: int) -> dict[str, Any] | None:
+    """話ごとの動画化の個別承認（standing_approval.json の video_episode_approvals）。その話だけに効く。"""
+    a = (load_standing(series).get("video_episode_approvals") or {}).get(str(n))
+    if not a or not a.get("approved_by_user_at"):
+        return None
+    return a
+
+
+def video_config_for(series: Series, n: int, base: dict[str, Any] | None) -> dict[str, Any] | None:
+    """動画生成の設定。個別承認のある話だけ、承認のモデルと1回の上限に置き換える（他の話は series.json のまま）。"""
+    a = video_approval(series, n)
+    if not a or base is None:
+        return base
+    params = dict(base.get("params") or {})
+    params["max_cost_usd"] = float(a["max_usd"])
+    return {**base, "model": a["model"], "params": params}
+
+
+def video_approval_block(series: Series, n: int, duration_sec: int, records: dict[str, Any], again: bool) -> str | None:
+    """個別承認の条件に合わなければ理由を返す（送らない）。合えば None。"""
+    a = video_approval(series, n)
+    if not a:
+        return None
+    if again:
+        return f"第{n}話の動画化は1回だけの承認のため、作り直し（again）はしない"
+    if int(duration_sec) != int(a["duration_sec"]):
+        return f"第{n}話の動画化の承認は {a['duration_sec']} 秒（指示は {duration_sec} 秒）"
+    tries = [v for k, slot in (records.get("slots") or {}).items() if k.endswith("_video_trial")
+             for v in slot.get("versions", [])]
+    if len(tries) >= int(a.get("attempts", 1)):
+        return f"第{n}話の動画化は承認の回数（{a.get('attempts', 1)} 回）を使い切っている。作り直さず合成版を使う"
+    return None
+
+
 # ---------------- 自動の記録 ----------------
 def log_path(series: Series) -> Path:
     return series.root / "production" / "auto_log.json"

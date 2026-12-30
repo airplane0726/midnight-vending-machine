@@ -1086,7 +1086,8 @@ def cmd_video_trial(series: Series, args) -> int:
         print(f"点検結果を記録: {v['file']} / {'採用' if r['adopted'] else '不採用'}（{r['use']}）/ 項目 {len(r['checks'])}")
         return 0
     try:
-        gen = create_video_generator(series.config.get("generation", {}).get("video"))
+        from . import auto
+        gen = create_video_generator(auto.video_config_for(series, n, series.config.get("generation", {}).get("video")))
         store = create_asset_store(series.config.get("asset_storage"))
         pl = vt.plan(series, n, args.cut, gen)
     except (vt.TrialError, NotConfiguredError, RuntimeError) as e:
@@ -1126,6 +1127,11 @@ def cmd_video_trial(series: Series, args) -> int:
     if gen.paid and not args.allow_paid:
         print("  有料です。見積もりを確認してから --allow-paid を付けて実行してください。")
         return 2
+    from .media import load_records
+    why = auto.video_approval_block(series, n, pl["spec"]["duration_sec"], load_records(series, n), args.again)
+    if why:
+        print(f"エラー: {why}", file=sys.stderr)
+        return 1
     if not _publish_gate(series, n, "動画の試作"):
         return 1
     from . import budget
