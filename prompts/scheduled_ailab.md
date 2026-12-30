@@ -30,6 +30,7 @@
 3. `publish` のとき: `ailab publish --episode N`（チャンネル ID・品質確認・投稿版の sha256・未記録・同じ題名なしを確かめて1回だけ送る）。
    記録 PR「UNSCRIPTED AI 第N回 公開の記録」（works/unscripted-ai/ledger.json・docs/HANDOFF.md）→ `ailab merge --episode N --pr <番号>`。
 4. 次の回の制作（公開の1週間前＝今回の実行で次の回を作る。次の回の episodes/epNNN がまだ無いときだけ）:
+   - 第6回以降（未着手の回）は、冒頭・テンポ・音・見せ場の1カットと品質確認を docs/handoff/direction_next.md の「UNSCRIPTED AI」に従う。
    - **題材と制作方法は AI が選ぶ**。選んだ時点で、理由を1〜2文で `episodes/epNNN/log.json`（actor: ai）に書く。人間の指示があれば actor: human。
    - 予算: `budget` で残りを確認 → `ailab reserve --episode N --usd <最大額> --holder <ID>`（1回240円・作品の月1,200円・全体の上限を、見積もり1.15倍と予約中の額でコードが確かめる）。通らなければ制作しない。
    - 生成は既存の契約・既存の残高だけ（OpenAI・Runway など）。費用は実測（API の使用量か残高の前後差）で記録し、
