@@ -419,6 +419,55 @@
           }
         }
       ]
+    },
+    "cut02_video_trial": {
+      "kind": "video",
+      "versions": [
+        {
+          "key": "sha256:dd8d0cbe819ad5f6630387f06154a6ae70da0b3942067ce8e5b020c0658d84aa",
+          "kind": "video_trial",
+          "conditions": {
+            "kind": "video_trial",
+            "version": 1,
+            "cut": 2,
+            "spec": {
+              "prompt": "Locked-off static camera. Handmade miniature stop-motion look, quiet midnight. The small cream felt robot on tiptoe pushes the softly glowing round button with its raised wooden arm tip. The button presses in and flares bright warm amber. The amber light spills down over the machine front and the damp cobblestones, reflecting on the stones, and the robot's soft shadow stretches away from the button light. A moment later the flap at the bottom of the machine swings a little and one small unlit frosted pale yellow glass star drops out onto the empty cobblestones between the white creature and the robot, bounces once gently and comes to rest. The robot lowers its heels and tilts down to look at the star. The white creature stays inside the flap opening. The robot keeps its exact shape, felt texture, two short black eyes, no mouth, red shoulder bag. Night colours stay the same. Natural weight, feet stay on the ground. No new objects, no text, no camera move.",
+              "duration_sec": 5,
+              "aspect_ratio": "9:16"
+            },
+            "model": {
+              "provider": "runway",
+              "model": "gen4_turbo",
+              "params": {
+                "max_cost_usd": 0.25
+              }
+            },
+            "init_image": "media/ep009/images/cut02_start-108770edf863d877.png",
+            "init_image_sha256": "0776c051f6817d95c82a2b6ade0e0a59ce9865fb8e0bdb1771ca57ba9f1bfd8d"
+          },
+          "created_at": "2026-12-31T10:14:33+00:00",
+          "cost_usd": 0.6,
+          "cost_note": "料金表からの見積もり。実際の請求は Runway の請求画面で確認する",
+          "status": "complete",
+          "task": {
+            "id": "c52fdb9a-67a6-4a2e-b455-6eb4c515af99",
+            "status": "SUCCEEDED"
+          },
+          "file": "media/ep009/videos/cut02_video_trial-dd8d0cbe819ad5f6.mp4",
+          "format": "mp4",
+          "width": 720,
+          "height": 1280,
+          "duration": 5.042,
+          "bytes": 2932632,
+          "sha256": "b43b45b55918951d4d98bf64d62a18609d40f6953b7376e816af387f0e2d5422",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1k_wj5tErqHC9twpLyJp_orBjKaTPD1xn",
+            "at": "2026-12-31T10:16:01+00:00"
+          }
+        }
+      ]
     }
   }
 }

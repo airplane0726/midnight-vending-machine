@@ -288,8 +288,21 @@
       "jpy": 127.48,
       "usd": 0.6928,
       "holder": "session_01Jd9Qi5qXWJu6UkbDeuxji5",
-      "status": "open",
-      "at": "2026-12-31T10:04:36+00:00"
+      "status": "settled",
+      "at": "2026-12-31T10:04:36+00:00",
+      "closed_note": ""
+    },
+    {
+      "id": "6a7bb891f8561de7",
+      "month": "2026-12",
+      "series": "midnight-vending-machine",
+      "episode": 9,
+      "jpy": 126.96,
+      "usd": 0.69,
+      "holder": "session_01Jd9Qi5qXWJu6UkbDeuxji5",
+      "status": "settled",
+      "at": "2026-12-31T10:14:17+00:00",
+      "closed_note": ""
     }
   ]
 }
