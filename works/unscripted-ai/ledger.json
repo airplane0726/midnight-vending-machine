@@ -167,6 +167,24 @@
           "verification": "scheduled_publish:a3306ed55706b30617b63935b0864daf"
         }
       }
+    },
+    "5": {
+      "history": [
+        {
+          "at": "2026-12-31T10:37:42+00:00",
+          "event": "scheduled",
+          "verification": "actions_result:8cbe6417ca4bab42f29c62fc254818dc"
+        }
+      ],
+      "uploads": {
+        "youtube_ailab": {
+          "at": "2026-12-31T10:37:42+00:00",
+          "video_id": "HTVoc1n-CcQ",
+          "url": "https://youtube.com/shorts/HTVoc1n-CcQ",
+          "video_sha256": "df9983b0a77b05aff0ed6dfe5f3fd7567d0df4ec0dc529b6b63250eb03411468",
+          "publish_at": "2027-01-02T12:00:00Z"
+        }
+      }
     }
   }
 }
