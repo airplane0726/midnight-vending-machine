@@ -236,12 +236,22 @@ def _image_budget_guard(series: Series, n: int, generator, args):
         usd = (est.get("output_usd") or 0.0) + max(IMAGE_INPUT_MARGIN_USD, 0.0125 * refs + 0.01)
         budget.check(usd, series=series.id, episode=n, allow_over_episode=args.allow_over_episode_cap)
         _paid_approval_guard(series, n, usd)
+        _provider_balance_guard(generator.provider, usd, f"{series.id} 第{n}話 {plan.slot}")
         from . import auto
         try:
             auto.before_paid_image(series, n, plan.slot)   # 事前承認のときだけ: 試行回数・費用不明の確認
         except auto.AutoError as e:
             raise budget.BudgetError(str(e)) from None
     return guard
+
+
+def _provider_balance_guard(provider: str, usd: float, target: str) -> None:
+    """budget/policy.json の provider_balance_check が true のときだけ、生成サービスの残高を確かめる（足りなければ送らない）。"""
+    from . import budget
+    if not budget.load()[0].get("provider_balance_check"):
+        return
+    from . import provider_balance
+    provider_balance.check(provider, usd, episode=target)
 
 
 def _paid_approval_guard(series: Series, n: int, next_usd: float) -> None:
@@ -276,6 +286,24 @@ def cmd_reserve_one_off(series, args) -> int:
 def cmd_budget(series: Series, args) -> int:
     from . import budget
 
+    if args.balance:
+        from . import provider_balance
+        try:
+            r = provider_balance.check(args.balance, args.usd or 0.0, episode=f"第{args.episode}話" if args.episode else "")
+        except budget.BudgetError as e:
+            print(f"停止: {e}", file=sys.stderr)
+            return 3
+        print(json.dumps(r, ensure_ascii=False, indent=1))
+        return 0
+    if args.close_month:
+        from . import carryover
+        try:
+            r = carryover.close_month(args.close_month, dry_run=args.dry_run)
+        except budget.BudgetError as e:
+            print(f"停止: {e}", file=sys.stderr)
+            return 3
+        print(json.dumps(r, ensure_ascii=False, indent=1))
+        return 0
     try:
         s = budget.summary(month=args.month, series=series.id, episode=args.episode)
         policy, ledger = budget.load(month=s["month"])
@@ -1137,6 +1165,7 @@ def cmd_video_trial(series: Series, args) -> int:
     from . import budget
     try:
         budget.check(est["usd"], series=series.id, episode=n, allow_over_episode=args.allow_over_episode_cap)
+        _provider_balance_guard(gen.provider, est["usd"], f"{series.id} 第{n}話 カット{args.cut} 動画")
     except budget.BudgetError as e:
         print(f"エラー: {e}", file=sys.stderr)
         return 1
@@ -1349,6 +1378,10 @@ def main(argv: list[str] | None = None) -> int:
     bp = sub.add_parser("budget", help="今月の制作費（消費）と上限、前払いの入金を表示")
     bp.add_argument("--month", help="YYYY-MM（既定: 今月）")
     bp.add_argument("--episode", type=int)
+    bp.add_argument("--balance", choices=["openai", "runway"], help="生成サービスの残高を確かめる（読み取りだけ。OpenAI は推定）")
+    bp.add_argument("--usd", type=float, help="--balance: 次の処理の見積もり（ドル）")
+    bp.add_argument("--close-month", metavar="YYYY-MM", help="月末締め: 未使用の予算を繰越記録へ（上限は増やさない）")
+    bp.add_argument("--dry-run", action="store_true", help="--close-month: 記録せず結果だけ表示")
     im = sub.add_parser("images", help="カットの開始画像を生成（--dry-run で確認のみ）")
     im.add_argument("--episode", type=int, help="話数（既定: 最新話）")
     im.add_argument("--cuts", help="対象カット（例: 1,3）。既定: 全カット")
