@@ -627,6 +627,27 @@
           "platform": "youtube_midnight",
           "publish_at": "2026-12-30T10:00:00Z",
           "verification": "actions_result:8ece89d0cb5f13c1be273348948bd0a5"
+        },
+        {
+          "at": "2026-12-30T17:57:46+00:00",
+          "event": "posted",
+          "platform": "youtube_midnight"
+        },
+        {
+          "at": "2026-12-30T17:57:46+00:00",
+          "event": "published_by_schedule",
+          "platform": "youtube_midnight",
+          "publish_at": "2026-12-30T10:00:00Z",
+          "request_id": "6fb709cee14c7e6457e45266426ca6d1"
+        },
+        {
+          "at": "2026-12-30T22:26:10+00:00",
+          "event": "playlist_added",
+          "step": "playlist",
+          "request_id": "1b566f9a28a339e0ae4f1a2ef699a828",
+          "platform": "youtube_midnight",
+          "playlist_id": "PLVK70r-WHOhQ",
+          "added": true
         }
       ],
       "package_sha256": "sha256:03d44699cfb64f61cc196e55f006ed4cee439933d53e93ffabddb5c11a38067c",
@@ -647,6 +668,15 @@
           "request_id": "8be383f189311742a6bd687d1a2b5494",
           "publish_at": "2026-12-30T10:00:00Z",
           "scheduled_verification": "actions_result:8ece89d0cb5f13c1be273348948bd0a5"
+        }
+      },
+      "posts": {
+        "youtube_midnight": {
+          "at": "2026-12-30T17:57:46+00:00",
+          "url": "https://youtube.com/shorts/1ek3klnvBNU",
+          "post_id": "1ek3klnvBNU",
+          "post_sha256": "1650dfc7537f14b152a6ae781a9f38b6972d4406cd359ead2d306feab053b26e",
+          "verification": "scheduled_publish:6fb709cee14c7e6457e45266426ca6d1"
         }
       }
     }
