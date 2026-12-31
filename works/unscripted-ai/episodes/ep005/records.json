@@ -1,0 +1,62 @@
+[
+ {
+  "kind": "image",
+  "name": "start",
+  "model": "gen4_image",
+  "spec": "spec_start.json",
+  "at": "2026-12-31T04:42:31.517340+00:00",
+  "balance_before": 567,
+  "estimate": 8,
+  "status": "succeeded",
+  "task": "736078dd-db63-4e5c-8aa5-bfcc10969e58",
+  "task_status": "SUCCEEDED",
+  "balance_after": 559,
+  "credits": 8,
+  "file": "src/start.png"
+ },
+ {
+  "kind": "image",
+  "name": "start2",
+  "model": "gen4_image",
+  "spec": "spec_start2.json",
+  "at": "2026-12-31T04:43:10.033500+00:00",
+  "balance_before": 559,
+  "estimate": 8,
+  "status": "succeeded",
+  "task": "f5bcfafc-a005-476c-a4de-6e5a8de5e02b",
+  "task_status": "SUCCEEDED",
+  "balance_after": 551,
+  "credits": 8,
+  "file": "src/start2.png"
+ },
+ {
+  "kind": "image",
+  "name": "end",
+  "model": "gen4_image",
+  "spec": "spec_end.json",
+  "at": "2026-12-31T04:43:41.960756+00:00",
+  "balance_before": 551,
+  "estimate": 8,
+  "status": "succeeded",
+  "task": "81bacabd-cf45-4ba1-88a0-864bafd64e76",
+  "task_status": "SUCCEEDED",
+  "balance_after": 543,
+  "credits": 8,
+  "file": "src/end.png"
+ },
+ {
+  "kind": "video",
+  "name": "relight",
+  "model": "kling3.0_standard",
+  "spec": "spec_video.json",
+  "at": "2026-12-31T04:44:44.581504+00:00",
+  "balance_before": 543,
+  "estimate": 45,
+  "status": "succeeded",
+  "task": "d85968b3-9808-46a1-82e4-5a8b2a00777e",
+  "task_status": "SUCCEEDED",
+  "balance_after": 498,
+  "credits": 45,
+  "file": "src/relight.mp4"
+ }
+]

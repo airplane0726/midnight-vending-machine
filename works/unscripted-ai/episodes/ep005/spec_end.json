@@ -1,0 +1,3 @@
+{"_est": 8, "model": "gen4_image", "ratio": "1080:1920", "seed": 5502,
+"referenceImages": [{"uri": "src/start2.jpg", "tag": "scene"}],
+"promptText": "The exact same photograph as @scene: same camera position, same white candle in the same dish, in the same place and at the same size, same dish, same table, same dark background. The only difference: the smoke is completely gone, the air is clear, and the wick now burns with one small steady warm yellow flame, its glow lighting the top of the wax and the dish. No smoke, no hands, no people, no other objects, no text."}

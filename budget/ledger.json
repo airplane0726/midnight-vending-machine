@@ -191,6 +191,18 @@
    "note": "もゆ本人の承認（aimodel-look03c-still-20261229、上限15円）。予約 50aff40c64d1d5b4。残高 575→567。task 70419d27-9818-4fc6-bec8-6ed775ead088。品質確認で不合格（手が3本・ブーツの丈）。再生成・動画化なし",
    "funding": "reserve",
    "funding_note": "承認 aimodel-look03c-still-20261229"
+  },
+  {
+   "month": "2026-12",
+   "date": "2026-12-31",
+   "series": "unscripted-ai",
+   "episode": 5,
+   "provider": "runway",
+   "item": "第5回 A candle that un-blows itself（gen4_image 3枚＋kling3.0_standard 5秒1回）",
+   "credits": 69,
+   "usd": 0.69,
+   "status": "succeeded",
+   "note": "事前承認（1回240円・作品の月1,200円）の範囲。予約 7aba379ea8a09cb6（$1.22）。残高の前後差で計測 567→498。記録 works/unscripted-ai/episodes/ep005/records.json"
   }
  ]
 }

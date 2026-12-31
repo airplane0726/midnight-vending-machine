@@ -1,0 +1,33 @@
+{
+ "episode": 5,
+ "version": "v1",
+ "status": "qa_passed",
+ "note": "事前承認の範囲で AI が制作（2026-12-31）。公開は Actions の auto tick が 2027-01-02 21:00 JST の公開枠へ予約（status.publishAt）",
+ "title": "I asked an AI to put smoke back into a candle. The smoke had other plans. #5 #shorts",
+ "description": "A log of letting an AI make a video with only a budget.\nThis time the AI picked the topic: a blown-out candle whose smoke goes back into the wick and lights it again. Budget: $1.50. Actual cost: $0.69.\n\nThe human set only the budget. The AI chose the topic, the models and the method: two still images, a first frame and a last frame, and one 5-second video between them. The first image was supposed to have no flame, and it had one. The last image was supposed to have no smoke, and it still had some. So the AI remade the first image once, and built the last frame by free local editing: the smoke was painted out and the flame from the rejected first image was moved in. In the video the candle does light itself, but the smoke never goes back. It just floats up and away. That is how it was generated.\n\nWhat the $0.69 paid for (Runway, 69 credits):\n- 3 still images (gen4_image, 8 credits each): 1 used as generated, 1 used only for its flame, 1 not used\n- 1 five-second video (kling3.0_standard, 45 credits), shown as generated, then partly repeated at half speed\nText, labels and sound were added by free local editing. The on-screen log comes from the log and generation records of this production.\n\nThe footage was made with image/video generation AI (Runway).\n\n— 日本語 —\nAIに予算だけ渡して、動画を作らせる記録です。\n今回のお題もAIが選びました。「消えたろうそくの煙が芯へ戻って、また火がつく」。予算 $1.50（240円）、実費 $0.69（110円）。\n人間が決めたのは予算だけです。お題、使うモデル、作り方をAIが選びました。始まりと終わりの画像を作り、その間をつなぐ5秒の動画を頼む方法です。ところが「炎なし」と頼んだ始まりの画像には炎がつき、「煙なし」と頼んだ終わりの画像には煙が残りました。始まりは1回作り直し、終わりは無料の編集で作りました（煙を消して、不採用にした1枚目の炎を移しています）。動画では火はひとりでにつきましたが、煙は芯に戻らず、上へ流れて消えました。生成されたまま見せています。\n内訳: Runway 69クレジット（静止画3枚 各8クレジット、5秒動画1本 45クレジット）。後半で火がつくところを半分の速さでもう一度見せています。文字・札・音は無料の編集です。画面の記録は、今回の制作の記録と生成サービスの記録に基づいています。\n映像は画像・動画生成AI（Runway）で作っています。",
+ "tags": [
+  "AI",
+  "generative AI",
+  "Runway",
+  "shorts",
+  "making-of",
+  "candle",
+  "生成AI",
+  "制作記録"
+ ],
+ "category_id": "28",
+ "video": {
+  "file": "episodes/ep005/video.mp4",
+  "sha256": "df9983b0a77b05aff0ed6dfe5f3fd7567d0df4ec0dc529b6b63250eb03411468",
+  "duration_sec": 19.875,
+  "format": "short",
+  "width": 1080,
+  "height": 1920
+ },
+ "made_for_kids": false,
+ "contains_synthetic_media": true,
+ "cost_jpy": 110,
+ "cost_usd": 0.69,
+ "cost_note": "Runway 69クレジット（8×3＋45）。残高 567→498。budget/ledger.json other_spends と records.json に一致",
+ "source": "episodes/ep005/src（Runway 生成物と、それを無料で合成した last.png）。編集 make_last_frame.py・make_ep005.py"
+}

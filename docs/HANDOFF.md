@@ -5,6 +5,14 @@
 主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
 
 ## 現在の状況
+- 2026-12-31 14:00 JST UNSCRIPTED AI 第5回「A candle that un-blows itself」を制作（定期実行 UNSCRIPTED AI（Code）、事前承認 standing_approval）:
+  - 接続確認: push 権限・lock-status --remote・OpenAI 200・Runway 200。12月の上限（全体3,000・自販機1,400・UNSCRIPTED AI 1,200・chiharu 100・予備300円）が承認額と一致することを確認 → ロック取得（ailab-session_01Jd9Qi3aChzMERswBkDghCN）→ 予約 7aba379ea8a09cb6（$1.22、1.15倍で224.48円）。
+  - AI の選択: お題「消えたろうそくの煙が芯へ戻って火がつく」、方法は第4回と同じ（最初と最後の静止画 → kling3.0_standard 5秒）。始まりの画像は炎がついて不採用→1回作り直し。終わりの画像は煙が残り不採用→無料の編集で最後のコマを作成。動画は1回で採用。煙は芯へ戻らず上へ流れた（画面と説明文に明示）。
+  - 品質確認 pass（19.88秒、-18.8 LUFS、video sha256 df9983b0…）。改善の試み（1つ）: 全体を20秒未満（experiments.json）。テストは全32ファイル合格。
+  - 実費 **Runway 69クレジット＝$0.69（110円）**（残高 567→498）、settle 済み。12月 UNSCRIPTED AI 消費547円・残り653円、全体 消費1,288円・残り1,712円。
+  - 次: マージ後、Actions の auto tick が 2027-01-02 21:00 JST の枠へ非公開＋publishAt で予約し、公開後に public を確認して記録。即時公開はしない。第6回から docs/handoff/direction_next.md の演出方針を使う。
+  - 分析: 第2・3回の公開7日後と12月末の指標は未取得（ailab に読み取りのコマンドがない）。第4回の7日後は 1/2 以降。
+  - chiharu: 試作済みのため見送り・追加費用0円（利用者の指示。生成 API・予約・PR なし）。
 - 2026-12-30 16:30 JST 自販機 第9話の見せ場1カットの動画化を、もゆ本人が承認（第9話に限り追加上限110円、gen4.5・5秒・1回、不合格なら再生成せず合成版）。standing_approval.json の video_episode_approvals["9"] に記録し、video-trial が第9話だけ gen4.5・上限 $0.69 を使い、5秒以外・2回目・again を拒否するよう実装（テスト付き、全389件合格）。生成は第9話の制作（第8話の公開記録の後、定期実行）の中で行う。この時点の費用0円。第10話以降は含まない。
 - 2026-12-30 JST 演出方針（自販機・UNSCRIPTED AI。もゆ本人が main 反映を承認）: docs/handoff/direction_next.md を追加し、prompts/scheduled_auto.md（第9話から）と prompts/scheduled_ailab.md（第6回から）から参照。Runway gen4.5 の見積もり（12クレジット/秒、公式の料金表と API で確認）を storyengine/runway_video.py に追加。既存の失敗テスト（test_openai_images、実際の台帳の公開関門に左右されていた）を修正し、全385件合格。費用0円。自販機の動画化は事前承認に動画の承認額（1話 $0.69≒110円）が必要で未承認のため、承認されるまでは合成で作り込む。第8話・UNSCRIPTED AI 第5回（Work の Instagram 予約を含む）・chiharu には触れていない。
 - 2026-12-29 17:00 JST AIモデル chiharu LOOK 03 最小案（もゆ本人の承認 aimodel-look03c-still-20261229、静止画1枚・上限15円）: **生成したが品質確認で不合格・作り直さない・動画化なし**。ロック・ほかの実行なしを確認、7面図は目録と一致。gen4_image 1080p 1枚＝8クレジット（約13円、予約 14.72円）、Runway 575→567。髪（暗めのブラウン・薄い前髪）・顔の隠れ方・衣装（不透明・切り抜きなし）は合格。手が3本（スマホを両手で持ち、腕のつながらない手がクラッチを持つ）とブーツの丈（ひざ上）で不合格。静止画と比較画像は Drive「AIモデル」に非公開で保存・読み戻し済み（storage_manifest_look03c.json）。12月の消費 1,178円・予備の残り 84円。準備ブランチ claude/look03c-still に main を取り込み（予算台帳の衝突は両側の追加分を合わせて解消）。
