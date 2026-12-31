@@ -1,0 +1,125 @@
+{
+ "_note": "第5回の行動記録。制作と同じ実行の中で、生成と編集のあとにまとめて記入した。生成の時刻・費用は生成のたびに自動で書かれた records.json のもの。actor: human=利用者の指示 / ai=Claude の選択 / system=外部サービスの結果。reason は選んだ理由を短く書いたもの（内部の思考ではない）。",
+ "reconstructed": false,
+ "entries": [
+  {
+   "at": "2026-12-04",
+   "actor": "human",
+   "type": "approval",
+   "what": "事前承認: 予算（1回240円・作品の月1,200円）と品質確認に合格した回は、企画・生成・編集・品質確認・公開・記録を毎回の許可なしで進める。第2回から題材と制作方法は AI が選ぶ",
+   "evidence": "works/unscripted-ai/config.json standing_approval"
+  },
+  {
+   "at": "2026-12-31",
+   "actor": "ai",
+   "type": "choice",
+   "what": "お題: 消えたろうそくの煙が芯へ戻って、火がつく",
+   "reason": "煙と火は誰でも知っている動きで、戻ったかどうかが見てすぐ分かる。docs/handoff/plan_2026-12-18.md の候補 4-B を採用"
+  },
+  {
+   "at": "2026-12-31",
+   "actor": "ai",
+   "type": "choice",
+   "what": "方法: 始まりと終わりの静止画を gen4_image で作り、kling3.0_standard の5秒動画に最初と最後のコマとして渡す（第4回と同じ）。作り直しは合計で予約額 122クレジットの中",
+   "reason": "第4回はこの方法で1回で動画になった"
+  },
+  {
+   "at": "2026-12-31T04:42:31Z",
+   "actor": "system",
+   "type": "budget",
+   "what": "予算の予約 $1.22（122クレジット、見積もり1.15倍で224.48円）。1回240円・作品の月1,200円・全体の上限内",
+   "evidence": "budget/reservations.json 7aba379ea8a09cb6"
+  },
+  {
+   "at": "2026-12-31T04:42:31Z",
+   "actor": "system",
+   "type": "generation",
+   "what": "静止画 start（gen4_image）",
+   "result": "成功（課金8クレジット）",
+   "evidence": "records.json task 736078dd",
+   "cost_usd": 0.08
+  },
+  {
+   "at": "2026-12-31",
+   "actor": "ai",
+   "type": "reject",
+   "what": "start を始まりの画像としては不採用",
+   "reason": "炎なしと依頼したが、炎がついていた",
+   "evidence": "src/start.png"
+  },
+  {
+   "at": "2026-12-31T04:43:10Z",
+   "actor": "system",
+   "type": "generation",
+   "what": "静止画 start2（gen4_image、start を参照。作り直し1回目）",
+   "result": "成功（課金8クレジット）",
+   "evidence": "records.json task f5bcfafc",
+   "cost_usd": 0.08
+  },
+  {
+   "at": "2026-12-31",
+   "actor": "ai",
+   "type": "keep",
+   "what": "start2 を採用（始まりのコマ）",
+   "reason": "炎がなく、煙が芯から上がっている",
+   "evidence": "src/start2.png"
+  },
+  {
+   "at": "2026-12-31T04:43:41Z",
+   "actor": "system",
+   "type": "generation",
+   "what": "静止画 end（gen4_image、start2 を参照）",
+   "result": "成功（課金8クレジット）",
+   "evidence": "records.json task 81bacabd",
+   "cost_usd": 0.08
+  },
+  {
+   "at": "2026-12-31",
+   "actor": "ai",
+   "type": "reject",
+   "what": "end を不採用",
+   "reason": "煙なしと依頼したが煙が残り、ろうそくの大きさと位置も start2 とずれた",
+   "evidence": "src/end.png"
+  },
+  {
+   "at": "2026-12-31",
+   "actor": "ai",
+   "type": "edit",
+   "what": "最後のコマ last を無料の編集で作った: start2 の煙を背景の色で埋め、不採用の start の炎を移した",
+   "reason": "追加の生成をせず、始まりと同じ位置・大きさの終わりにできる",
+   "evidence": "make_last_frame.py / src/last.png"
+  },
+  {
+   "at": "2026-12-31T04:44:44Z",
+   "actor": "system",
+   "type": "generation",
+   "what": "5秒動画 relight（kling3.0_standard、最初＝start2・最後＝last）",
+   "result": "成功（課金45クレジット）",
+   "evidence": "records.json task d85968b3",
+   "cost_usd": 0.45
+  },
+  {
+   "at": "2026-12-31",
+   "actor": "ai",
+   "type": "keep",
+   "what": "relight を採用（作り直しなし）。ただし煙は芯へ戻らず、上へ流れて消えた",
+   "reason": "火がつくところは切れずにつながっている。煙が戻るという依頼は実現していないので、画面と説明文でそのまま伝える",
+   "evidence": "src/relight.mp4"
+  },
+  {
+   "at": "2026-12-31",
+   "actor": "ai",
+   "type": "experiment",
+   "what": "改善の試み（1つ）: 全体を20秒未満にする（19.9秒、#4 は22.4秒）",
+   "reason": "短くして最後まで見る人が増えるかを見る"
+  },
+  {
+   "at": "2026-12-31",
+   "actor": "ai",
+   "type": "choice",
+   "what": "編集: 動画（通常速度）→ 人間が決めたこと（予算だけ）と AI の選択 → 頼んだとおりにならなかった静止画2枚 → 無料で直した最後のコマ → 火がつくところを半分の速さで再掲（表示あり）→ 実費。音は無料の合成（部屋の音・火がつく音）",
+   "reason": "どこが頼んだとおりでなかったかを順に見せる",
+   "evidence": "works/unscripted-ai/episodes/ep005/make_ep005.py"
+  }
+ ]
+}
