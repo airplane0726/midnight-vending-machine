@@ -1,0 +1,15 @@
+{
+ "enabled": false,
+ "mode": "dry_run",
+ "docs_verified": false,
+ "docs_note": "api.fanvue.com/docs（mcp-server・uploading-media）はこの環境から開けず未確認（2026-12-31）。エンドポイント名・項目名は確認後に実装する",
+ "account": null,
+ "account_verified": false,
+ "kyc_confirmed": false,
+ "payout_jp_confirmed": false,
+ "auth": "専用の Actions シークレット FANVUE_*（OAuth）。Drive の GOOGLE_*・YouTube の YOUTUBE_*・Instagram と混同しない。未設定",
+ "platform_fee_rate": 0.20,
+ "payout_minimum": {"usd": 20, "contents": 5, "note": "本人申告の目安。地域差あり・公式で未確認"},
+ "initial_candidate": {"assets": "静止画4枚＋5秒動画1本", "price_usd": 3, "approved": false},
+ "link": {"fanvue_terms_checked": false, "instagram_terms_checked": false, "owner_approved": false}
+}
