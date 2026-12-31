@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "_note": "生成記録（自動生成）。パスは連載ディレクトリからの相対パス。",
+  "episode_number": 9,
+  "slots": {
+    "cut01_start": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:4432788980b3e35256c500151bde33a8535f4a00b240aaf3b57e619e42b73c4c",
+          "cut_number": 1,
+          "conditions": {
+            "kind": "image",
+            "prompt_sha256": "efc1227326b5d1716a3e081c6720ad2670cd930837863f1fbdd6345864a77b54",
+            "negative_prompt_sha256": "0180d525fd0ea0b62bff9af7ecdfcee911fcd2365c34d035d8eb30e377191741",
+            "model": {
+              "provider": "openai",
+              "model": "gpt-image-2.6-sunburst",
+              "params": {
+                "size": "1152x2048",
+                "quality": "high",
+                "output_format": "png"
+              }
+            },
+            "aspect_ratio": "9:16",
+            "resolution": "1080x1920",
+            "references": [
+              {
+                "subject": "poco",
+                "view": "turnaround: front / side / back",
+                "path": "references/characters/poco/poco_reference.png",
+                "sha256": "0cfb9f9a03b6b3039800fd83cffc7469d20ef0dc5c352e77306e9d3579969e06"
+              },
+              {
+                "subject": "mochi",
+                "view": "turnaround: front / three-quarter / side",
+                "path": "references/characters/mochi/mochi_reference.png",
+                "sha256": "f8cdd2c97c4fce63e1777d8e3cdeb9c022b254bd371f4049e29a0db4845fe5dd"
+              },
+              {
+                "subject": "vending-corner",
+                "view": "front, night",
+                "path": "references/locations/vending-corner/vending_corner_reference.png",
+                "sha256": "28caa9124e45c69733f005efbaf79edc3e11c5c02ea732ba305bb5dd245ecd52"
+              }
+            ]
+          },
+          "seed": null,
+          "created_at": "2026-12-31T10:04:51+00:00",
+          "request": {
+            "endpoint": "/images/edits",
+            "model": "gpt-image-2.6-sunburst",
+            "size": "1152x2048",
+            "quality": "high",
+            "reference_images": 3
+          },
+          "usage": {
+            "input_tokens": 5649,
+            "input_tokens_details": {
+              "image_tokens": 4514,
+              "text_tokens": 1135
+            },
+            "output_tokens": 1413,
+            "output_tokens_details": {
+              "image_tokens": 1413,
+              "text_tokens": 0
+            },
+            "total_tokens": 7062
+          },
+          "cost_usd": 0.084177,
+          "status": "complete",
+          "file": "media/ep009/images/cut01_start-4432788980b3e352.png",
+          "format": "png",
+          "width": 1152,
+          "height": 2048,
+          "bytes": 3584527,
+          "sha256": "6355fc0cc613dd49395e03f3937c92092e2bab3a64e269ab897e5ac9a21b9053",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://17KqrUOcNSn_pJmpRYLXHRqA1Q-h3LHTl",
+            "at": "2026-12-31T10:05:48+00:00"
+          }
+        }
+      ]
+    },
+    "cut02_start": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:108770edf863d877a3cf83d335995804f131ada5e016c9912bcb5012208bad90",
+          "cut_number": 2,
+          "conditions": {
+            "kind": "image",
+            "prompt_sha256": "39ee7aa9beee42e67504e174ff2b985836353cca852bce9f4f1ce5f56837a657",
+            "negative_prompt_sha256": "0180d525fd0ea0b62bff9af7ecdfcee911fcd2365c34d035d8eb30e377191741",
+            "model": {
+              "provider": "openai",
+              "model": "gpt-image-2.6-sunburst",
+              "params": {
+                "size": "1152x2048",
+                "quality": "high",
+                "output_format": "png"
+              }
+            },
+            "aspect_ratio": "9:16",
+            "resolution": "1080x1920",
+            "references": [
+              {
+                "subject": "poco",
+                "view": "turnaround: front / side / back",
+                "path": "references/characters/poco/poco_reference.png",
+                "sha256": "0cfb9f9a03b6b3039800fd83cffc7469d20ef0dc5c352e77306e9d3579969e06"
+              },
+              {
+                "subject": "mochi",
+                "view": "turnaround: front / three-quarter / side",
+                "path": "references/characters/mochi/mochi_reference.png",
+                "sha256": "f8cdd2c97c4fce63e1777d8e3cdeb9c022b254bd371f4049e29a0db4845fe5dd"
+              },
+              {
+                "subject": "vending-corner",
+                "view": "front, night",
+                "path": "references/locations/vending-corner/vending_corner_reference.png",
+                "sha256": "28caa9124e45c69733f005efbaf79edc3e11c5c02ea732ba305bb5dd245ecd52"
+              }
+            ]
+          },
+          "seed": null,
+          "created_at": "2026-12-31T10:05:48+00:00",
+          "request": {
+            "endpoint": "/images/edits",
+            "model": "gpt-image-2.6-sunburst",
+            "size": "1152x2048",
+            "quality": "high",
+            "reference_images": 3
+          },
+          "usage": {
+            "input_tokens": 5620,
+            "input_tokens_details": {
+              "image_tokens": 4514,
+              "text_tokens": 1106
+            },
+            "output_tokens": 1413,
+            "output_tokens_details": {
+              "image_tokens": 1413,
+              "text_tokens": 0
+            },
+            "total_tokens": 7033
+          },
+          "cost_usd": 0.084032,
+          "status": "complete",
+          "file": "media/ep009/images/cut02_start-108770edf863d877.png",
+          "format": "png",
+          "width": 1152,
+          "height": 2048,
+          "bytes": 3907195,
+          "sha256": "0776c051f6817d95c82a2b6ade0e0a59ce9865fb8e0bdb1771ca57ba9f1bfd8d",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://167sQWeDdHO4PDEBqT43EhltWz5y16oM1",
+            "at": "2026-12-31T10:06:27+00:00"
+          }
+        }
+      ]
+    },
+    "cut03_start": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:5d043f880f6fbe72cad552f4c79ee6634fdfabb074f7f461a8ddd201e00e2199",
+          "cut_number": 3,
+          "conditions": {
+            "kind": "image",
+            "prompt_sha256": "e7d2df7b19c6094907fa7f8e1c7adee6d1d85bb4d504bacacfe37cae9597f062",
+            "negative_prompt_sha256": "0180d525fd0ea0b62bff9af7ecdfcee911fcd2365c34d035d8eb30e377191741",
+            "model": {
+              "provider": "openai",
+              "model": "gpt-image-2.6-sunburst",
+              "params": {
+                "size": "1152x2048",
+                "quality": "high",
+                "output_format": "png"
+              }
+            },
+            "aspect_ratio": "9:16",
+            "resolution": "1080x1920",
+            "references": [
+              {
+                "subject": "poco",
+                "view": "turnaround: front / side / back",
+                "path": "references/characters/poco/poco_reference.png",
+                "sha256": "0cfb9f9a03b6b3039800fd83cffc7469d20ef0dc5c352e77306e9d3579969e06"
+              },
+              {
+                "subject": "mochi",
+                "view": "turnaround: front / three-quarter / side",
+                "path": "references/characters/mochi/mochi_reference.png",
+                "sha256": "f8cdd2c97c4fce63e1777d8e3cdeb9c022b254bd371f4049e29a0db4845fe5dd"
+              },
+              {
+                "subject": "vending-corner",
+                "view": "front, night",
+                "path": "references/locations/vending-corner/vending_corner_reference.png",
+                "sha256": "28caa9124e45c69733f005efbaf79edc3e11c5c02ea732ba305bb5dd245ecd52"
+              }
+            ]
+          },
+          "seed": null,
+          "created_at": "2026-12-31T10:06:27+00:00",
+          "request": {
+            "endpoint": "/images/edits",
+            "model": "gpt-image-2.6-sunburst",
+            "size": "1152x2048",
+            "quality": "high",
+            "reference_images": 3
+          },
+          "usage": {
+            "input_tokens": 5585,
+            "input_tokens_details": {
+              "image_tokens": 4514,
+              "text_tokens": 1071
+            },
+            "output_tokens": 1413,
+            "output_tokens_details": {
+              "image_tokens": 1413,
+              "text_tokens": 0
+            },
+            "total_tokens": 6998
+          },
+          "cost_usd": 0.083857,
+          "status": "complete",
+          "file": "media/ep009/images/cut03_start-5d043f880f6fbe72.png",
+          "format": "png",
+          "width": 1152,
+          "height": 2048,
+          "bytes": 3795290,
+          "sha256": "0eb681e6d813a4c30544655dec624c8b82a1661703106b82709232beae047976",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://14CuoxFjW0mo86t9kOR0bPPvHm2L7MOZ2",
+            "at": "2026-12-31T10:07:11+00:00"
+          }
+        }
+      ]
+    },
+    "cut04_start": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:a760904188e842b4c0326672a486e2f74a7b3fcba8b7606444e163136d36a63a",
+          "cut_number": 4,
+          "conditions": {
+            "kind": "image",
+            "prompt_sha256": "23685e5e96817e1f39809d57979c1d532109d9505e14cbaac3526f8839b85795",
+            "negative_prompt_sha256": "0180d525fd0ea0b62bff9af7ecdfcee911fcd2365c34d035d8eb30e377191741",
+            "model": {
+              "provider": "openai",
+              "model": "gpt-image-2.6-sunburst",
+              "params": {
+                "size": "1152x2048",
+                "quality": "high",
+                "output_format": "png"
+              }
+            },
+            "aspect_ratio": "9:16",
+            "resolution": "1080x1920",
+            "references": [
+              {
+                "subject": "poco",
+                "view": "turnaround: front / side / back",
+                "path": "references/characters/poco/poco_reference.png",
+                "sha256": "0cfb9f9a03b6b3039800fd83cffc7469d20ef0dc5c352e77306e9d3579969e06"
+              },
+              {
+                "subject": "mochi",
+                "view": "turnaround: front / three-quarter / side",
+                "path": "references/characters/mochi/mochi_reference.png",
+                "sha256": "f8cdd2c97c4fce63e1777d8e3cdeb9c022b254bd371f4049e29a0db4845fe5dd"
+              },
+              {
+                "subject": "vending-corner",
+                "view": "front, night",
+                "path": "references/locations/vending-corner/vending_corner_reference.png",
+                "sha256": "28caa9124e45c69733f005efbaf79edc3e11c5c02ea732ba305bb5dd245ecd52"
+              },
+              {
+                "subject": "cut01_start",
+                "view": "previous adopted shot",
+                "path": "media/ep009/images/cut01_start-4432788980b3e352.png",
+                "sha256": "6355fc0cc613dd49395e03f3937c92092e2bab3a64e269ab897e5ac9a21b9053"
+              }
+            ]
+          },
+          "seed": null,
+          "created_at": "2026-12-31T10:07:11+00:00",
+          "request": {
+            "endpoint": "/images/edits",
+            "model": "gpt-image-2.6-sunburst",
+            "size": "1152x2048",
+            "quality": "high",
+            "reference_images": 4
+          },
+          "usage": {
+            "input_tokens": 7268,
+            "input_tokens_details": {
+              "image_tokens": 6022,
+              "text_tokens": 1246
+            },
+            "output_tokens": 1413,
+            "output_tokens_details": {
+              "image_tokens": 1413,
+              "text_tokens": 0
+            },
+            "total_tokens": 8681
+          },
+          "cost_usd": 0.096796,
+          "status": "complete",
+          "file": "media/ep009/images/cut04_start-a760904188e842b4.png",
+          "format": "png",
+          "width": 1152,
+          "height": 2048,
+          "bytes": 3333768,
+          "sha256": "7dcda12f07b92b6711272643fab860429dbc2e0c2b716a0e9c2a998ab55f7dbc",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1o2KECntt7rCVnCMbhk4EYGeTU0ibz6Wu",
+            "at": "2026-12-31T10:08:00+00:00"
+          }
+        }
+      ]
+    },
+    "cut05_start": {
+      "kind": "image",
+      "versions": [
+        {
+          "key": "sha256:0be4f3271590a58bec57100be1e675c2bd0ba71312b3c417fe76fe9d7c013c2d",
+          "cut_number": 5,
+          "conditions": {
+            "kind": "image",
+            "prompt_sha256": "90c98610072e50cccbcb786e87d2722f42727ddf5abf160288ff68e8d7a8d2b2",
+            "negative_prompt_sha256": "0180d525fd0ea0b62bff9af7ecdfcee911fcd2365c34d035d8eb30e377191741",
+            "model": {
+              "provider": "openai",
+              "model": "gpt-image-2.6-sunburst",
+              "params": {
+                "size": "1152x2048",
+                "quality": "high",
+                "output_format": "png"
+              }
+            },
+            "aspect_ratio": "9:16",
+            "resolution": "1080x1920",
+            "references": [
+              {
+                "subject": "poco",
+                "view": "turnaround: front / side / back",
+                "path": "references/characters/poco/poco_reference.png",
+                "sha256": "0cfb9f9a03b6b3039800fd83cffc7469d20ef0dc5c352e77306e9d3579969e06"
+              },
+              {
+                "subject": "mochi",
+                "view": "turnaround: front / three-quarter / side",
+                "path": "references/characters/mochi/mochi_reference.png",
+                "sha256": "f8cdd2c97c4fce63e1777d8e3cdeb9c022b254bd371f4049e29a0db4845fe5dd"
+              },
+              {
+                "subject": "vending-corner",
+                "view": "front, night",
+                "path": "references/locations/vending-corner/vending_corner_reference.png",
+                "sha256": "28caa9124e45c69733f005efbaf79edc3e11c5c02ea732ba305bb5dd245ecd52"
+              },
+              {
+                "subject": "cut04_start",
+                "view": "previous adopted shot",
+                "path": "media/ep009/images/cut04_start-a760904188e842b4.png",
+                "sha256": "7dcda12f07b92b6711272643fab860429dbc2e0c2b716a0e9c2a998ab55f7dbc"
+              }
+            ]
+          },
+          "seed": null,
+          "created_at": "2026-12-31T10:08:01+00:00",
+          "request": {
+            "endpoint": "/images/edits",
+            "model": "gpt-image-2.6-sunburst",
+            "size": "1152x2048",
+            "quality": "high",
+            "reference_images": 4
+          },
+          "usage": {
+            "input_tokens": 7210,
+            "input_tokens_details": {
+              "image_tokens": 6022,
+              "text_tokens": 1188
+            },
+            "output_tokens": 1413,
+            "output_tokens_details": {
+              "image_tokens": 1413,
+              "text_tokens": 0
+            },
+            "total_tokens": 8623
+          },
+          "cost_usd": 0.096506,
+          "status": "complete",
+          "file": "media/ep009/images/cut05_start-0be4f3271590a58b.png",
+          "format": "png",
+          "width": 1152,
+          "height": 2048,
+          "bytes": 3195540,
+          "sha256": "129e7ab6d6f62c13a10ec4278c4b43f7bddc6385ded941dd79a490b4e6dc3579",
+          "storage": {
+            "status": "persisted",
+            "provider": "google-drive",
+            "uri": "gdrive://1n_HmiUCOCbn4bTMMX4sd4auhVlvMQ8nS",
+            "at": "2026-12-31T10:08:44+00:00"
+          }
+        }
+      ]
+    }
+  }
+}

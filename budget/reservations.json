@@ -279,6 +279,17 @@
       "approval_id": "aimodel-general01-20261231",
       "note": "general01 静止画＋合格時の動画（33クレジット、予約60.72円 ≤ 61円）",
       "closed_note": "実費 8クレジット（$0.08≒12.8円）。静止画が不合格で動画なし"
+    },
+    {
+      "id": "492a5ad5d5308f35",
+      "month": "2026-12",
+      "series": "midnight-vending-machine",
+      "episode": 9,
+      "jpy": 127.48,
+      "usd": 0.6928,
+      "holder": "session_01Jd9Qi5qXWJu6UkbDeuxji5",
+      "status": "open",
+      "at": "2026-12-31T10:04:36+00:00"
     }
   ]
 }
