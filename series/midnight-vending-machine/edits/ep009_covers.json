@@ -1,0 +1,92 @@
+{
+ "episode": 9,
+ "purpose": "投稿用の表紙案（完成動画の1コマ＋文字。文字は表紙だけで、動画には入れない）。新チャンネル（youtube_midnight）向けは英語（ep002_covers_en.json と同じ形）",
+ "source_slot": "final",
+ "font": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf",
+ "covers": [
+  {
+   "name": "EN-A-warm",
+   "label": "英語 A 星を温めるポコとモチ",
+   "time": 10.2,
+   "shade": {
+    "y": 0,
+    "top": 0.6,
+    "height": 0.42
+   },
+   "lines": [
+    {
+     "text": "THE MIDNIGHT VENDING MACHINE",
+     "size": 44,
+     "y": 296,
+     "color": "0xFFE7B8",
+     "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+    },
+    {
+     "text": "Ep. 9",
+     "size": 54,
+     "y": 364,
+     "color": "white",
+     "border": 4,
+     "font": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
+    },
+    {
+     "text": "The Lost Star",
+     "size": 74,
+     "y": 432,
+     "color": "white",
+     "border": 5,
+     "font": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
+    },
+    {
+     "text": "Can Poco warm it up?",
+     "size": 38,
+     "y": 542,
+     "color": "0xFFE7B8",
+     "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+    }
+   ]
+  },
+  {
+   "name": "EN-B-sky",
+   "label": "英語 B 空へ昇る星",
+   "time": 14.9,
+   "shade": {
+    "y": 0,
+    "top": 0.6,
+    "height": 0.42
+   },
+   "lines": [
+    {
+     "text": "THE MIDNIGHT VENDING MACHINE",
+     "size": 44,
+     "y": 296,
+     "color": "0xFFE7B8",
+     "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+    },
+    {
+     "text": "Ep. 9",
+     "size": 54,
+     "y": 364,
+     "color": "white",
+     "border": 4,
+     "font": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
+    },
+    {
+     "text": "The Lost Star",
+     "size": 74,
+     "y": 432,
+     "color": "white",
+     "border": 5,
+     "font": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
+    },
+    {
+     "text": "Where does it belong?",
+     "size": 38,
+     "y": 542,
+     "color": "0xFFE7B8",
+     "font": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+    }
+   ]
+  }
+ ]
+}
