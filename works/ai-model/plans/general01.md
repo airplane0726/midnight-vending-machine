@@ -1,4 +1,6 @@
-# chiharu 一般向け試作 general01（look03d と next_general_motion を1本に統合・未承認・費用0円）
+# chiharu 一般向け試作 general01（look03d と next_general_motion を1本に統合）
+
+**承認: 2026-12-31 13:21 JST もゆ本人「新案を反映して進める」。** 2027-01-07 13:41 JST の定期実行の既存枠（1本70円、見込み約53円・予約見込み約61円）で1回だけ。静止画に合格したときだけ gen4_turbo 5秒の動画を1回。失敗したら止める。追加生成・投稿・予約・別アカウント登録・追加費用はなし。旧 LOOK 03・look03d・next_general_motion は別に作らない。12/31 の chiharu は見送り。
 
 旧 LOOK 03（赤いスパンコール）は再実行しない。12/29 の静止画承認は消化済み。この文書は 2027-01-07 13:41 JST の定期実行の chiharu 工程（既存の1本70円・月500円の枠）で使うための準備。
 
@@ -23,4 +25,4 @@
 ## 定期実行への反映（本人の操作）
 - 定期実行「UNSCRIPTED AI（Code）」（trig_0142zN5SVVAVcfuZLL2cnnDy）は claude.ai/code/routines で作られたため、Claude からは編集できない。
 - 本人が指示文の chiharu 工程に次の1文を足す: 「2027年1月の chiharu は works/ai-model/plans/general01.md の手順だけで1本（静止画→合格時のみ動画、作り直しなし、投稿・予約なし）」。
-- あわせて、この文書と spec が main に入っている必要がある（このブランチは未マージ）。
+- この文書と spec（works/ai-model/spec_general01_still.json）は main に反映済み。
