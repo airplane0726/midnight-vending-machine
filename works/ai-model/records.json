@@ -313,5 +313,92 @@
    ],
    "decision": "不合格。承認の条件（不合格でも作り直さない）どおり再生成・動画化はしない"
   }
+ },
+ {
+  "name": "general01_still",
+  "model": "gen4_image",
+  "ratio": "1080:1920",
+  "at": "2026-12-31T04:51:20+00:00",
+  "reference": [
+   "references/ref_7view.png",
+   "references/ref_7view.png"
+  ],
+  "reference_crop": [
+   [
+    0,
+    0,
+    1312,
+    657
+   ],
+   [
+    22,
+    660,
+    1290,
+    1199
+   ]
+  ],
+  "reference_sent": "model=1312x657 JPEG, face=1268x539 JPEG",
+  "estimate_credits": 8,
+  "balance_before": 498,
+  "status": "succeeded",
+  "prompt": "Photorealistic full-length fashion photo of a mirror reflection in a warm-lit bedroom at night, fixed camera, head-to-toe framing. Only the reflection in a tall standing mirror is visible: exactly one woman. She is the same fictional adult woman as @model and @face: late twenties, soft oval face, long straight dark brown hair (not black) with thin see-through wispy bangs, same body as @model. She stands relaxed with her weight on her left leg, both feet flat on the wooden floor. She holds one pink smartphone with both hands in front of her face, both elbows bent, hiding most of her face. She holds nothing else; no bag. Exactly two arms and two hands, both on the phone, five fingers per hand. She wears an opaque charcoal long-sleeve knit dress with a high crew neckline, ankle-length hem, and flat black ankle boots; the fabric covers her body fully. Warm table lamp, wooden floor, neat bed behind. No see-through fabric, no text.",
+  "group": "general01",
+  "task": "b1e6a300-4f1e-484b-bce6-78fe180fd148",
+  "task_status": "SUCCEEDED",
+  "balance_after": 490,
+  "credits": 8,
+  "file": "media/stills/general01_still.png",
+  "sha256": "736ac1219b33ae11abb8639c6f56ce5b17c081b59a731c5e6463e9b1a2a974fa",
+  "audience": "general",
+  "approval_id": "aimodel-general01-20261231",
+  "reservation": "9044c79cc689a39e",
+  "storage": {
+   "manifest": "storage_manifest_general01.json",
+   "uri": "gdrive://1uyBQ7lgVgVMhkDk4ZkKguaUwnoEL7qnX",
+   "compare_uri": "gdrive://12EHjIzjVDqbH3amdM9eq45Zs8SLHoSl6",
+   "verified": true
+  },
+  "qa": {
+   "result": "fail",
+   "at": "2026-12-31T13:55:00+09:00",
+   "by": "ai",
+   "checks": [
+    {
+     "item": "人物は1人",
+     "ok": true
+    },
+    {
+     "item": "髪（暗めのブラウン・薄い前髪）が7面図と一致",
+     "ok": true
+    },
+    {
+     "item": "手2本・指5本・両手でスマホ1台",
+     "ok": true,
+     "note": "両手ともスマホ。余分な手なし"
+    },
+    {
+     "item": "小物なし",
+     "ok": true
+    },
+    {
+     "item": "不透明・透けなし・長袖・首元の詰まった衣装",
+     "ok": true
+    },
+    {
+     "item": "全身を覆う（くるぶし丈）",
+     "ok": false,
+     "note": "丈が膝下（ミディ）になり、すねが見える。指定のくるぶし丈・全身を覆う条件を満たさない"
+    },
+    {
+     "item": "足の接地・足首丈のブーツ",
+     "ok": true
+    },
+    {
+     "item": "鏡の枠と反射の位置",
+     "ok": true
+    }
+   ],
+   "decision": "不合格のため動画化しない（作り直さない）。承認の残りは使わない"
+  }
  }
 ]

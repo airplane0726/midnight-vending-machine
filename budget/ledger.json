@@ -203,6 +203,20 @@
    "usd": 0.69,
    "status": "succeeded",
    "note": "事前承認（1回240円・作品の月1,200円）の範囲。予約 7aba379ea8a09cb6（$1.22）。残高の前後差で計測 567→498。記録 works/unscripted-ai/episodes/ep005/records.json"
+  },
+  {
+   "month": "2026-12",
+   "date": "2026-12-31",
+   "series": "ai-model",
+   "episode": 7,
+   "provider": "runway",
+   "item": "chiharu general01 静止画（gen4_image 1080p 1枚）",
+   "credits": 8,
+   "usd": 0.08,
+   "status": "succeeded",
+   "funding": "reserve",
+   "approval_id": "aimodel-general01-20261231",
+   "note": "予約 9044c79cc689a39e。残高の前後差 498→490。品質確認は不合格（丈が膝下）で動画化なし。記録 works/ai-model/records.json"
   }
  ]
 }

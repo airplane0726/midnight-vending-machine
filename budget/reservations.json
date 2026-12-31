@@ -273,11 +273,12 @@
       "jpy": 60.72,
       "usd": 0.33,
       "holder": "ai-model-session_01Jd9Qi751eo3t8AEfwAq1Fb",
-      "status": "open",
+      "status": "settled",
       "at": "2026-12-31T04:51:07+00:00",
       "funding": "reserve",
       "approval_id": "aimodel-general01-20261231",
-      "note": "general01 静止画＋合格時の動画（33クレジット、予約60.72円 ≤ 61円）"
+      "note": "general01 静止画＋合格時の動画（33クレジット、予約60.72円 ≤ 61円）",
+      "closed_note": "実費 8クレジット（$0.08≒12.8円）。静止画が不合格で動画なし"
     }
   ]
 }
