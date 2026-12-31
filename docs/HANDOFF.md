@@ -5,6 +5,7 @@
 主な作業担当は Claude Code。作業の区切りごとに、この「現在の状況」を更新する（秘密情報は書かない）。
 
 ## 現在の状況
+- 2026-12-31 13:51 JST chiharu general01 を前倒しで1回（もゆ本人 13:48 承認 aimodel-general01-20261231、12月予備から上限61円・1本30円超過を含む1回限り、1/7 の同じ試作を置き換え）。UNSCRIPTED AI 第5回の完了とロック解除を確認後、ロック ai-model-session_01Jd9Qi751eo3t8AEfwAq1Fb で実施。静止画 gen4_image 1枚 8クレジット（$0.08≒12.8円、残高 498→490）。品質確認は不合格（丈が膝下ですねが見え、全身を覆う条件を満たさない。手2本・両手でスマホ・髪・小物なし・接地は合格）。動画化なし・作り直しなし。Drive 保存・照合済み（storage_manifest_general01.json、非公開）。予約 9044c79cc689a39e は settled。12月 消費1,301円・予備の残り71円。1/7 は general01 を再生成しない。
 - 2026-12-31 14:00 JST UNSCRIPTED AI 第5回「A candle that un-blows itself」を制作（定期実行 UNSCRIPTED AI（Code）、事前承認 standing_approval）:
   - 接続確認: push 権限・lock-status --remote・OpenAI 200・Runway 200。12月の上限（全体3,000・自販機1,400・UNSCRIPTED AI 1,200・chiharu 100・予備300円）が承認額と一致することを確認 → ロック取得（ailab-session_01Jd9Qi3aChzMERswBkDghCN）→ 予約 7aba379ea8a09cb6（$1.22、1.15倍で224.48円）。
   - AI の選択: お題「消えたろうそくの煙が芯へ戻って火がつく」、方法は第4回と同じ（最初と最後の静止画 → kling3.0_standard 5秒）。始まりの画像は炎がついて不採用→1回作り直し。終わりの画像は煙が残り不採用→無料の編集で最後のコマを作成。動画は1回で採用。煙は芯へ戻らず上へ流れた（画面と説明文に明示）。
