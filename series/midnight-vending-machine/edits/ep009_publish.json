@@ -1,0 +1,21 @@
+{
+ "episode": 9,
+ "note": "第9話の投稿パッケージの指示。表紙は edits/ep009_covers.json から選ぶ。動画化は不採用のため使わず、完成動画は画像からの合成だけ。AI 利用の表示は episode.json の ai_disclosure。",
+ "cover": "EN-A-warm",
+ "stills": [
+  0.4,
+  2.4,
+  5.6,
+  10.2,
+  14.9,
+  18.9
+ ],
+ "hashtags_remove": [],
+ "en": {
+  "title": "The Lost Star",
+  "caption": "Midnight, the same night. A tiny light falls from the sky, straight into the old vending machine. One button glows, and out drops a small glass star, gone dark. Poco holds it close to warm it up. Look where it goes.",
+  "short": "A little star fell into the vending machine. Poco warmed it up.",
+  "youtube_title": "The Lost Star｜まいごの星｜The Midnight Vending Machine Ep. 9 #shorts",
+  "ai_disclosure": "Made from AI-generated images, then edited and composited."
+ }
+}
