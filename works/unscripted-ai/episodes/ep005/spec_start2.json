@@ -1,0 +1,3 @@
+{"_est": 8, "model": "gen4_image", "ratio": "1080:1920", "seed": 5503,
+"referenceImages": [{"uri": "src/start.jpg", "tag": "scene"}],
+"promptText": "The exact same photograph as @scene, same camera position, same white candle in the same place and at the same size, same blue dish, same dark table, same background, same curling smoke. The only difference: the candle has just been blown out. It is unlit. The wick is bare, thin and black with a tiny dull red ember at its tip, and the ribbon of smoke rises directly from the wick. The top of the wax is grey and dark, with no glow. No hands, no people, no text."}
