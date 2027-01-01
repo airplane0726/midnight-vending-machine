@@ -1,0 +1,12 @@
+{
+ "_group": "general02",
+ "_status": "もゆ本人 2027-01-01 13:08 JST の指示（1月の ai-model 枠・1本70円以内で1回）",
+ "_audience": "general",
+ "_changes_from_general01": "鏡なし（直接の全身）、丈の指定は床まで届くワイドパンツ（丈が短くなっても足首まで覆う）、手はスマホに固定、背景は無地の壁",
+ "promptText": "Photorealistic full-length fashion photo, fixed camera at chest height, head-to-toe framing with space above the head and below the feet. Exactly one woman, the same fictional adult woman as @model and @face: late twenties, soft oval face, long straight dark brown hair (not black) with thin see-through wispy bangs, same body as @model. She stands facing the camera, relaxed, weight slightly on one leg, both feet flat on a light wooden floor. She holds one pink smartphone with both hands in front of her face, elbows bent close to her body, the phone hiding most of her face. Exactly two arms and two hands, both on the phone, five fingers per hand. Nothing else in her hands. Outfit: opaque cream ribbed knit top with long sleeves to the wrists and a high turtleneck, tucked into high-waisted opaque charcoal wide-leg trousers that fall all the way to the floor and cover her ankles, black flat loafers. Plain warm beige wall, soft daylight. Fully covered, no see-through fabric, no text.",
+ "ratio": "1080:1920",
+ "references": [
+  {"path": "references/ref_7view.png", "crop": [0, 0, 1312, 657], "tag": "model"},
+  {"path": "references/ref_7view.png", "crop": [22, 660, 1290, 1199], "tag": "face"}
+ ]
+}

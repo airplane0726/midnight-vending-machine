@@ -400,5 +400,74 @@
    ],
    "decision": "不合格のため動画化しない（作り直さない）。承認の残りは使わない"
   }
+ },
+ {
+  "name": "general02_still",
+  "model": "gen4_image",
+  "ratio": "1080:1920",
+  "at": "2027-01-01T04:11:26+00:00",
+  "reference": [
+   "references/ref_7view.png",
+   "references/ref_7view.png"
+  ],
+  "reference_crop": [
+   [
+    0,
+    0,
+    1312,
+    657
+   ],
+   [
+    22,
+    660,
+    1290,
+    1199
+   ]
+  ],
+  "reference_sent": "model=1312x657 JPEG, face=1268x539 JPEG",
+  "estimate_credits": 8,
+  "balance_before": 430,
+  "status": "succeeded",
+  "prompt": "Photorealistic full-length fashion photo, fixed camera at chest height, head-to-toe framing with space above the head and below the feet. Exactly one woman, the same fictional adult woman as @model and @face: late twenties, soft oval face, long straight dark brown hair (not black) with thin see-through wispy bangs, same body as @model. She stands facing the camera, relaxed, weight slightly on one leg, both feet flat on a light wooden floor. She holds one pink smartphone with both hands in front of her face, elbows bent close to her body, the phone hiding most of her face. Exactly two arms and two hands, both on the phone, five fingers per hand. Nothing else in her hands. Outfit: opaque cream ribbed knit top with long sleeves to the wrists and a high turtleneck, tucked into high-waisted opaque charcoal wide-leg trousers that fall all the way to the floor and cover her ankles, black flat loafers. Plain warm beige wall, soft daylight. Fully covered, no see-through fabric, no text.",
+  "group": "general02",
+  "task": "c6a99556-fe15-493e-bfe9-847958b90566",
+  "task_status": "SUCCEEDED",
+  "balance_after": 422,
+  "credits": 8,
+  "file": "media/stills/general02_still.png",
+  "sha256": "2b9bd32a061238603b2c0494c26b77590a5d9a0f14fb49e28f77be1090155e09",
+  "audience": "general",
+  "reservation": "a36f260474131672",
+  "budget": "2027-01 ai-model 枠（1本70円）",
+  "instruction": "もゆ本人 2027-01-01 13:08 JST",
+  "storage": {
+   "manifest": "storage_manifest_general02.json",
+   "uri": "gdrive://1CpNy75mFqqww67Xl3YWEdbEShUTKalgQ",
+   "compare_uri": "gdrive://1_j3bDcahM5TGA0v1vpLWW_W63o24_g3G",
+   "verified": true
+  },
+  "qa": {
+   "result": "fail",
+   "at": "2027-01-01T13:14:00+09:00",
+   "by": "ai",
+   "method": "7面図と並べた比較シート＋上半身・足元の拡大",
+   "reasons": [
+    "衣装の丈: 床まで届くワイドパンツの指定が、ふくらはぎ丈（クロップド）になり、すねと足首が見える（general01 と同じ丈の短縮）",
+    "衣装の形: パンツの前に指定していない布のたれ（エプロン状）が付き、形が不自然",
+    "手: スマホは右手だけで、左腕は胸の下で組む（手は2本・指の破綻なし。指定の両手持ちとは違う）",
+    "顔: 片目が見える（大部分はスマホで隠れている）"
+   ],
+   "ok": [
+    "人物は1人・成人に見える",
+    "髪（暗めのブラウン・薄い前髪）",
+    "トップスは不透明・長袖・首元を覆う",
+    "手は2本・指5本",
+    "接地",
+    "小物なし",
+    "無地の壁で背景の破綻なし"
+   ],
+   "free_fix": "丈を床まで伸ばす・布のたれを消すのは、手元の無料編集では不自然なく直せない（描き足しが必要）。再 QA はしない",
+   "decision": "不合格。動画化しない・作り直さない・投稿しない"
+  }
  }
 ]
