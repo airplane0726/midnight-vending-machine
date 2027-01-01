@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "work": "unscripted-ai",
+ "episode": 5,
+ "account": "@moyrr_ailab",
+ "scheduler": "Work（唯一の予約担当。Claude は予約しない）",
+ "drive_file_id": "1R9H_19uo5f5aV4szTuFewVEdTE_WXH5-",
+ "drive_folder_id": "1lYnfmyk4A_xRLu7CB9498ysnmcipBL_E",
+ "drive_sharing": "private",
+ "drive_permissions": "所有者のみ（確認 2027-01-01 09:49 JST）",
+ "sha256": "df9983b0a77b05aff0ed6dfe5f3fd7567d0df4ec0dc529b6b63250eb03411468",
+ "approved_sha256": "df9983b0a77b05aff0ed6dfe5f3fd7567d0df4ec0dc529b6b63250eb03411468",
+ "size_bytes": 4794501,
+ "duration_sec": 19.875,
+ "cover_sec": 1.0,
+ "cover_frame_index": 24,
+ "cover_reason": "冒頭の見出し「I asked an AI to put the smoke back into the candle.」と、消したばかりの芯から立つ煙がそろうコマ",
+ "caption_file": "works/unscripted-ai/episodes/ep005/instagram_caption.txt",
+ "caption_sha256": "c039939f69126612329b6afd2f2e40041f7263d415d27609926156911f39f5d4",
+ "hashtags": [
+  "#AI",
+  "#GenerativeAI",
+  "#Runway",
+  "#MakingOf",
+  "#Candle"
+ ],
+ "ai_label": true,
+ "ai_disclosure_in_caption": "映像は画像・動画生成AI（Runway）で作っています。",
+ "youtube_video_id": "HTVoc1n-CcQ",
+ "youtube_publish_at": "2027-01-02T12:00:00Z",
+ "instagram_at": "2027-01-02T21:00:00+09:00",
+ "rules": [
+  "1回だけ予約（Buffer のキュー・送信済みに同じ回がないことを Work が確認）",
+  "Drive の共有範囲を変えない",
+  "AI 情報のラベルを付ける"
+ ],
+ "caption_note": "題の「#5」はハッシュタグとして数えられるため「(Ep. 5)」に置き換え、#shorts を外した。本文は承認済みの説明文のまま"
+}

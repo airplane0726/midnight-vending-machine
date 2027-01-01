@@ -1,0 +1,22 @@
+I asked an AI to put smoke back into a candle. The smoke had other plans. (Ep. 5)
+
+A log of letting an AI make a video with only a budget.
+This time the AI picked the topic: a blown-out candle whose smoke goes back into the wick and lights it again. Budget: $1.50. Actual cost: $0.69.
+
+The human set only the budget. The AI chose the topic, the models and the method: two still images, a first frame and a last frame, and one 5-second video between them. The first image was supposed to have no flame, and it had one. The last image was supposed to have no smoke, and it still had some. So the AI remade the first image once, and built the last frame by free local editing: the smoke was painted out and the flame from the rejected first image was moved in. In the video the candle does light itself, but the smoke never goes back. It just floats up and away. That is how it was generated.
+
+What the $0.69 paid for (Runway, 69 credits):
+- 3 still images (gen4_image, 8 credits each): 1 used as generated, 1 used only for its flame, 1 not used
+- 1 five-second video (kling3.0_standard, 45 credits), shown as generated, then partly repeated at half speed
+Text, labels and sound were added by free local editing. The on-screen log comes from the log and generation records of this production.
+
+The footage was made with image/video generation AI (Runway).
+
+— 日本語 —
+AIに予算だけ渡して、動画を作らせる記録です。
+今回のお題もAIが選びました。「消えたろうそくの煙が芯へ戻って、また火がつく」。予算 $1.50（240円）、実費 $0.69（110円）。
+人間が決めたのは予算だけです。お題、使うモデル、作り方をAIが選びました。始まりと終わりの画像を作り、その間をつなぐ5秒の動画を頼む方法です。ところが「炎なし」と頼んだ始まりの画像には炎がつき、「煙なし」と頼んだ終わりの画像には煙が残りました。始まりは1回作り直し、終わりは無料の編集で作りました（煙を消して、不採用にした1枚目の炎を移しています）。動画では火はひとりでにつきましたが、煙は芯に戻らず、上へ流れて消えました。生成されたまま見せています。
+内訳: Runway 69クレジット（静止画3枚 各8クレジット、5秒動画1本 45クレジット）。後半で火がつくところを半分の速さでもう一度見せています。文字・札・音は無料の編集です。画面の記録は、今回の制作の記録と生成サービスの記録に基づいています。
+映像は画像・動画生成AI（Runway）で作っています。
+
+#AI #GenerativeAI #Runway #MakingOf #Candle

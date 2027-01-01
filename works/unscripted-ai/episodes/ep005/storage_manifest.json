@@ -1,0 +1,16 @@
+{
+ "provider": "google-drive",
+ "folder_name": "UNSCRIPTED AI",
+ "folder_id": "1lYnfmyk4A_xRLu7CB9498ysnmcipBL_E",
+ "visibility": "private（共有・公開リンクなし）",
+ "saved_at": "2027-01-01T00:49:03+00:00",
+ "files": [
+  {
+   "path": "episodes/ep005/video.mp4",
+   "bytes": 4794501,
+   "sha256": "df9983b0a77b05aff0ed6dfe5f3fd7567d0df4ec0dc529b6b63250eb03411468",
+   "uri": "gdrive://1R9H_19uo5f5aV4szTuFewVEdTE_WXH5-",
+   "verified": true
+  }
+ ]
+}
