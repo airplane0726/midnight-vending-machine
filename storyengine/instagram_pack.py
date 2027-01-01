@@ -164,6 +164,13 @@ def slot_candidates(series: Series, n: int, now: _dt.datetime | None = None) -> 
                 st = "adopted" if e["status"] == "adopted" else "already_queued"
                 return {"status": st, "entry": e, "candidates": [{"at": e["at"], "conflict": []}],
                         "note": e.get("note", "")}
+    from . import ig_first
+    slot = auto.slot_at(series, n) if ig_first.applies(series.root, "midnight", n) else None
+    if slot:   # Instagram 先行: 目標は暦の公開枠そのもの（YouTube の予約は待たない）。ずらさない
+        clash = taken.get(slot.isoformat())
+        return {"status": "ready" if not clash else "split", "target_at": slot.isoformat(),
+                "candidates": [{"at": slot.isoformat(), "conflict": [f"第{clash.get('episode')}話の Instagram 予約と同じ日時"] if clash else []}],
+                "rule": "Instagram 先行: 暦の公開枠（YouTube も同じ日時で、Buffer の実予約の照合後に予約）。枠が埋まっていれば予約せず本人に確認"}
     last = max((_dt.datetime.fromisoformat(a) for a in taken), default=None)
     yt = {}
     for k in range(1, n + 3):
@@ -232,6 +239,8 @@ def build(series: Series, n: int, *, now: _dt.datetime | None = None) -> dict[st
                     "hashtags": cap["hashtags"], "dropped_hashtags": cap["dropped_hashtags"]},
         "qa": {"ok": all(q["ok"] for q in qa), "items": qa, "by": "ai"},
         "schedule": sched,
+        "target_at": sched.get("target_at") or (sched.get("candidates") or [{}])[0].get("at"),
+        "ai_label": True,
         "rules": ["投稿・予約は Buffer で本人（または承認を受けた Dot）が行う。このファイルは素材の受け渡しだけ",
                   "同じ話を二度予約しない（publish/instagram_queue.json と台帳で確認）",
                   "旧アカウントへは投稿しない", "Instagram の「AI 情報」ラベルは投稿時に付ける（Buffer で付けられない場合は投稿後にアプリで付ける）"],

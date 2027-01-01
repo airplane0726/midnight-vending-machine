@@ -86,6 +86,13 @@ def plan(series: Series, now: _dt.datetime | None = None, lock: dict[str, Any] |
             continue
         lead = slot - now
         if up and _dt.timedelta(seconds=youtube.SCHEDULE_MIN_LEAD) <= lead <= _dt.timedelta(days=youtube.SCHEDULE_MAX_AHEAD_DAYS):
+            from . import ig_first   # Instagram 先行: Buffer の実予約を照合するまで YouTube の公開予約は出さない（非公開の下準備は可）
+            if ig_first.applies(series.root, "midnight", n):
+                ok, why = ig_first.receipt_check(series.root, "midnight", n, slot)
+                if not ok:
+                    if why != "保留":
+                        acts.append(ig_first.gate_note(n, why, "自販機", now))
+                    continue
             acts.append({"kind": "schedule", "episode": n, "slot": slot.isoformat()})
         elif not up and ypf in auto.publish_targets(series, n) and _dt.timedelta(minutes=30) < lead <= UPLOAD_AHEAD:
             acts.append({"kind": "upload", "episode": n})
@@ -482,6 +489,15 @@ def plan_ailab(now: _dt.datetime, lock: dict[str, Any] | None = None, *, root: P
             acts.append({"kind": "ailab_reconcile", "episode": m})
             break
         why = ailab.schedule_check(m, now, root)
+        if not why:
+            from . import ig_first   # Instagram 先行: Buffer の実予約を照合するまで予約（アップロード＋公開予約）を出さない
+            base = root or ailab.WORK_DIR
+            if ig_first.applies(base, "ailab", m):
+                ok, w = ig_first.receipt_check(base, "ailab", m, slot)
+                if not ok:
+                    if w != "保留":
+                        acts.append(ig_first.gate_note(m, w, "UNSCRIPTED AI", now))
+                    break
         if not why:
             acts.append({"kind": "ailab_schedule", "episode": m, "slot": slot.isoformat()})
         elif now < slot and slot - now <= ALERT_AHEAD:

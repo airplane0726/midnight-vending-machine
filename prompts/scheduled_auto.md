@@ -74,6 +74,7 @@
 8. `publish request-review --episode N` → `auto approve-publish --episode N`（品質確認・保存がそろったときだけ通る）
    → `publish manual --episode N`。
    → Instagram（@poco.midnight・Buffer）用の素材: `drive-token … --then persist --episode N + publish instagram-pack --episode N --persist`（専用版の動画・表紙フレーム・投稿文・受け渡し記録を Drive の「poco.midnight Instagram 受け渡し」へ保存・照合。費用0円。Buffer の登録・投稿はしない。docs/instagram_handoff.md）。
+   → Instagram 先行（`publish/instagram_first.json` の enabled が true の回だけ）: 受け渡し票の target_at は暦の公開枠そのもの（YouTube の予約は待たない）。Work が Buffer で予約し、実予約（予約 ID・アカウント・日時・Automatic・素材 sha256・証跡）を写しに記録して照合が通るまで、tick は YouTube の公開予約を出さない（非公開アップロードは可）
 9. 制作 PR: 変更をコミットし push、PR「第N話 自動制作の記録」を作り、`auto merge --episode N --pr <番号>`
    （指定ファイル以外を含むと拒否される。拒否されたら停止）。
 10. 公開しない（制作はここまで）。公開は暦の公開日時に手順1の `publish` で行う（`auto next` が判断する）。

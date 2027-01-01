@@ -40,6 +40,7 @@
      実在の人物・ブランド・既存作品を再現しない。
    - 品質確認: 全体を1秒ごとのコマで見て `episodes/epNNN/qa.json`（result・checks・video_sha256）。不合格なら公開しない（作り直しは予算内で1回まで、理由を記録）。
    - 投稿版: `episodes/epNNN/package.json`（題・説明・タグ・video.file・video.sha256・contains_synthetic_media: true）。
+   - Instagram 先行（`works/unscripted-ai/instagram_first.json` の enabled が true の回だけ）: 投稿版の動画を `drive-token … --then archive --folder "UNSCRIPTED AI"` で非公開 Drive に1件保存・照合し、`episodes/epNNN/instagram_handoff.json`（drive_file_id・sha256・approved_sha256・size_bytes・drive_sharing=private・cover_sec・caption_file〔#shorts と題の「#N」を外した承認済みの題・説明文〕・hashtags 5個以内・ai_label=true・instagram_at＝暦の公開枠 JST）を作る。YouTube の予約は待たない。Work が Buffer で予約し、実予約の照合（`ig_first.receipt_check`）が通るまで tick は予約しない
    - `ailab settle --id <予約ID>`（消費を記録したとき）。制作 PR「UNSCRIPTED AI 第N回 制作の記録」→ `ailab merge`。
 5. 分析: 公開7日後と月末に、公開済みの回の指標を読むだけ（取れない項目は未取得。行なしは原因未確定。3日・100再生は目安で、満たさなければ判断保留）。
    次の回では改善を1つだけ試し、works/unscripted-ai/experiments.json に「回・変えたこと・仮説・見る指標」を書く。
