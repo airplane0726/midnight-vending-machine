@@ -217,6 +217,18 @@
    "funding": "reserve",
    "approval_id": "aimodel-general01-20261231",
    "note": "予約 9044c79cc689a39e。残高の前後差 498→490。品質確認は不合格（丈が膝下）で動画化なし。記録 works/ai-model/records.json"
+  },
+  {
+   "month": "2027-01",
+   "date": "2027-01-01",
+   "series": "ai-model",
+   "episode": 8,
+   "provider": "runway",
+   "item": "chiharu general02 静止画（gen4_image 1080p 1枚）",
+   "credits": 8,
+   "usd": 0.08,
+   "status": "succeeded",
+   "note": "1月の ai-model 枠（1本70円）。予約 a36f260474131672。残高の前後差 430→422。品質確認は不合格（パンツがふくらはぎ丈）で動画化なし。記録 works/ai-model/records.json"
   }
  ]
 }
