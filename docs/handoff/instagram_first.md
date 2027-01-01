@@ -36,3 +36,26 @@
 - 自販機: 第9話 1/2 19:00 は現行のまま。第10話（1/5 19:00 の枠）から有効。制作の定期実行（19:01）は受け渡し票まで、Work は当日 16時以降の既存の予約タスクで予約、tick は照合後に YouTube を予約（公開枠の15分前まで）。
 - UNSCRIPTED AI: 第5回 1/2 21:00 は現行のまま（Buffer 予約 6b3702d94ded4d9c91b392c0 を写しに記録。素材 sha256 は未報告）。第6回（1/9 21:00 の枠）から有効。木曜 13:41 の制作で受け渡し票まで。
 - Work の予約が公開枠の15分前までに確認できないときは、その回は公開しない（遅れた回をまとめて出さない）。
+
+## Work → GitHub → tick の自動経路（2027-01-01 追加。会話の転送なし）
+1. 制作（Claude の定期実行）: 完成時に `ig-first check` が空になるまで受け渡し票をそろえる（UNSCRIPTED AI は `ig-first handoff-ailab` で作る）。main に入った票が Work の入力。
+2. Work（毎日 10/13/16/18/20時 JST）: main の受け渡し票を読み、Drive の非公開原本を取得 → sha256 を実測して票と一致を確認 → Buffer に目標日時・Automatic で1回予約 → Buffer の Queue で予約 ID・日時・アカウントを確認。
+3. Work: GitHub Actions の **ig-receipt** を起動（まず dry_run=true で照合 → 通れば dry_run=false で記録）。入力:
+
+| 入力 | 例 | 照合 |
+|---|---|---|
+| work | midnight-vending-machine / unscripted-ai | 作品の設定 |
+| episode | 10 | 受け渡し票がある |
+| buffer_post_id | 24文字の16進 | 形式 |
+| account | poco.midnight / moyrr_ailab | instagram_first.json の account と一致 |
+| at | 2027-01-05T19:00:00+09:00 | 受け渡し票の target_at と同じ時刻 |
+| mode | Automatic | Automatic だけ |
+| video_sha256 | 実測の64文字 | 受け渡し票の sha256 と一致 |
+| verified | Work 2027-01-05T16:05+09:00 Buffer Queue で確認 | 空は不可（起動者と実行 URL を自動で付ける） |
+
+   照合に通らない報告・同じ回の二重の記録は、書き込む前にジョブが失敗する。記録は写し（自販機 publish/instagram_queue.json、UNSCRIPTED AI instagram_queue.json）に1行。
+4. tick（毎時 :07・:37）: 写しを読み、一致した回だけ同じ日時で YouTube の公開予約を出し、台帳に記録（両方の ID がそろう）。止めた理由は Issue の通知に1日1回。
+
+- 権限: ig-receipt を起動できるのは、このリポジトリに書き込み権限がある GitHub の利用者（workflow_dispatch）。リポジトリは公開なので、Issue やコメントからの記録は受け付けない。秘密情報は使わない。
+- Work の GitHub 権限（Actions の起動）は未確認。16時の初回で dry_run=true の起動ができるかを確かめる。できなければ有効化しない。
+- 非公開の動画を GitHub（Actions の成果物など）に置かない（公開リポジトリのため）。

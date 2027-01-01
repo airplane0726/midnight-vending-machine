@@ -143,10 +143,32 @@ def receipt_check(base: Path, layout: str, n: int, slot: _dt.datetime) -> tuple[
     return True, ""
 
 
+WORKS = {"midnight-vending-machine": ("series/midnight-vending-machine", "midnight"),
+         "unscripted-ai": ("works/unscripted-ai", "ailab")}
+
+
+def base_for(work: str, root: Path | None = None) -> tuple[Path, str]:
+    from .budget import REPO_ROOT
+    if work not in WORKS:
+        raise ValueError(f"作品が違う（{work}。{'/'.join(WORKS)}）")
+    rel, layout = WORKS[work]
+    return (root or REPO_ROOT) / rel, layout
+
+
 def record_receipt(base: Path, layout: str, n: int, *, buffer_post_id: str, account: str, at: str, mode: str,
                    video_sha256: str, verified: str, now: str | None = None) -> dict:
-    """Work の報告を照合してから写しに記録する（Buffer は操作しない）。同じ回・同じアカウントは一度だけ。"""
+    """Work の報告を照合してから写しに記録する（Buffer は操作しない）。同じ回・同じアカウントは一度だけ。
+    受け渡し票の sha256・目標日時と一致しない報告は記録しない（書き込む前に止める）。"""
     c = config(base, layout)
+    v = _video(handoff(base, layout, n))
+    if not v["sha256"]:
+        raise ValueError(f"第{n}回の受け渡し票がない")
+    if video_sha256 != v["sha256"]:
+        raise ValueError("Buffer に入れた素材の sha256 が受け渡し票と一致しない")
+    if _at(at) is None or _at(at) != _at(v["target_at"]):
+        raise ValueError(f"予約日時 {at} が受け渡し票の目標日時 {v['target_at']} と違う")
+    if not str(verified).strip():
+        raise ValueError("確認者・確認日時（証跡）がない")
     if c.get("account") and account != c["account"]:
         raise ValueError(f"アカウントが違う（{account}。期待 {c['account']}）")
     if receipts(base, layout, n):
@@ -162,6 +184,32 @@ def record_receipt(base: Path, layout: str, n: int, *, buffer_post_id: str, acco
     from .storage import atomic_write_json
     atomic_write_json(p, q)
     return row
+
+
+def build_ailab_handoff(base: Path, n: int, *, cover_sec: float, manifest: str, target_at: str) -> dict:
+    """UNSCRIPTED AI の受け渡し票を、承認済みの package.json と Drive 保存の目録から作る（YouTube の予約は要らない）。"""
+    d = base / f"episodes/ep{n:03d}"
+    pkg = _read(d / "package.json")
+    man = _read(base / manifest)
+    f = next((x for x in man.get("files", []) if x.get("path") == f"episodes/ep{n:03d}/video.mp4"), None)
+    if not pkg or not f or not f.get("verified") or f.get("sha256") != (pkg.get("video") or {}).get("sha256"):
+        raise ValueError("承認済みの動画と一致する Drive 保存（読み戻し照合済み）がない")
+    title = re.sub(r"\s*#shorts\b", "", pkg["title"]).strip()
+    title = re.sub(r"\s#(\d+)\b", r" (Ep. \1)", title)
+    tags = ["#" + "".join(w if w.isupper() else w.capitalize() for w in re.split(r"[^0-9A-Za-z]+", t))
+            for t in pkg.get("tags", []) if t.lower() != "shorts"]
+    tags = [t for t in dict.fromkeys(tags) if len(t) > 1][:5]
+    cap = f"{title}\n\n{pkg['description'].strip()}\n\n{' '.join(tags)}\n"
+    (d / "instagram_caption.txt").write_text(cap, encoding="utf-8")
+    import hashlib
+    h = {"version": 1, "work": "unscripted-ai", "episode": n, "account": "@" + (config(base, "ailab").get("account") or ""),
+         "scheduler": "Work（唯一の予約担当）", "drive_file_id": f["uri"].removeprefix("gdrive://"), "drive_sharing": "private",
+         "sha256": f["sha256"], "approved_sha256": pkg["video"]["sha256"], "size_bytes": f["bytes"], "cover_sec": cover_sec,
+         "caption_file": f"episodes/ep{n:03d}/instagram_caption.txt", "caption_sha256": hashlib.sha256(cap.encode()).hexdigest(),
+         "hashtags": tags, "ai_label": True, "instagram_at": target_at, "target_at": target_at}
+    from .storage import atomic_write_json
+    atomic_write_json(d / "instagram_handoff.json", h)
+    return h
 
 
 def gate_note(n: int, why: str, label: str, now: _dt.datetime) -> dict:
