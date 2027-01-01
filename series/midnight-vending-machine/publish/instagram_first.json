@@ -1,0 +1,9 @@
+{
+ "enabled": false,
+ "from_episode": 10,
+ "account": "poco.midnight",
+ "held_episodes": [
+  7
+ ],
+ "note": "Instagram 先行の公開順。enabled=true の間、from_episode 以降の回は Buffer の実予約（予約 ID・アカウント・日時・Automatic・素材 sha256・証跡）が受け渡し票・公開枠と一致すると写しに記録されるまで、tick は YouTube の公開予約を出さない（非公開の下準備は可）。held_episodes は明示保留（知らせずに待つ）。切り替えは本人の承認後"
+}
