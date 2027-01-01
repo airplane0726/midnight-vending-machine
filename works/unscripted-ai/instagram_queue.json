@@ -1,0 +1,16 @@
+{
+ "_note": "UNSCRIPTED AI（@moyrr_ailab）の Instagram（Buffer）予約の写し。Buffer の登録・変更はここからはしない。Work の報告を照合して記録する",
+ "entries": [
+  {
+   "episode": 5,
+   "account": "moyrr_ailab",
+   "at": "2027-01-02T21:00:00+09:00",
+   "status": "scheduled",
+   "mode": "Automatic",
+   "route": "buffer",
+   "buffer_post_id": "6b3702d94ded4d9c91b392c0",
+   "video_sha256": null,
+   "verified": "2027-01-01 13:01 JST 利用者経由: Work が Buffer で確認（Claude は Buffer を開いていない。素材の sha256 は未報告）"
+  }
+ ]
+}
