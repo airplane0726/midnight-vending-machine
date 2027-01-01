@@ -261,6 +261,32 @@ def _paid_approval_guard(series: Series, n: int, next_usd: float) -> None:
                                  f"（消費 ${spent:.4f} ＋ 次の見込み ${next_usd:.4f}）")
 
 
+def cmd_ig_first(series, args) -> int:
+    """Instagram 先行: 受け渡し票の確認・UNSCRIPTED AI の票づくり・Work の Buffer 実予約の記録（Buffer は操作しない）。"""
+    from . import ig_first
+    base, layout = ig_first.base_for(args.work)
+    try:
+        if args.action == "check":
+            errs = ig_first.handoff_errors(base, layout, args.episode)
+            print(json.dumps({"episode": args.episode, "errors": errs}, ensure_ascii=False, indent=1))
+            return 0 if not errs else 3
+        if args.action == "handoff-ailab":
+            if layout != "ailab":
+                raise ValueError("handoff-ailab は unscripted-ai だけ")
+            h = ig_first.build_ailab_handoff(base, args.episode, cover_sec=args.cover_sec, manifest=args.manifest,
+                                             target_at=args.at)
+            errs = ig_first.handoff_errors(base, layout, args.episode)
+            print(json.dumps({"handoff": h, "errors": errs}, ensure_ascii=False, indent=1))
+            return 0 if not errs else 3
+        r = ig_first.record_receipt(base, layout, args.episode, buffer_post_id=args.buffer_post_id, account=args.account,
+                                    at=args.at, mode=args.mode, video_sha256=args.video_sha256, verified=args.verified)
+        print(json.dumps(r, ensure_ascii=False, indent=1))
+        return 0
+    except ValueError as e:
+        print(f"記録しません: {e}", file=sys.stderr)
+        return 2
+
+
 def cmd_reserve_one_off(series, args) -> int:
     from . import budget
     try:
@@ -1346,6 +1372,18 @@ def main(argv: list[str] | None = None) -> int:
     ro.add_argument("--usd", type=float, required=True, help="この工程の最大額（ドル）")
     ro.add_argument("--holder", required=True)
     ro.add_argument("--note", default="")
+    ig = sub.add_parser("ig-first", help="Instagram 先行: check（受け渡し票）／handoff-ailab（票づくり）／record（Work の Buffer 実予約を照合して記録）")
+    ig.add_argument("action", choices=["check", "handoff-ailab", "record"])
+    ig.add_argument("--work", required=True, choices=["midnight-vending-machine", "unscripted-ai"])
+    ig.add_argument("--episode", type=int, required=True)
+    ig.add_argument("--buffer-post-id", dest="buffer_post_id", default="")
+    ig.add_argument("--account", default="")
+    ig.add_argument("--at", default="", help="予約日時（タイムゾーン付き。例 2027-01-05T19:00:00+09:00）")
+    ig.add_argument("--mode", default="")
+    ig.add_argument("--video-sha256", dest="video_sha256", default="")
+    ig.add_argument("--verified", default="", help="確認者・確認日時・方法（例: Work 2027-01-05T16:05+09:00 Buffer Queue で確認）")
+    ig.add_argument("--cover-sec", dest="cover_sec", type=float, default=None)
+    ig.add_argument("--manifest", default="", help="handoff-ailab: Drive 保存の目録（作品ディレクトリからの相対）")
     bp = sub.add_parser("budget", help="今月の制作費（消費）と上限、前払いの入金を表示")
     bp.add_argument("--month", help="YYYY-MM（既定: 今月）")
     bp.add_argument("--episode", type=int)
@@ -1400,7 +1438,7 @@ def main(argv: list[str] | None = None) -> int:
                 "commit": cmd_commit, "render": cmd_render, "rebuild": cmd_rebuild, "status": cmd_status, "images": cmd_images, "persist": cmd_persist,
                 "restore": cmd_restore, "archive": cmd_archive, "archive-restore": cmd_archive_restore, "import-zip": cmd_import_zip,
                 "drive-token": cmd_drive_token, "animatic": cmd_animatic, "roughcut": cmd_roughcut, "finalize": cmd_finalize, "cover": cmd_cover, "brand": cmd_brand, "publish": cmd_publish, "site": cmd_site, "instagram": cmd_instagram, "youtube": cmd_youtube, "pipeline": cmd_pipeline, "auto": cmd_auto,
-                "video-trial": cmd_video_trial, "budget": cmd_budget, "reserve-one-off": cmd_reserve_one_off}
+                "video-trial": cmd_video_trial, "budget": cmd_budget, "reserve-one-off": cmd_reserve_one_off, "ig-first": cmd_ig_first}
     try:
         series = load_series(args.series)
         return handlers[args.cmd](series, args)

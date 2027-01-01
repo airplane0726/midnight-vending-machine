@@ -204,3 +204,69 @@ for _n in [n for n in dir(TestTickAilab) if n.startswith("test_") and n not in
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestReceiptPath(unittest.TestCase):
+    """Work → ig-receipt（Actions）→ 写し → tick の経路。"""
+    T = "2027-01-09T21:00:00+09:00"
+
+    def setUp(self):
+        self.b = Path(tempfile.mkdtemp())
+        put(self.b, "instagram_first.json", {"enabled": False, "from_episode": 6, "account": "moyrr_ailab"})
+        put(self.b, "episodes/ep006/package.json", {"title": "Paper boat sails itself #6 #shorts", "description": "AI log.\n映像は画像・動画生成AI（Runway）で作っています。",
+                                                     "tags": ["AI", "generative AI", "Runway", "shorts", "making-of", "paper", "origami"],
+                                                     "video": {"sha256": SHA}})
+        put(self.b, "storage_manifest_ep006.json", {"files": [{"path": "episodes/ep006/video.mp4", "sha256": SHA, "bytes": 555,
+                                                                "uri": "gdrive://D6", "verified": True}]})
+
+    def tearDown(self):
+        shutil.rmtree(self.b)
+
+    def build(self):
+        return ig_first.build_ailab_handoff(self.b, 6, cover_sec=0.8, manifest="storage_manifest_ep006.json", target_at=self.T)
+
+    def test_build_ailab_handoff_complete_without_youtube(self):
+        h = self.build()
+        self.assertEqual((h["drive_file_id"], h["size_bytes"], h["drive_sharing"], h["ai_label"]), ("D6", 555, "private", True))
+        self.assertEqual(h["hashtags"], ["#AI", "#GenerativeAI", "#Runway", "#MakingOf", "#Paper"])
+        cap = (self.b / h["caption_file"]).read_text(encoding="utf-8")
+        self.assertIn("(Ep. 6)", cap); self.assertNotIn("#shorts", cap); self.assertNotIn("#6", cap)
+        self.assertIn("生成AI", cap)
+        self.assertEqual(ig_first.handoff_errors(self.b, "ailab", 6), [])
+
+    def test_build_refuses_unverified_or_other_video(self):
+        put(self.b, "storage_manifest_ep006.json", {"files": [{"path": "episodes/ep006/video.mp4", "sha256": "cd" * 32,
+                                                                "bytes": 1, "uri": "gdrive://X", "verified": True}]})
+        with self.assertRaises(ValueError):
+            self.build()
+
+    def test_record_refuses_mismatch_before_writing(self):
+        self.build()
+        base = dict(buffer_post_id="6b3702d94ded4d9c91b392c0", account="moyrr_ailab", at=self.T, mode="Automatic",
+                    video_sha256=SHA, verified="Work 2027-01-09T13:05+09:00")
+        for kw in ({"video_sha256": "cd" * 32}, {"at": "2027-01-09T20:00:00+09:00"}, {"verified": " "},
+                   {"mode": "Manual"}, {"account": "poco.midnight"}, {"buffer_post_id": "xyz"}):
+            with self.assertRaises(ValueError, msg=kw):
+                ig_first.record_receipt(self.b, "ailab", 6, **{**base, **kw})
+        self.assertFalse((self.b / "instagram_queue.json").exists())      # 何も書いていない
+        ig_first.record_receipt(self.b, "ailab", 6, **base)
+        put(self.b, "instagram_first.json", {"enabled": True, "from_episode": 6, "account": "moyrr_ailab"})
+        slot = dt.datetime(2027, 1, 9, 21, 0, tzinfo=JST)
+        self.assertEqual(ig_first.receipt_check(self.b, "ailab", 6, slot), (True, ""))   # tick が読む写しに届く
+
+    def test_workflow_is_dispatch_only_without_secrets(self):
+        wf = (Path(__file__).resolve().parents[1] / ".github/workflows/ig-receipt.yml").read_text(encoding="utf-8")
+        self.assertIn("workflow_dispatch", wf); self.assertNotIn("schedule:", wf)
+        self.assertNotIn("secrets.", wf); self.assertIn("contents: write", wf)
+        self.assertNotIn("actions: write", wf)
+        self.assertIn("default: true", wf)            # dry_run が既定
+        self.assertIn("group: ig-receipt", wf)        # 二重実行を並べない
+        self.assertIn("ig-first record", wf)
+
+    def test_real_handoffs_pass_check(self):
+        root = Path(__file__).resolve().parents[1]
+        for work, n in (("midnight-vending-machine", 9), ("unscripted-ai", 5)):
+            b, lay = ig_first.base_for(work, root)
+            self.assertEqual(ig_first.handoff_errors(b, lay, n), [], work)
+        with self.assertRaises(ValueError):
+            ig_first.base_for("ai-model", root)

@@ -1,0 +1,107 @@
+# Instagram 先行: Work（唯一の Instagram 予約担当）が Buffer で確かめた実予約を、照合してから写しに記録する。
+# - Buffer・Instagram・YouTube には何も送らない。秘密情報は使わない（github.token で main に記録するだけ）。
+# - 受け渡し票の sha256・目標日時・アカウントと違う報告、同じ回の二重の記録は書き込む前に止める（ジョブは失敗）。
+# - 記録されると、次の auto tick が照合して同じ日時で YouTube の公開予約を出す（instagram_first.json が有効な回だけ）。
+# - 起動できるのはこのリポジトリに書き込み権限のある人（workflow_dispatch）。dry_run（既定）は照合だけで記録しない。
+name: ig-receipt
+run-name: ig-receipt ${{ inputs.work }} ep${{ inputs.episode }}${{ inputs.dry_run && ' (dry-run)' || '' }} ${{ inputs.request_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      work:
+        type: choice
+        options: [midnight-vending-machine, unscripted-ai]
+        required: true
+      episode:
+        description: "話数・回（数字）"
+        required: true
+      buffer_post_id:
+        description: "Buffer の予約 ID（24文字の16進）"
+        required: true
+      account:
+        description: "Instagram のアカウント（@ なし。poco.midnight / moyrr_ailab）"
+        required: true
+      at:
+        description: "予約日時（タイムゾーン付き。例 2027-01-05T19:00:00+09:00）"
+        required: true
+      mode:
+        description: "Buffer の予約方式（Automatic だけ受け付ける）"
+        required: true
+        default: Automatic
+      video_sha256:
+        description: "Buffer に入れた動画ファイルの実測 sha256（64文字）"
+        required: true
+      verified:
+        description: "確認者・確認日時・方法（例: Work 2027-01-05T16:05+09:00 Buffer Queue で確認）"
+        required: true
+      dry_run:
+        description: "照合だけ（記録しない）"
+        type: boolean
+        default: true
+      request_id:
+        description: "起動した側が自分の実行を見分けるための ID"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ig-receipt
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write   # 写し（instagram_queue.json）を main に保存
+    steps:
+      - name: Fetch repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          git init -q repo
+          cd repo
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $auth"
+          git remote add origin "https://github.com/$REPO"
+          git fetch -q origin main
+          git checkout -q -B main origin/main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Check and record
+        working-directory: repo
+        env:
+          WORK: ${{ inputs.work }}
+          EPISODE: ${{ inputs.episode }}
+          BUFFER_POST_ID: ${{ inputs.buffer_post_id }}
+          ACCOUNT: ${{ inputs.account }}
+          AT: ${{ inputs.at }}
+          MODE: ${{ inputs.mode }}
+          VIDEO_SHA256: ${{ inputs.video_sha256 }}
+          VERIFIED: ${{ inputs.verified }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          ACTOR: ${{ github.actor }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -eu
+          python3 -m storyengine ig-first record --work "$WORK" --episode "$EPISODE" \
+            --buffer-post-id "$BUFFER_POST_ID" --account "$ACCOUNT" --at "$AT" --mode "$MODE" \
+            --video-sha256 "$VIDEO_SHA256" --verified "$VERIFIED（起動 $ACTOR、$RUN_URL）"
+          if [ -n "$DRY_RUN" ]; then
+            echo "IG_RECEIPT_RESULT dry_run ok（記録していない）"
+            exit 0
+          fi
+          git add -A -- series/midnight-vending-machine/publish/instagram_queue.json works/unscripted-ai/instagram_queue.json
+          git commit -q -m "ig-receipt: $WORK 第${EPISODE}回 Buffer 実予約 $BUFFER_POST_ID を記録"
+          for i in 1 2 3; do
+            if git push -q origin HEAD:main; then echo "IG_RECEIPT_RESULT recorded"; exit 0; fi
+            git fetch -q origin main && git rebase -q origin/main
+          done
+          echo "main への保存が3回失敗" >&2
+          exit 1
