@@ -229,6 +229,42 @@
    "usd": 0.08,
    "status": "succeeded",
    "note": "1月の ai-model 枠（1本70円）。予約 a36f260474131672。残高の前後差 430→422。品質確認は不合格（パンツがふくらはぎ丈）で動画化なし。記録 works/ai-model/records.json"
+  },
+  {
+   "month": "2027-01",
+   "date": "2027-01-01",
+   "series": "ai-model",
+   "episode": 9,
+   "provider": "runway",
+   "item": "chiharu general03 静止画（gen4_image 1080p 1枚）",
+   "credits": 8,
+   "usd": 0.08,
+   "status": "succeeded",
+   "note": "もゆ本人 1/1 21:14 承認（この1本だけ最大70円）。予約 4b6e85b3c5e29ef4。残高の前後差 422→414。品質確認は不合格（顔が隠れず幼く見える）で動画化なし。記録 works/ai-model/records.json"
+  },
+  {
+   "month": "2027-01",
+   "date": "2027-01-02",
+   "series": "ai-model",
+   "episode": 7,
+   "provider": "runway",
+   "item": "chiharu general01 動画（gen4_turbo 5秒 1回）",
+   "credits": 25,
+   "usd": 0.25,
+   "status": "succeeded",
+   "note": "もゆ本人 1/2 17:21 承認。予約 06e34bf601f736a4。残高 414→389。最終 QA 合格、Instagram 受け渡し票 posts/general01.json"
+  },
+  {
+   "month": "2027-01",
+   "date": "2027-01-02",
+   "series": "ai-model",
+   "episode": 10,
+   "provider": "runway",
+   "item": "chiharu general03b 代替静止画（gen4_image 1080p 1枚）",
+   "credits": 8,
+   "usd": 0.08,
+   "status": "succeeded",
+   "note": "もゆ本人 1/2 17:21 承認。予約 243a0edfbdea1d43。残高 389→381。1回目は参照の縦横比で受け付けられず課金なし。QA 不合格（つま先が見える）で動画なし"
   }
  ]
 }

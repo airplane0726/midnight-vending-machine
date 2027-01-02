@@ -469,5 +469,216 @@
    "free_fix": "丈を床まで伸ばす・布のたれを消すのは、手元の無料編集では不自然なく直せない（描き足しが必要）。再 QA はしない",
    "decision": "不合格。動画化しない・作り直さない・投稿しない"
   }
+ },
+ {
+  "name": "general03_still",
+  "model": "gen4_image",
+  "ratio": "1080:1920",
+  "at": "2027-01-01T12:17:18+00:00",
+  "reference": [
+   "references/ref_7view.png"
+  ],
+  "reference_crop": [
+   [
+    22,
+    660,
+    1290,
+    1199
+   ]
+  ],
+  "reference_sent": "face=1268x539 JPEG",
+  "estimate_credits": 8,
+  "balance_before": 422,
+  "status": "succeeded",
+  "prompt": "Photorealistic full-length fashion photo, fixed camera at chest height, whole body in frame with space above the head and below the hem. Exactly one woman with the same face and hair as @face: a fictional adult woman in her late twenties, slim adult build, long straight dark brown hair (not black) with thin see-through wispy bangs. She stands still facing the camera, relaxed. She holds one pink smartphone with both hands in front of her face, elbows bent close to her body, the phone hiding most of her face. Exactly two arms and two hands, both on the phone, five fingers per hand. Nothing else in her hands. She wears one opaque cream ribbed knit maxi dress with a high turtleneck and long sleeves to the wrists. The dress is floor-length: the hem pools on the floor around her feet, so no ankles, no shins and no feet are visible. Plain light grey wall, smooth mid-grey floor, soft even daylight. Fully covered, no see-through fabric, no text.",
+  "group": "general03",
+  "task": "79c48ef8-7d62-4654-8085-ddc06d1f7dd6",
+  "task_status": "SUCCEEDED",
+  "balance_after": 414,
+  "credits": 8,
+  "file": "media/stills/general03_still.png",
+  "sha256": "2517372e58435645ccddc593c293301427a0c8515ed1f1f2aca3964407f3efc5",
+  "audience": "general",
+  "reservation": "4b6e85b3c5e29ef4",
+  "budget": "2027-01 ai-model 枠（この1本だけ最大70円）",
+  "instruction": "もゆ本人 2027-01-01 21:14 JST",
+  "storage": {
+   "manifest": "storage_manifest_general03.json",
+   "uri": "gdrive://1v2UJFdvAZDowPEuPNDz4ubhVYtSDY-J6",
+   "bytes": 1232593,
+   "compare_uri": "gdrive://1IWhZR-_mu2_3y2ScisKORbE87hreTI0R",
+   "verified": true
+  },
+  "qa": {
+   "result": "fail",
+   "at": "2027-01-01T21:20:00+09:00",
+   "by": "ai",
+   "method": "7面図と並べた比較シート＋上半身・裾の拡大（目視。足首チェックは姿勢推定の導入前に目視で判定できたため未使用）",
+   "reasons": [
+    "顔: スマホが顔の前ではなく胸の前にあり、顔全体が見える（LOOK の決まり「顔はスマホで隠す」と指定に反する）",
+    "成人らしさ・同一性: 見えた顔は無表情で参照より幼く見え、参照（20代後半・笑顔）と別人に見える。「明確な成人」を厳格に満たすと言えない",
+    "裾の中央に赤い小さな物（靴先のよう）が見える（指定は足が見えない）"
+   ],
+   "ok": [
+    "丈: 床丈で裾が床にたまり、足首・すねは見えない（general01・02 の原因だった丈の短縮は解消）",
+    "衣装: 不透明・ハイネック・長袖",
+    "手: 2本・指5本・両手でスマホ1台",
+    "小物なし",
+    "灰色の床・無地の壁で背景の破綻なし",
+    "人物1人"
+   ],
+   "free_fix": "顔を隠す・顔立ちを変えるのは無料の編集では直せない（描き直しが必要）。赤い点だけは消せるが、顔の不合格が残るため再 QA しない",
+   "decision": "不合格。動画化しない・作り直さない・投稿しない"
+  }
+ },
+ {
+  "name": "general01_video",
+  "model": "gen4_turbo",
+  "at": "2027-01-02T08:25:22+00:00",
+  "start_image": "media/stills/general01_still.png",
+  "start_image_sent": "1080x1920 JPEG",
+  "estimate_credits": 25,
+  "balance_before": 414,
+  "status": "succeeded",
+  "prompt": "Locked-off static camera, no zoom, no camera movement, full-length framing kept the whole time. In the mirror reflection, the woman stands in place and slowly, subtly shifts her weight from one leg to the other; her hips and shoulders move only slightly and the opaque knit dress sways a little. Both hands stay on the pink smartphone in front of her face the whole time; exactly two hands, five fingers each. Both feet stay on the wooden floor without sliding. The dress length, boots, mirror frame, bed and lamp stay exactly the same. Calm, elegant, natural motion. No close-up, no text.",
+  "group": "general01",
+  "task": "edec6c74-5ded-43ec-b4bf-caafce2c04ff",
+  "task_status": "SUCCEEDED",
+  "balance_after": 389,
+  "credits": 25,
+  "file": "media/general01/general01_video.mp4",
+  "sha256": "75bd749a5e365e95756d0d038b348cc8482712b4408761f934a92e054f750f6d",
+  "reservation": "06e34bf601f736a4",
+  "instruction": "もゆ本人 2027-01-02 17:21 JST（general01・02・03 の動画化と Instagram 受け渡し）",
+  "audience": "general",
+  "preflight": {
+   "source_drive": "gdrive://1uyBQ7lgVgVMhkDk4ZkKguaUwnoEL7qnX",
+   "source_sha256": "736ac1219b33ae11abb8…（ローカルの静止画と storage_manifest_general01.json が一致）",
+   "adult_safety": "合格: 7面図の成人参照と並べ、体の比率（頭身・肩幅・腰の位置）・手の大きさ・服の着こなしが成人。不透明な長袖リブニットのミディ丈ワンピース＋ショートブーツ、自然な立ち姿、性的な動作・露出なし。寝室の鏡の前（一般的なコーデ写真の構図）",
+   "known_mismatch": "丈がひざ下（当初はくるぶし丈の指定）。本人が承知のうえで動画化を承認"
+  },
+  "storage": {
+   "manifest": "storage_manifest_chiharu_20270102.json",
+   "uri": "gdrive://1WvR93pH7obQ5G2Rd3SIc0gsh0FXk6iPt",
+   "bytes": 856086,
+   "verified": true
+  },
+  "qa": {
+   "result": "pass",
+   "at": "2027-01-02T17:40:00+09:00",
+   "by": "ai",
+   "method": "121フレームを2.4fpsのタイル（全身・手・脚）で確認＋0.5/2.5/4.5秒の手を静止画と並べて拡大",
+   "ok": [
+    "カメラ固定（鏡の枠・ベッド・ランプの位置が全フレームで不変）",
+    "控えめな重心移動だけ",
+    "両手とも全フレームでスマホに添え、指の組み方は静止画と同じで崩れ・増減なし",
+    "ワンピースの丈・ブーツ・床の接地が全フレームで不変（滑りなし）",
+    "不透明・露出の変化なし",
+    "人物1人"
+   ],
+   "notes": [
+    "終盤（約4秒〜）でスマホがわずかに下がり、前髪の下に目元が少し見える（性的・不自然ではない）",
+    "720×1280（gen4_turbo の出力のまま。再エンコードなし）"
+   ]
+  }
+ },
+ {
+  "name": "general03b_still",
+  "model": "gen4_image",
+  "ratio": "1080:1920",
+  "at": "2027-01-02T08:25:56+00:00",
+  "reference": [
+   "references/ref_7view.png",
+   "references/ref_7view.png"
+  ],
+  "reference_crop": [
+   [
+    22,
+    660,
+    1290,
+    1199
+   ],
+   [
+    0,
+    0,
+    1312,
+    280
+   ]
+  ],
+  "reference_sent": "face=1268x539 JPEG, body=1312x280 JPEG",
+  "estimate_credits": 8,
+  "balance_before": 389,
+  "status": "failed_no_charge",
+  "prompt": "Photorealistic full-length fashion photo, fixed camera at chest height, whole body in frame with space above the head and below the hem. Exactly one woman with the same face and hair as @face and the same adult body proportions as @body: a clearly adult woman around thirty, mature facial features, calm confident expression, subtle natural makeup, long straight dark brown hair (not black) with thin wispy bangs. She stands relaxed, slightly turned, holding one pink smartphone at chest height with both hands and glancing down at the screen; her face is visible. Exactly two arms and two hands, five fingers per hand. Nothing else in her hands. She wears one opaque cream ribbed knit maxi dress with a high turtleneck and long sleeves to the wrists. The dress is floor-length: the hem pools on the floor around her feet, so no ankles, no shins and no feet are visible. Plain light grey wall, smooth mid-grey floor, soft even daylight. Elegant, fully covered, no see-through fabric, no text.",
+  "group": "general03b",
+  "error": "{\"error\":\"Validation of body failed\",\"issues\":[{\"code\":\"custom\",\"path\":[\"referenceImages\",1,\"uri\"],\"message\":\"Invalid asset aspect ratio. width / height ratio must be at most 2.355. Got 4.686.\"}],\"docUrl\":\"https://docs.dev.runwayml.com/api\"}",
+  "balance_after": 389,
+  "credits": 0,
+  "reservation": "243a0edfbdea1d43",
+  "note": "参照画像（体）の縦横比が API の検証に通らず受け付けられなかった（課金なし、残高 389 のまま）。同じ内容で切り抜きだけ直して general03b_still_send2 として1回送信"
+ },
+ {
+  "name": "general03b_still_send2",
+  "model": "gen4_image",
+  "ratio": "1080:1920",
+  "at": "2027-01-02T08:26:14+00:00",
+  "reference": [
+   "references/ref_7view.png",
+   "references/ref_7view.png"
+  ],
+  "reference_crop": [
+   [
+    22,
+    660,
+    1290,
+    1199
+   ],
+   [
+    0,
+    0,
+    328,
+    300
+   ]
+  ],
+  "reference_sent": "face=1268x539 JPEG, body=328x300 JPEG",
+  "estimate_credits": 8,
+  "balance_before": 389,
+  "status": "succeeded",
+  "prompt": "Photorealistic full-length fashion photo, fixed camera at chest height, whole body in frame with space above the head and below the hem. Exactly one woman with the same face and hair as @face and the same adult body proportions as @body: a clearly adult woman around thirty, mature facial features, calm confident expression, subtle natural makeup, long straight dark brown hair (not black) with thin wispy bangs. She stands relaxed, slightly turned, holding one pink smartphone at chest height with both hands and glancing down at the screen; her face is visible. Exactly two arms and two hands, five fingers per hand. Nothing else in her hands. She wears one opaque cream ribbed knit maxi dress with a high turtleneck and long sleeves to the wrists. The dress is floor-length: the hem pools on the floor around her feet, so no ankles, no shins and no feet are visible. Plain light grey wall, smooth mid-grey floor, soft even daylight. Elegant, fully covered, no see-through fabric, no text.",
+  "group": "general03b",
+  "task": "621ea461-ceb8-4236-889d-e5c7af315357",
+  "task_status": "SUCCEEDED",
+  "balance_after": 381,
+  "credits": 8,
+  "file": "media/stills/general03b_still_send2.png",
+  "sha256": "4a9e5e28b9fefbbbf7056b5f6d4f1f62c582d32c8a220bb3bd3bd8ce38611f97",
+  "reservation": "243a0edfbdea1d43",
+  "instruction": "もゆ本人 2027-01-02 17:21 JST（general03 の代替。general03 の画像は参照に使わず、7面図の顔＋正面の頭〜腰だけを参照）",
+  "audience": "general",
+  "storage": {
+   "manifest": "storage_manifest_chiharu_20270102.json",
+   "uri": "gdrive://1tSxXpRBFGdLo07SnIlw2N6jYVKiQLTj-",
+   "bytes": 1373482,
+   "compare_uri": "gdrive://1NV5jltY6Bg58WYmOJ20tSjO4gZWYQ41s",
+   "verified": true
+  },
+  "qa": {
+   "result": "fail",
+   "at": "2027-01-02T17:35:00+09:00",
+   "by": "ai",
+   "method": "7面図と並べた比較＋顔・手・裾の拡大（目視）",
+   "ok": [
+    "成人: 30歳前後に見える顔立ち・化粧・表情、成人の体の比率と手（顔を隠さずに判定できた）",
+    "不透明・ハイネック・長袖の床丈リブニットワンピース",
+    "両手でスマホ1台、指5本ずつ",
+    "灰色の床・無地の壁、鏡なし、人物1人",
+    "足首・すねは見えない"
+   ],
+   "reasons": [
+    "裾の中央から素足のつま先が見える（指定「裾が床にたまり、足は見えない」に反する。裾が床にたまっておらず、床にわずかに届く程度）"
+   ],
+   "free_fix": "つま先を消す編集は可能だが、編集した画像からの動画は足が再び出るおそれがあり、承認の範囲（静止画 QA 合格時のみ動画）を超えるため行わない",
+   "decision": "不合格。動画化しない・作り直さない・投稿しない"
+  }
  }
 ]

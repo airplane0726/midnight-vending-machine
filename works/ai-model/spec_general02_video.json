@@ -1,0 +1,16 @@
+{
+ "_group": "general02",
+ "_max": 1,
+ "_cap_jpy": 48,
+ "_est": 25,
+ "model": "gen4_turbo",
+ "promptImage": [
+  {
+   "uri": "media/stills/general02_still.png",
+   "position": "first"
+  }
+ ],
+ "promptText": "Locked-off static camera, no zoom, no camera movement, full-length framing kept the whole time. The woman stands in place in front of the plain beige wall and slowly, subtly shifts her weight from one leg to the other; her shoulders move only slightly. Her right hand keeps holding the pink smartphone in front of her face and her left forearm stays folded under her chest the whole time; exactly two hands, five fingers each. Both feet stay flat on the wooden floor without sliding. The knit top, trousers and loafers stay exactly the same. Calm, elegant, natural motion. No close-up, no text.",
+ "ratio": "720:1280",
+ "duration": 5
+}

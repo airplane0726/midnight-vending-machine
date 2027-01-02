@@ -1,0 +1,39 @@
+{
+ "post": "general01",
+ "work": "ai-model",
+ "account": "chiha_rur",
+ "route": "buffer（Work の単一予約担当が予約。Claude は投稿・予約しない）",
+ "status": "handoff_ready（未予約）",
+ "approval": "もゆ本人 2027-01-02 17:21 JST（QA 合格作品の Instagram 投稿まで）",
+ "video": {
+  "file": "media/general01/general01_post.mp4",
+  "drive_file_id": "1iK08IM5C7JAAAUjlTGxz5-AS9RJ1sQYw",
+  "drive_sharing": "private",
+  "sha256": "6b6483a1b77d864164a0685332ea0bb6fc107d1ee06c7357bbd2bdf45b3c2c75",
+  "size_bytes": 781206,
+  "spec": "H.264 720×1280 24fps 5.04秒 121フレーム 音声なし（生成のまま・入れ物だけ MP4 faststart）",
+  "verified_readback": true
+ },
+ "cover": {
+  "cover_sec": 0.5,
+  "file": "media/general01/general01_cover.jpg",
+  "drive_file_id": "1EmLJt3Kex_0QWmyqSQQOaTIQnchAFBwc",
+  "sha256": "fe03df0bf486c200627ac11ce88294669d192c2f64cf3015c7004a6247e53ee6",
+  "size_bytes": 81000
+ },
+ "caption_file": "posts/general01_caption.txt",
+ "caption_sha256": "be57e326bf9c9f87c3454108cbe6087741f4b68201e234956953bf533c9a7633",
+ "hashtags": [
+  "#AIモデル",
+  "#コーデ日記",
+  "#ニットワンピース",
+  "#AIFashion",
+  "#AIgenerated"
+ ],
+ "ai_label": true,
+ "target_at": "2027-01-04T20:00:00+09:00",
+ "target_note": "候補。1/7 はスキップ・1/14 の既存枠は維持のため、それ以外の空き。Work が空きを確認して確定する",
+ "known_mismatch": "丈はひざ下（当初のくるぶし丈と違う）。本人承知",
+ "qa": "最終 QA 合格（records.json general01_video）",
+ "receipt": null
+}
