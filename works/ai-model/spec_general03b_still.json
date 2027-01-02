@@ -1,0 +1,30 @@
+{
+ "_group": "general03b",
+ "_status": "もゆ本人 2027-01-02 17:21 JST 承認（general03 の代替。general03 の画像は参照に使わない。静止画1回→QA 合格時のみ5秒動画1回、合計70円以内）",
+ "_audience": "general",
+ "promptText": "Photorealistic full-length fashion photo, fixed camera at chest height, whole body in frame with space above the head and below the hem. Exactly one woman with the same face and hair as @face and the same adult body proportions as @body: a clearly adult woman around thirty, mature facial features, calm confident expression, subtle natural makeup, long straight dark brown hair (not black) with thin wispy bangs. She stands relaxed, slightly turned, holding one pink smartphone at chest height with both hands and glancing down at the screen; her face is visible. Exactly two arms and two hands, five fingers per hand. Nothing else in her hands. She wears one opaque cream ribbed knit maxi dress with a high turtleneck and long sleeves to the wrists. The dress is floor-length: the hem pools on the floor around her feet, so no ankles, no shins and no feet are visible. Plain light grey wall, smooth mid-grey floor, soft even daylight. Elegant, fully covered, no see-through fabric, no text.",
+ "ratio": "1080:1920",
+ "references": [
+  {
+   "path": "references/ref_7view.png",
+   "crop": [
+    22,
+    660,
+    1290,
+    1199
+   ],
+   "tag": "face"
+  },
+  {
+   "path": "references/ref_7view.png",
+   "crop": [
+    0,
+    0,
+    328,
+    300
+   ],
+   "tag": "body"
+  }
+ ],
+ "_note": "1回目の送信は参照画像の縦横比の検証エラーで受け付けられず課金なし（failed_no_charge）。正面1枚の頭〜腰だけに切り直して送信"
+}

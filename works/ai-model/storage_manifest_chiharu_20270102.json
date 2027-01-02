@@ -1,0 +1,44 @@
+{
+ "provider": "google-drive",
+ "folder_name": "AIモデル",
+ "folder_id": "1pGgy78yiegfY_9TSswMx3HTUDdv9TkQR",
+ "visibility": "private（共有・公開リンクなし）",
+ "saved_at": "2027-01-02T08:28:49+00:00",
+ "files": [
+  {
+   "path": "media/general01/general01_post.mp4",
+   "bytes": 781206,
+   "sha256": "6b6483a1b77d864164a0685332ea0bb6fc107d1ee06c7357bbd2bdf45b3c2c75",
+   "uri": "gdrive://1iK08IM5C7JAAAUjlTGxz5-AS9RJ1sQYw",
+   "verified": true
+  },
+  {
+   "path": "media/general01/general01_cover.jpg",
+   "bytes": 81000,
+   "sha256": "fe03df0bf486c200627ac11ce88294669d192c2f64cf3015c7004a6247e53ee6",
+   "uri": "gdrive://1EmLJt3Kex_0QWmyqSQQOaTIQnchAFBwc",
+   "verified": true
+  },
+  {
+   "path": "media/general01/general01_video.mp4",
+   "bytes": 856086,
+   "sha256": "75bd749a5e365e95756d0d038b348cc8482712b4408761f934a92e054f750f6d",
+   "uri": "gdrive://1WvR93pH7obQ5G2Rd3SIc0gsh0FXk6iPt",
+   "verified": true
+  },
+  {
+   "path": "media/stills/general03b_still_send2.png",
+   "bytes": 1373482,
+   "sha256": "4a9e5e28b9fefbbbf7056b5f6d4f1f62c582d32c8a220bb3bd3bd8ce38611f97",
+   "uri": "gdrive://1tSxXpRBFGdLo07SnIlw2N6jYVKiQLTj-",
+   "verified": true
+  },
+  {
+   "path": "media/stills/general03b_compare.png",
+   "bytes": 3280764,
+   "sha256": "346caf8eea3d0bb6359759f90c468123683cf4301b8a269b779a61a61f75cee2",
+   "uri": "gdrive://1NV5jltY6Bg58WYmOJ20tSjO4gZWYQ41s",
+   "verified": true
+  }
+ ]
+}

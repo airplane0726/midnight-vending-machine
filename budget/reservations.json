@@ -327,6 +327,30 @@
       "status": "settled",
       "at": "2027-01-01T12:17:18+00:00",
       "closed_note": "実費 8クレジット（$0.08≒12.8円）。静止画が不合格で動画なし"
+    },
+    {
+      "id": "06e34bf601f736a4",
+      "month": "2027-01",
+      "series": "ai-model",
+      "episode": 7,
+      "jpy": 46.0,
+      "usd": 0.25,
+      "holder": "ai-model-session_01Jd9Qi751eo3t8AEfwAq1Fb",
+      "status": "settled",
+      "at": "2027-01-02T08:25:10+00:00",
+      "closed_note": "実費 25クレジット（$0.25≒40円）"
+    },
+    {
+      "id": "243a0edfbdea1d43",
+      "month": "2027-01",
+      "series": "ai-model",
+      "episode": 10,
+      "jpy": 60.72,
+      "usd": 0.33,
+      "holder": "ai-model-session_01Jd9Qi751eo3t8AEfwAq1Fb",
+      "status": "settled",
+      "at": "2027-01-02T08:25:10+00:00",
+      "closed_note": "実費 8クレジット（$0.08≒12.8円）。静止画 QA 不合格で動画なし"
     }
   ]
 }
