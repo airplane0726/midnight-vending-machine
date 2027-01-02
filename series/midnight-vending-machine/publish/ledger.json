@@ -717,6 +717,15 @@
           "platform": "youtube_midnight",
           "publish_at": "2027-01-02T10:00:00Z",
           "request_id": "4c343d23f28357369b9dedfcae39ebdd"
+        },
+        {
+          "at": "2027-01-02T17:03:51+00:00",
+          "event": "playlist_added",
+          "step": "playlist",
+          "request_id": "f02900a2397c19540fbed0809a55e680",
+          "platform": "youtube_midnight",
+          "playlist_id": "PLVK70r-WHOhQ",
+          "added": true
         }
       ],
       "package_sha256": "sha256:25bb99ad99f10d1f7005a432c64e89b166a4fdecbbeb2d0f4f06a3d3c0373434",
