@@ -174,6 +174,11 @@
           "at": "2026-12-31T10:37:42+00:00",
           "event": "scheduled",
           "verification": "actions_result:8cbe6417ca4bab42f29c62fc254818dc"
+        },
+        {
+          "at": "2027-01-02T17:04:18+00:00",
+          "event": "found_public",
+          "verification": "scheduled_publish:e41ffb2aeca261409e39b1c02714740c"
         }
       ],
       "uploads": {
@@ -183,6 +188,14 @@
           "url": "https://youtube.com/shorts/HTVoc1n-CcQ",
           "video_sha256": "df9983b0a77b05aff0ed6dfe5f3fd7567d0df4ec0dc529b6b63250eb03411468",
           "publish_at": "2027-01-02T12:00:00Z"
+        }
+      },
+      "posts": {
+        "youtube_ailab": {
+          "at": "2027-01-02T17:04:18+00:00",
+          "post_id": "HTVoc1n-CcQ",
+          "url": "https://youtube.com/shorts/HTVoc1n-CcQ",
+          "verification": "scheduled_publish:e41ffb2aeca261409e39b1c02714740c"
         }
       }
     }
