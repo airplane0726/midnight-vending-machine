@@ -315,6 +315,18 @@
       "status": "settled",
       "at": "2027-01-01T04:11:26+00:00",
       "closed_note": "実費 8クレジット（$0.08≒12.8円）。静止画が不合格で動画なし"
+    },
+    {
+      "id": "4b6e85b3c5e29ef4",
+      "month": "2027-01",
+      "series": "ai-model",
+      "episode": 9,
+      "jpy": 60.72,
+      "usd": 0.33,
+      "holder": "ai-model-session_01Jd9Qi751eo3t8AEfwAq1Fb",
+      "status": "settled",
+      "at": "2027-01-01T12:17:18+00:00",
+      "closed_note": "実費 8クレジット（$0.08≒12.8円）。静止画が不合格で動画なし"
     }
   ]
 }

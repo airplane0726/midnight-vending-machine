@@ -1,0 +1,11 @@
+{
+ "_group": "general03",
+ "_status": "もゆ本人 2027-01-01 21:14 JST 承認（この1本だけ最大70円。静止画1回→最終QA合格時だけ5秒動画1回）",
+ "_audience": "general",
+ "_changes_from_general02": "参照は顔だけ（全身参照なし）／靴を名指ししない／床丈の1枚ものニットワンピース（裾が床にたまる）／灰色の床／鏡なし／両手でスマホ",
+ "promptText": "Photorealistic full-length fashion photo, fixed camera at chest height, whole body in frame with space above the head and below the hem. Exactly one woman with the same face and hair as @face: a fictional adult woman in her late twenties, slim adult build, long straight dark brown hair (not black) with thin see-through wispy bangs. She stands still facing the camera, relaxed. She holds one pink smartphone with both hands in front of her face, elbows bent close to her body, the phone hiding most of her face. Exactly two arms and two hands, both on the phone, five fingers per hand. Nothing else in her hands. She wears one opaque cream ribbed knit maxi dress with a high turtleneck and long sleeves to the wrists. The dress is floor-length: the hem pools on the floor around her feet, so no ankles, no shins and no feet are visible. Plain light grey wall, smooth mid-grey floor, soft even daylight. Fully covered, no see-through fabric, no text.",
+ "ratio": "1080:1920",
+ "references": [
+  {"path": "references/ref_7view.png", "crop": [22, 660, 1290, 1199], "tag": "face"}
+ ]
+}
