@@ -1,0 +1,51 @@
+{
+ "enabled": false,
+ "mode": "dry_run",
+ "docs_verified": false,
+ "docs_note": "api.fanvue.com/docs はこの環境から開けず未確認。公開説明（mcp-server）では OAuth で creator とアカウントの権限を付与し、投稿・予約・媒体・売上照合に対応とされるが、エンドポイント・項目名は推測しない",
+ "official_public": {
+  "checked_at": "2026-12-31",
+  "checked_by": "ウェブ確認担当（公開ページ）",
+  "platform_fee_rate": {
+   "value": 0.2,
+   "source": "https://legal.fanvue.com/creator-earnings-payouts"
+  },
+  "payout_minimum": {
+   "available_balance_usd": 20,
+   "uploaded_contents": 5,
+   "regional_variation": true,
+   "source": "https://help.fanvue.com/en/articles/9515801-how-to-receive-a-payout-on-fanvue"
+  },
+  "post_price_usd": {
+   "min": 3,
+   "max": 500,
+   "source": "https://help.fanvue.com/en/articles/7860554-how-do-i-set-a-price-for-a-post"
+  },
+  "payout_methods": {
+   "masspay_japan": "MassPay は日本円・国内銀行入金に対応（https://www.masspay.io/global-coverage）",
+   "fanvue_side": "Fanvue 側で本人の口座に使えるかは未確認（https://help.fanvue.com/en/articles/9508853-payout-methods-available-on-fanvue）"
+  }
+ },
+ "account_facts": {
+  "note": "実アカウントで将来確かめる事実。本人の聞き取り・支払い実績なし",
+  "account": null,
+  "account_verified": false,
+  "kyc_confirmed": false,
+  "payout_method_confirmed": false,
+  "payout_method": null,
+  "available_balance_usd": null,
+  "eligible_uploaded_contents": null
+ },
+ "auth": "専用の Actions シークレット（例 FANVUE_*、OAuth）。Drive の GOOGLE_*・YouTube の YOUTUBE_*・Instagram と混同しない。未設定",
+ "first_send_approval": {},
+ "initial_candidate": {
+  "assets": "静止画4枚＋5秒動画1本",
+  "price_usd": 3,
+  "approved": false
+ },
+ "link": {
+  "fanvue_terms_checked": false,
+  "instagram_terms_checked": false,
+  "owner_approved": false
+ }
+}
